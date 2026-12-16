@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Managers de flujo de caja pueden usar agentes IA del módulo -->
+    <record id="cf_cash_flow.group_cf_cash_flow_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('bo_ai_base.group_bo_ai_base_user'))]"/>
+    </record>
+
+</odoo>

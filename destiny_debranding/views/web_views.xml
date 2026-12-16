@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+	<template id="promotion_inherit" inherit_id="web.brand_promotion">
+	    <xpath expr="//t[@t-call='web.brand_promotion_message']" position="attributes">
+	        <attribute name="t-if">False</attribute>
+	    </xpath>
+	</template>
+</odoo>

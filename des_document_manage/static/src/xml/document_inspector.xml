@@ -1,0 +1,14 @@
+<templates xml:space="preserve">
+    <t t-inherit="documents.DocumentsInspector.documentsInfo" t-inherit-mode="extension">
+        <xpath expr="//table[hasclass('o_inspector_table')]/tbody" position="inside">
+            <t t-if="nbPreviews === 1 and state.hasDocumentManageAccess">
+                <t t-call="documents.DocumentsInspector.field">
+                        <t t-set="fieldName">document_manage_id</t>
+                        <t t-set="additionalProps"
+                            t-value="{canOpen: False, canCreate: True, canCreateEdit: False,
+                                        canQuickCreate: false}"/>
+                    </t>
+                </t>
+        </xpath>
+    </t>
+</templates>

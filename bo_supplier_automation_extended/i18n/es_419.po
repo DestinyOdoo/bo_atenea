@@ -1,0 +1,353 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_supplier_automation_extended
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-20 00:00+0000\n"
+"PO-Revision-Date: 2026-08-20 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: es_419\n"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid " · Internal document"
+msgstr " · Documento interno"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid " · Invoice"
+msgstr " · Factura"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid " · Support document"
+msgstr " · Documento soporte / cuenta de cobro"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "A second document is not allowed."
+msgstr "No se admite un segundo documento."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Attach vendor bill or support document"
+msgstr "Adjuntar factura o cuenta de cobro"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Back to your invoices"
+msgstr "Volver a tus facturas"
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model.fields.selection,name:bo_supplier_automation_extended.selection__purchase_order__portal_bill_status__error
+msgid "Error"
+msgstr "Error"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas
+msgid "Date"
+msgstr "Fecha"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas
+msgid "Document Status"
+msgstr "Estado del documento"
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/controllers/portal.py:0
+msgid "Document processed. The vendor bill or support document was created."
+msgstr "Documento procesado. Se creó la factura o la cuenta de cobro."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/controllers/portal.py:0
+msgid "Document received. It will be processed shortly."
+msgstr "Documento recibido. Se procesará en breve."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.purchase_order_form_inherit_portal_bill
+msgid "All document submissions linked to this purchase order (portal uploads and emails that matched this order)."
+msgstr "Todos los envíos de documentos ligados a esta orden (cargas del portal y correos que coincidieron con la orden)."
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model.fields,field_description:bo_supplier_automation_extended.field_purchase_order__supplier_document_log_ids
+msgid "Document Submissions"
+msgstr "Envíos de documentos"
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model.fields,field_description:bo_supplier_automation_extended.field_purchase_order__portal_bill_can_upload
+msgid "Portal Bill Can Upload"
+msgstr "Puede cargar factura en el portal"
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model.fields,field_description:bo_supplier_automation_extended.field_purchase_order__portal_bill_fail_description
+msgid "Portal Bill Error Details"
+msgstr "Detalle del error de la factura del portal"
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model.fields,field_description:bo_supplier_automation_extended.field_purchase_order__portal_bill_log_id
+msgid "Portal Bill Log"
+msgstr "Log de factura del portal"
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model.fields,field_description:bo_supplier_automation_extended.field_purchase_order__portal_bill_status
+msgid "Portal Bill Status"
+msgstr "Estado de factura del portal"
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model,name:bo_supplier_automation_extended.model_purchase_order
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas
+msgid "Purchase Order"
+msgstr "Orden de compra"
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/controllers/portal.py:0
+msgid "Please attach at least one XML, PDF or ZIP file."
+msgstr "Debe adjuntar al menos un XML, PDF o ZIP."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Last submission:"
+msgstr "Último envío:"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "One upload per order. Accepts .xml (DIAN), .pdf or .zip. You may include the XML and PDF of the same document."
+msgstr "Un envío por orden. Acepta .xml (DIAN), .pdf o .zip. Puede incluir el XML y el PDF del mismo documento."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/controllers/portal.py:0
+msgid "Only .xml, .pdf or .zip files of up to 20 MB are accepted."
+msgstr "Solo se aceptan archivos .xml, .pdf o .zip de máximo 20 MB."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas
+msgid "Only confirmed purchase orders appear here."
+msgstr "Solo las órdenes de compra confirmadas aparecen aquí."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Order"
+msgstr "Orden"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Order Lines"
+msgstr "Líneas de la orden"
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model.fields.selection,name:bo_supplier_automation_extended.selection__purchase_order__portal_bill_status__processed
+msgid "Processed"
+msgstr "Procesado"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Price"
+msgstr "Precio"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Product"
+msgstr "Producto"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model.fields.selection,name:bo_supplier_automation_extended.selection__purchase_order__portal_bill_status__received
+msgid "Received"
+msgstr "Recibido"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Submit Document"
+msgstr "Enviar documento"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.purchase_order_form_inherit_portal_bill
+msgid "Supplier Documents"
+msgstr "Documentos del proveedor"
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "The document could not be processed."
+msgstr "El documento no pudo procesarse."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/controllers/portal.py:0
+msgid "The document could not be processed. Try again or contact your buyer."
+msgstr "No se pudo procesar el documento. Intente de nuevo o contacte a su comprador."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "The document was received and is being processed. Wait a few minutes and reload this page."
+msgstr "El documento fue recibido y está en proceso. Espere unos minutos y recargue esta página."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas
+msgid "There are no confirmed purchase orders for your account."
+msgstr "No hay órdenes de compra confirmadas para su cuenta."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "This order already has a processed vendor bill or support document."
+msgstr "Esta orden ya tiene una factura o cuenta de cobro procesada."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/controllers/portal.py:0
+msgid "This order does not accept a new vendor bill or support document."
+msgstr "Esta orden no admite una nueva factura o cuenta de cobro."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas
+msgid "Total"
+msgstr "Total"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_my_home_tus_facturas
+msgid "Upload the vendor bill or support document for each purchase order"
+msgstr "Cargue la factura o cuenta de cobro de cada orden de compra"
+
+#. module: bo_supplier_automation_extended
+#: model:ir.model.fields.selection,name:bo_supplier_automation_extended.selection__purchase_order__portal_bill_status__none
+#: code:addons/bo_supplier_automation_extended/models/purchase_order.py:0
+msgid "Without Document"
+msgstr "Sin documento"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "You can fix the file and upload it again."
+msgstr "Puede corregir el archivo y cargarlo de nuevo."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas
+msgid "You can upload <strong>one vendor bill or support document</strong> per order."
+msgstr "Puede cargar <strong>una factura o cuenta de cobro (documento soporte)</strong> por orden."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/controllers/portal.py:0
+msgid "You do not have access to that purchase order."
+msgstr "No tiene acceso a esa orden de compra."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_my_home_menu_tus_facturas
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_my_home_tus_facturas
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas
+msgid "Your Invoices"
+msgstr "Tus facturas"
+
+#. module: bo_supplier_automation_extended
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation_extended.fail_reason_po_amount_mismatch
+msgid "Document subtotal does not match the purchase order amount"
+msgstr "El subtotal del documento no coincide con el valor de la orden de compra"
+
+#. module: bo_supplier_automation_extended
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation_extended.fail_reason_po_date_not_current_month
+msgid "Document or upload date is not in the current month"
+msgstr "La fecha del documento o de carga no está en el mes en curso"
+
+#. module: bo_supplier_automation_extended
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation_extended.fail_reason_po_product_mismatch
+msgid "Document concept does not match the purchase order product"
+msgstr "El concepto del documento no coincide con el producto de la orden de compra"
+
+#. module: bo_supplier_automation_extended
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation_extended.fail_reason_po_supplier_mismatch
+msgid "Document supplier does not match the purchase order vendor"
+msgstr "El proveedor del documento no coincide con el proveedor de la orden de compra"
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The document amount (%(doc)s) does not match the purchase order %(po)s subtotal (%(untaxed)s) or total (%(total)s)."
+msgstr "El valor del documento (%(doc)s) no coincide con el subtotal (%(untaxed)s) ni el total (%(total)s) de la orden de compra %(po)s."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The document has no amount to compare against purchase order %(po)s (subtotal %(untaxed)s)."
+msgstr "El documento no tiene valor para comparar con la orden de compra %(po)s (subtotal %(untaxed)s)."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The document date (%(doc)s) must be in the current month (%(month)s)."
+msgstr "La fecha del documento (%(doc)s) debe estar en el mes en curso (%(month)s)."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The upload date (%(upload)s) must be in the current month (%(month)s)."
+msgstr "La fecha de carga (%(upload)s) debe estar en el mes en curso (%(month)s)."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The document concept (%(concept)s) does not match the product(s) of purchase order %(po)s (%(products)s)."
+msgstr "El concepto del documento (%(concept)s) no coincide con el/los producto(s) de la orden de compra %(po)s (%(products)s)."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The document has no concept/product to compare against purchase order %(po)s."
+msgstr "El documento no tiene concepto/producto para comparar con la orden de compra %(po)s."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The supplier on the document (%(doc)s) does not match the vendor of purchase order %(po)s (%(vendor)s)."
+msgstr "El proveedor del documento (%(doc)s) no coincide con el proveedor de la orden de compra %(po)s (%(vendor)s)."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The supplier on the document (%(doc)s) is not the vendor of purchase order %(po)s (%(vendor)s)."
+msgstr "El proveedor del documento (%(doc)s) no es el proveedor de la orden de compra %(po)s (%(vendor)s)."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The portal user (%(user)s) is not the vendor of purchase order %(po)s (%(vendor)s)."
+msgstr "El usuario portal (%(user)s) no es el proveedor de la orden de compra %(po)s (%(vendor)s)."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The company on the document (%(doc)s) is not the company of purchase order %(po)s (%(company)s)."
+msgstr "La empresa del documento (%(doc)s) no es la compañía de la orden de compra %(po)s (%(company)s)."
+
+#. module: bo_supplier_automation_extended
+#: code:addons/bo_supplier_automation_extended/models/bo_supplier_automation_processor.py:0
+msgid "The document is addressed to %(doc)s but purchase order %(po)s belongs to %(company)s."
+msgstr "El documento está dirigido a %(doc)s pero la orden de compra %(po)s pertenece a %(company)s."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "· Invoice"
+msgstr "· Factura"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "· Support document"
+msgstr "· Documento soporte"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Only .xml, .pdf or .zip files of up to 20 MB"
+msgstr "Solo archivos .xml, .pdf o .zip de hasta 20 MB"
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "This order already has a processed vendor bill or support document.\n              A second document is not allowed."
+msgstr "Esta orden ya tiene una factura o documento soporte procesado.\n              No se admite un segundo documento."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "Document processed. The vendor bill or support document was registered."
+msgstr "Documento procesado. Se registró la factura o el documento soporte."
+
+#. module: bo_supplier_automation_extended
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation_extended.portal_tus_facturas_order
+msgid "The document could not be processed. Try again or contact purchasing."
+msgstr "No se pudo procesar el documento. Intente de nuevo o contacte a compras."
+

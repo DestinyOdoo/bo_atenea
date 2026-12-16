@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BackOffice Analytic Labor Cost – Odoo 17</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        body { font-family: "Inter", sans-serif; background: #f0f4f8; }
+        .panel { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 1px solid #6ee7b7; border-radius: 12px; padding: 32px; margin-bottom: 30px; }
+        .module-title { color: #047857; font-size: 2.4rem; font-weight: 700; }
+        .badge-custom { background: linear-gradient(135deg, #10b981 0%, #047857 100%); color: #fff; padding: 6px 18px; border-radius: 25px; font-weight: 600; margin: 5px; display: inline-block; }
+        .highlight-box { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 24px; height: 100%; }
+        code { background: #d1fae5; color: #047857; padding: 2px 8px; border-radius: 4px; }
+        .step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #047857; color: #fff; border-radius: 50%; font-weight: 700; font-size: 0.85rem; margin-right: 8px; }
+        ul.check-list li { margin-bottom: 8px; }
+        .menu-tree { background: #fff; border-radius: 8px; padding: 16px 24px; font-family: monospace; font-size: 0.9rem; border: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+<div class="container my-5">
+    <div class="text-end mb-3">
+        <span class="badge-custom">Odoo 17</span>
+        <span class="badge-custom">OPL-1</span>
+        <span class="badge-custom">v17.0.1.3.1</span>
+        <span class="badge-custom">Aplicación</span>
+    </div>
+
+    <div class="panel text-center">
+        <h1 class="module-title"><i class="fa fa-chart-pie"></i> BackOffice Analytic Labor Cost</h1>
+        <p class="text-muted fs-5">
+            Calcula el costo laboral por empleado y proyecto a partir de horas de worklog
+            y el salario del contrato activo, con reportes analíticos por cuenta y proyecto.
+        </p>
+        <p class="mb-0"><strong>BackOffice SAS</strong> · <a href="https://boffice.cloud">boffice.cloud</a></p>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="highlight-box">
+                <h5 class="text-success"><i class="fa fa-calculator"></i> Costos laborales</h5>
+                <p>Valor hora y costo total por empleado, proyecto y mes.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="highlight-box">
+                <h5 class="text-success"><i class="fa fa-project-diagram"></i> Cuentas analíticas</h5>
+                <p>Enlace automático proyecto Odoo → cuenta analítica.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="highlight-box">
+                <h5 class="text-success"><i class="fa fa-file-alt"></i> Reportes</h5>
+                <p>Débito, crédito y balance por proyecto con costos de nómina integrados.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-success"><i class="fa fa-download"></i> Instalación</h4>
+        <h6 class="mt-3">Dependencias requeridas</h6>
+        <p>El módulo requiere que estén instalados previamente:</p>
+        <ul class="check-list">
+            <li><code>bo_jira_connector</code> — fuente de horas por empleado y proyecto</li>
+            <li><code>hr_contract</code> — salario del contrato activo</li>
+            <li><code>analytic</code> — cuentas y líneas analíticas</li>
+            <li><code>project</code> — proyectos Odoo con cuenta analítica</li>
+        </ul>
+
+        <h6 class="mt-4">Comando de instalación</h6>
+        <p><code>odoo-bin -d NOMBRE_BD -i bo_analytic_labor_cost</code></p>
+
+        <h6 class="mt-3">Actualización</h6>
+        <p><code>odoo-bin -d NOMBRE_BD -u bo_analytic_labor_cost</code></p>
+
+        <div class="alert alert-light border mt-3 mb-0">
+            <strong><i class="fa fa-info-circle"></i> Nota:</strong>
+            Tras instalar, asigna los permisos del módulo a los usuarios correspondientes
+            y cierra sesión para ver la app en el dashboard.
+        </div>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-success"><i class="fa fa-cog"></i> Configuración</h4>
+
+        <h6 class="mt-3"><span class="step-num">1</span> Parámetros de cálculo</h6>
+        <p>Ruta: <strong>Ajustes → Proyecto → Labor Cost Calculation</strong></p>
+        <table class="table table-sm table-bordered bg-white">
+            <thead class="table-light">
+                <tr><th>Parámetro</th><th>Descripción</th><th>Valor por defecto</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Salary Percentage (%)</strong></td>
+                    <td>Porcentaje del salario del contrato usado para calcular el valor hora</td>
+                    <td>100 %</td>
+                </tr>
+                <tr>
+                    <td><strong>Monthly Hours Base</strong></td>
+                    <td>Horas base para convertir el salario mensual en valor hora</td>
+                    <td>160</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h6 class="mt-4"><span class="step-num">2</span> Permisos de usuario</h6>
+        <p>Ruta: <strong>Ajustes → Usuarios y compañías → Usuarios → [usuario] → Derechos de acceso</strong></p>
+        <p>Categoría: <strong>Analytic Labor Cost</strong></p>
+        <table class="table table-sm table-bordered bg-white">
+            <thead class="table-light">
+                <tr><th>Grupo</th><th>Acceso</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>User</strong></td>
+                    <td>Consulta de costos laborales, reportes y líneas de reporte</td>
+                </tr>
+                <tr>
+                    <td><strong>Manager</strong></td>
+                    <td>Todo lo anterior + operaciones (recalcular costos, generar reportes, edición)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h6 class="mt-4"><span class="step-num">3</span> Preparación de datos</h6>
+        <ul class="check-list">
+            <li>Sincronizar horas en <strong>Jira Connector</strong> (usuarios, proyectos y worklogs del mes)</li>
+            <li>Vincular usuarios Jira con empleados Odoo y proyectos Jira con proyectos Odoo</li>
+            <li>Verificar que cada proyecto Odoo tenga <strong>cuenta analítica</strong> asignada</li>
+            <li>Confirmar que los empleados tengan <strong>contrato activo</strong> en el periodo a calcular</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-success"><i class="fa fa-sitemap"></i> Menús de la aplicación</h4>
+        <p>La app aparece en el dashboard como <strong>Analytic Labor Cost</strong>:</p>
+        <div class="menu-tree">
+            Analytic Labor Cost<br/>
+            ├── Costos Laborales<br/>
+            ├── Reportes por Proyecto<br/>
+            ├── Líneas de Reporte<br/>
+            └── Operaciones <em>(solo Manager)</em><br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;├── Recalcular Costos por Mes<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;└── Generar Reporte por Proyecto
+        </div>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-success"><i class="fa fa-play-circle"></i> Flujo de operación</h4>
+
+        <h6 class="mt-3"><span class="step-num">1</span> Recalcular costos laborales</h6>
+        <p><strong>Analytic Labor Cost → Operaciones → Recalcular Costos por Mes</strong></p>
+        <ul class="check-list">
+            <li>Selecciona año y mes</li>
+            <li>Opcional: activar <em>Sync Worklogs First</em> para sincronizar horas desde Jira antes del cálculo</li>
+            <li>El sistema genera/actualiza líneas con horas, valor hora y costo total por empleado y proyecto</li>
+        </ul>
+
+        <h6 class="mt-4"><span class="step-num">2</span> Generar reporte por proyecto</h6>
+        <p><strong>Analytic Labor Cost → Operaciones → Generar Reporte por Proyecto</strong></p>
+        <ul class="check-list">
+            <li>Define rango de fechas o marca <em>Full History</em> para todo el historial</li>
+            <li>El reporte combina líneas analíticas (débito/crédito/balance) con costos laborales por empleado</li>
+            <li>Incluye distribución de costo por contrato (todos los proyectos o por porcentaje)</li>
+            <li>Vistas disponibles: lista, pivot y gráfico</li>
+        </ul>
+
+        <h6 class="mt-4"><span class="step-num">3</span> Distribución de costo en el contrato</h6>
+        <p>Ruta: <strong>Empleados → Contratos → pestaña Labor Cost Distribution</strong></p>
+        <table class="table table-sm table-bordered bg-white">
+            <thead class="table-light">
+                <tr><th>Opción</th><th>Comportamiento</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Distribute Cost to All Active Projects</strong></td>
+                    <td>
+                        <code>(Salario × % global) / N proyectos activos</code> por mes.
+                        Ej.: 1.000 en 10 proyectos → 100 por proyecto.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Distribute Cost by Project Percentage</strong></td>
+                    <td>
+                        Distribuye según líneas proyecto + % (deben sumar 100%).
+                        Ej.: 1.000 con 50% + 50% → 500 en cada proyecto.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h6 class="mt-4">Fórmulas de cálculo</h6>
+        <table class="table table-sm table-bordered bg-white">
+            <tbody>
+                <tr>
+                    <td><strong>Valor hora</strong></td>
+                    <td><code>(Salario contrato × Salary %) / Monthly Hours Base</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Costo total</strong></td>
+                    <td><code>Horas × Valor hora</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-success"><i class="fa fa-table"></i> Contenido del reporte por proyecto</h4>
+        <table class="table table-sm table-bordered bg-white">
+            <thead class="table-light">
+                <tr><th>Campo</th><th>Origen</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Proyecto</td><td><code>project.project</code></td></tr>
+                <tr><td>Cliente</td><td><code>project.partner_id</code></td></tr>
+                <tr><td>Referencia</td><td>Pedido de venta o código de cuenta analítica</td></tr>
+                <tr><td>Cuenta analítica</td><td><code>project.analytic_account_id</code></td></tr>
+                <tr><td>Débito / Crédito / Balance</td><td>Líneas de <code>account.analytic.line</code></td></tr>
+                <tr><td>Fecha</td><td>Fecha de la línea analítica o fin de mes (costos laborales)</td></tr>
+                <tr><td>Costo por empleado</td><td>Líneas laborales (horas y contrato) como <strong>débito</strong></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel mb-0">
+        <h4 class="text-success"><i class="fa fa-shield-alt"></i> Parámetros del sistema</h4>
+        <table class="table table-sm table-bordered bg-white mb-0">
+            <thead class="table-light">
+                <tr><th>Clave técnica</th><th>Descripción</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>bo_analytic_labor_cost.salary_percent</code></td><td>Porcentaje de salario para el cálculo</td></tr>
+                <tr><td><code>bo_analytic_labor_cost.monthly_hours</code></td><td>Horas base mensuales (default 160)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

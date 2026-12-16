@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="config_param_lock_password_on_submit" model="ir.config_parameter">
+        <field name="key">bo_ws_google_extended.lock_password_on_submit</field>
+        <field name="value">True</field>
+    </record>
+
+</odoo>

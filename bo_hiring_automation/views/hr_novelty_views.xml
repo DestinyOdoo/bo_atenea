@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_novelty_form_inherit_bo_hiring" model="ir.ui.view">
+        <field name="name">hr.novelty.form.bo.hiring</field>
+        <field name="model">hr.novelty</field>
+        <field name="inherit_id" ref="hr_novelty.view_hr_novelty_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_bo_hiring_check_profile" type="object"
+                        string="Check Recruitment Profile"
+                        invisible="not is_recruitment"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"/>
+            </xpath>
+            <xpath expr="//field[@name='project_type']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='project_type']" position="after">
+                <field name="bo_hiring_project_type_id"
+                       invisible="not is_recruitment"
+                       required="is_recruitment"
+                       options="{'no_create_edit': True}"
+                       readonly="state in ('wait_comments','approved','processed','cancel', 'rejected')"/>
+            </xpath>
+            <xpath expr="//field[@name='wage_assign']" position="before">
+                <field name="bo_hiring_wage_negotiable"
+                       invisible="not is_recruitment"
+                       readonly="state in ('wait_comments','approved','processed','cancel', 'rejected')"/>
+                <field name="bo_hiring_wage_min"
+                       invisible="not is_recruitment or bo_hiring_wage_negotiable"
+                       required="is_recruitment and not bo_hiring_wage_negotiable"
+                       readonly="state in ('wait_comments','approved','processed','cancel', 'rejected')"/>
+            </xpath>
+            <xpath expr="//field[@name='wage_assign']" position="attributes">
+                <attribute name="string">Maximum wage</attribute>
+                <attribute name="invisible">not is_recruitment or bo_hiring_wage_negotiable</attribute>
+                <attribute name="required">is_recruitment and not bo_hiring_wage_negotiable</attribute>
+            </xpath>
+            <xpath expr="//field[@name='Fix_wage_assing']" position="attributes">
+                <attribute name="invisible">is_recruitment</attribute>
+            </xpath>
+            <xpath expr="//field[@name='requires_knowledge_tests']/parent::group" position="after">
+                <group string="Hiring AI" invisible="not is_recruitment"
+                       groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager">
+                    <field name="bo_hiring_profile_ready"/>
+                    <field name="bo_hiring_profile_notes"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook[@invisible='not is_recruitment']" position="inside">
+                <page string="Recruitment progress" name="bo_hiring_progress"
+                      invisible="not is_recruitment">
+                    <group>
+                        <group>
+                            <field name="hr_job_id" readonly="1"/>
+                            <field name="bo_hiring_applicant_count"/>
+                        </group>
+                    </group>
+                    <field name="bo_hiring_applicant_ids" nolabel="1" readonly="1"
+                           context="{'form_view_ref': 'hr_recruitment.hr_applicant_view_form'}">
+                        <tree create="0" delete="0" edit="0">
+                            <field name="partner_name" string="Applicant"/>
+                            <field name="email_from"/>
+                            <field name="stage_id"/>
+                            <field name="bo_hiring_process_stage"/>
+                            <field name="bo_hiring_score"/>
+                            <field name="bo_hiring_recommendation"/>
+                            <field name="bo_hiring_feedback_decision"/>
+                            <field name="bo_hiring_offer_prepared"/>
+                            <field name="bo_hiring_interview_event_id"/>
+                            <field name="emp_id"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Notifications form has no wage_assign / Fix_wage_assing; extend its recruitment block. -->
+    <record id="view_hr_novelty_form_notifications_inherit_bo_hiring" model="ir.ui.view">
+        <field name="name">hr.novelty.form.notifications.bo.hiring</field>
+        <field name="model">hr.novelty</field>
+        <field name="inherit_id" ref="hr_novelty.view_hr_novelty_form_notifications"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_type']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='project_type']" position="after">
+                <field name="bo_hiring_project_type_id"
+                       invisible="not is_recruitment"
+                       required="is_recruitment"
+                       options="{'no_create_edit': True}"
+                       readonly="state in ('wait_comments','approved','processed','cancel', 'rejected')"/>
+            </xpath>
+            <xpath expr="//field[@name='requires_knowledge_tests']" position="after">
+                <field name="bo_hiring_wage_negotiable"
+                       invisible="not is_recruitment"
+                       readonly="state in ('wait_comments','approved','processed','cancel', 'rejected')"/>
+                <field name="bo_hiring_wage_min"
+                       invisible="not is_recruitment or bo_hiring_wage_negotiable"
+                       required="is_recruitment and not bo_hiring_wage_negotiable"
+                       readonly="state in ('wait_comments','approved','processed','cancel', 'rejected')"/>
+                <field name="wage_assign"
+                       string="Maximum wage"
+                       invisible="not is_recruitment or bo_hiring_wage_negotiable"
+                       required="is_recruitment and not bo_hiring_wage_negotiable"
+                       readonly="state in ('wait_comments','approved','processed','cancel', 'rejected')"/>
+                <field name="bo_hiring_profile_ready"
+                       groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"/>
+                <field name="bo_hiring_profile_notes"
+                       groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"/>
+            </xpath>
+            <xpath expr="//notebook[@invisible='not is_recruitment']" position="inside">
+                <page string="Recruitment progress" name="bo_hiring_progress"
+                      invisible="not is_recruitment">
+                    <group>
+                        <group>
+                            <field name="hr_job_id" readonly="1"/>
+                            <field name="bo_hiring_applicant_count"/>
+                        </group>
+                    </group>
+                    <field name="bo_hiring_applicant_ids" nolabel="1" readonly="1">
+                        <tree create="0" delete="0" edit="0">
+                            <field name="partner_name" string="Applicant"/>
+                            <field name="email_from"/>
+                            <field name="stage_id"/>
+                            <field name="bo_hiring_process_stage"/>
+                            <field name="bo_hiring_score"/>
+                            <field name="bo_hiring_recommendation"/>
+                            <field name="bo_hiring_feedback_decision"/>
+                            <field name="bo_hiring_offer_prepared"/>
+                            <field name="bo_hiring_interview_event_id"/>
+                            <field name="emp_id"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

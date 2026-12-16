@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_bo_hiring_portal" model="ir.module.category">
+        <field name="name">Hiring Request Portal</field>
+        <field name="sequence">38</field>
+        <field name="exclusive" eval="False"/>
+    </record>
+
+    <record id="group_bo_hiring_portal" model="res.groups">
+        <field name="name">Portal Requester</field>
+        <field name="category_id" ref="module_category_bo_hiring_portal"/>
+        <field name="comment">Open the hiring request menu in the portal and create or edit recruitment novelties assigned on the event. Any portal user can receive this group; an hr.employee record is not required.</field>
+    </record>
+
+</odoo>

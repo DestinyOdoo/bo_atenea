@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de calidad — Google Workspace Extended</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe6; --paper: #fffaf3; --ink: #1c1915; --muted: #5e574c;
+      --line: rgba(28,25,21,.12); --brand: #0f4c45; --brand-2: #1a6b61;
+      --accent: #c45c26; --ok: #2d6a4f; --bad: #9b2c2c; --shadow: 0 18px 50px rgba(28,25,21,.08);
+      --radius: 18px; --nav: 280px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Outfit, system-ui, sans-serif; color: var(--ink);
+      background: radial-gradient(1200px 500px at -10% -20%, #e7d7b8 0%, transparent 55%),
+        radial-gradient(900px 400px at 110% 0%, #cde3dc 0%, transparent 50%), var(--bg); line-height: 1.55; }
+    a { color: var(--brand-2); }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; background: #efe6d8; padding: .12em .4em; border-radius: 6px; }
+    .app { display: grid; grid-template-columns: var(--nav) 1fr; min-height: 100vh; }
+    nav { position: sticky; top: 0; height: 100vh; padding: 28px 18px; background: #102825; color: #f3eee4; overflow: auto; }
+    .brand { display: flex; gap: 12px; margin-bottom: 22px; }
+    .mark { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(145deg, #2a8f82, #0f4c45);
+      display: grid; place-items: center; font-weight: 700; }
+    .brand h1 { font-family: Fraunces, Georgia, serif; font-size: 1.05rem; margin: 0; line-height: 1.2; }
+    .brand p { margin: 4px 0 0; color: #c9d9d5; font-size: .78rem; }
+    .search { width: 100%; border: 0; border-radius: 12px; padding: 10px 12px; background: rgba(255,255,255,.08); color: #fff; margin-bottom: 18px; }
+    .nav-links { display: grid; gap: 4px; }
+    .nav-links a { color: #d7e4e1; text-decoration: none; padding: 8px 10px; border-radius: 10px; font-size: .9rem; }
+    .nav-links a:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .nav-progress { margin-top: 22px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.07); }
+    .bar { height: 8px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .bar > span { display: block; height: 100%; width: 0; background: #e8a060; transition: width .3s; }
+    main { padding: 36px 48px 80px; max-width: 1180px; }
+    .hero, section.block { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin: 18px 0; scroll-margin-top: 20px; }
+    .hero { border-radius: 28px; padding: 36px; box-shadow: var(--shadow); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill { font-size: .78rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: #e8f0ee; color: var(--brand); }
+    .pill.warn { background: #f8e6d4; color: var(--accent); }
+    .hero h2, section.block h2 { font-family: Fraunces, Georgia, serif; margin: 0 0 8px; }
+    .hero h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.08; }
+    .kicker { color: var(--accent); font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 70ch; }
+    .btn { appearance: none; border: 0; cursor: pointer; text-decoration: none; background: var(--brand); color: #fff;
+      padding: 10px 16px; border-radius: 12px; font-weight: 600; font-family: inherit; display: inline-block; }
+    .btn.ghost { background: transparent; color: var(--brand); border: 1px solid var(--line); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .cmd { position: relative; background: #102825; color: #e8f0ee; border-radius: 14px; padding: 16px 48px 16px 16px; overflow: auto; margin: 10px 0; }
+    .cmd code { background: none; color: inherit; padding: 0; }
+    .copy { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 8px; padding: 6px 8px; cursor: pointer; }
+    .note, .warnbox, .stop { border-radius: 14px; padding: 14px 16px; margin: 16px 0; }
+    .note { background: #e7f1ee; border: 1px solid #c5ddd7; }
+    .warnbox { background: #f8e6d4; border: 1px solid #efd0b2; }
+    .stop { background: #f7e1e1; border: 1px solid #ecc0c0; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .75rem; text-transform: uppercase; color: var(--muted); }
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 14px; }
+    .tree { display: grid; gap: 8px; font-family: ui-monospace, Menlo, monospace; font-size: .88rem; }
+    .tree .row { background: #efe6d8; padding: 8px 12px; border-radius: 10px; }
+    .tips { display: grid; gap: 10px; }
+    .tip { display: grid; grid-template-columns: 42px 1fr; gap: 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+    .num { width: 42px; height: 42px; border-radius: 12px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .tabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; cursor: pointer; font-family: inherit; font-weight: 600; }
+    .tabs button.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .test-panel { display: none; } .test-panel.on { display: block; }
+    .check { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .check:last-child { border-bottom: 0; }
+    .idchip { font-weight: 700; color: var(--brand); min-width: 2.4rem; }
+    .verdicts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .verdicts button { border: 1px solid var(--line); background: #fff; border-radius: 8px; font-size: .72rem; font-weight: 700; padding: 4px 7px; cursor: pointer; }
+    .verdicts button.sel-pass { background: #d8eee3; } .verdicts button.sel-fail { background: #f5d6d6; } .verdicts button.sel-skip { background: #efe6c8; }
+    footer { color: var(--muted); font-size: .85rem; }
+    @media (max-width: 980px) { .app { grid-template-columns: 1fr; } nav { position: relative; height: auto; } main { padding: 20px; } }
+    @media print { nav, .actions, .copy, .tabs, .verdicts, .search { display: none !important; } .test-panel { display: block !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <nav>
+      <div class="brand">
+        <div class="mark">QA</div>
+        <div>
+          <h1>Workspace Extended</h1>
+          <p>Correos, grupos y baja con aprobación</p>
+        </div>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Buscar…">
+      <div class="nav-links">
+        <a href="#actualizar">1. Actualizar</a>
+        <a href="#config">2. Configuración</a>
+        <a href="#especiales">3. Reglas de oro</a>
+        <a href="#donde">4. Dónde revisar</a>
+        <a href="#plan">5. Plan de pruebas</a>
+        <a href="#salida">6. Checklist</a>
+        <a href="#incidencias">7. Incidencias</a>
+        <a href="#params">8. Parámetros</a>
+      </div>
+      <div class="nav-progress">
+        <strong>Avance QA</strong>
+        <div class="bar"><span id="bar"></span></div>
+        <small id="barLabel">0 de 0</small>
+      </div>
+    </nav>
+    <main>
+      <header class="hero" id="top">
+        <div class="pills">
+          <span class="pill">bo_ws_google_extended</span>
+          <span class="pill">Odoo 17.0</span>
+          <span class="pill warn">v17.0.1.0.1</span>
+        </div>
+        <h2>Control de calidad — Google Workspace Extended</h2>
+        <p class="lead">Correos configurables al crear Gmail y asociar grupos, flujo de baja con aprobación, backup, eliminación, wizard de rechazo y trazabilidad completa. Requiere <code>bo_ws_google</code> operativo.</p>
+        <div class="actions">
+          <a class="btn" href="#plan">Plan de pruebas</a>
+          <a class="btn ghost" href="#salida">Checklist</a>
+          <button class="btn ghost" type="button" id="resetProgress">Reiniciar avance</button>
+        </div>
+      </header>
+
+      <section class="block" id="actualizar">
+        <div class="kicker">Paso 0</div>
+        <h2>Actualizar en QA</h2>
+        <div class="cmd"><button class="copy" data-copy>Copiar</button><code>odoo-bin -d NOMBRE_BD -u bo_ws_google,bo_ws_google_extended --stop-after-init</code></div>
+        <ol>
+          <li>Validar conexión Google del módulo base.</li>
+          <li>Configurar plantillas y aprobador en <strong>Correos y baja de cuentas</strong>.</li>
+          <li>Guardar.</li>
+        </ol>
+      </section>
+
+      <section class="block" id="config">
+        <div class="kicker">Ambiente</div>
+        <h2>Configuración inicial</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Plantilla</th><th>Evento</th><th>Destinatario</th></tr></thead>
+            <tbody>
+              <tr><td>Cuenta Gmail creada</td><td>Crear en Gmail</td><td>Correo personal (partner privado)</td></tr>
+              <tr><td>Asociación a grupo</td><td>Sync grupo nuevo</td><td>Correo personal</td></tr>
+              <tr><td>Solicitud de baja</td><td>Enviar solicitud</td><td>Aprobador</td></tr>
+              <tr><td>Baja aprobada / rechazada</td><td>Aprobar / Rechazar</td><td>Correo personal</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warnbox"><strong>Correo personal:</strong> debe existir en <code>address_home_id.email</code> (Dirección privada). Sin esto fallan G1, G2 y G4.</div>
+      </section>
+
+      <section class="block" id="especiales">
+        <div class="kicker">Reglas</div>
+        <h2>Indicaciones especiales</h2>
+        <div class="tips" id="tips"></div>
+      </section>
+
+      <section class="block" id="donde">
+        <div class="kicker">Mapa</div>
+        <h2>Dónde revisar</h2>
+        <div class="tree">
+          <div class="row"><b>Google Workspace Extended</b></div>
+          <div class="row">├── Empleados Workspace → Solicitar baja / correo personal</div>
+          <div class="row">├── Solicitudes de baja Gmail → flujo aprobación</div>
+          <div class="row">├── Configuración → plantillas + aprobador</div>
+          <div class="row">└── Registros de Operación → backup / delete</div>
+        </div>
+      </section>
+
+      <section class="block" id="plan">
+        <div class="kicker">Ejecución</div>
+        <h2>Plan de pruebas</h2>
+        <p>Completar conexión Google (manual base) antes de G–I.</p>
+        <div class="tabs" id="tabs"></div>
+        <div id="panels"></div>
+      </section>
+
+      <section class="block" id="salida">
+        <div class="kicker">Go / no-go</div>
+        <h2>Checklist de salida</h2>
+        <div id="exitList"></div>
+        <div class="stop"><strong>Fallo bloqueante:</strong> contraseña en logs Odoo; baja sin aprobación; backup vacío; eliminación sin traza; correo de grupo en cada re-sync.</div>
+      </section>
+
+      <section class="block" id="incidencias">
+        <div class="kicker">Soporte</div>
+        <h2>Incidencias frecuentes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Síntoma</th><th>Revisar</th></tr></thead>
+            <tbody>
+              <tr><td>No llega correo alta</td><td>Partner privado + SMTP Odoo</td></tr>
+              <tr><td>Sin contraseña en correo</td><td>Plantilla usa <code>ctx['temp_password']</code></td></tr>
+              <tr><td>Grupo notifica siempre</td><td><code>gmail_notified_group_ids</code></td></tr>
+              <tr><td>Rechazo sin motivo</td><td>Debe usar wizard (v17.0.1.0.1+)</td></tr>
+              <tr><td>No puede aprobar</td><td>Grupo Administrador Workspace</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block" id="params">
+        <div class="kicker">Referencia</div>
+        <h2>Parámetros técnicos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Clave</th><th>Uso</th></tr></thead>
+            <tbody>
+              <tr><td><code>bo_ws_google_extended.mail_template_*</code></td><td>IDs plantillas</td></tr>
+              <tr><td><code>bo_ws_google_extended.default_approver_user_id</code></td><td>Aprobador</td></tr>
+              <tr><td><code>bo_ws_google_extended.lock_password_on_submit</code></td><td>Bloqueo contraseña</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <footer>BackOffice SAS · bo_ws_google_extended 17.0.1.0.1</footer>
+    </main>
+  </div>
+  <script>
+    const KEY = "bo_ws_ext_qa_v101";
+    const state = JSON.parse(localStorage.getItem(KEY) || '{"exit":{},"tests":{}}');
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+    const tips = [
+      ["Correo personal obligatorio", "address_home_id.email para notificaciones."],
+      ["Contraseña solo por correo", "No se persiste en Odoo."],
+      ["Grupos: una notificación", "gmail_notified_group_ids evita duplicados."],
+      ["Sin inactivar directo", "Solo Solicitar baja → aprobación."],
+      ["Rechazo con wizard", "Motivo obligatorio en asistente."],
+      ["Backup JSON", "Perfil Google + grupos en adjunto."],
+      ["Trazabilidad triple", "Chatter + Trazas + Logs API."],
+      ["Admin aprueba/rechaza", "Usuario solo crea solicitudes."],
+      ["Una solicitud pendiente", "Por empleado en draft/submitted."],
+      ["Validar buzones reales", "Empleado y aprobador en QA."]
+    ];
+    document.getElementById("tips").innerHTML = tips.map((t,i)=>`<article class="tip"><div class="num">${i+1}</div><div><strong>${t[0]}</strong><div>${t[1]}</div></div></article>`).join("");
+    const blocks = [
+      { id:"G", title:"G · Correos", pre:"Partner privado + plantillas + SMTP.", rows:[
+        ["G1","Sin correo personal","Crear Gmail sin partner","UserError","Empleado"],
+        ["G2","Correo alta","Crear en Gmail","Correo con temp_password","Buzón"],
+        ["G3","Plantilla custom","Cambiar plantilla Config","Usa nueva plantilla","Correo"],
+        ["G4","Grupo nuevo","Sync primer grupo","Correo group_name/email","Buzón"],
+        ["G5","Re-sync","Sync mismo grupo","Sin nuevo correo","notified_group_ids"],
+        ["G6","Segundo grupo","Agregar + Sync","Solo correo del nuevo","Buzón"]
+      ]},
+      { id:"H", title:"H · Baja", pre:"Cuenta activa + aprobador.", rows:[
+        ["H1","Solicitud","Wizard → Enviar","Pendiente + mail aprobador","Solicitud"],
+        ["H2","Lock password","Check activo","password_locked + traza","Solicitud"],
+        ["H3","Aprobar suspend","Admin Aprobar","done + suspended","Empleado"],
+        ["H4","Backup","suspend_backup","JSON adjunto","backup_attachment"],
+        ["H5","Delete","suspend_backup_delete","Cuenta eliminada Google","Admin Console"],
+        ["H6","Rechazo vacío","Wizard sin texto","No confirma","Wizard"],
+        ["H7","Rechazo OK","Wizard con motivo","rejected + mail empleado","Solicitud"],
+        ["H8","Duplicada","2ª solicitud","UserError","Wizard"],
+        ["H9","User aprueba","Sin grupo Admin","UserError","Solicitud"],
+        ["H10","Inactivar oculto","Empleado activo","No botón Inactivar","Form"]
+      ]},
+      { id:"I", title:"I · Config", pre:"Admin.", rows:[
+        ["I1","Plantillas","Administrar plantillas","Lista filtrada","Acción"],
+        ["I2","Aprobador default","Wizard sin aprobador","Usa Config","Solicitud"],
+        ["I3","Trazas","Flujo H1","Trazas completas","Pestaña Trazabilidad"]
+      ]}
+    ];
+    const tabs=document.getElementById("tabs"), panels=document.getElementById("panels");
+    blocks.forEach((b,i)=>{
+      const btn=document.createElement("button"); btn.textContent=b.title; btn.dataset.id=b.id;
+      if(!i) btn.classList.add("on"); btn.onclick=()=>show(b.id); tabs.appendChild(btn);
+      const panel=document.createElement("div"); panel.className="test-panel"+(!i?" on":""); panel.id="panel-"+b.id;
+      panel.innerHTML=`<p><strong>Precondición:</strong> ${b.pre}</p>`+b.rows.map(r=>`
+        <div class="check"><span class="idchip">${r[0]}</span><div style="flex:1">
+          <strong>${r[1]}</strong><div style="color:var(--muted)">${r[2]}</div>
+          <div><em>Esperado:</em> ${r[3]} · <em>Ver:</em> ${r[4]}</div>
+          <div class="verdicts"><button type="button" data-t="${r[0]}" data-v="pass">Pass</button>
+          <button type="button" data-t="${r[0]}" data-v="fail">Fail</button>
+          <button type="button" data-t="${r[0]}" data-v="skip">Skip</button></div></div></div>`).join("");
+      panels.appendChild(panel);
+    });
+    function show(id){ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+      document.querySelectorAll(".test-panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+id)); }
+    panels.addEventListener("click",e=>{ const b=e.target.closest("[data-t]"); if(!b) return;
+      state.tests[b.dataset.t]=b.dataset.v; paint(); save(); refresh(); });
+    function paint(){ document.querySelectorAll("[data-t]").forEach(btn=>{
+      const v=state.tests[btn.dataset.t]; btn.classList.toggle("sel-pass",v==="pass");
+      btn.classList.toggle("sel-fail",v==="fail"); btn.classList.toggle("sel-skip",v==="skip"); }); }
+    const exitItems=["G2 correo alta con contraseña","G4/G5 grupos sin duplicados","H1–H3 solicitud y aprobación","H4 backup JSON","H5 delete en Google","H7 rechazo wizard","H10 sin inactivar directo","Plantillas editables en Config"];
+    document.getElementById("exitList").innerHTML=exitItems.map((t,i)=>{
+      const id="E"+(i+1); return `<label class="check"><input type="checkbox" data-e="${id}" ${state.exit[id]?"checked":""}><div><span class="idchip">${id}</span> ${t}</div></label>`; }).join("");
+    document.getElementById("exitList").addEventListener("change",e=>{ const cb=e.target.closest("[data-e]"); if(!cb) return;
+      state.exit[cb.dataset.e]=cb.checked; save(); refresh(); });
+    function refresh(){ const tk=blocks.flatMap(b=>b.rows.map(r=>r[0])); const ek=exitItems.map((_,i)=>"E"+(i+1));
+      const done=tk.filter(k=>state.tests[k]).length+ek.filter(k=>state.exit[k]).length; const total=tk.length+ek.length;
+      document.getElementById("bar").style.width=(total?done/total*100:0)+"%";
+      document.getElementById("barLabel").textContent=`${done} de ${total} marcados`; }
+    document.getElementById("resetProgress").onclick=()=>{ localStorage.removeItem(KEY); location.reload(); };
+    document.querySelectorAll("[data-copy]").forEach(btn=>{ btn.onclick=()=>{ navigator.clipboard.writeText(btn.parentElement.querySelector("code").textContent);
+      btn.textContent="Copiado"; setTimeout(()=>btn.textContent="Copiar",1200); }; });
+    document.getElementById("q").addEventListener("input",()=>{ const t=document.getElementById("q").value.trim().toLowerCase();
+      document.querySelectorAll("section.block").forEach(s=>{ s.style.display=!t||s.textContent.toLowerCase().includes(t)?"":"none"; }); });
+    paint(); refresh();
+  </script>
+</body>
+</html>

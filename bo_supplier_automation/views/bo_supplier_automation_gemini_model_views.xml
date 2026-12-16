@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_supplier_automation_gemini_model_tree" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.gemini.model.tree</field>
+        <field name="model">bo.supplier.automation.gemini.model</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="not active">
+                <header>
+                    <button name="action_sync_from_api"
+                            type="object"
+                            string="Update Gemini Models"
+                            class="btn-primary"
+                            display="always"
+                            groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="technical_name"/>
+                <field name="supports_generate_content"/>
+                <field name="synced_from_api"/>
+                <field name="last_sync"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_gemini_model_form" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.gemini.model.form</field>
+        <field name="model">bo.supplier.automation.gemini.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_sync_from_api"
+                            type="object"
+                            string="Update Gemini Models"
+                            class="btn-primary"
+                            groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="technical_name"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="supports_generate_content"/>
+                            <field name="synced_from_api"/>
+                            <field name="last_sync"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_gemini_model_search" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.gemini.model.search</field>
+        <field name="model">bo.supplier.automation.gemini.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="technical_name"/>
+                <filter string="Active" name="filter_active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="filter_inactive" domain="[('active', '=', False)]"/>
+                <filter string="From API" name="filter_synced" domain="[('synced_from_api', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bo_supplier_automation_gemini_model" model="ir.actions.act_window">
+        <field name="name">Gemini Models</field>
+        <field name="res_model">bo.supplier.automation.gemini.model</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Sync available Gemini models from Google
+            </p>
+            <p>
+                Use <strong>Update Gemini Models</strong> in Settings or on this form
+                to call Google listModels. New models are activated; models no longer
+                returned by the API are archived so you do not need a code release.
+            </p>
+        </field>
+    </record>
+
+</odoo>

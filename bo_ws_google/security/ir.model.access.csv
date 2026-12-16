@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bo_ws_google_group_user,bo.ws.google.group.user,model_bo_ws_google_group,bo_ws_google.group_bo_ws_google_user,1,0,0,0
+access_bo_ws_google_group_manager,bo.ws.google.group.manager,model_bo_ws_google_group,bo_ws_google.group_bo_ws_google_manager,1,1,1,1
+access_bo_ws_google_log_user,bo.ws.google.log.user,model_bo_ws_google_log,bo_ws_google.group_bo_ws_google_user,1,0,0,0
+access_bo_ws_google_log_manager,bo.ws.google.log.manager,model_bo_ws_google_log,bo_ws_google.group_bo_ws_google_manager,1,1,1,1
+access_bo_ws_google_employee_user,bo.ws.google.employee.user,model_hr_employee,bo_ws_google.group_bo_ws_google_user,1,1,0,0
+access_bo_ws_google_employee_manager,bo.ws.google.employee.manager,model_hr_employee,bo_ws_google.group_bo_ws_google_manager,1,1,1,1
+access_bo_ws_google_change_password_wizard,bo.ws.google.change.password.wizard,model_bo_ws_google_change_password_wizard,bo_ws_google.group_bo_ws_google_user,1,1,1,1

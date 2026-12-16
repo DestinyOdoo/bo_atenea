@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="crm_stage_form_inherit_active" model="ir.ui.view">
+        <field name="name">crm.stage.form.inherit.active</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger"
+                        invisible="active"/>
+            </xpath>
+            <xpath expr="//group/group" position="inside">
+                <field name="active" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_stage_tree_inherit_active" model="ir.ui.view">
+        <field name="name">crm.stage.tree.inherit.active</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-muted">active == False</attribute>
+            </xpath>
+            <field name="is_won" position="after">
+                <field name="active" widget="boolean_toggle" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="crm_lead_stage_search_inherit_active" model="ir.ui.view">
+        <field name="name">crm.stage.search.inherit.active</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_lead_stage_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Archivados" name="inactive" domain="[('active', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Actualiza la acción estándar (act_window no soporta inherit_id) -->
+    <record id="crm.crm_stage_action" model="ir.actions.act_window">
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+</odoo>

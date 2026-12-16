@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_gmail_account_created" model="mail.template">
+        <field name="name">Google Workspace: Cuenta Gmail creada</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="subject">Su cuenta Gmail corporativa ha sido creada</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.ws_google_personal_email }}</field>
+        <field name="body_html" type="html">
+<div style="margin:0;padding:0;font-family:Arial,sans-serif;color:#333;">
+    <p>Hola <strong><t t-out="object.name"/></strong>,</p>
+    <p>Se ha creado su cuenta de Gmail corporativa con los siguientes datos:</p>
+    <ul>
+        <li><strong>Correo corporativo:</strong> <t t-out="object.work_email"/></li>
+        <li><strong>Contraseña temporal:</strong> <t t-out="ctx.get('temp_password') or ''"/></li>
+    </ul>
+    <p>Debe cambiar la contraseña en su primer inicio de sesión.</p>
+    <p>Saludos,<br/>Equipo de Google Workspace</p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_gmail_group_assigned" model="mail.template">
+        <field name="name">Google Workspace: Asociación a grupo Gmail</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="subject">Ha sido agregado al grupo {{ ctx.get('group_name') or 'Gmail' }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.ws_google_personal_email }}</field>
+        <field name="body_html" type="html">
+<div style="margin:0;padding:0;font-family:Arial,sans-serif;color:#333;">
+    <p>Hola <strong><t t-out="object.name"/></strong>,</p>
+    <p>Se ha asociado su cuenta <strong><t t-out="object.work_email"/></strong> al grupo de Gmail:</p>
+    <ul>
+        <li><strong>Grupo:</strong> <t t-out="ctx.get('group_name') or ''"/></li>
+        <li><strong>Correo del grupo:</strong> <t t-out="ctx.get('group_email') or ''"/></li>
+    </ul>
+    <p>Saludos,<br/>Equipo de Google Workspace</p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_gmail_deactivation_request" model="mail.template">
+        <field name="name">Google Workspace: Solicitud de baja Gmail</field>
+        <field name="model_id" ref="model_bo_ws_google_deactivation_request"/>
+        <field name="subject">Solicitud de baja Gmail: {{ object.employee_id.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.approver_id.email_formatted or object.company_id.email_formatted }}</field>
+        <field name="body_html" type="html">
+<div style="margin:0;padding:0;font-family:Arial,sans-serif;color:#333;">
+    <p>Se ha registrado una solicitud de baja de cuenta Gmail:</p>
+    <ul>
+        <li><strong>Referencia:</strong> <t t-out="object.name"/></li>
+        <li><strong>Empleado:</strong> <t t-out="object.employee_id.name"/></li>
+        <li><strong>Correo Gmail:</strong> <t t-out="object.work_email"/></li>
+        <li><strong>Acción solicitada:</strong> <t t-out="object.deactivation_action_label"/></li>
+        <li><strong>Solicitante:</strong> <t t-out="object.requester_id.name"/></li>
+    </ul>
+    <p>Revise y apruebe o rechace la solicitud en Odoo.</p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_gmail_deactivation_approved" model="mail.template">
+        <field name="name">Google Workspace: Baja Gmail aprobada</field>
+        <field name="model_id" ref="model_bo_ws_google_deactivation_request"/>
+        <field name="subject">Baja Gmail aprobada: {{ object.employee_id.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.ws_google_personal_email }}</field>
+        <field name="body_html" type="html">
+<div style="margin:0;padding:0;font-family:Arial,sans-serif;color:#333;">
+    <p>Hola <strong><t t-out="object.employee_id.name"/></strong>,</p>
+    <p>Su solicitud de baja de la cuenta Gmail <strong><t t-out="object.work_email"/></strong> ha sido <strong>aprobada</strong>.</p>
+    <p><strong>Acción ejecutada:</strong> <t t-out="object.deactivation_action_label"/></p>
+    <p>Referencia: <t t-out="object.name"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_gmail_deactivation_rejected" model="mail.template">
+        <field name="name">Google Workspace: Baja Gmail rechazada</field>
+        <field name="model_id" ref="model_bo_ws_google_deactivation_request"/>
+        <field name="subject">Baja Gmail rechazada: {{ object.employee_id.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.ws_google_personal_email }}</field>
+        <field name="body_html" type="html">
+<div style="margin:0;padding:0;font-family:Arial,sans-serif;color:#333;">
+    <p>Hola <strong><t t-out="object.employee_id.name"/></strong>,</p>
+    <p>Su solicitud de baja de la cuenta Gmail <strong><t t-out="object.work_email"/></strong> ha sido <strong>rechazada</strong>.</p>
+    <p t-if="object.rejection_reason"><strong>Motivo:</strong> <t t-out="object.rejection_reason"/></p>
+    <p>Referencia: <t t-out="object.name"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

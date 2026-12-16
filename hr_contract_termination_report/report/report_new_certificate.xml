@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_new_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div>
+                            <div class="row">
+                                <div class="col-12 text-right">
+                                    <img t-if="o.employee_id.company_id.logo"
+                                         t-att-src="image_data_uri(o.employee_id.company_id.logo)"
+                                         alt="Logo"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page">
+                        <t t-set="employee_name_pattern"
+                           t-value="('{0} {1} {2} {3}'.format(o.employee_id.address_home_id.first_name or '''''',o.employee_id.address_home_id.second_name or '''''',o.employee_id.address_home_id.surname or '''''',o.employee_id.address_home_id.second_surname or ''''''))"/>
+                        <link href='https://fonts.googleapis.com/css?family=Titillium Web'
+                              rel='stylesheet'/>
+                        <t t-set="decimal_precision"
+                           t-value="request.env['decimal.precision'].precision_get('Product Price')"/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <h3 align="center">
+                            <b><span t-out="o.employee_id.company_id.name"/></b>
+                        </h3>
+                        <h3 align="center">
+                            <b>NIT:<t t-out="o.employee_id.company_id.partner_id.vat"/></b>
+                        </h3>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <h5 align="center">
+                            <b>CERTIFICA QUE:</b>
+                        </h5>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="text-justify">
+                            El/la señor(a) <b><span t-out="o.employee_id.name"/></b> , identificado(a) con cédula de
+                            ciudadanía No. <b><span t-out="float(o.employee_id.identification_id)" t-options='{"widget": "float", "precision": 0}'/></b> . Laboró en esta compañía desde el <span t-out="o.employee_id.entry_date" t-options='{"widget": "date","format": "dd MMMM yyyy"}'/>
+                            hasta el <span t-out="o.date" t-options='{"widget": "date","format": "dd MMMM yyyy"}'/>, con contrato a término <span t-out="o.contract_id.contract_type"/> desempeñándose como
+                            <b><span t-out="o.employee_id.job_id.name"/></b>. Devengando una remuneración total mensual de <span t-out="o.contract_id.wage"/>. <t t-if="o.contract_id.flex_wage_ids"></t><t> Con un Salario Fijo de <span t-out="o.employee_id.company_id.currency_id.symbol"/> <span t-out="o.contract_id.fix_wage_amount"/> y un salario flexible de <span t-out="o.employee_id.company_id.currency_id.symbol"/> <span t-out="o.contract_id.flex_wage_amount"/> que corresponde a <t t-if="o.contract_id.flex_wage_ids.ids"><t t-foreach="o.contract_id.flex_wage_ids" t-as="flex_line_rec"><t t-out="flex_line_rec.salary_rule_id.name"/>.</t></t></t>
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="text-justify">
+                            Esta certificación se expide a solicitud del interesado(a).
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="text-justify">
+                            Dada en Bogotá a los <b><span t-out="o.env['hr.contract.completion'].n2w(int(datetime.datetime.now().strftime('%d')))"/> (<span t-out="datetime.datetime.now()" t-options='{"widget": "date","format": "dd"}'/>)</b> días del mes de <b><span t-out="o.env['hr.contract.completion'].n2w(datetime.datetime.now().strftime('%B'))"/></b> del dos mil <b><span t-out="o.env['hr.contract.completion'].n2w(int(datetime.datetime.now().strftime('%y')))"/> (<span t-out="datetime.datetime.now()" t-options='{"widget": "date","format": "yyyy"}'/>)</b>.
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="text-justify">
+                            Atentamente;
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="text-justify">
+                            <b><span t-out="o.employee_id.company_id.payroll_director_id.name"/></b>
+                            <br/>
+                            DIRECTORA ADMINISTRATIVA Y FINANCIERA
+                            <br/>
+                            <b><span t-out="o.employee_id.company_id.name"/></b>
+                        </div>
+                    </div>
+                    <div class="footer">
+                        <div>
+                            <div class="row">
+                                <div class="col-12 text-right">
+                                    <b><span t-out="o.employee_id.company_id.name"/> NIT <t t-out="o.employee_id.company_id.partner_id.vat"/></b>
+                                    <br/>
+                                    Calle 6 No. 25-153 Casa comercial independiente Palos Altos B/Poblado, Medellín, Antioquia
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,130 @@
+<odoo>
+    <data>
+<!--        upgrade v17 - groups_id not required in this version-->
+        <record id="exogenous_co_principal_log_tree" model="ir.ui.view">
+            <field name="name">exogenous.co.principal.tree</field>
+            <field name="model">exogenous.co.principal</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="user_id"/>
+                    <field name="date_report"/>
+                    <field name="company_id"/>
+                </tree>
+            </field>
+        </record>
+        <!--    upgrade v17 - title is added to the buttons in this version-->
+        <!--    upgrade v17 - attrs is replaced by the attribute  invisible="..-->
+        <record id="exogenous_co_principal_view_form" model="ir.ui.view">
+            <field name="name">exogenous.co.principalview.form</field>
+            <field name="model">exogenous.co.principal</field>
+            <field name="arch" type="xml">
+                <form string="Exogenous information reports">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_lines_prevalidator" title="Open lines prevalidator" class="oe_stat_button" icon="fa-file-text-o"
+                                    type="object"
+                                    invisible="prevalidator_lines_count == 0">
+<!--                                    attrs="{'invisible': [('prevalidator_lines_count', '=', 0)]}">-->
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="prevalidator_lines_count"/>
+                                    </span>
+                                    <span class="o_stat_text">Prevalidator</span>
+                                </div>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="user_id"/>
+                                <field name="date_report"/>
+                                <field name="company_id"/>
+                            </group>
+                            <group>
+                                <field name="format_id"/>
+                                <field name="version_id"/>
+                                <field name="concept_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <footer>
+                            <button name="start" string="Generator" title="Generator" type="object" class="oe_highlight"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="exogenous_co_line_log_tree" model="ir.ui.view">
+            <field name="name">exogenous.co.line.tree</field>
+            <field name="model">exogenous.co.line</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="date"/>
+                    <field name="company_id"/>
+                    <field name="journal_id"/>
+                    <field name="move_id"/>
+                    <field name="account_id"/>
+                    <field name="account_name" optional="hide"/>
+                    <field name="partner_id"/>
+                    <field name="partner_name"/>
+                    <field name="ref"/>
+                    <field name="name"/>
+                    <field name="analytic_account_id"/>
+<!--                    <field name="analytic_tag_ids"/>-->
+                    <field name="debit"/>
+                    <field name="credit"/>
+                    <field name="balance"/>
+                    <field name="cancel_item"/>
+                    <field name="concept_name"/>
+                    <field name="sub_concept_name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="exogenous_co_line_search" model="ir.ui.view">
+            <field name="name">exogenous.co.line.search</field>
+            <field name="model">exogenous.co.line</field>
+            <field name="arch" type="xml">
+                <search string="Search">
+                    <field name="account_id"/>
+                    <field name="partner_id"/>
+                    <field name="analytic_account_id"/>
+<!--                    <field name="analytic_tag_ids"/>-->
+                    <group expand="0" string="Group By">
+                        <filter string="Account" name="group_name" context="{'group_by': 'account_id'}"/>
+                        <filter string="Journal" name="group_name" context="{'group_by': 'journal_id'}"/>
+                        <filter string="State Item" name="group_name" context="{'group_by': 'cancel_item'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="cancel_items_co_line" model="ir.actions.server">
+            <field name="name">Cancel Items</field>
+            <field name="model_id" ref="exogenous_co.model_exogenous_co_line"/>
+            <field name="binding_model_id" ref="exogenous_co.model_exogenous_co_line"/>
+            <!--            <field name="groups_id" eval="[(4, ref('account_asset_extensible.group_close_asset'))]"/>-->
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                    action = records.cancel_items()
+            </field>
+            <field name="binding_view_types">list</field>
+        </record>
+
+        <record id="active_items_co_line" model="ir.actions.server">
+            <field name="name">Active Items</field>
+            <field name="model_id" ref="exogenous_co.model_exogenous_co_line"/>
+            <field name="binding_model_id" ref="exogenous_co.model_exogenous_co_line"/>
+            <!--            <field name="groups_id" eval="[(4, ref('account_asset_extensible.group_close_asset'))]"/>-->
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                    action = records.active_items()
+            </field>
+            <field name="binding_view_types">list</field>
+        </record>
+
+    </data>
+</odoo>

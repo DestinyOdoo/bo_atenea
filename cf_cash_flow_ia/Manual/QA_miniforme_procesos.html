@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA Miniforme — Cash Flow / Cash Flow IA</title>
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #555;
+      --line: #d0d0d0;
+      --bg: #f7f7f5;
+      --paper: #fff;
+      --brand: #0f4c45;
+      --ok: #1b7a4e;
+      --warn: #9a6700;
+      --bad: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+    header {
+      background: var(--brand);
+      color: #fff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+    header p { margin: 0; opacity: .9; font-size: .92rem; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .meta label {
+      display: block;
+      font-size: .75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .meta input {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 4px 0;
+      font: inherit;
+      background: transparent;
+    }
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    section h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--brand);
+      border-bottom: 2px solid #e5efe9;
+      padding-bottom: 6px;
+    }
+    .checks { list-style: none; padding: 0; margin: 0 0 10px; }
+    .checks li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 6px 0;
+      border-bottom: 1px dashed #eee;
+    }
+    .checks li:last-child { border-bottom: 0; }
+    .checks input { margin-top: 3px; flex: 0 0 auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #f0f4f3;
+      font-weight: 600;
+    }
+    td.ok {
+      width: 52px;
+      text-align: center;
+    }
+    td.ok input { width: 16px; height: 16px; }
+    .id { white-space: nowrap; font-weight: 600; color: var(--muted); width: 48px; }
+    .notes {
+      margin-top: 10px;
+    }
+    .notes label {
+      display: block;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .notes textarea {
+      width: 100%;
+      min-height: 56px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font: inherit;
+      resize: vertical;
+    }
+    .result {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      align-items: center;
+      margin: 8px 0 14px;
+    }
+    .result label { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+    .result .ok { color: var(--ok); }
+    .result .warn { color: var(--warn); }
+    .result .bad { color: var(--bad); }
+    .sign {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .sign label {
+      display: block;
+      font-size: .75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .sign input {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 6px 0;
+      font: inherit;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .toolbar button {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .toolbar button.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    code {
+      font-size: .85em;
+      background: #eef2f1;
+      padding: .1em .35em;
+      border-radius: 4px;
+    }
+    @media print {
+      body { background: #fff; }
+      .wrap { margin: 0; max-width: none; padding: 0; }
+      .toolbar { display: none; }
+      section, .meta, header { break-inside: avoid; box-shadow: none; }
+      header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>QA Miniforme — Cash Flow / Cash Flow IA</h1>
+      <p>Estados · Prioridades · Día de pago · Fecha programada · Cartera IA</p>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" class="primary" onclick="window.print()">Imprimir / PDF</button>
+      <button type="button" onclick="document.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false)">Limpiar checks</button>
+    </div>
+
+    <div class="meta">
+      <div>
+        <label>Módulos</label>
+        <input value="cf_cash_flow ≥ 17.0.1.6.14 · cf_cash_flow_ia ≥ 17.0.1.2.4" readonly>
+      </div>
+      <div>
+        <label>Ambiente</label>
+        <input placeholder="stage / prod / local">
+      </div>
+      <div>
+        <label>Fecha</label>
+        <input type="date">
+      </div>
+      <div>
+        <label>Tester</label>
+        <input placeholder="Nombre QA">
+      </div>
+    </div>
+
+    <section>
+      <h2>Precondiciones</h2>
+      <ul class="checks">
+        <li><input type="checkbox"> Upgrade de <code>cf_cash_flow</code> y <code>cf_cash_flow_ia</code> sin error</li>
+        <li><input type="checkbox"> Usuario con permisos Cash Flow + grupo AI Base (user)</li>
+        <li><input type="checkbox"> Plan con al menos 1 semana abierta (no complete), líneas de pago y cartera en draft/pending</li>
+        <li><input type="checkbox"> API Gemini configurada (Settings → AI Base)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>1. Estado “Procesado manualmente” (<code>cf_cash_flow</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Paso</th><th>Resultado esperado</th><th>OK</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="id">1.1</td>
+            <td>En semana → pestaña Pagos, línea draft/pending → <strong>Processed manually</strong></td>
+            <td>Estado = Procesado manualmente; deja de ser editable como draft/pending</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">1.2</td>
+            <td>Misma prueba en pestaña <strong>Cartera</strong></td>
+            <td>Igual comportamiento</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">1.3</td>
+            <td>Regenerar / generar plan que incluiría esa factura u obligación</td>
+            <td><strong>No</strong> vuelve a crear línea draft de la misma obligación</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">1.4</td>
+            <td>Completar semana con solo líneas en estados finales (incl. processed_manually)</td>
+            <td>Semana puede pasar a Complete (sin draft/pending)</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">1.5</td>
+            <td>Con permiso “revert line”, Reset to draft sobre processed_manually</td>
+            <td>Vuelve a draft</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notes">
+        <label>Notas</label>
+        <textarea placeholder="Observaciones sección 1"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Tipos de gasto y prioridad IA (configurable)</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Paso</th><th>Resultado esperado</th><th>OK</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="id">2.1</td>
+            <td>Menú Cash Flow → Tipos de gasto</td>
+            <td>Existen Licencia, Crédito, Préstamo, Nómina (y demás); campo <strong>Prioridad de pago IA</strong> visible</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">2.2</td>
+            <td>Editar prioridades (ej. Licencia=10, Crédito=20, Préstamo=30, Nómina=40)</td>
+            <td>Se guardan</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">2.3</td>
+            <td>Crear tipo nuevo con prioridad 15</td>
+            <td>Aparece en reglas de pago; ordenable por prioridad</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">2.4</td>
+            <td>En regla de pago, asignar tipo Licencia / Crédito</td>
+            <td>Regla guarda <code>expense_type_id</code></td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notes">
+        <label>Notas</label>
+        <textarea placeholder="Observaciones sección 2"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Revisión IA – prioridades y día de pago (<code>cf_cash_flow_ia</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Paso</th><th>Resultado esperado</th><th>OK</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="id">3.1</td>
+            <td>Semana abierta → <strong>IA: Treasury review</strong></td>
+            <td>Resumen + explicación en pestaña Tesorería IA; sin error Gemini</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">3.2</td>
+            <td>Revisar pestaña <strong>Pagos</strong>: columnas Acción sugerida IA / motivo</td>
+            <td>Se llenan; líneas execute quedan con Pre-plan</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">3.3</td>
+            <td>Con liquidez limitada y mezcla licencia/crédito/préstamo/nómina</td>
+            <td>Prioriza execute: licencias → créditos → préstamos → nóminas (según <code>ai_priority</code>)</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">3.4</td>
+            <td>En explicación / raw JSON, revisar <code>payment_policy</code></td>
+            <td>Indica el <strong>día de pago</strong> configurado y <code>week_payment_date</code></td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">3.5</td>
+            <td><strong>IA: Apply line actions</strong></td>
+            <td>Execute: Pre-plan y <strong>Fecha programada de pago</strong> = día de pago de la semana. Postpone/cancel/paid_previously cambian estado. Execute no cierra solo (sigue wizard banco). Factoring no cambia estado.</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notes">
+        <label>Notas</label>
+        <textarea placeholder="Observaciones sección 3"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Cartera – Acción sugerida IA</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Paso</th><th>Resultado esperado</th><th>OK</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="id">4.1</td>
+            <td>Tras Treasury review, pestaña <strong>Cartera</strong></td>
+            <td>Columnas Acción sugerida IA y Motivo visibles (como en Pagos)</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">4.2</td>
+            <td>Línea con cobro esperable</td>
+            <td>Acción ≈ Execute + Pre-plan opcional</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">4.3</td>
+            <td>Línea con cobro dudoso / necesidad de liquidez</td>
+            <td>Acción ≈ <strong>Factoring</strong> (no cambia estado al aplicar; solo advisory)</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">4.4</td>
+            <td>Apply line actions con factoring</td>
+            <td>Factoring no ejecuta cobro; postpone/cancel sí cambian estado si aplica</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notes">
+        <label>Notas</label>
+        <textarea placeholder="Observaciones sección 4"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Día de pago y fecha programada</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Paso</th><th>Resultado esperado</th><th>OK</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="id">5.1</td>
+            <td>Configuración → Ajustes → Día de pago</td>
+            <td>Se puede cambiar (p. ej. Viernes / Jueves)</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">5.2</td>
+            <td>IA: Treasury review con acción execute</td>
+            <td><code>scheduled_payment_date</code> = día configurado de esa semana</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">5.3</td>
+            <td>Técnico → Acciones planificadas</td>
+            <td>Existe “Cash Flow IA: payment-day treasury review (Gemini)” <strong>inactiva</strong> por defecto</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">5.4</td>
+            <td>Activar cron y ejecutar el día de pago de la compañía</td>
+            <td>Corre review en semanas abiertas de esa compañía</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">5.5</td>
+            <td>Cron activo un día que <strong>no</strong> es el día de pago</td>
+            <td>No procesa semanas (log: skipped)</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notes">
+        <label>Notas</label>
+        <textarea placeholder="Observaciones sección 5"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Regresión rápida</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Caso</th><th>OK</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="id">6.1</td>
+            <td>Ejecutar pago / registrar cobro (wizard bancos) sigue OK</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">6.2</td>
+            <td>Posponer crea copia semana siguiente</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">6.3</td>
+            <td>Omitir / restaurar omitidas</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">6.4</td>
+            <td>Ya pagado previamente sigue quitando proyecciones futuras</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="id">6.5</td>
+            <td>Cancel (si se habilita) vs Procesado manualmente: ambos bloquean regeneración</td>
+            <td class="ok"><input type="checkbox"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <div class="result">
+        <label class="ok"><input type="radio" name="resultado"> Aprobado</label>
+        <label class="warn"><input type="radio" name="resultado"> Aprobado con observaciones</label>
+        <label class="bad"><input type="radio" name="resultado"> Rechazado</label>
+      </div>
+      <div class="notes" style="margin-bottom:14px">
+        <label>Observaciones generales</label>
+        <textarea placeholder="Resumen para el equipo"></textarea>
+      </div>
+      <div class="sign">
+        <div>
+          <label>Firma QA</label>
+          <input placeholder="Nombre y firma">
+        </div>
+        <div>
+          <label>Fecha cierre</label>
+          <input type="date">
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

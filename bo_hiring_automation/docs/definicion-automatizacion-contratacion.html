@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatización de contratación · Definición Odoo + IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #dfe8f4;
+      --ink: #0c1524;
+      --muted: #5a6a80;
+      --line: rgba(12, 21, 36, .1);
+      --paper: #ffffff;
+      --brand: #071526;
+      --mid: #15406f;
+      --accent: #2a7de1;
+      --cyan: #3ec6c9;
+      --ok: #178a55;
+      --ok-bg: #e4f7ed;
+      --ai: #0e6e78;
+      --ai-bg: #e4f7f8;
+      --mod: #6b4f12;
+      --mod-bg: #fff4d8;
+      --shadow: 0 22px 60px rgba(7, 21, 38, .14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Sora, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 520px at 92% -12%, rgba(62, 198, 201, .28), transparent 58%),
+        radial-gradient(820px 480px at -12% 8%, rgba(42, 125, 225, .26), transparent 52%),
+        radial-gradient(700px 400px at 50% 110%, rgba(21, 64, 111, .12), transparent 55%),
+        linear-gradient(180deg, #eaf1f9 0%, #d8e3f1 100%);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 16px 80px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      padding: 36px 36px 28px;
+      color: #f5f8fc;
+      background:
+        linear-gradient(140deg, #071526 0%, #0e2a4d 42%, #15406f 78%, #1d5f9a 100%);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: auto -80px -120px auto;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(62, 198, 201, .35), transparent 68%);
+      pointer-events: none;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      left: -40px; top: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(42, 125, 225, .35), transparent 70%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+      font-weight: 700; color: #b9d4ff;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(62, 198, 201, .25);
+    }
+    h1 {
+      position: relative; z-index: 1;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      line-height: 1.02;
+      margin: 14px 0 12px;
+      max-width: 15ch;
+    }
+    .lead {
+      position: relative; z-index: 1;
+      max-width: 70ch; margin: 0;
+      color: rgba(245, 248, 252, .84);
+      font-size: 1.02rem;
+    }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr 1fr; } }
+    .stat {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .stat b { display: block; font-size: 1.15rem; margin-bottom: 2px; }
+    .stat span { font-size: .78rem; color: rgba(245,248,252,.72); }
+
+    .bridge {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 920px) { .bridge { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .bridge-card { padding: 20px 22px; }
+    .bridge-card h2 {
+      margin: 0 0 8px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+    }
+    .bridge-card p { margin: 0 0 12px; color: var(--muted); }
+    .flow {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      font-size: .82rem; font-weight: 650;
+    }
+    .flow span {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #eef4fb;
+      border: 1px solid var(--line);
+      color: var(--mid);
+    }
+    .flow i { color: var(--accent); font-style: normal; font-weight: 800; }
+    .legend { display: grid; gap: 8px; }
+    .legend-item {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line);
+    }
+    .tag {
+      flex: 0 0 auto;
+      font-size: .68rem; font-weight: 800; letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 4px 8px; border-radius: 999px;
+    }
+    .tag.ai { background: var(--ai-bg); color: var(--ai); }
+    .tag.mod { background: var(--mod-bg); color: var(--mod); }
+    .tag.odoo { background: #e8f0ff; color: #1d4e89; }
+    .legend-item p { margin: 0; font-size: .84rem; color: var(--muted); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+
+    .nav-panel { padding: 16px; position: sticky; top: 12px; }
+    .nav-panel h2 { margin: 0 0 4px; font-size: .98rem; }
+    .nav-panel > p { margin: 0 0 12px; color: var(--muted); font-size: .84rem; }
+    .overall {
+      margin-bottom: 12px; padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f5f9fd, #eaf2fb);
+      border: 1px solid var(--line);
+    }
+    .overall-label {
+      display: flex; justify-content: space-between;
+      font-size: .76rem; font-weight: 700; margin-bottom: 8px; color: var(--mid);
+    }
+    .bar {
+      height: 10px; border-radius: 999px;
+      background: rgba(21, 64, 111, .12); overflow: hidden;
+    }
+    .bar > span {
+      display: block; height: 100%; width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #15406f, #2a7de1 55%, #3ec6c9);
+      transition: width .35s ease;
+    }
+    .process-list {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 7px;
+      max-height: min(72vh, 780px); overflow: auto;
+    }
+    .process-list button {
+      width: 100%; text-align: left;
+      border: 1px solid var(--line); background: #fff;
+      border-radius: 14px; padding: 10px 11px;
+      cursor: pointer; font: inherit; color: inherit;
+      transition: .18s ease;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .process-list button:hover { border-color: rgba(42,125,225,.45); transform: translateY(-1px); }
+    .process-list button.active { background: #eaf3ff; border-color: rgba(42,125,225,.5); }
+    .process-list button.done { background: var(--ok-bg); border-color: rgba(23,138,85,.3); }
+    .process-list button.is-ai {
+      background: linear-gradient(180deg, #f3fcfc, #fff);
+      border-color: rgba(14, 110, 120, .22);
+    }
+    .process-list button.is-ai.active {
+      background: #e7fbfb;
+      border-color: rgba(46, 184, 188, .55);
+    }
+    .proc-actor {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      background: #e8f1ff;
+      border: 1.5px solid #d5e4f7;
+      overflow: hidden;
+    }
+    .process-list button.is-ai .proc-actor {
+      background: #dff7f8;
+      border-color: rgba(46, 184, 188, .45);
+      animation: robotBob 2.2s ease-in-out infinite;
+    }
+    .process-list button:not(.is-ai) .proc-actor {
+      animation: humanIdle 3s ease-in-out infinite;
+    }
+    .proc-actor svg { width: 34px; height: 34px; display: block; }
+    .proc-copy { min-width: 0; }
+    .proc-idx {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 999px;
+      background: var(--brand); color: #fff;
+      font-size: .7rem; font-weight: 800; margin-right: 7px;
+    }
+    .process-list button.is-ai .proc-idx { background: var(--ai); }
+    .proc-title { font-weight: 700; font-size: .86rem; display: block; }
+    .proc-user { color: var(--muted); font-size: .74rem; display: block; margin-top: 2px; }
+    .proc-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: .68rem;
+      font-weight: 750;
+    }
+    .proc-badge.human { background: #e8f0ff; color: #1d4e89; }
+    .proc-badge.ai {
+      background: #dff7f8; color: #0e6e78;
+    }
+    .proc-badge.ai .spark {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #2eb8bc;
+      animation: pulse 1.4s ease infinite;
+    }
+    .proc-mini {
+      margin-top: 7px; height: 4px; border-radius: 999px;
+      background: rgba(12,21,36,.08); overflow: hidden;
+    }
+    .proc-mini > span {
+      display: block; height: 100%; width: 0%;
+      background: #2a7de1; transition: width .3s ease;
+    }
+    .process-list button.done .proc-mini > span { background: var(--ok); }
+    .process-list button.is-ai .proc-mini > span { background: #2eb8bc; }
+
+    .user-banner.is-ai {
+      background: linear-gradient(135deg, #0a3a40, #0e6e78 55%, #1a8f97);
+    }
+    .user-avatar {
+      width: 58px; height: 58px; border-radius: 18px;
+      background: rgba(255,255,255,.14);
+      display: grid; place-items: center; flex: 0 0 auto;
+      overflow: hidden;
+    }
+    .user-avatar svg { width: 46px; height: 46px; display: block; }
+    .user-banner:not(.is-ai) .user-avatar { animation: humanIdle 3s ease-in-out infinite; }
+    .user-banner.is-ai .user-avatar {
+      background: rgba(255,255,255,.18);
+      animation: robotBob 2.2s ease-in-out infinite;
+    }
+    .role-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 750;
+      background: rgba(255,255,255,.14);
+    }
+    .role-pill .spark {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #7BE3E7;
+      animation: pulse 1.4s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: .7; }
+    }
+    @keyframes humanIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes robotBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-4px) rotate(-2deg); }
+      70% { transform: translateY(-1px) rotate(2deg); }
+    }
+    .btn-run {
+      border: 0; border-radius: 999px;
+      padding: 10px 14px; font: inherit; font-weight: 700; font-size: .82rem;
+      cursor: pointer; color: #fff;
+      background: linear-gradient(135deg, #15406f, #2a7de1);
+      box-shadow: 0 10px 20px rgba(21, 64, 111, .2);
+      white-space: nowrap;
+    }
+    .btn-run:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; }
+    .btn-run.secondary {
+      background: #fff; color: var(--mid);
+      border: 1px solid rgba(21,64,111,.22); box-shadow: none;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    .main-panel { padding: 22px; min-height: 720px; }
+    .user-banner {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 16px; border-radius: 18px;
+      background: linear-gradient(135deg, #071526, #15406f 70%, #1d6a8a);
+      color: #fff; margin-bottom: 14px;
+    }
+    .user-banner h3 { margin: 0 0 4px; font-size: 1.02rem; }
+    .user-banner p { margin: 0; color: rgba(255,255,255,.82); font-size: .88rem; }
+    .process-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 12px; align-items: end; margin-bottom: 8px;
+    }
+    .process-head h2 {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      line-height: 1.12; max-width: 24ch; font-weight: 400;
+    }
+    .progress-box { min-width: 220px; flex: 1; max-width: 300px; }
+    .progress-box .overall-label { color: var(--muted); }
+    .desc { color: var(--muted); margin: 0 0 14px; max-width: 82ch; }
+
+    .intel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 760px) { .intel { grid-template-columns: 1fr; } }
+    .intel-card {
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: #f8fbff;
+    }
+    .intel-card.ai {
+      background: linear-gradient(180deg, #eefbfb, #f7fcfc);
+      border-color: rgba(14, 110, 120, .18);
+    }
+    .intel-card.mod {
+      background: linear-gradient(180deg, #fffaf0, #fffdf8);
+      border-color: rgba(107, 79, 18, .16);
+    }
+    .intel-card h4 {
+      margin: 0 0 8px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .intel-card.ai h4 { color: var(--ai); }
+    .intel-card.mod h4 { color: var(--mod); }
+    .intel-card p { margin: 0; font-size: .88rem; color: var(--ink); }
+    .intel-card ul { margin: 0; padding-left: 16px; font-size: .86rem; }
+    .intel-card li { margin: 3px 0; }
+    .module-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill {
+      font-size: .72rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+      background: #e8f0ff; color: #1d4e89;
+      border: 1px solid rgba(29, 78, 137, .14);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pill.destiny { background: #e4f7f8; color: #0e6e78; border-color: rgba(14,110,120,.18); }
+    .pill.core { background: #eef2f7; color: #334155; }
+
+    .steps { display: grid; gap: 9px; }
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 12px; align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      transition: .2s ease;
+    }
+    .step.done { background: var(--ok-bg); border-color: rgba(23,138,85,.28); }
+    .step-num {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center; font-weight: 800;
+      background: #e8f1ff; color: var(--mid);
+    }
+    .step.done .step-num { background: #cdeed9; color: var(--ok); }
+    .step h4 { margin: 0 0 2px; font-size: .94rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .step .tech {
+      margin-top: 4px;
+      font-size: .74rem;
+      color: #3d5675;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .complete-banner {
+      display: none; margin-top: 16px; padding: 18px; border-radius: 18px;
+      background: linear-gradient(135deg, #178a55, #2fb873);
+      color: #fff; text-align: center; animation: pop .35s ease;
+    }
+    .complete-banner.show { display: block; }
+    .complete-banner strong {
+      display: block;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.6rem; font-weight: 400; margin-bottom: 4px;
+    }
+
+    .map-section, .diagram, .sources { margin-top: 16px; padding: 20px 22px; }
+    .map-section h2, .diagram h2 {
+      margin: 0 0 6px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.55rem; font-weight: 400;
+    }
+    .map-section > p, .diagram > p { margin: 0 0 14px; color: var(--muted); }
+    .module-map {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 900px) { .module-map { grid-template-columns: 1fr; } }
+    .mod-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: linear-gradient(180deg, #fff, #f7fafc);
+    }
+    .mod-card h3 { margin: 0 0 6px; font-size: .95rem; }
+    .mod-card p { margin: 0; font-size: .82rem; color: var(--muted); }
+    .mod-card .module-pills { margin-top: 10px; }
+
+    .diagram figure {
+      margin: 0; border-radius: 18px; overflow: auto;
+      border: 1px solid var(--line); background: #fff; max-height: 680px;
+    }
+    .diagram img { display: block; width: 100%; min-width: 720px; height: auto; }
+    .sources { color: var(--muted); font-size: .88rem; }
+    .sources code {
+      font-size: .78rem; background: #eef4fb;
+      padding: 2px 6px; border-radius: 6px;
+    }
+    .empty { color: var(--muted); padding: 48px 12px; text-align: center; }
+    @keyframes pop {
+      from { transform: scale(.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span> Destiny · bo_hiring_automation · Definición técnica</div>
+      <h1>Contratación automatizada en Odoo + agente IA</h1>
+      <p class="lead">
+        Cada proceso del flujo TH-PR-01 se ancla a módulos reales de Destiny
+        (<code style="color:#9fd9ff">hr_novelty</code>, recruitment, CV, contratos)
+        y a Odoo base. Aquí se define qué automatizar, qué revisa el agente IA
+        (API / hojas de vida / match con ficha de perfil) y en qué modelos interviene.
+      </p>
+      <div class="hero-grid">
+        <div class="stat"><b>14</b><span>Procesos del flujo</span></div>
+        <div class="stat"><b>hr.novelty</b><span>Gatillo de solicitud</span></div>
+        <div class="stat"><b>hr.applicant</b><span>Pipeline de selección</span></div>
+        <div class="stat"><b>IA + API</b><span>Match CV ↔ ficha perfil</span></div>
+      </div>
+      <p style="position:relative;z-index:1;margin:18px 0 0">
+        <a href="./recorrido-global-contratacion.html" style="color:#9fd9ff;font-weight:700;text-decoration:none">
+          Ver recorrido global simplificado →
+        </a>
+      </p>
+    </header>
+
+    <section class="bridge">
+      <article class="panel bridge-card">
+        <h2>Puente Odoo Destiny</h2>
+        <p>
+          Hoy la solicitud vive en <strong>novedades</strong> y la selección en
+          <strong>recruitment</strong>. No hay M2O tipado novelty → applicant:
+          el puente real es <strong>hr.job</strong> + partner postulante.
+          La automatización debe cerrar ese hueco.
+        </p>
+        <div class="flow">
+          <span>hr.novelty</span><i>→</i>
+          <span>action_recruitment</span><i>→</i>
+          <span>hr.job / hr.novelty.job</span><i>→</i>
+          <span>hr.applicant + HV</span><i>→</i>
+          <span>employee / contract</span>
+        </div>
+      </article>
+      <article class="panel bridge-card">
+        <h2>Cómo leer esta definición</h2>
+        <div class="legend">
+          <div class="legend-item">
+            <span class="tag mod">Módulos</span>
+            <p>Dónde ocurre en Odoo Destiny y en core.</p>
+          </div>
+          <div class="legend-item">
+            <span class="tag ai">Agente IA</span>
+            <p>Qué revisa, publica o rankea (HV, API, ficha).</p>
+          </div>
+          <div class="legend-item">
+            <span class="tag odoo">Ejecutar</span>
+            <p>Simula el paso y sube la barra hasta Completado.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="layout">
+      <aside class="panel nav-panel">
+        <h2>Procesos</h2>
+        <p>👤 Usuario humano · 🤖 Agente IA. Entra para ver módulos y automatización.</p>
+        <div class="overall">
+          <div class="overall-label"><span>Avance global</span><span id="overallPct">0%</span></div>
+          <div class="bar"><span id="overallBar"></span></div>
+        </div>
+        <ul class="process-list" id="processList"></ul>
+        <div class="actions-row">
+          <button type="button" class="btn-run secondary" id="resetAll">Reiniciar todo</button>
+        </div>
+      </aside>
+
+      <section class="panel main-panel">
+        <div class="empty" id="emptyState">Selecciona un proceso del menú para ver automatización, módulos y agente IA.</div>
+        <div id="processView" hidden>
+          <div class="user-banner" id="userBanner">
+            <div class="user-avatar" id="userAvatar"></div>
+            <div>
+              <h3 id="userRole">Usuario</h3>
+              <p id="userHint"></p>
+              <div class="role-pill" id="rolePill"></div>
+            </div>
+          </div>
+          <div class="process-head">
+            <h2 id="processTitle">Proceso</h2>
+            <div class="progress-box">
+              <div class="overall-label"><span>Progreso</span><span id="processPct">0%</span></div>
+              <div class="bar"><span id="processBar"></span></div>
+            </div>
+          </div>
+          <p class="desc" id="processDesc"></p>
+          <div class="intel">
+            <div class="intel-card mod">
+              <h4>Módulos Odoo</h4>
+              <div id="modulesBox"></div>
+            </div>
+            <div class="intel-card ai">
+              <h4>Agente IA · revisión / API</h4>
+              <p id="aiBox"></p>
+            </div>
+          </div>
+          <div class="steps" id="stepsBox"></div>
+          <div class="complete-banner" id="completeBanner">
+            <strong>Completado</strong>
+            <span id="completeText"></span>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn-run secondary" id="resetProcess">Reiniciar este proceso</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel map-section">
+      <h2>Mapa de módulos por capa</h2>
+      <p>Base Odoo + capas Destiny que ya existen y el módulo nuevo de automatización.</p>
+      <div class="module-map">
+        <article class="mod-card">
+          <h3>1. Solicitud / novedades</h3>
+          <p>Gatillo de vacante, aprobación y puente a job.</p>
+          <div class="module-pills">
+            <span class="pill destiny">hr_novelty</span>
+            <span class="pill destiny">hr_novelty_portal</span>
+            <span class="pill destiny">recruitment_reason</span>
+            <span class="pill core">hr</span>
+            <span class="pill core">hr_contract</span>
+          </div>
+        </article>
+        <article class="mod-card">
+          <h3>2. Selección / HV / IA</h3>
+          <p>Pipeline, postulantes, CV estructurado y match.</p>
+          <div class="module-pills">
+            <span class="pill core">hr_recruitment</span>
+            <span class="pill core">website_hr_recruitment</span>
+            <span class="pill core">hr_recruitment_skills</span>
+            <span class="pill destiny">hr_recruitment_extended</span>
+            <span class="pill destiny">postulants</span>
+            <span class="pill destiny">hr_curriculum_vitae</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+          </div>
+        </article>
+        <article class="mod-card">
+          <h3>3. Alta / contrato / onboarding</h3>
+          <p>Empleado, contrato, documentos y cierre de vacante.</p>
+          <div class="module-pills">
+            <span class="pill destiny">hr_contract_extended</span>
+            <span class="pill destiny">hr_destiny</span>
+            <span class="pill destiny">hr_employee_extended</span>
+            <span class="pill core">hr_contract</span>
+            <span class="pill core">hr_contract_salary</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel diagram">
+      <h2>Diagrama de convocatoria</h2>
+      <p>Referencia visual por rol (Director → Talento → IA Talento → Líder → Talento).</p>
+      <figure>
+        <img src="../Convocatoria.drawio.png" alt="Diagrama de convocatoria Destiny">
+      </figure>
+    </section>
+
+    <section class="panel sources">
+      <strong style="color:var(--ink)">Fuentes</strong><br>
+      TH-PR-01 v2, <code>Convocatoria.drawio.png</code>, módulos Destiny
+      (<code>hr_novelty</code>, <code>hr_recruitment_extended</code>, <code>postulants</code>,
+      <code>hr_curriculum_vitae</code>, <code>hr_contract_extended</code>) y Odoo 17
+      (<code>hr_recruitment</code>, <code>website_hr_recruitment</code>, <code>hr_contract</code>).
+      Endpoints clave: JSON-RPC/XML-RPC autenticado sobre <code>hr.applicant</code> +
+      <code>ir.attachment</code>; portal <code>POST /website/form/hr.applicant</code>;
+      implementación TimsHR PCA ya presente en <code>hr_recruitment_extended</code>.
+    </section>
+  </div>
+
+  <script>
+    const SVG_HUMAN = `
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#E8F1FF"/>
+        <circle cx="32" cy="24" r="10" fill="#F5C7A1"/>
+        <path d="M18 52c2.5-9 8-14 14-14s11.5 5 14 14" fill="#1D4E89"/>
+        <path d="M22 22c2-5 6-8 10-8s8 3 10 8" stroke="#2A3B55" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="28.5" cy="24" r="1.4" fill="#2A3B55"/>
+        <circle cx="35.5" cy="24" r="1.4" fill="#2A3B55"/>
+        <path d="M29 28.5c1.2 1.4 4.8 1.4 6 0" stroke="#C47B5A" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>`;
+
+    const SVG_ROBOT = `
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#DFF7F8"/>
+        <rect x="18" y="20" width="28" height="24" rx="8" fill="#1A6F78"/>
+        <rect x="22" y="24" width="20" height="12" rx="4" fill="#E8FFFE"/>
+        <circle cx="28" cy="30" r="2.4" fill="#2EB8BC">
+          <animate attributeName="cy" values="30;29;30" dur="1.6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="36" cy="30" r="2.4" fill="#2EB8BC">
+          <animate attributeName="cy" values="30;29;30" dur="1.6s" begin="0.2s" repeatCount="indefinite"/>
+        </circle>
+        <rect x="27" y="39" width="10" height="2.5" rx="1.2" fill="#9DE7EA"/>
+        <rect x="30.5" y="12" width="3" height="8" rx="1.5" fill="#2EB8BC"/>
+        <circle cx="32" cy="11" r="3" fill="#7BE3E7">
+          <animate attributeName="r" values="3;3.6;3" dur="1.4s" repeatCount="indefinite"/>
+        </circle>
+        <rect x="12" y="28" width="6" height="3" rx="1.5" fill="#2EB8BC"/>
+        <rect x="46" y="28" width="6" height="3" rx="1.5" fill="#2EB8BC"/>
+      </svg>`;
+
+    const PROCESSES = [
+      {
+        id: "solicitud",
+        title: "Generar la solicitud de una nueva contratación",
+        user: "Director líder / Director de área",
+        isAi: false,
+        hint: "Crea la novedad de contratación en Odoo y diligencia la ficha de perfil para aprobación.",
+        desc: "Automatizar el ingreso desde Novedades: abrir el evento de reclutamiento, crear hr.novelty, llenar ficha (perfil, tiempo, remuneración, vinculación) y enviar al flujo de aprobación.",
+        modulesHtml: `
+          <p>Interviene el portal/backoffice de novedades y el puente a vacante.</p>
+          <div class="module-pills">
+            <span class="pill destiny">hr_novelty</span>
+            <span class="pill destiny">hr_novelty_portal</span>
+            <span class="pill destiny">recruitment_reason</span>
+            <span class="pill destiny">hr_destiny</span>
+            <span class="pill core">hr</span>
+            <span class="pill core">mail</span>
+          </div>
+          <ul>
+            <li>Modelo: <code>hr.novelty</code> con <code>event_id.is_recruitment</code></li>
+            <li>Campos: <code>hr_job_id</code>, <code>recruitment_reason_id</code>, <code>hiring_type</code>, estudios, idiomas, salarios</li>
+            <li>Estados: draft → wait → approved</li>
+          </ul>`,
+        ai: "Aquí el rol principal es humano. El agente solo puede validar completitud de la ficha (cargo, skills, banda salarial, tipo de contrato) antes del envío, sin publicar HV todavía.",
+        steps: [
+          { title: "Abrir novedades", detail: "Menú HR → Novelty (o /my/novedades en portal según perfil).", tech: "hr.novelty / hr_novelty_portal" },
+          { title: "Crear novedad de contratación", detail: "Evento con is_recruitment / Ingresos-Temporales.", tech: "hr.novelty.event.is_recruitment" },
+          { title: "Llenar ficha de perfil", detail: "Funciones, skills, estudios, idiomas y motivo de reclutamiento.", tech: "functions_job, studies_ids, language_level_ids" },
+          { title: "Definir tiempo y remuneración", detail: "hiring_type, wage_assign / Fix_wage_assing, salarios del job.", tech: "hr.job.salaries_ids" },
+          { title: "Definir tipo / vinculación", detail: "Motivo, work group y personas del proceso.", tech: "recruitment.reason, work.group" },
+          { title: "Enviar a aprobación", detail: "Pasar a wait y notificar aprobadores / CEO.", tech: "state=wait + mail.thread" }
+        ]
+      },
+      {
+        id: "definir-vacante",
+        title: "Recibir convocatoria y definir la vacante",
+        user: "Talento + agente IA",
+        isAi: true,
+        hint: "Tras aprobar, el agente IA asiste a Talento: valida la ficha, completa gaps y dispara la vacante en recruitment.",
+        desc: "Al aprobar la novedad se ejecuta Create Recruitment: sube no_of_recruitment del hr.job y crea hr.novelty.job. La IA prepara description/requirements y cierra la ficha operativa.",
+        modulesHtml: `
+          <p>Puente novelty → job (sin applicant todavía). Automatización asistida por IA.</p>
+          <div class="module-pills">
+            <span class="pill destiny">hr_novelty</span>
+            <span class="pill destiny">hr_recruitment_extended</span>
+            <span class="pill destiny">recruitment_reason</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+            <span class="pill core">hr_recruitment</span>
+          </div>
+          <ul>
+            <li><code>action_recruitment()</code> → <code>hr.novelty.job</code></li>
+            <li><code>hr.job</code> states Destiny: recruit / open / pause / canceled</li>
+          </ul>`,
+        ai: "Revisa consistencia ficha vs job (JCA, macro área, work group, requirements). Completa gaps, genera description/requirements del hr.job y deja la vacante lista para publicación. Talento solo confirma.",
+        steps: [
+          { title: "Recibir novedad aprobada", detail: "Filtro Approved / notificación al aprobador de Talento.", tech: "hr.novelty state=approved" },
+          { title: "Verificar documentación de la ficha", detail: "Perfil, motivo, salarios y adjuntos de soporte.", tech: "support / support_attachment_url" },
+          { title: "Ejecutar Create Recruitment", detail: "Incrementar vacantes y vincular novelty.job.", tech: "action_recruitment()" },
+          { title: "Dejar vacante lista", detail: "hr.job en recruit/open con ficha operativa.", tech: "hr.job + postulants states" }
+        ]
+      },
+      {
+        id: "publicar",
+        title: "Publicar la convocatoria",
+        user: "Talento + agente IA",
+        isAi: true,
+        hint: "Publica el job en web Destiny y canales externos; el agente redacta y empuja por API.",
+        desc: "Usar website_hr_recruitment (is_published) más difusión en LinkedIn, portales y email. El agente genera el copy desde la ficha y publica vía API/conectores.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill core">website_hr_recruitment</span>
+            <span class="pill core">hr_recruitment</span>
+            <span class="pill destiny">hr_recruitment_extended</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+          </div>
+          <ul>
+            <li>Web: <code>/jobs</code>, <code>/jobs/apply/&lt;job&gt;</code></li>
+            <li>Email alias del job → crea applicant</li>
+            <li>Extensión Destiny: JCA, macro área, % stages</li>
+          </ul>`,
+        ai: "Genera texto SEO de la vacante desde la ficha. Publica en Odoo (is_published) y, vía conectores/API, empuja a LinkedIn/portales. Revisa que el formulario web esponga los campos whitelist.",
+        steps: [
+          { title: "Generar copy de convocatoria", detail: "IA redacta a partir de ficha de perfil + hr.job.", tech: "bo_hiring_automation agent" },
+          { title: "Publicar en sitio /jobs", detail: "Marcar job publicado y website_description.", tech: "hr.job.is_published" },
+          { title: "Difundir en portales y redes", detail: "LinkedIn, Mi futuro empleo, redes, email corporativo.", tech: "API / conectores externos" },
+          { title: "Activar alias de correo", detail: "Postulaciones por email al job.", tech: "hr.job.alias_id" },
+          { title: "Confirmar convocatoria viva", detail: "Checklist canales + link apply.", tech: "website_hr_recruitment" }
+        ]
+      },
+      {
+        id: "inscripcion",
+        title: "Inscripción de candidatos (API / portal)",
+        user: "Candidatos · Talento + agente IA",
+        isAi: true,
+        hint: "Las HV entran por web form, email, API JSON-RPC o carga masiva del agente.",
+        desc: "Cada postulación crea hr.applicant (+ partner postulante) y adjunta el CV en ir.attachment. Destiny además modela HV en hr.cv.employee y file_cv en partner.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill core">website_hr_recruitment</span>
+            <span class="pill core">hr_recruitment</span>
+            <span class="pill destiny">postulants</span>
+            <span class="pill destiny">hr_curriculum_vitae</span>
+            <span class="pill destiny">hr_destiny</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+            <span class="pill core">ir_attachment / S3</span>
+          </div>
+          <ul>
+            <li>POST <code>/website/form/hr.applicant</code></li>
+            <li>JSON-RPC: <code>hr.applicant.create</code> + <code>ir.attachment.create</code></li>
+            <li>Partner: <code>postulant</code>, <code>file_cv</code>, <code>link</code>, <code>hr_cv_employee_id</code></li>
+          </ul>`,
+        ai: "Ingiere HV por API (PDF/DOCX/URL): crea applicant, sube attachment, parsea texto y precarga hr.cv.employee. Detecta duplicados por email/teléfono.",
+        steps: [
+          { title: "Abrir canal de inscripción", detail: "Formulario /jobs/apply o endpoint API del agente.", tech: "website form / JSON-RPC" },
+          { title: "Recibir hoja de vida", detail: "Adjunto Resume → ir.attachment en applicant.", tech: "message_main_attachment_id" },
+          { title: "Crear/actualizar postulante", detail: "res.partner postulant + estado in_process.", tech: "postulants" },
+          { title: "Estructurar CV Destiny", detail: "Poblar hr.cv.employee desde el parseo.", tech: "hr.cv.employee" },
+          { title: "Cerrar lote de inscripción", detail: "Shortlist cruda lista para preselección IA.", tech: "hr.applicant stage New" }
+        ]
+      },
+      {
+        id: "preseleccion-ia",
+        title: "Preselección IA · match HV vs ficha de perfil",
+        user: "Agente IA Talento",
+        isAi: true,
+        hint: "El agente rankea candidatos según la ficha de la novedad/job y propone los más opcionales.",
+        desc: "Núcleo de automatización: comparar cada HV (texto + hr.cv.employee + skills) contra requirements de hr.job / datos de hr.novelty. Guardar score, pros/contras y stage sugerida.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill destiny">bo_hiring_automation</span>
+            <span class="pill destiny">hr_curriculum_vitae</span>
+            <span class="pill destiny">hr_novelty</span>
+            <span class="pill core">hr_recruitment</span>
+            <span class="pill core">hr_recruitment_skills</span>
+            <span class="pill core">hr_recruitment_extract</span>
+          </div>
+          <ul>
+            <li>Entrada: ficha (novelty/job) + attachments / cv.employee</li>
+            <li>Salida: score, tags, stage Initial Qualification / descarte</li>
+            <li>Opcional EE: OCR IAP hr_recruitment_extract</li>
+          </ul>`,
+        ai: "Lee cada HV, extrae formación/experiencia/skills y hace match semántico con la ficha. Devuelve top N opcionales con justificación y archiva el resto.",
+        steps: [
+          { title: "Cargar ficha objetivo", detail: "Tomar requirements desde novelty/job.", tech: "hr.novelty + hr.job" },
+          { title: "Parsear hojas de vida", detail: "Texto indexado / OCR / estructura CV Destiny.", tech: "ir.attachment.index_content" },
+          { title: "Calcular match y ranking", detail: "Score por formación, experiencia, skills y salario.", tech: "bo_hiring_automation scoring" },
+          { title: "Escribir skills/tags en applicant", detail: "applicant_skill_ids, categ_ids, description.", tech: "hr_recruitment_skills" },
+          { title: "Entregar shortlist a Talento", detail: "Top candidatos + descartes con motivo.", tech: "stage_id / refuse_reason_id" }
+        ]
+      },
+      {
+        id: "seleccion-th",
+        title: "Selección y entrevista de Talento",
+        user: "Talento humano / Administración",
+        isAi: false,
+        hint: "Primer contacto humano sobre el shortlist IA; agenda Meet y registra fit cultural.",
+        desc: "Avanzar applicants preseleccionados a entrevista. En Destiny existen stages extendidos (DISC, Competition, Vector…) y evaluaciones TimsHR PCA.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill destiny">hr_recruitment_extended</span>
+            <span class="pill core">hr_recruitment</span>
+            <span class="pill core">calendar</span>
+            <span class="pill core">hr_recruitment_survey</span>
+          </div>
+          <ul>
+            <li><code>action_makeMeeting</code></li>
+            <li>API TimsHR PCA en <code>hr.evaluation</code></li>
+            <li>Stages Destiny: DISC, Competition, Vector, Case, Challenge…</li>
+          </ul>`,
+        ai: "Apoyo opcional: prepara guion según gaps del match, resume notas de la llamada y sugiere avanzar/descalificar. El dueño del proceso sigue siendo Talento.",
+        steps: [
+          { title: "Abrir shortlist IA", detail: "Applicants rankeados del job.", tech: "hr.applicant" },
+          { title: "Agendar entrevista", detail: "Llamada o Google Meet vía calendar.", tech: "action_makeMeeting" },
+          { title: "Validar disponibilidad / motivación / salario", detail: "Actualizar salary_expected y notas.", tech: "hr.applicant fields" },
+          { title: "Evaluar fit cultural", detail: "Registrar observación y tags.", tech: "categ_ids / chatter" },
+          { title: "Avanzar o notificar no avance", detail: "Stage siguiente o archive_applicant.", tech: "refuse_reason_id" }
+        ]
+      },
+      {
+        id: "informe",
+        title: "Informe de candidatos",
+        user: "Talento + agente IA",
+        isAi: true,
+        hint: "El agente arma el informe comparativo para el líder a partir del pipeline.",
+        desc: "Consolidar HV, score IA, notas de entrevista y resumen de perfil. Entregar paquete al líder del área solicitante.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill destiny">bo_hiring_automation</span>
+            <span class="pill destiny">hr_recruitment_extended</span>
+            <span class="pill destiny">postulants</span>
+            <span class="pill core">hr_recruitment</span>
+            <span class="pill core">mail</span>
+          </div>`,
+        ai: "Genera informe PDF/HTML o activity: tabla comparativa (score, skills, salario, fit), top 3 y riesgos. Notifica al líder con deep-link a cada applicant.",
+        steps: [
+          { title: "Recopilar datos del pipeline", detail: "HV, score, entrevistas, TimsHR.", tech: "hr.applicant + hr.evaluation" },
+          { title: "Generar resumen por candidato", detail: "Pros, contras y recomendación IA.", tech: "bo_hiring_automation report" },
+          { title: "Publicar informe en Odoo", detail: "Adjunto en job/novelty o vista dashboard.", tech: "ir.attachment / mail.message" },
+          { title: "Enviar al líder", detail: "Activity o email con accesos.", tech: "mail.activity" }
+        ]
+      },
+      {
+        id: "revision-lider",
+        title: "Revisión del informe por el líder",
+        user: "Líder de área",
+        isAi: false,
+        hint: "El líder entrevista, comenta HV y puede pedir prueba de conocimiento.",
+        desc: "Interacción sobre applicants finalistas. Odoo calendar + stages; prueba de conocimiento puede ser survey o evaluación Destiny.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill core">hr_recruitment</span>
+            <span class="pill core">hr_recruitment_survey</span>
+            <span class="pill destiny">hr_recruitment_extended</span>
+            <span class="pill core">survey</span>
+          </div>`,
+        ai: "Apoyo opcional: resume el informe, sugiere preguntas técnicas y puede enviar la prueba si el líder la pide. La decisión sigue siendo humana.",
+        steps: [
+          { title: "Abrir informe", detail: "Paquete enviado por Talento.", tech: "mail.activity / job" },
+          { title: "Revisar HV con observaciones", detail: "Notas del líder en chatter.", tech: "mail.message" },
+          { title: "Entrevista de área", detail: "Meeting con interviewer_ids.", tech: "interviewer_ids" },
+          { title: "Enviar prueba de conocimiento", detail: "Survey o TimsHR/Challenge.", tech: "survey / hr.evaluation" },
+          { title: "Marcar finalistas", detail: "Stage previo a decisión.", tech: "hr.recruitment.stage" }
+        ]
+      },
+      {
+        id: "decision",
+        title: "Toma de decisiones",
+        user: "Líder + agente IA",
+        isAi: true,
+        hint: "Elige al seleccionado; el agente recomienda con base en presupuesto, skills y ficha.",
+        desc: "Decisión formal: applicant ganador (hired_stage / propuesta) e informar a Talento. En Destiny luego sigue el camino novelty wizards o create_employee_from_applicant.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill core">hr_recruitment</span>
+            <span class="pill core">hr_contract_salary</span>
+            <span class="pill destiny">hr_novelty</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+          </div>`,
+        ai: "Recomienda 1 seleccionado + 1 backup con score vs presupuesto, skills y formación. Registra la decisión y prepara texto de oferta.",
+        steps: [
+          { title: "Comparar finalistas", detail: "Presupuesto, skills, habilidades, formación.", tech: "scoring + hr.job salaries" },
+          { title: "Seleccionar candidato", detail: "Marcar applicant / partner elegido.", tech: "application_status / partner state" },
+          { title: "Informar a Talento", detail: "Activity automática con motivo.", tech: "mail.activity" },
+          { title: "Autorizar oferta", detail: "Habilitar propuesta económica.", tech: "hr_contract_salary / novelty" }
+        ]
+      },
+      {
+        id: "feedback",
+        title: "Feedback a no seleccionados",
+        user: "Talento + agente IA",
+        isAi: true,
+        hint: "Cierre respetuoso: la IA revisa el discurso antes de enviar para proteger a la persona y a Destiny.",
+        desc: "Tomar motivos del líder, redactar un feedback profesional y pasar por revisión ética automática (sin racismo, discriminación, tono ofensivo ni contenido que afecte a la persona o a la empresa). Si el texto no es correcto, se genera un proceso de corrección/escalamiento. Solo entonces se envía y se archiva.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill core">hr_recruitment</span>
+            <span class="pill destiny">hr_recruitment_extended</span>
+            <span class="pill destiny">postulants</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+            <span class="pill core">mail</span>
+            <span class="pill core">mail.activity</span>
+          </div>
+          <ul>
+            <li>Plantilla base + filtros de discurso (sesgo, discriminación, insulto, datos sensibles)</li>
+            <li>Si falla: activity a Talento / líder y borrador bloqueado</li>
+          </ul>`,
+        ai: "Genera un feedback breve y respetuoso. Antes de enviar, audita el texto: racismo, sexismo, discriminación por origen/edad/religión/orientación, lenguaje denigrante o datos que expongan a la empresa. Si detecta riesgo, no envía: abre proceso de corrección (reescribe o escala a Talento) y deja traza en chatter/activity.",
+        steps: [
+          { title: "Tomar motivos del líder", detail: "reason.disqualification / notas técnicas del proceso.", tech: "reason.disqualification" },
+          { title: "Redactar feedback con discurso adecuado", detail: "Texto profesional, constructivo y sin atributos personales sensibles.", tech: "bo_hiring_automation draft" },
+          { title: "Revisión ética IA", detail: "Detectar racismo, discriminación, tono ofensivo o riesgo reputacional.", tech: "policy / content safety check" },
+          { title: "Si no es correcto: abrir proceso de corrección", detail: "Bloquear envío, reescribir o escalar a Talento con activity.", tech: "mail.activity + draft blocked" },
+          { title: "Enviar feedback aprobado", detail: "Email/chat solo con versión validada.", tech: "mail.template" },
+          { title: "Archivar postulaciones", detail: "archive_applicant / estado partner.", tech: "application_status=refused" }
+        ]
+      },
+      {
+        id: "tendisc",
+        title: "Prueba TenDisc / validación psicológica",
+        user: "Talento + agente IA",
+        isAi: true,
+        hint: "Se ejecuta antes de la contratación formal del candidato seleccionado.",
+        desc: "Enviar prueba, recolectar resultado y socializar con el área previo a propuesta/contrato. Reutilizar patrón hr.evaluation (AddSurvey / GetLink / GetPcaResult).",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill destiny">hr_recruitment_extended</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+            <span class="pill core">mail</span>
+          </div>`,
+        ai: "Dispara la prueba por API/email, espera resultado, resume fortalezas vs el rol de la ficha y publica el informe para el líder antes de avanzar a contratación.",
+        steps: [
+          { title: "Enviar prueba TenDisc/TimsHR", detail: "Link por email o plataforma.", tech: "hr.evaluation API" },
+          { title: "Recolectar resultados", detail: "GetPcaResult / import score.", tech: "timshr.com API" },
+          { title: "Socializar con el área", detail: "Resumen IA + adjunto previo a oferta.", tech: "mail.message" }
+        ]
+      },
+      {
+        id: "contratacion",
+        title: "Contratación · propuesta y documentos",
+        user: "Talento + agente IA",
+        isAi: true,
+        hint: "El agente IA genera la oferta y orquesta el checklist documental Destiny antes del contrato.",
+        desc: "Enviar propuesta (cargo, remuneración, tipo, periodo de prueba). Recolectar planilla, cédula, foto, HV, estudios, certificaciones, confidencialidad, datos, examen médico y antecedentes con asistencia IA.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill destiny">hr_novelty</span>
+            <span class="pill destiny">hr_contract_extended</span>
+            <span class="pill destiny">hr_destiny</span>
+            <span class="pill destiny">postulants</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+            <span class="pill core">hr_contract_salary</span>
+            <span class="pill core">hr_recruitment_sign</span>
+          </div>
+          <ul>
+            <li>Wizards novelty: Create Contact → Employee → Contract</li>
+            <li>Checklist docs en <code>hr.employee</code> (required_restriction)</li>
+          </ul>`,
+        ai: "Genera la carta oferta, arma el checklist de documentos, valida legibilidad de adjuntos y puede consultar antecedentes vía API.",
+        steps: [
+          { title: "Enviar propuesta formal", detail: "Cargo, wage, tipo contrato, prueba.", tech: "hr_contract_salary / mail" },
+          { title: "Crear contacto postulante si falta", detail: "Wizard novelty create contact.", tech: "novelty_create_contact" },
+          { title: "Solicitar documentos legales", detail: "Planilla, cédula, foto, estudios, certs.", tech: "hr.employee docs" },
+          { title: "Acuerdos y autorización de datos", detail: "Confidencialidad + tratamiento datos.", tech: "adjuntos employee/partner" },
+          { title: "Examen médico y antecedentes", detail: "Solicitud médica + validación Procuraduría.", tech: "integración / checklist" }
+        ]
+      },
+      {
+        id: "contrato",
+        title: "Contrato y formalización",
+        user: "Talento + agente IA",
+        isAi: true,
+        hint: "El agente IA rellena el contrato, verifica restricciones y deja lista la firma y formalización.",
+        desc: "Wizard create contract desde novelty o create_employee_from_applicant + hr.contract. Reportes de formato Destiny (fijo, indefinido, aprendiz…) con armado asistido por IA.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill destiny">hr_novelty</span>
+            <span class="pill destiny">hr_contract_extended</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+            <span class="pill core">hr_contract</span>
+            <span class="pill core">hr_contract_sign</span>
+            <span class="pill core">hr_recruitment</span>
+          </div>`,
+        ai: "Rellena el contrato con datos del seleccionado y la novedad, verifica required_restriction, prepara firma y marca hired_stage / vacante cubierta.",
+        steps: [
+          { title: "Crear empleado", detail: "Desde applicant o wizard novelty.", tech: "create_employee_from_applicant" },
+          { title: "Generar contrato", detail: "Mapear wage, job, dates, motivo.", tech: "novelty_create_contract / hr.contract" },
+          { title: "Enviar a firma", detail: "Sign EE o flujo manual Destiny.", tech: "hr_contract_sign" },
+          { title: "Formalizar vacante cubierta", detail: "Contrato open + job hired.", tech: "contract.state=open" }
+        ]
+      },
+      {
+        id: "onboarding",
+        title: "Onboarding del nuevo colaborador",
+        user: "Talento + agente IA",
+        isAi: true,
+        hint: "La IA envía videos y temas de contexto Destiny; luego se explican beneficios/portal, se cierra la contratación y se agenda el onboarding.",
+        desc: "Cierre del ingreso: presentar contexto Destiny con videos y temas asistidos por IA, explicar beneficios y portal de empleados, marcar la novedad como processed y agendar la sesión de onboarding con el director.",
+        modulesHtml: `
+          <div class="module-pills">
+            <span class="pill destiny">hr_contract_extended</span>
+            <span class="pill destiny">hr_employee_extended</span>
+            <span class="pill destiny">hr_novelty</span>
+            <span class="pill destiny">bo_hiring_automation</span>
+            <span class="pill core">calendar</span>
+            <span class="pill core">mail</span>
+            <span class="pill core">hr</span>
+          </div>`,
+        ai: "Selecciona/genera y envía videos y temas de contexto Destiny al nuevo colaborador. Guía beneficios y portal. Al final cierra el proceso de contratación (novedad processed) y agenda el onboarding en calendar.",
+        steps: [
+          { title: "Presentar contexto Destiny: enviar videos y temas con IA", detail: "Paquete de inducción (videos, temas, TH-PRE-01) enviado por el agente.", tech: "bo_hiring_automation + mail / knowledge" },
+          { title: "Explicar beneficios y portal", detail: "Beneficios Destiny y acceso al portal de empleados.", tech: "hr_novelty_portal / hr" },
+          { title: "Cerrar proceso de contratación y agendar el onboarding", detail: "Novedad processed + reunión calendar con director y empleado.", tech: "hr.novelty state=processed + calendar.event" }
+        ]
+      }
+    ];
+
+
+    const state = Object.fromEntries(
+      PROCESSES.map((p) => [p.id, { done: Array(p.steps.length).fill(false) }])
+    );
+
+    const listEl = document.getElementById("processList");
+    const emptyState = document.getElementById("emptyState");
+    const processView = document.getElementById("processView");
+    let activeId = null;
+
+    function pct(doneArr) {
+      if (!doneArr.length) return 0;
+      return Math.round((doneArr.filter(Boolean).length / doneArr.length) * 100);
+    }
+
+    function overallProgress() {
+      let total = 0, done = 0;
+      PROCESSES.forEach((p) => {
+        total += p.steps.length;
+        done += state[p.id].done.filter(Boolean).length;
+      });
+      return total ? Math.round((done / total) * 100) : 0;
+    }
+
+    function renderNav() {
+      listEl.innerHTML = "";
+      PROCESSES.forEach((p, idx) => {
+        const progress = pct(state[p.id].done);
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.id = p.id;
+        if (p.id === activeId) btn.classList.add("active");
+        if (progress === 100) btn.classList.add("done");
+        if (p.isAi) btn.classList.add("is-ai");
+        btn.innerHTML = `
+          <span class="proc-actor">${p.isAi ? SVG_ROBOT : SVG_HUMAN}</span>
+          <span class="proc-copy">
+            <span class="proc-idx">${idx + 1}</span>
+            <span class="proc-title">${p.title}</span>
+            <span class="proc-user">${p.user}</span>
+            <span class="proc-badge ${p.isAi ? "ai" : "human"}">
+              ${p.isAi ? '<span class="spark"></span> Agente IA' : "Usuario humano"}
+            </span>
+            <div class="proc-mini"><span style="width:${progress}%"></span></div>
+          </span>
+        `;
+        btn.addEventListener("click", () => openProcess(p.id));
+        li.appendChild(btn);
+        listEl.appendChild(li);
+      });
+      const o = overallProgress();
+      document.getElementById("overallPct").textContent = o + "%";
+      document.getElementById("overallBar").style.width = o + "%";
+    }
+
+    function openProcess(id) {
+      activeId = id;
+      const p = PROCESSES.find((x) => x.id === id);
+      emptyState.hidden = true;
+      processView.hidden = false;
+      const banner = document.getElementById("userBanner");
+      banner.classList.toggle("is-ai", !!p.isAi);
+      document.getElementById("userAvatar").innerHTML = p.isAi ? SVG_ROBOT : SVG_HUMAN;
+      document.getElementById("userRole").textContent = "Usuario: " + p.user;
+      document.getElementById("userHint").textContent = p.hint;
+      document.getElementById("rolePill").innerHTML = p.isAi
+        ? '<span class="spark"></span> Proceso con agente IA'
+        : "Proceso humano / Odoo";
+      document.getElementById("processTitle").textContent = p.title;
+      document.getElementById("processDesc").textContent = p.desc;
+      document.getElementById("modulesBox").innerHTML = p.modulesHtml;
+      document.getElementById("aiBox").textContent = p.ai;
+      renderSteps();
+      renderNav();
+    }
+
+    function renderSteps() {
+      const p = PROCESSES.find((x) => x.id === activeId);
+      const doneArr = state[p.id].done;
+      const progress = pct(doneArr);
+      document.getElementById("processPct").textContent = progress + "%";
+      document.getElementById("processBar").style.width = progress + "%";
+      const box = document.getElementById("stepsBox");
+      box.innerHTML = "";
+      p.steps.forEach((step, i) => {
+        const isDone = doneArr[i];
+        const prevOk = i === 0 || doneArr[i - 1];
+        const row = document.createElement("div");
+        row.className = "step" + (isDone ? " done" : "");
+        row.innerHTML = `
+          <div class="step-num">${isDone ? "✓" : i + 1}</div>
+          <div>
+            <h4>${step.title}</h4>
+            <p>${step.detail}</p>
+            <div class="tech">${step.tech || ""}</div>
+          </div>
+          <button type="button" class="btn-run" data-step="${i}" ${isDone || !prevOk ? "disabled" : ""}>
+            ${isDone ? "Hecho" : "Ejecutar"}
+          </button>
+        `;
+        row.querySelector("button").addEventListener("click", () => runStep(i));
+        box.appendChild(row);
+      });
+      const banner = document.getElementById("completeBanner");
+      if (progress === 100) {
+        banner.classList.add("show");
+        document.getElementById("completeText").textContent =
+          `Proceso «${p.title}» al 100%. Listo para el siguiente eslabón del pipeline.`;
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+
+    function runStep(index) {
+      const doneArr = state[activeId].done;
+      if (doneArr[index] || (index > 0 && !doneArr[index - 1])) return;
+      doneArr[index] = true;
+      renderSteps();
+      renderNav();
+    }
+
+    document.getElementById("resetProcess").addEventListener("click", () => {
+      if (!activeId) return;
+      state[activeId].done = state[activeId].done.map(() => false);
+      renderSteps();
+      renderNav();
+    });
+    document.getElementById("resetAll").addEventListener("click", () => {
+      PROCESSES.forEach((p) => { state[p.id].done = state[p.id].done.map(() => false); });
+      if (activeId) renderSteps();
+      renderNav();
+    });
+
+    renderNav();
+  </script>
+</body>
+</html>

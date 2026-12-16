@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_survey_feedback" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.survey.feedback</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <div id="invite_users" position="after">
+                <div class="app_settings_block" data-string="Survey Reminder FeedBack" data-key="survey_reminder">
+                    <h2>Survey Feedback Reminder</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="survey_feedback_reminder"/>
+                                <div class="text-muted">
+                                    Configure the number of days between survey reminders
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="survey_feedback_reminder" class="oe_inline"/>
+                                        <span class="o_form_label"> days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="completed_survey_mail_template_id"/>
+                                <div class="text-muted">
+                                    Template used when sharing a completed survey with a contact.
+                                    Edit the template content from Technical → Email Templates.
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="completed_survey_mail_template_id"
+                                                 options="{'no_create': True}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>

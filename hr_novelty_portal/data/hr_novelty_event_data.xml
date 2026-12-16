@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Conserva el comportamiento previo (15 días) en el evento Vacaciones -->
+    <record id="hr_novelty.novelty_event_10" model="hr.novelty.event">
+        <field name="min_advance_days">15</field>
+    </record>
+</odoo>

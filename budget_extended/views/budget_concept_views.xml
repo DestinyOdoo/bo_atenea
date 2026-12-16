@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="budget_concept_form_view" model="ir.ui.view">
+        <field name="name">budget.concept.form</field>
+        <field name="model">budget.concept</field>
+        <field name="arch" type="xml">
+            <form string="Budget Concept">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="accounting_nature"/>
+                        <field name="account_ids"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="budget_concept_tree_view" model="ir.ui.view">
+        <field name="name">budget.concept.tree</field>
+        <field name="model">budget.concept</field>
+        <field name="arch" type="xml">
+            <tree string="Budget Concept">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="accounting_nature"/>
+                <field name="account_ids"/>
+            </tree>
+        </field>
+    </record>
+
+	<record id="action_budget_concept_views" model="ir.actions.act_window">
+		<field name="name">Budget Concept</field>
+		<field name="res_model">budget.concept</field>
+		<field name="view_mode">tree,form</field>
+	</record>
+</odoo>

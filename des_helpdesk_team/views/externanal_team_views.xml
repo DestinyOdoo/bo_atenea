@@ -1,0 +1,207 @@
+<odoo>
+    <!-- Action for External Teams -->
+    <record id="action_external_team" model="ir.actions.act_window">
+        <field name="name">External Teams</field>
+        <field name="res_model">external.team</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p>
+                Manage External Teams related to Helpdesk Teams.
+                Create and manage external support teams with their members and leaders.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem
+            id="menu_external_team"
+            name="External Teams"
+            parent="helpdesk.helpdesk_menu_config"
+            action="action_external_team"
+            sequence="20"/>
+
+    <!-- Kanban View -->
+    <record id="view_external_team_kanban" model="ir.ui.view">
+        <field name="name">external.team.kanban</field>
+        <field name="model">external.team</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="leader_id"/>
+                <field name="vendor_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_title">
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div>
+                                    <strong>Helpdesk Team:</strong>
+                                </div>
+                                <div>
+                                    <strong>Team Leader:</strong>
+                                    <field name="leader_id"/>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="vendor_id" widget="many2many_tags"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_external_team_tree" model="ir.ui.view">
+        <field name="name">external.team.tree</field>
+        <field name="model">external.team</field>
+        <field name="arch" type="xml">
+            <tree string="External Teams">
+                <field name="name"/>
+                <field name="leader_id"/>
+                <field name="vendor_id" widget="many2many_tags"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_external_team_form" model="ir.ui.view">
+        <field name="name">external.team.form</field>
+        <field name="model">external.team</field>
+        <field name="arch" type="xml">
+            <form string="External Team">
+                <header>
+                    <field name="active" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Team Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Support Outsourcing Team"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="leader_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="internal_leader_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="description"/>
+                        </group>
+                    </group>
+
+                    <!-- Team Members Kanban-like Section -->
+                    <notebook>
+                        <page string="External Team Members" name="team_members">
+                            <field name="vendor_id" mode="kanban">
+                                <kanban quick_create="false" create="true">
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div t-attf-class="oe_kanban_global_click">
+                                                <div class="o_kanban_image">
+                                                    <img t-att-src="kanban_image('res.users', 'image_128', record.id.raw_value)"
+                                                         alt="User Image"
+                                                         class="o_image_64_cover"/>
+                                                </div>
+                                                <div class="oe_kanban_details">
+                                                    <strong class="o_kanban_record_title">
+                                                        <field name="name"/>
+                                                    </strong>
+                                                    <div class="o_kanban_record_subtitle">
+                                                        <field name="email"/>
+                                                    </div>
+                                                </div>
+                                                <div class="oe_kanban_footer">
+                                                    <div class="o_kanban_record_bottom">
+                                                        <div class="oe_kanban_bottom_left">
+                                                            <t t-if="record.email.raw_value">
+                                                                <span class="badge bg-info">Email Verified</span>
+                                                            </t>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </page>
+                        <page string="Internal Team Members" name="team_members">
+                            <field name="internal_member_id" mode="kanban">
+                                <kanban quick_create="false" create="true">
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div t-attf-class="oe_kanban_global_click">
+                                                <div class="o_kanban_image">
+                                                    <img t-att-src="kanban_image('res.users', 'image_128', record.id.raw_value)"
+                                                         alt="User Image"
+                                                         class="o_image_64_cover"/>
+                                                </div>
+                                                <div class="oe_kanban_details">
+                                                    <strong class="o_kanban_record_title">
+                                                        <field name="name"/>
+                                                    </strong>
+                                                    <div class="o_kanban_record_subtitle">
+                                                        <field name="email"/>
+                                                    </div>
+                                                </div>
+                                                <div class="oe_kanban_footer">
+                                                    <div class="o_kanban_record_bottom">
+                                                        <div class="oe_kanban_bottom_left">
+                                                            <t t-if="record.email.raw_value">
+                                                                <span class="badge bg-info">Email Verified</span>
+                                                            </t>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View for External Team -->
+    <record id="view_external_team_search" model="ir.ui.view">
+        <field name="name">external.team.search</field>
+        <field name="model">external.team</field>
+        <field name="arch" type="xml">
+            <search string="External Teams">
+                <field name="name"/>
+                <field name="leader_id"/>
+                <field name="vendor_id"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Inactive" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Team Leader" name="group_by_leader" context="{'group_by': 'leader_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

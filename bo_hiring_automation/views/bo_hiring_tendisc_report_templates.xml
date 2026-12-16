@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="bo_hiring_tendisc_report" name="Hiring Ten DISC survey report">
+        <div class="o_bo_hiring_tendisc_report"
+             style="font-family: DejaVu Sans, Arial, Helvetica, sans-serif; color: #1f2937; font-size: 13px; line-height: 1.45;">
+            <style>
+                .o_bo_hiring_tendisc_report h1 { font-size: 18px; margin: 0 0 12px 0; }
+                .o_bo_hiring_tendisc_report h2 { font-size: 15px; margin: 18px 0 8px 0; color: #0f4c81; border-bottom: 1px solid #dbe3ee; padding-bottom: 4px; }
+                .o_bo_hiring_tendisc_report h3 { font-size: 13px; margin: 10px 0 4px 0; }
+                .o_bo_hiring_tendisc_report .meta { background: #f5f8fc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+                .o_bo_hiring_tendisc_report .meta td { padding: 2px 8px 2px 0; vertical-align: top; }
+                .o_bo_hiring_tendisc_report .fit-box { display: inline-block; min-width: 120px; text-align: center; background: #0f4c81; color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 22px; font-weight: 700; }
+                .o_bo_hiring_tendisc_report .band { margin-top: 8px; font-size: 12px; color: #475569; }
+                .o_bo_hiring_tendisc_report .bar-wrap { background: #e8eef5; border-radius: 999px; height: 10px; overflow: hidden; margin: 4px 0 2px 0; }
+                .o_bo_hiring_tendisc_report .bar-fill { background: #2a7de1; height: 10px; border-radius: 999px; }
+                .o_bo_hiring_tendisc_report .range { font-size: 11px; color: #64748b; }
+                .o_bo_hiring_tendisc_report .card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; margin: 8px 0; }
+                .o_bo_hiring_tendisc_report .muted { color: #64748b; font-size: 12px; }
+                .o_bo_hiring_tendisc_report ul { margin: 6px 0 0 18px; padding: 0; }
+                .o_bo_hiring_tendisc_report .disclaimer { margin-top: 16px; font-size: 11px; color: #94a3b8; }
+            </style>
+
+            <h1>Informe Ten DISC (interpretación IA)</h1>
+
+            <div class="meta">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td><strong>Nombre:</strong></td>
+                        <td t-esc="candidate.get('name') or ''"/>
+                        <td><strong>Identificación:</strong></td>
+                        <td t-esc="candidate.get('identification') or ''"/>
+                    </tr>
+                    <tr>
+                        <td><strong>Proceso:</strong></td>
+                        <td t-esc="candidate.get('process') or ''"/>
+                        <td><strong>Perfil:</strong></td>
+                        <td t-esc="candidate.get('profile') or summary.get('profile_evaluated') or ''"/>
+                    </tr>
+                    <tr>
+                        <td><strong>Edad:</strong></td>
+                        <td t-esc="candidate.get('age') if candidate.get('age') not in (None, False, '') else ''"/>
+                        <td><strong>Fecha:</strong></td>
+                        <td t-esc="candidate.get('date') or ''"/>
+                    </tr>
+                </table>
+            </div>
+
+            <h2>Resumen</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td style="width: 35%; vertical-align: top;">
+                        <div class="muted">Perfil evaluado</div>
+                        <div><strong t-esc="summary.get('profile_evaluated') or ''"/></div>
+                        <div class="muted" style="margin-top: 10px;">Ajuste del candidato al perfil</div>
+                        <div class="fit-box" style="margin-top: 6px;">
+                            <t t-esc="'%.2f' % (summary.get('fit_percent') or 0)"/>%
+                        </div>
+                        <div class="band">
+                            <t t-if="summary.get('recommendation') == 'not_recommended'">No recomendado (0–50%)</t>
+                            <t t-elif="summary.get('recommendation') == 'recommended'">Recomendado (76–100%)</t>
+                            <t t-else="">Recomendado con sugerencias (51–75%)</t>
+                        </div>
+                    </td>
+                    <td style="width: 65%; vertical-align: top; padding-left: 16px;">
+                        <div class="card">
+                            <h3>Rasgo predominante</h3>
+                            <div><strong t-esc="(summary.get('predominant_trait') or {}).get('name') or ''"/></div>
+                            <p t-esc="(summary.get('predominant_trait') or {}).get('description') or ''"/>
+                            <div class="muted"><strong>Aspectos positivos:</strong>
+                                <t t-esc="(summary.get('predominant_trait') or {}).get('positives') or ''"/>
+                            </div>
+                            <div class="muted"><strong>Aspectos negativos:</strong>
+                                <t t-esc="(summary.get('predominant_trait') or {}).get('negatives') or ''"/>
+                            </div>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 50%; vertical-align: top; padding-right: 6px;">
+                                    <div class="card">
+                                        <h3>Competencias destacadas</h3>
+                                        <t t-foreach="summary.get('highlighted_competencies') or []" t-as="item">
+                                            <div>
+                                                <t t-esc="item.get('name') or ''"/>
+                                                <strong t-esc="' %s%%' % (item.get('score') or 0)"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </td>
+                                <td style="width: 50%; vertical-align: top; padding-left: 6px;">
+                                    <div class="card">
+                                        <h3>Riesgos a tener en cuenta</h3>
+                                        <t t-foreach="summary.get('risks') or []" t-as="item">
+                                            <div>
+                                                <t t-esc="item.get('name') or ''"/>
+                                                <strong t-esc="' %s' % (item.get('score') or 0)"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="card">
+                            <h3>Escala de simulación</h3>
+                            <div>
+                                <strong t-esc="(summary.get('simulation') or {}).get('level') or ''"/>
+                                <t t-esc="' (%s)' % ((summary.get('simulation') or {}).get('score') or 0)"/>
+                            </div>
+                            <p t-esc="(summary.get('simulation') or {}).get('description') or ''"/>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <h2>Resultado gráfico — Personalidad</h2>
+            <t t-foreach="personality or []" t-as="dim">
+                <div class="card">
+                    <h3>
+                        <t t-esc="dim.get('name') or ''"/>
+                        <span class="muted">
+                            Ajuste: (<t t-esc="'%.1f' % (dim.get('fit_percent') or 0)"/>%)
+                        </span>
+                    </h3>
+                    <p t-esc="dim.get('description') or ''"/>
+                    <div class="range">
+                        Expectativa del cargo:
+                        <t t-esc="dim.get('expected_min') or 0"/>–<t t-esc="dim.get('expected_max') or 0"/>
+                        · Puntaje obtenido: <strong t-esc="dim.get('score') or 0"/>
+                    </div>
+                    <div class="bar-wrap" style="position: relative;">
+                        <div t-att-style="'position: absolute; top: 0; bottom: 0; left: %s%%; width: %s%%; background: #9ec5ea;' % (dim.get('expected_left') or 0, dim.get('expected_width') or 0)"/>
+                        <div class="bar-fill" t-att-style="'width: %s%%;' % (dim.get('bar_width') or 0)"/>
+                    </div>
+                </div>
+            </t>
+
+            <h2>Resultado gráfico — Competencias</h2>
+            <t t-foreach="competencies or []" t-as="comp">
+                <div class="card">
+                    <h3>
+                        <t t-esc="comp.get('name') or ''"/>
+                        <span class="muted">
+                            Ajuste: (<t t-esc="'%.1f' % (comp.get('fit_percent') or 0)"/>%)
+                        </span>
+                    </h3>
+                    <p t-esc="comp.get('description') or ''"/>
+                    <t t-foreach="comp.get('dimensions') or []" t-as="dim">
+                        <div style="margin-top: 6px;">
+                            <strong t-esc="dim.get('name') or ''"/>
+                            <span class="range">
+                                · Esperado <t t-esc="dim.get('expected_min') or 0"/>–<t t-esc="dim.get('expected_max') or 0"/>
+                                · Obtenido <t t-esc="dim.get('score') or 0"/>
+                            </span>
+                            <div class="bar-wrap" style="position: relative;">
+                                <div t-att-style="'position: absolute; top: 0; bottom: 0; left: %s%%; width: %s%%; background: #9ec5ea;' % (dim.get('expected_left') or 0, dim.get('expected_width') or 0)"/>
+                                <div class="bar-fill" t-att-style="'width: %s%%;' % (dim.get('bar_width') or 0)"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+
+            <h2>Resultado gráfico — Riesgos</h2>
+            <t t-foreach="risk_details or []" t-as="risk">
+                <div class="card">
+                    <h3>
+                        <t t-esc="risk.get('name') or ''"/>
+                        <span class="muted">
+                            Ajuste: (<t t-esc="'%.1f' % (risk.get('fit_percent') or 0)"/>%)
+                        </span>
+                    </h3>
+                    <p t-esc="risk.get('description') or ''"/>
+                    <t t-foreach="risk.get('dimensions') or []" t-as="dim">
+                        <div style="margin-top: 6px;">
+                            <strong t-esc="dim.get('name') or ''"/>
+                            <span class="range">
+                                · Esperado <t t-esc="dim.get('expected_min') or 0"/>–<t t-esc="dim.get('expected_max') or 0"/>
+                                · Obtenido <t t-esc="dim.get('score') or 0"/>
+                            </span>
+                            <div class="bar-wrap" style="position: relative;">
+                                <div t-att-style="'position: absolute; top: 0; bottom: 0; left: %s%%; width: %s%%; background: #9ec5ea;' % (dim.get('expected_left') or 0, dim.get('expected_width') or 0)"/>
+                                <div class="bar-fill" t-att-style="'width: %s%%;' % (dim.get('bar_width') or 0)"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+
+            <h2>Resultados descriptivos</h2>
+            <h3>Aspectos de personalidad asociados a competencias</h3>
+            <ul>
+                <t t-foreach="(descriptive.get('work_competencies') or [])" t-as="line">
+                    <li t-esc="line"/>
+                </t>
+            </ul>
+            <h3>Aspectos temperamentales</h3>
+            <ul>
+                <t t-foreach="(descriptive.get('temperamental') or [])" t-as="line">
+                    <li t-esc="line"/>
+                </t>
+            </ul>
+
+            <h2>Preguntas a profundizar en la entrevista</h2>
+            <ul>
+                <t t-foreach="interview_questions or []" t-as="question">
+                    <li t-esc="question"/>
+                </t>
+            </ul>
+
+            <div class="disclaimer">
+                Informe generado por interpretación IA a partir de las respuestas de la encuesta configurada en Odoo.
+                No sustituye el scoring oficial propietario de Ten DISC.
+            </div>
+        </div>
+    </template>
+
+</odoo>

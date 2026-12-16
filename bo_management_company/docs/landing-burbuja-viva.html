@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestiona tu empresa · Burbuja viva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0c1524;
+      --muted: #5a6a80;
+      --line: rgba(12, 21, 36, .1);
+      --mid: #15406f;
+      --accent: #2a7de1;
+      --bg: #d5e2f2;
+      --tint-a: #c4840d;
+      --tint-b: #2a7de1;
+      --tint-c: #6d4bb5;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Sora, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 480px at 82% -8%, color-mix(in srgb, var(--tint-b) 34%, transparent), transparent 56%),
+        radial-gradient(680px 420px at 6% 0%, color-mix(in srgb, var(--tint-c) 28%, transparent), transparent 52%),
+        linear-gradient(180deg, color-mix(in srgb, var(--bg) 70%, white), var(--bg));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.is-dark {
+      --ink: #e8eef8;
+      --muted: rgba(232, 238, 248, .72);
+      --mid: #b9d4ff;
+      --line: rgba(255, 255, 255, .16);
+      background:
+        radial-gradient(900px 480px at 82% -8%, color-mix(in srgb, var(--tint-b) 42%, transparent), transparent 56%),
+        radial-gradient(680px 420px at 6% 0%, color-mix(in srgb, var(--tint-c) 34%, transparent), transparent 52%),
+        linear-gradient(180deg, color-mix(in srgb, var(--bg) 82%, white), var(--bg));
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px 0;
+    }
+    .brand, .hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .brand {
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: .72rem;
+      color: var(--mid);
+      white-space: nowrap;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--tint-b);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint-b) 28%, transparent);
+    }
+    .links { display: flex; gap: 8px; flex-shrink: 0; }
+    .back {
+      text-decoration: none;
+      color: var(--ink);
+      background: color-mix(in srgb, white 72%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: .82rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    body.is-dark .back { background: rgba(255,255,255,.08); }
+    .back:hover { border-color: var(--accent); color: var(--mid); }
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 540px;
+      margin: 8px 16px 96px;
+    }
+    .atom {
+      position: absolute;
+      z-index: 2;
+      transform: translate(-50%, -50%);
+      --tint: var(--tint-b);
+    }
+    .field {
+      position: absolute;
+      inset: -26%;
+      z-index: 1;
+      pointer-events: none;
+      perspective: 320px;
+    }
+    .tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .tilt.a { transform: rotateX(74deg); }
+    .tilt.b { transform: rotateY(68deg) rotateZ(28deg); }
+    .tilt.c { transform: rotateX(28deg) rotateZ(72deg); }
+    .spin {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--tint) 42%, transparent);
+      animation: spin linear infinite;
+    }
+    .s1 { animation-duration: 5.4s; }
+    .s2 { animation-duration: 8.6s; animation-direction: reverse; }
+    .s3 { animation-duration: 3.5s; }
+    .atom.charge .spin { animation-duration: .42s; }
+    .p {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      margin: -4px 0 0 -4px;
+      border-radius: 50%;
+    }
+    .proton {
+      background: var(--tint);
+      box-shadow: 0 0 10px var(--tint);
+    }
+    .neutron {
+      background: #f4f7fb;
+      box-shadow: 0 0 8px rgba(255,255,255,.9);
+    }
+    .electron {
+      width: 5px;
+      height: 5px;
+      margin: -2px 0 0 -2px;
+      background: #b9f3ff;
+      box-shadow: 0 0 10px #7ee7ff;
+    }
+    .far { top: 100%; }
+    .bubble {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border: 0;
+      margin: 0;
+      padding: 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: rgba(255,255,255,.92);
+      box-shadow:
+        inset 0 0 0 3px var(--tint),
+        0 0 22px color-mix(in srgb, var(--tint) 38%, transparent),
+        0 18px 36px rgba(7, 21, 38, .16);
+      animation: breathe 4.2s ease-in-out infinite;
+    }
+    .bubble:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .bubble small {
+      display: block;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .62rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .bubble span { max-width: 88%; }
+    .bubble b { display: block; font-size: .84rem; line-height: 1.15; }
+    .bubble em {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: .74rem;
+      line-height: 1.35;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .bubble.root, .bubble.home {
+      color: #f5f8fc;
+      background:
+        radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--tint) 55%, transparent), transparent 46%),
+        linear-gradient(160deg, #16325c, #071526);
+      box-shadow:
+        0 0 28px color-mix(in srgb, var(--tint) 45%, transparent),
+        0 22px 48px rgba(7, 21, 38, .32),
+        inset 0 0 0 1px rgba(255,255,255,.16);
+    }
+    .bubble.root b {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1.05;
+    }
+    .bubble.root small, .bubble.home small { color: #d5e6ff; }
+    .bubble.area, .bubble.process, .bubble.detail { color: #0c1524; }
+    .bubble.area small, .bubble.process small, .bubble.detail small,
+    .bubble.area em, .bubble.process em, .bubble.detail em { color: #5a6a80; }
+    .bubble.detail { cursor: default; }
+    .bubble.detail b {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+    .atom.spawn { animation: spawn .78s cubic-bezier(.16, 1, .3, 1) both; }
+    .atom.leave { animation: leave .42s ease forwards; pointer-events: none; }
+    .ring, .spark { position: absolute; z-index: 4; pointer-events: none; border-radius: 50%; }
+    .ring {
+      width: 150px; height: 150px;
+      border: 2px solid var(--tint-b);
+      transform: translate(-50%, -50%) scale(.2);
+      opacity: 0;
+    }
+    .ring.go { animation: shock .6s ease-out forwards; }
+    .spark {
+      width: 7px; height: 7px;
+      transform: translate(-50%, -50%);
+      animation: spark .6s ease-out forwards;
+    }
+    .bolts {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .bolt {
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px currentColor);
+      stroke-dasharray: 10 7;
+      animation: dash .42s linear infinite, fadebolt .85s ease forwards;
+    }
+    .bolt.ghost { stroke-width: 1; opacity: .7; }
+    .theme {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: min(980px, calc(100% - 20px));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: 0 14px 34px rgba(7, 21, 38, .12);
+      backdrop-filter: blur(14px);
+      color: #0c1524;
+    }
+    body.is-dark .theme {
+      background: rgba(10, 16, 30, .78);
+      color: #e8eef8;
+      border-color: rgba(255,255,255,.12);
+    }
+    .theme p {
+      margin: 0;
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .theme label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .75rem;
+      font-weight: 650;
+    }
+    .theme input[type="color"] {
+      width: 34px;
+      height: 26px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .chips { display: inline-flex; gap: 6px; }
+    .chip {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.85);
+      box-shadow: 0 0 0 1px rgba(12,21,36,.15);
+      cursor: pointer;
+      padding: 0;
+    }
+    .chip.is-on { box-shadow: 0 0 0 2px var(--mid); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+    @keyframes spawn {
+      0% {
+        opacity: 0;
+        filter: brightness(2.4);
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.12);
+      }
+      28% { opacity: 1; filter: brightness(1.5); }
+      100% {
+        opacity: 1;
+        filter: none;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+    @keyframes leave {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      35% { opacity: 1; filter: brightness(1.8); transform: translate(-50%, -50%) scale(1.14); }
+      100% {
+        opacity: 0;
+        filter: brightness(2);
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.15);
+      }
+    }
+    @keyframes shock {
+      0% { opacity: .9; transform: translate(-50%, -50%) scale(.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.1); }
+    }
+    @keyframes spark {
+      to { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(.2); }
+    }
+    @keyframes dash { to { stroke-dashoffset: -90; } }
+    @keyframes fadebolt {
+      0% { opacity: 0; }
+      18% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @media (max-width: 800px) {
+      .hint { display: none; }
+      .stage { margin-bottom: 150px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spin, .bubble, .atom.spawn, .atom.leave, .ring.go, .spark, .bolt { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> bo_management_company</div>
+    <p class="hint" id="hint">Toca la burbuja para abrir las áreas.</p>
+    <nav class="links">
+      <a class="back" href="landing-burbuja.html">Menú clásico</a>
+      <a class="back" href="presentacion-gestiona-tu-empresa.html">Mapa</a>
+    </nav>
+  </header>
+  <div class="stage" id="stage"></div>
+  <aside class="theme" id="theme">
+    <p>Tema</p>
+    <label>Fondo <input type="color" id="bg-color" value="#d5e2f2" aria-label="Color de fondo"></label>
+    <div class="chips" id="bg-chips"></div>
+    <label>Administración <input type="color" id="color-a" value="#c4840d" aria-label="Color de Administración"></label>
+    <label>Contabilidad <input type="color" id="color-b" value="#2a7de1" aria-label="Color de Contabilidad"></label>
+    <label>Nómina <input type="color" id="color-c" value="#6d4bb5" aria-label="Color de Nómina"></label>
+    <div class="chips" id="palette-chips"></div>
+  </aside>
+  <script>
+    const AREAS = [
+      {
+        id: "A", code: "A", name: "Administración",
+        summary: "Proveedores, bodega, compras, servicios generales y archivo.",
+        children: [
+          ["A.1", "Gestión de Proveedores", "Registro, evaluación y mantenimiento de base de datos de proveedores."],
+          ["A.2", "Control de Inventarios y Bodega", "Monitoreo de entradas, salidas y stock mínimo de productos o insumos."],
+          ["A.3", "Compras y Órdenes de Pedido", "Generación y aprobación de solicitudes de compra para la operación."],
+          ["A.4", "Gestión de Servicios Generales", "Control de mantenimiento de instalaciones, activos fijos y suministros."],
+          ["A.5", "Archivo y Correspondencia", "Custodia de documentos oficiales, contratos e historial administrativo."]
+        ]
+      },
+      {
+        id: "B", code: "B", name: "Contabilidad",
+        summary: "Causación, cartera, tesorería, bancos e impuestos.",
+        children: [
+          ["B.1", "Causación de Facturas y Gastos", "Registro contable de compras, facturas de venta y comprobantes de egreso."],
+          ["B.2", "Cuentas por Cobrar y Cobranza", "Monitoreo de cartera, cartera vencida y seguimiento a pagos de clientes."],
+          ["B.3", "Cuentas por Pagar y Tesorería", "Programación de pagos a proveedores, dispersiones bancarias y flujo de caja."],
+          ["B.4", "Conciliación Bancaria", "Cruce de información entre extractos bancarios y registros contables."],
+          ["B.5", "Cierre Contable e Impuestos", "Elaboración de balances, estados financieros y presentación de tributos."]
+        ]
+      },
+      {
+        id: "C", code: "C", name: "Nómina",
+        summary: "Novedades, liquidación, prenómina, aprobación y DIAN.",
+        children: [
+          ["C.1", "Procesamiento de novedades", "Reporte de incapacidades, horas extras, bonificaciones y ausencias."],
+          ["C.2", "Liquidación de contratos", "Cálculo de prestaciones sociales, indemnizaciones y finiquitos."],
+          ["C.3", "Generación de prenómina", "Pre-cálculo y revisión de valores antes del cierre definitivo de nómina."],
+          ["C.4", "Aprobación de nómina", "Visto bueno por parte de gerencia o dirección financiera para dispersión."],
+          ["C.5", "Envío y transmisión a la DIAN", "Emisión de nómina electrónica hacia la entidad tributaria oficial."]
+        ]
+      }
+    ];
+    const BACKGROUNDS = [
+      { id: "cielo", color: "#d5e2f2" },
+      { id: "noche", color: "#0c1424" },
+      { id: "aurora", color: "#12343a" },
+      { id: "arena", color: "#efe6d6" },
+      { id: "vino", color: "#2a1422" }
+    ];
+    const PALETTES = [
+      { id: "destino", A: "#c4840d", B: "#2a7de1", C: "#6d4bb5" },
+      { id: "oceano", A: "#0f766e", B: "#0284c7", C: "#1d4ed8" },
+      { id: "fuego", A: "#e11d48", B: "#f59e0b", C: "#fb7185" },
+      { id: "neon", A: "#22d3ee", B: "#a855f7", C: "#f43f5e" },
+      { id: "bosque", A: "#15803d", B: "#65a30d", C: "#0f766e" }
+    ];
+
+    const stage = document.getElementById("stage");
+    const hint = document.getElementById("hint");
+    const bgInput = document.getElementById("bg-color");
+    const colorInputs = {
+      A: document.getElementById("color-a"),
+      B: document.getElementById("color-b"),
+      C: document.getElementById("color-c")
+    };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let screen = "root";
+    let areaId = null;
+    let processId = null;
+    let busy = false;
+
+    function readStore(key, fallback) {
+      try { return localStorage.getItem(key) || fallback; } catch (error) { return fallback; }
+    }
+    function writeStore(key, value) {
+      try { localStorage.setItem(key, value); } catch (error) { /* presentación local */ }
+    }
+
+    const theme = {
+      bg: readStore("bo-bubble-bg", "#d5e2f2"),
+      A: readStore("bo-bubble-a", "#c4840d"),
+      B: readStore("bo-bubble-b", "#2a7de1"),
+      C: readStore("bo-bubble-c", "#6d4bb5")
+    };
+
+    function areaById(id) {
+      for (let i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) return AREAS[i];
+      return null;
+    }
+    function tintOf(areaKey) {
+      return theme[areaKey] || theme.B;
+    }
+    function luminance(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      const r = (n >> 16) & 255;
+      const g = (n >> 8) & 255;
+      const b = n & 255;
+      return (r * 299 + g * 587 + b * 114) / 1000;
+    }
+    function orbitsHtml() {
+      return '<div class="field" aria-hidden="true">' +
+        '<div class="tilt a"><div class="spin s1"><b class="p proton"></b></div></div>' +
+        '<div class="tilt b"><div class="spin s2"><b class="p neutron"></b><b class="p electron far"></b></div></div>' +
+        '<div class="tilt c"><div class="spin s3"><b class="p electron"></b><b class="p proton far"></b></div></div>' +
+        '</div>';
+    }
+    function applyTheme() {
+      document.documentElement.style.setProperty("--bg", theme.bg);
+      document.documentElement.style.setProperty("--tint-a", theme.A);
+      document.documentElement.style.setProperty("--tint-b", theme.B);
+      document.documentElement.style.setProperty("--tint-c", theme.C);
+      document.body.classList.toggle("is-dark", luminance(theme.bg) < 150);
+      bgInput.value = theme.bg;
+      colorInputs.A.value = theme.A;
+      colorInputs.B.value = theme.B;
+      colorInputs.C.value = theme.C;
+      document.querySelectorAll("#bg-chips .chip").forEach(function (chip) {
+        chip.classList.toggle("is-on", chip.dataset.color.toLowerCase() === theme.bg.toLowerCase());
+      });
+      document.querySelectorAll("#palette-chips .chip").forEach(function (chip) {
+        const palette = PALETTES.filter(function (item) { return item.id === chip.dataset.palette; })[0];
+        const on = palette && palette.A === theme.A && palette.B === theme.B && palette.C === theme.C;
+        chip.classList.toggle("is-on", on);
+      });
+    }
+
+    function currentItems() {
+      if (screen === "root") {
+        return [{
+          id: "root", role: "center", size: 230, kind: "root", action: "areas", color: theme.B,
+          html: "<span><small>Nivel 1</small><b>Gestiona tu empresa</b></span>"
+        }];
+      }
+      if (screen === "areas") {
+        const items = [{
+          id: "home", role: "center", size: 108, kind: "home", action: "root", color: theme.B,
+          html: "<span><small>Volver</small><b>Inicio</b></span>"
+        }];
+        AREAS.forEach(function (area) {
+          items.push({
+            id: area.id, role: "orbit", size: 158, kind: "area", action: "area", color: tintOf(area.id),
+            html: "<span><b>" + area.name + "</b><small>" + area.code + "</small></span>"
+          });
+        });
+        return items;
+      }
+      const area = areaById(areaId);
+      const color = tintOf(area.id);
+      if (screen === "area") {
+        const items = [{
+          id: "back-area", role: "center", size: 112, kind: "home", action: "areas", color: color,
+          html: "<span><small>Volver</small><b>" + area.code + "</b></span>"
+        }];
+        area.children.forEach(function (row) {
+          items.push({
+            id: row[0], role: "orbit", size: 136, kind: "process", action: "process", color: color,
+            html: "<span><small>" + row[0] + "</small><b>" + row[1] + "</b></span>"
+          });
+        });
+        return items;
+      }
+      const selected = area.children.filter(function (row) { return row[0] === processId; })[0];
+      const items = [{
+        id: selected[0], role: "center", size: 292, kind: "detail", action: "stay", color: color,
+        html: "<span><small>" + selected[0] + "</small><b>" + selected[1] + "</b><em>" + selected[2] + "</em></span>"
+      }, {
+        id: "back-process", role: "orbit", size: 96, kind: "home", action: "area", color: color,
+        html: "<span><small>Volver</small><b>" + area.code + "</b></span>"
+      }];
+      area.children.forEach(function (row) {
+        if (row[0] === processId) return;
+        items.push({
+          id: row[0], role: "orbit", size: 112, kind: "process", action: "process", color: color,
+          html: "<span><small>" + row[0] + "</small><b>" + row[1] + "</b></span>"
+        });
+      });
+      return items;
+    }
+
+    function place(items) {
+      const rect = stage.getBoundingClientRect();
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const orbit = items.filter(function (item) { return item.role === "orbit"; });
+      const center = items.filter(function (item) { return item.role === "center"; })[0];
+      const maxOrbit = orbit.reduce(function (max, item) { return Math.max(max, item.size); }, 0);
+      const centerSize = center ? center.size : 0;
+      const needed = centerSize / 2 + maxOrbit / 2 + 36;
+      const maxFit = Math.min(rect.width, rect.height) / 2 - maxOrbit / 2 - 16;
+      const radius = Math.min(Math.max(needed, 160), Math.max(140, maxFit));
+      orbit.forEach(function (item, index) {
+        const angle = -Math.PI / 2 + (index * 2 * Math.PI) / orbit.length;
+        item.x = cx + Math.cos(angle) * radius;
+        item.y = cy + Math.sin(angle) * radius;
+      });
+      if (center) { center.x = cx; center.y = cy; }
+    }
+
+    function paint(origin, animate) {
+      const items = currentItems();
+      place(items);
+      const ox = origin ? origin.x : stage.clientWidth / 2;
+      const oy = origin ? origin.y : stage.clientHeight / 2;
+      stage.querySelectorAll(".atom").forEach(function (node) { node.remove(); });
+      stage.insertAdjacentHTML("beforeend", items.map(function (item, index) {
+        const dx = ox - item.x;
+        const dy = oy - item.y;
+        const cls = "atom" + (animate ? " spawn" : "");
+        return '<div class="' + cls + '" style="left:' + item.x + 'px;top:' + item.y + 'px;width:' + item.size + 'px;height:' + item.size + 'px;--tint:' + item.color + ';--dx:' + dx + 'px;--dy:' + dy + 'px;animation-delay:' + (index * 50) + 'ms">' +
+          orbitsHtml() +
+          '<button class="bubble ' + item.kind + '" type="button" data-action="' + item.action + '" data-id="' + item.id + '" data-color="' + item.color + '">' + item.html + '</button></div>';
+      }).join(""));
+      if (screen === "root") hint.textContent = "Toca la burbuja para abrir las áreas.";
+      else if (screen === "areas") hint.textContent = "Elige un área. Inicio regresa a la burbuja principal.";
+      else if (screen === "area") hint.textContent = "Elige un proceso. La burbuja del centro regresa.";
+      else hint.textContent = "El detalle está en la burbuja central.";
+    }
+
+    function boltPath(x1, y1, x2, y2, spread) {
+      const steps = 7;
+      let d = "M " + x1.toFixed(1) + " " + y1.toFixed(1);
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        const nx = -(y2 - y1);
+        const ny = x2 - x1;
+        const len = Math.hypot(nx, ny) || 1;
+        const mag = (Math.random() - 0.5) * spread;
+        const x = x1 + (x2 - x1) * t + (nx / len) * mag;
+        const y = y1 + (y2 - y1) * t + (ny / len) * mag;
+        d += " L " + x.toFixed(1) + " " + y.toFixed(1);
+      }
+      return d + " L " + x2.toFixed(1) + " " + y2.toFixed(1);
+    }
+
+    function shock(origin, items, color) {
+      if (reduced) return;
+      const width = stage.clientWidth;
+      const height = stage.clientHeight;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "bolts");
+      svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+      items.forEach(function (item, index) {
+        if (Math.hypot(item.x - origin.x, item.y - origin.y) < 12) return;
+        ["bolt", "bolt ghost"].forEach(function (cls, pass) {
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", boltPath(origin.x, origin.y, item.x, item.y, pass ? 18 : 34));
+          path.setAttribute("class", cls);
+          path.setAttribute("stroke", color || theme.B);
+          path.style.color = color || theme.B;
+          path.style.animationDelay = (index * 35) + "ms";
+          svg.appendChild(path);
+        });
+      });
+      stage.appendChild(svg);
+      window.setTimeout(function () { svg.remove(); }, 900);
+      const ring = document.createElement("div");
+      ring.className = "ring go";
+      ring.style.left = origin.x + "px";
+      ring.style.top = origin.y + "px";
+      ring.style.borderColor = color || theme.B;
+      stage.appendChild(ring);
+      window.setTimeout(function () { ring.remove(); }, 700);
+    }
+
+    function go(next, origin, color) {
+      if (busy) return;
+      const atoms = stage.querySelectorAll(".atom");
+      if (reduced || !atoms.length) {
+        apply(next);
+        paint(origin, false);
+        return;
+      }
+      busy = true;
+      const clicked = document.querySelector(".bubble:focus, .bubble[data-id]");
+      atoms.forEach(function (atom) {
+        const left = parseFloat(atom.style.left);
+        const top = parseFloat(atom.style.top);
+        if (Math.abs(left - origin.x) < 2 && Math.abs(top - origin.y) < 2) atom.classList.add("charge");
+        atom.style.setProperty("--dx", (origin.x - left) + "px");
+        atom.style.setProperty("--dy", (origin.y - top) + "px");
+        atom.classList.add("leave");
+      });
+      apply(next);
+      const incoming = currentItems();
+      place(incoming);
+      shock(origin, incoming, color);
+      void clicked;
+      window.setTimeout(function () { paint(origin, true); }, 420);
+      window.setTimeout(function () { busy = false; }, 1100);
+    }
+
+    function apply(next) {
+      screen = next.screen;
+      if (next.areaId !== undefined) areaId = next.areaId;
+      if (next.processId !== undefined) processId = next.processId;
+    }
+
+    stage.addEventListener("click", function (event) {
+      const button = event.target.closest(".bubble");
+      if (!button || busy || button.dataset.action === "stay") return;
+      const atom = button.closest(".atom");
+      const origin = { x: atom.offsetLeft, y: atom.offsetTop };
+      const color = button.dataset.color || theme.B;
+      const action = button.dataset.action;
+      const id = button.dataset.id;
+      if (action === "areas") go({ screen: "areas", processId: null }, origin, color);
+      else if (action === "root") go({ screen: "root", areaId: null, processId: null }, origin, color);
+      else if (action === "area" && screen !== "process") go({ screen: "area", areaId: id, processId: null }, origin, color);
+      else if (action === "area") go({ screen: "area", processId: null }, origin, color);
+      else if (action === "process") go({ screen: "process", processId: id }, origin, color);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || busy) return;
+      const origin = { x: stage.clientWidth / 2, y: stage.clientHeight / 2 };
+      if (screen === "process") go({ screen: "area", processId: null }, origin, theme.B);
+      else if (screen === "area") go({ screen: "areas", processId: null }, origin, theme.B);
+      else if (screen === "areas") go({ screen: "root", areaId: null, processId: null }, origin, theme.B);
+    });
+
+    window.addEventListener("resize", function () {
+      if (!busy) paint(null, false);
+    });
+
+    function setBg(color) {
+      theme.bg = color;
+      writeStore("bo-bubble-bg", color);
+      applyTheme();
+    }
+    function setPalette(next) {
+      theme.A = next.A;
+      theme.B = next.B;
+      theme.C = next.C;
+      writeStore("bo-bubble-a", next.A);
+      writeStore("bo-bubble-b", next.B);
+      writeStore("bo-bubble-c", next.C);
+      applyTheme();
+      if (!busy) paint(null, false);
+    }
+
+    document.getElementById("bg-chips").innerHTML = BACKGROUNDS.map(function (item) {
+      return '<button class="chip" type="button" data-color="' + item.color + '" style="background:' + item.color + '" aria-label="Fondo ' + item.id + '"></button>';
+    }).join("");
+    document.getElementById("palette-chips").innerHTML = PALETTES.map(function (item) {
+      return '<button class="chip" type="button" data-palette="' + item.id + '" aria-label="Paleta ' + item.id + '" style="background:linear-gradient(135deg,' + item.A + ',' + item.B + ' 55%,' + item.C + ')"></button>';
+    }).join("");
+    document.getElementById("bg-chips").addEventListener("click", function (event) {
+      const chip = event.target.closest("[data-color]");
+      if (chip) setBg(chip.dataset.color);
+    });
+    document.getElementById("palette-chips").addEventListener("click", function (event) {
+      const chip = event.target.closest("[data-palette]");
+      if (!chip) return;
+      const palette = PALETTES.filter(function (item) { return item.id === chip.dataset.palette; })[0];
+      if (palette) setPalette(palette);
+    });
+    bgInput.addEventListener("input", function () { setBg(bgInput.value); });
+    ["A", "B", "C"].forEach(function (key) {
+      colorInputs[key].addEventListener("input", function () {
+        setPalette({ A: colorInputs.A.value, B: colorInputs.B.value, C: colorInputs.C.value });
+      });
+    });
+
+    applyTheme();
+    paint(null, false);
+  </script>
+</body>
+</html>

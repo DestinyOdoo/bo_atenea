@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="mail_notification_layout_inherit" inherit_id="mail.mail_notification_layout">
+        <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=email']" position="replace"/>
+        <xpath expr="//span[@id='mail_unfollow']" position="replace"/>
+    </template>
+    <template id="mail_notification_light_branding_inherit" inherit_id="mail.mail_notification_light">
+        <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=email']" position="replace"/>
+        <xpath expr="//span[@id='mail_unfollow']" position="replace"/>
+    </template>
+</odoo>

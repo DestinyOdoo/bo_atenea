@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menú Principal -->
+        <menuitem id="menu_license_root"
+                  name="Licencias"
+                  sequence="10"
+                  web_icon="destiny_license_manager,static/description/icon.png"
+                  groups="group_license_manager"/>
+
+        <!-- Submenús -->
+        <menuitem id="menu_license_management"
+                  name="Gestión"
+                  parent="menu_license_root"
+                  sequence="10"/>
+
+        <menuitem id="menu_license_monitoring"
+                  name="Monitoreo"
+                  parent="menu_license_root"
+                  sequence="20"/>
+
+        <!-- Clientes -->
+        <menuitem id="menu_license_client"
+                  name="Clientes"
+                  parent="menu_license_management"
+                  action="action_license_client"
+                  sequence="10"/>
+
+        <!-- Tokens -->
+        <menuitem id="menu_license_token"
+                  name="Tokens"
+                  parent="menu_license_monitoring"
+                  action="action_license_token"
+                  sequence="10"/>
+
+        <!-- Validaciones -->
+        <menuitem id="menu_license_validation"
+                  name="Validaciones"
+                  parent="menu_license_monitoring"
+                  action="action_license_validation"
+                  sequence="20"/>
+
+        <menuitem id="menu_license_api_log"
+                  name="Logs API"
+                  parent="menu_license_monitoring"
+                  action="action_license_api_log"
+                  sequence="30"/>
+
+    </data>
+</odoo>

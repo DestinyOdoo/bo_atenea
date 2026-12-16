@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payment_projection,payment.projection,model_payment_projection,,1,1,1,1
+access_payroll_payment,payroll.payment,model_payroll_payment,,1,1,1,1
+access_payroll_payment_line,payroll.payment.line,model_payroll_payment_line,,1,1,1,1
+access_payment_projection_line,payment.projection.line,model_payment_projection_line,,1,1,1,1

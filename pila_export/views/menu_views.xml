@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Menú Principal -->
+    <menuitem id="menu_pila_root"
+              name="PILA"
+              parent="hr_payroll.menu_hr_payroll_root"
+              sequence="60"/>
+    
+    <!-- Submenú: Exportaciones -->
+    <menuitem id="menu_pila_export"
+              name="Exportaciones"
+              parent="menu_pila_root"
+              sequence="10"/>
+    
+    <menuitem id="menu_pila_export_config"
+              name="Exportaciones PILA"
+              parent="menu_pila_export"
+              action="action_pila_export_config"
+              sequence="10"/>
+    
+    <menuitem id="menu_pila_export_record"
+              name="Historial de Archivos"
+              parent="menu_pila_export"
+              action="action_pila_export_record"
+              sequence="20"/>
+    
+    <!-- Submenú: Configuración -->
+    <menuitem id="menu_pila_config"
+              name="Configuración"
+              parent="menu_pila_root"
+              sequence="90"/>
+    
+    <!-- Acción: Nuevo Wizard -->
+    <menuitem id="menu_pila_wizard"
+              name="Nueva Exportación"
+              parent="menu_pila_export"
+              action="action_pila_export_wizard"
+              sequence="5"/>
+    
+    <!-- Submenú: Administradoras -->
+    <menuitem id="menu_pila_administradoras"
+              name="Administradoras"
+              parent="menu_pila_config"
+              sequence="10"/>
+    
+    <menuitem id="menu_pila_afp"
+              name="AFP (Pensión)"
+              parent="menu_pila_administradoras"
+              action="action_pila_afp"
+              sequence="10"/>
+    
+    <menuitem id="menu_pila_eps"
+              name="EPS (Salud)"
+              parent="menu_pila_administradoras"
+              action="action_pila_eps"
+              sequence="20"/>
+    
+    <menuitem id="menu_pila_arl"
+              name="ARL (Riesgos)"
+              parent="menu_pila_administradoras"
+              action="action_pila_arl"
+              sequence="30"/>
+    
+    <menuitem id="menu_pila_ccf"
+              name="CCF (Compensación)"
+              parent="menu_pila_administradoras"
+              action="action_pila_ccf"
+              sequence="40"/>
+    
+    <menuitem id="menu_pila_smmlv"
+              name="Configuración SMMLV"
+              parent="menu_pila_config"
+              action="action_pila_smmlv_config"
+              sequence="20"/>
+    
+</odoo>
