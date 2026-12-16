@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="seq_planning_shift_fleet" model="ir.sequence">
+            <field name="name">Planning Shift Fleet Sequence</field>
+            <field name="code">planning.shift.fleet</field>
+            <field name="prefix">PI-</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="email_template_approval_request" model="mail.template">
+            <field name="name">Planning Shift Fleet Approval Request</field>
+            <field name="model_id" ref="planning_shift_fleet.model_planning_shift_fleet"/>
+            <field name="subject">Approval Request for Planning Shift Fleet</field>
+            <field name="email_from">{{ object.employee_id.work_email }}</field>
+            <field name="email_to">{{ object.approver_id.work_email }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    Dear <t t-out="object.approver_id.name"/>,<br/><br/>
+                    Planning Shift Fleet: <t t-out='object.name'/> has been submitted by <t t-out="object.create_uid.name"/> for approval.
+                    
+                    <br/>
+                    <br/>
+                    <span>
+                        <a class="btn btn-primary" t-attf-href="/web?#id={{ object.id }}&amp;view_type=form&amp;model=planning.shift.fleet">View Planning Shift Fleet <t t-out='object.name'/></a>
+                        
+                    </span>
+                </div>
+            </field>
+        </record>
+
+        <record id="template_planning_shift_fleet_approved" model="mail.template">
+            <field name="name">Planning Shift Fleet approved</field>
+            <field name="model_id" ref="planning_shift_fleet.model_planning_shift_fleet"/>
+            <field name="subject">Your Planning Shift Fleet {{object.name}} is approved by {{object.approver_id.name}}</field>
+            <field name="email_from">{{ (object.approver_id.work_email or 'odoo@test.com') }}</field>
+            <field name="email_to">{{ object.employee_id.work_email }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+                <div>
+                    Dear <t t-out="object.employee_id.name or ''"/>,<br/><br/>
+                    Your Planning Shift Fleet: <t t-out='object.name'/> has been approved by <t t-out="object.approver_id.name or ''"/>
+                    
+                    <br/>
+                    <br/>
+                    <span>
+                        <a t-attf-href="/web?#id={{ object.id }}&amp;view_type=form&amp;model=planning.shift.fleet" class="btn btn-primary">View Planning Shift Fleet <t t-out='object.name'/></a>
+                    </span>
+                </div>
+            </field>
+        </record>
+
+        <record id="template_planning_shift_fleet_rejected" model="mail.template">
+            <field name="name">Planning Shift Fleet Rejected By</field>
+            <field name="model_id" ref="planning_shift_fleet.model_planning_shift_fleet"/>
+            <field name="subject">Your Planning Shift Fleet  {{object.name}} has been rejected</field>
+            <field name="email_from">{{ (object.approver_id.work_email or 'odoo@test.com') }}</field>
+            <field name="email_to">{{ object.create_uid.email if object.create_uid.email else False }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+                <div>
+                    Dear <t t-out="object.create_uid.name or ''"/>,<br/><br/>
+                    Your Planning Shift Fleet: <t t-out="object.name or ''"/> has been rejected by <t t-out="object.approver_id.name or ''"/><br/><br/>
+                    
+                    <br/>
+                    <br/>
+                    <span>
+                        <a t-attf-href="/web?#id={{ object.id }}&amp;view_type=form&amp;model=planning.shift.fleet" class="btn btn-primary">View Planning Shift Fleet <t t-out="object.name or ''"/></a>
+                    </span>
+                    
+                </div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

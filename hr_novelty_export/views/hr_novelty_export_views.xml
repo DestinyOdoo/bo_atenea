@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_novelty_export_config_tree" model="ir.ui.view">
+        <field name="name">hr.novelty.export.config.tree</field>
+        <field name="model">hr.novelty.export.config</field>
+        <field name="arch" type="xml">
+            <tree string="Exportación novedades"
+                  decoration-info="state == 'draft'"
+                  decoration-warning="state == 'preview'"
+                  decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="line_count"/>
+                <field name="total_amount"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'preview'"
+                       decoration-success="state == 'done'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hr_novelty_export_config_form" model="ir.ui.view">
+        <field name="name">hr.novelty.export.config.form</field>
+        <field name="model">hr.novelty.export.config</field>
+        <field name="arch" type="xml">
+            <form string="Exportación reporte de novedades">
+                <header>
+                    <button name="action_preview_novelties"
+                            string="Previsualizar novedades"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_generate_excel_file"
+                            string="Generar Excel"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'preview'"/>
+                    <button name="action_reset_to_draft"
+                            string="Volver a borrador"
+                            type="object"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,preview,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" invisible="1"/>
+                            <field name="month" readonly="state != 'draft'"/>
+                            <field name="year" readonly="state != 'draft'"/>
+                            <field name="event_ids"
+                                   widget="many2many_tags"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="line_count"/>
+                            <field name="total_amount"/>
+                            <field name="record_count"/>
+                            <field name="aux_column_names" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Previsualización" name="lines">
+                            <field name="line_ids" readonly="1">
+                                <tree string="Novedades" create="false" delete="false">
+                                    <field name="identification"/>
+                                    <field name="employee_name"/>
+                                    <field name="event_name"/>
+                                    <field name="amount"/>
+                                    <field name="total_fix_hours"/>
+                                    <field name="start_date_display"/>
+                                    <field name="end_date_display"/>
+                                    <field name="basic_wage"/>
+                                    <field name="total_wage"/>
+                                    <field name="novelty_state_label"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Historial de archivos" name="records">
+                            <field name="record_ids" readonly="1">
+                                <tree string="Archivos generados" create="false" delete="false">
+                                    <field name="name"/>
+                                    <field name="date_generated"/>
+                                    <field name="user_id"/>
+                                    <field name="line_count"/>
+                                    <field name="total_amount"/>
+                                    <field name="file_data" column_invisible="1"/>
+                                    <field name="file_name" column_invisible="1"/>
+                                    <button name="action_download_file"
+                                            string="Descargar"
+                                            type="object"
+                                            icon="fa-download"
+                                            class="btn-link"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_novelty_export_config" model="ir.actions.act_window">
+        <field name="name">Reporte de novedades Excel</field>
+        <field name="res_model">hr.novelty.export.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crear una nueva exportación de novedades
+            </p>
+            <p>
+                Seleccione mes y año, previsualice y genere el archivo Excel.
+            </p>
+        </field>
+    </record>
+
+</odoo>

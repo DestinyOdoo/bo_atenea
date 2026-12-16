@@ -1,0 +1,225 @@
+openapi: 3.0.0
+info:
+  title: BackOffice API Gateway
+  version: "1.0.0"
+  description: >
+    JSON APIs to integrate external systems with Odoo customers, products,
+    price lists and quotations.
+
+servers:
+  - url: https://your-odoo-domain.com
+
+security:
+  - ApiKeyAuth: []
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    Customer:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        document_type:
+          type: string
+        document_number:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        street:
+          type: string
+        country:
+          type: string
+        state:
+          type: string
+        city:
+          type: string
+
+paths:
+  /bo_api/customer/get:
+    post:
+      summary: Get customer by email, document or phone
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                vat:
+                  type: string
+                phone:
+                  type: string
+      responses:
+        "200":
+          description: Customer found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+        "404":
+          description: Not found
+  /bo_api/customer/create:
+    post:
+      summary: Create a customer with duplicate checks
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                phone:
+                  type: string
+                document_number:
+                  type: string
+                street:
+                  type: string
+                city:
+                  type: string
+                zip:
+                  type: string
+      responses:
+        "201":
+          description: Created
+        "409":
+          description: Already exists
+  /bo_api/products:
+    post:
+      summary: List saleable products
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "200":
+          description: OK
+  /bo_api/pricelists:
+    post:
+      summary: List price lists and items
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "200":
+          description: OK
+  /bo_api/quotations:
+    post:
+      summary: List quotations
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                partner_id:
+                  type: integer
+                limit:
+                  type: integer
+      responses:
+        "200":
+          description: OK
+  /bo_api/quotation/send:
+    post:
+      summary: Send quotation by email
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - quotation_id
+              properties:
+                quotation_id:
+                  type: integer
+      responses:
+        "200":
+          description: Sent
+  /bo_api/quotation/create:
+    post:
+      summary: Create quotation (with optional lines)
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - partner_id
+              properties:
+                partner_id:
+                  type: integer
+                pricelist_id:
+                  type: integer
+                validity_date:
+                  type: string
+                  format: date
+                origin:
+                  type: string
+                order_lines:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      product_id:
+                        type: integer
+                      product_uom_qty:
+                        type: number
+                      price_unit:
+                        type: number
+      responses:
+        "201":
+          description: Created
+  /bo_api/quotation/line/create:
+    post:
+      summary: Add lines to existing quotation
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - quotation_id
+                - order_lines
+              properties:
+                quotation_id:
+                  type: integer
+                order_lines:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      product_id:
+                        type: integer
+                      product_uom_qty:
+                        type: number
+                      price_unit:
+                        type: number

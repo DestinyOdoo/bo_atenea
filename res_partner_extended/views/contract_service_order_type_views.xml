@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Destiny S.A.S. - Copyright (2019-2022) -->
+<!-- Contract/Service Order Type: tree and form views -->
+
+<odoo>
+    <data>
+        <!-- Tree view -->
+        <record id="res_partner_contract_service_order_type_view_tree" model="ir.ui.view">
+            <field name="name">res.partner.contract.service.type.tree</field>
+            <field name="model">res.partner.contract.service.type</field>
+            <field name="arch" type="xml">
+                <tree string="Contract/Service Order Types" editable="bottom">
+                    <field name="name"/>
+                    <field name="description"/>
+                </tree>
+            </field>
+        </record>
+        <!-- Form view -->
+        <record id="res_partner_contract_service_order_type_view_form" model="ir.ui.view">
+            <field name="name">res.partner.contract.service.type.form</field>
+            <field name="model">res.partner.contract.service.type</field>
+            <field name="arch" type="xml">
+                <form string="Contract/Service Order Type">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                            </group>
+                            <group/>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="Description"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

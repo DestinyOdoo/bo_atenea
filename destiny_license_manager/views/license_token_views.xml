@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista de Árbol -->
+        <record id="view_license_token_tree" model="ir.ui.view">
+            <field name="name">license.token.tree</field>
+            <field name="model">license.token</field>
+            <field name="arch" type="xml">
+                <tree string="Tokens de Licencia" decoration-success="is_active==True" decoration-danger="is_revoked==True" decoration-muted="is_active==False and is_revoked==False">
+                    <field name="name"/>
+                    <field name="client_id"/>
+                    <field name="issue_date"/>
+                    <field name="expiration_date"/>
+                    <field name="is_active" widget="boolean_toggle"/>
+                    <field name="is_revoked" invisible="1"/>
+                    <field name="validation_count"/>
+                    <field name="last_used"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vista de Formulario -->
+        <record id="view_license_token_form" model="ir.ui.view">
+            <field name="name">license.token.form</field>
+            <field name="model">license.token</field>
+            <field name="arch" type="xml">
+                <form string="Token de Licencia" create="false">
+                    <header>
+                        <button name="action_revoke" string="Revocar Token" type="object" class="btn-danger" invisible="is_revoked or not is_active" confirm="¿Está seguro de revocar este token?"/>
+                        <field name="is_active" widget="statusbar" statusbar_visible="True,False"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" icon="fa-check-circle" disabled="1">
+                                <field name="validation_count" widget="statinfo" string="Validaciones"/>
+                            </button>
+                        </div>
+                        <div class="alert alert-danger" role="alert" invisible="not is_revoked">
+                            <strong>Token Revocado</strong>
+                            <p>Este token ha sido revocado el <field name="revoke_date" readonly="1"/> y ya no es válido.</p>
+                            <field name="revoke_reason" readonly="1" placeholder="Sin motivo especificado"/>
+                        </div>
+                        <div class="alert alert-warning" role="alert" invisible="is_active or is_revoked">
+                            <strong>Token Expirado</strong>
+                            <p>Este token ha expirado y ya no es válido.</p>
+                        </div>
+                        <group>
+                            <group string="Información del Token">
+                                <field name="name"/>
+                                <field name="client_id"/>
+                                <field name="issue_date" readonly="1"/>
+                                <field name="expiration_date" readonly="1"/>
+                                <field name="last_used" readonly="1"/>
+                            </group>
+                            <group string="Estado">
+                                <field name="is_revoked" readonly="1"/>
+                                <field name="validation_count" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Datos del Cliente">
+                            <field name="database_uuid" readonly="1"/>
+                            <field name="domain" readonly="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Token JWT">
+                                <field name="token" readonly="1" widget="text"/>
+                                <div class="alert alert-info mt-3" role="alert">
+                                    <strong>Nota:</strong> Copie este token y envíeselo al cliente para que lo utilice en su validación.
+                                </div>
+                            </page>
+                            <page string="Payload">
+                                <field name="payload_data" readonly="1" widget="text"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista de Búsqueda -->
+        <record id="view_license_token_search" model="ir.ui.view">
+            <field name="name">license.token.search</field>
+            <field name="model">license.token</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Tokens">
+                    <field name="client_id"/>
+                    <field name="database_uuid"/>
+                    <field name="domain"/>
+                    <filter string="Activos" name="active" domain="[('is_active', '=', True)]"/>
+                    <filter string="Expirados" name="expired" domain="[('is_active', '=', False), ('is_revoked', '=', False)]"/>
+                    <filter string="Revocados" name="revoked" domain="[('is_revoked', '=', True)]"/>
+                    <separator/>
+                    <filter string="Últimos 7 días" name="last_7_days" domain="[('issue_date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Últimos 30 días" name="last_30_days" domain="[('issue_date', '&gt;=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Agrupar Por">
+                        <filter string="Cliente" name="group_client" context="{'group_by': 'client_id'}"/>
+                        <filter string="Estado" name="group_active" context="{'group_by': 'is_active'}"/>
+                        <filter string="Fecha de Emisión" name="group_issue_date" context="{'group_by': 'issue_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Acción de Ventana -->
+        <record id="action_license_token" model="ir.actions.act_window">
+            <field name="name">Tokens de Licencia</field>
+            <field name="res_model">license.token</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_empty_folder">
+                    No hay tokens generados
+                </p>
+                <p>
+                    Los tokens se generan automáticamente cuando un cliente valida su licencia.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

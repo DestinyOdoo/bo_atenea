@@ -1,0 +1,11 @@
+<odoo>
+    <record id="action_report_credit_note_history" model="ir.actions.report">
+        <field name="name">Customer Credit Report</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">des_customer_credit.report_customer_credit_history</field>
+        <field name="report_file">des_customer_credit.report_customer_credit_history</field>
+        <field name="binding_model_id" ref="model_res_partner"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

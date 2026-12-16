@@ -1,0 +1,18 @@
+<odoo>
+    <record id="module_contract_alerts_category" model="ir.module.category">
+        <field name="name">Contract Alerts</field>
+        <field name="description">User access level for contract alerts</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="group_contract_alerts_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_contract_alerts_category"/>
+    </record>
+
+    <record id="group_contract_alerts_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_contract_alerts_category"/>
+        <field name="implied_ids" eval="[(4, ref('group_contract_alerts_user'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- Tree View -->
+    <record id="exogenous_versions_view_tree" model="ir.ui.view">
+        <field name="name">exogenous.versions.view.tree</field>
+        <field name="model">exogenous.versions</field>
+        <field name="arch" type="xml">
+            <tree string="Versions">
+                <field name="name"/>
+                <field name="compatible_format_id"/>
+                <field name="version"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="exogenous_versions_view_form" model="ir.ui.view">
+        <field name="name">exogenous.versions.view.form</field>
+        <field name="model">exogenous.versions</field>
+        <field name="arch" type="xml">
+            <form string="Versions">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="version"/>
+                        </group>
+                        <group>
+                            <field name="compatible_format_id"
+                                   options="{'no_create':True,'no_edit':True,'no_open':True}"/>
+                            <!--                            <field name="compatible_concepts_ids" widget="many2many_tags"/>-->
+                        </group>
+                    </group>
+                    <notebook>
+                        <!--    upgrade v17 - colspan added to one2many fields in this version-->
+                        <!--    upgrade v17 - attrs is replaced by the attribute  invisible="..-->
+                        <page name="denomination_ids" string="Denomination">
+                            <field name="denomination_ids" widget="one2many" colsapan="2" >
+                                <tree editable="bottom" default_order="sequence">
+                                    <field name="sequence" widget="handle"
+                                           force_save="1"
+                                           readonly="1"
+                                           invisible="1"/>
+<!--                                           attrs="{'force_save': True, 'readonly': True, 'invisible':True}"/>-->
+                                    <field name="name"/>
+                                    <field name="type_search"/>
+                                    <field name="code_sql"
+                                           required="type_search == 'clt'"
+                                           readonly="type_search == 'cpt' or type_search == False"
+                                           options="{'no_create':True,'no_edit':True}"/>
+                                    <field name="concept_ids"
+                                           readonly="type_search == 'clt' or type_search == False"
+                                           options="{'no_create':True,'no_edit':True}" optional="show"
+                                           widget="many2many_tags"/>
+                                    <field name="subconcept_ids"
+                                           readonly="type_search == 'clt' or type_search == False"
+                                           options="{'no_create':True,'no_edit':True}" optional="show"
+                                           widget="many2many_tags"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="exogenous_versions_view_search" model="ir.ui.view">
+        <field name="name">Exogenous Versions Search</field>
+        <field name="model">exogenous.versions</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="version"/>
+                <field name="compatible_format_id"/>
+                <group string="Group By">
+                    <filter string="Format" name="compatible_format_id"
+                            context="{'group_by':'compatible_format_id'}"/>
+                    <filter string="Year" name="version"
+                            context="{'group_by':'version'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record model="ir.actions.act_window" id="action_exogenous_versions">
+        <field name="name">Versions</field>
+        <field name="res_model">exogenous.versions</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

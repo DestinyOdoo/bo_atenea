@@ -1,0 +1,1593 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cf_cash_flow
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-27 12:00+0000\n"
+"PO-Revision-Date: 2026-01-27 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: es\n"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__month
+msgid "Month"
+msgstr "Mes"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__1
+msgid "January"
+msgstr "Enero"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__2
+msgid "February"
+msgstr "Febrero"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__3
+msgid "March"
+msgstr "Marzo"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__4
+msgid "April"
+msgstr "Abril"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__5
+msgid "May"
+msgstr "Mayo"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__6
+msgid "June"
+msgstr "Junio"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__7
+msgid "July"
+msgstr "Julio"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__8
+msgid "August"
+msgstr "Agosto"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__9
+msgid "September"
+msgstr "Septiembre"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__10
+msgid "October"
+msgstr "Octubre"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__11
+msgid "November"
+msgstr "Noviembre"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__month__12
+msgid "December"
+msgstr "Diciembre"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__use_accounts
+msgid "Use Accounts"
+msgstr "Usar cuentas contables"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__account_ids
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_configuration_form
+msgid "Accounts"
+msgstr "Cuentas contables"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__payroll_advanced
+msgid "Advanced Payroll Configuration"
+msgstr "Configuración avanzada de nómina"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__rules_includes_ids
+msgid "Rules Include"
+msgstr "Reglas a incluir"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__rules_excludes_ids
+msgid "Rules Exclude"
+msgstr "Reglas a excluir"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_configuration_form
+msgid "Salary Rules"
+msgstr "Reglas de nómina"
+
+# --- Model descriptions (_description) ---
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_payment_configuration
+msgid "Cash Flow Payment Configuration"
+msgstr "Configuración de pago - Flujo de caja"
+
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_payment_plan
+msgid "Cash Flow Payment Plan"
+msgstr "Plan de pagos - Flujo de caja"
+
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_payment_plan_line
+msgid "Cash Flow Payment Plan Line"
+msgstr "Línea del plan de pagos - Flujo de caja"
+
+# --- Help texts (field_help: solo tooltip, no etiqueta del campo) ---
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__month
+msgid "Starting month for the configuration; applicable months depend on recurrence type."
+msgstr "Mes desde el que inicia la configuración; los meses aplicables dependen del tipo de recurrencia."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__use_accounts
+msgid "If set, restrict this configuration to the selected accounting accounts."
+msgstr "Si está activo, restringe esta configuración a las cuentas contables seleccionadas."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__account_ids
+msgid "Accounting accounts to use when 'Use Accounts' is enabled."
+msgstr "Cuentas contables a usar cuando 'Usar cuentas contables' está activo."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__payroll_advanced
+msgid "Enable advanced payroll rules (include/exclude salary rules)."
+msgstr "Activa la configuración avanzada de nómina (incluir/excluir reglas salariales)."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__rules_includes_ids
+msgid "Salary rules to include when advanced payroll configuration is enabled."
+msgstr "Reglas salariales a incluir cuando la configuración avanzada de nómina está activa."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__rules_excludes_ids
+msgid "Salary rules to exclude when advanced payroll configuration is enabled."
+msgstr "Reglas salariales a excluir cuando la configuración avanzada de nómina está activa."
+
+# --- cf.payment.configuration (unified: type, recurrence, amount, rules) ---
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__name
+msgid "Description"
+msgstr "Descripción"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__name
+msgid "Readable description of the payment rule."
+msgstr "Descripción legible de la regla de pago."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__code
+msgid "Code"
+msgstr "Código"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__code
+msgid "Internal code to identify the rule."
+msgstr "Código interno para identificar la regla."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__sequence
+msgid "Controls the display order."
+msgstr "Controla el orden de visualización."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__description
+msgid "Notes"
+msgstr "Notas"
+
+# --- cf.expense.type (model and field) ---
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_expense_type
+msgid "Cash Flow Expense Type"
+msgstr "Tipo de gasto - Flujo de caja"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_expense_type__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_expense_type__code
+msgid "Code"
+msgstr "Código"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__expense_type_id
+msgid "Expense Type"
+msgstr "Tipo de gasto"
+
+#. module: cf_cash_flow
+#: model:ir.actions.act_window,name:cf_cash_flow.action_cf_expense_type
+msgid "Expense types"
+msgstr "Tipos de gasto"
+
+# Data: expense type names (initial data, translate=True)
+#. module: cf_cash_flow
+msgid "Payroll"
+msgstr "Nómina"
+
+#. module: cf_cash_flow
+msgid "Loan"
+msgstr "Crédito / Préstamo"
+
+#. module: cf_cash_flow
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: cf_cash_flow
+msgid "Service"
+msgstr "Servicio"
+
+#. module: cf_cash_flow
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: cf_cash_flow
+msgid "Other"
+msgstr "Otro"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__use_fixed_amount
+msgid "Use fixed projected amount"
+msgstr "Usar monto fijo proyectado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__use_fixed_amount
+msgid "If set, this rule will use a fixed amount (or payroll average) for the projection."
+msgstr "Si está marcado, esta regla usará un monto fijo (o promedio de nómina) para la proyección."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__use_vendor_bills
+msgid "Include vendor bills"
+msgstr "Incluir facturas de proveedores"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__use_vendor_bills
+msgid "If set, the payment plan will look for vendor bills for this rule (partner filter applies)."
+msgstr "Si está marcado, el plan de pagos buscará facturas de proveedor para esta regla (aplica filtro por tercero)."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__project_last_calculation
+msgid "Project last calculation"
+msgstr "Proyectar último cálculo"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__project_last_calculation
+msgid "If set, the amount calculated for the first period (e.g. payroll average, salary percentage, or accounts sum) will be reused for all following periods in the plan (monthly, bimonthly, quarterly, etc.)."
+msgstr "Si está marcado, el monto calculado para el primer periodo (ej. promedio nómina, porcentaje salarial o suma de cuentas) se reutilizará para todos los periodos siguientes del plan (mensual, bimensual, trimestral, etc.)."
+
+#. module: cf_cash_flow
+#: model:ir.model.constraint,message:cf_cash_flow.constraint_cf_payment_configuration_cf_payment_configuration_code_company_uniq
+msgid "The rule code must be unique per company."
+msgstr "El código de la regla debe ser único por compañía."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__partner_id
+msgid "Partner / Beneficiary"
+msgstr "Tercero / Beneficiario"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__partner_id
+msgid "For concepts linked to a specific partner (bank, supplier, etc.)."
+msgstr "Para conceptos asociados a un tercero específico (banco, proveedor, etc.)."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__recurrence_type
+msgid "Recurrence"
+msgstr "Recurrencia"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__recurrence_type__once
+msgid "Once"
+msgstr "Único"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__recurrence_type__monthly
+msgid "Monthly"
+msgstr "Mensual"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__recurrence_type__bimonthly
+msgid "Bimonthly"
+msgstr "Bimestral"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__recurrence_type__quarterly
+msgid "Quarterly"
+msgstr "Trimestral"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__recurrence_type__quatrimestral
+msgid "Quatrimestral (4 months)"
+msgstr "Cuatrimestral (4 meses)"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__recurrence_type__semiannual
+msgid "Semiannual"
+msgstr "Semestral"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_configuration__recurrence_type__annual
+msgid "Annual"
+msgstr "Anual"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__day_of_month
+msgid "Day of month"
+msgstr "Día del mes"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__day_of_month
+msgid "Payment day for monthly/bimonthly/etc. recurrences. If the month has fewer days, the last day of the month is used."
+msgstr "Día de pago para recurrencias mensuales/bimestrales/etc. Si el mes no tiene ese día, se usará el último día del mes."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__amount
+msgid "Fixed projected amount"
+msgstr "Monto fijo proyectado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__amount
+msgid "Amount to use in payment plan projections."
+msgstr "Monto a usar en las proyecciones del plan de pagos."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__start_date
+msgid "Start date"
+msgstr "Fecha inicio"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__start_date
+msgid "Date from which the rule is valid."
+msgstr "Fecha desde la cual la regla es válida."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__end_date
+msgid "End date"
+msgstr "Fecha fin"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__end_date
+msgid "Date until which the rule is valid."
+msgstr "Fecha hasta la cual la regla es válida."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__active
+msgid "Active"
+msgstr "Activo"
+
+# --- cf.payment.plan ---
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__name
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "New"
+msgstr "Nuevo"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__date_start
+msgid "Start date"
+msgstr "Fecha inicio"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__date_end
+msgid "End date"
+msgstr "Fecha fin"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__configuration_ids
+msgid "Payment configurations"
+msgstr "Configuraciones de pago"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan__configuration_ids
+msgid "If left empty, all active configurations for the company within the range will be used."
+msgstr "Si se deja vacío, se usarán todas las configuraciones activas de la compañía dentro del rango."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__line_ids
+msgid "Payment lines"
+msgstr "Líneas de pago"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__total_amount
+msgid "Total planned"
+msgstr "Total planificado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__state
+msgid "State"
+msgstr "Estado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan__state__confirmed
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan__state__done
+msgid "Done"
+msgstr "Ejecutado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Start date cannot be after end date."
+msgstr "La fecha inicio no puede ser mayor a la fecha fin."
+
+# --- cf.payment.plan.line ---
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__name
+msgid "Description"
+msgstr "Descripción"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__plan_id
+msgid "Payment plan"
+msgstr "Plan de pagos"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__week_id
+msgid "Week"
+msgstr "Semana"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__date
+msgid "Payment date"
+msgstr "Fecha de pago"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__configuration_id
+msgid "Payment rule"
+msgstr "Regla de pago"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__partner_id
+msgid "Partner / Beneficiary"
+msgstr "Tercero / Beneficiario"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__amount
+msgid "Amount"
+msgstr "Monto"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__line_type
+msgid "Line type"
+msgstr "Tipo de línea"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_line__line_type__fixed
+msgid "Fixed projection"
+msgstr "Proyección fija"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_line__line_type__invoice
+msgid "Vendor bill"
+msgstr "Factura proveedor"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__move_id
+msgid "Vendor bill"
+msgstr "Factura proveedor"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_line__move_id
+msgid "Related vendor bill (if applicable)."
+msgstr "Factura de proveedor asociada (si aplica)."
+
+# --- View / action strings ---
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_configuration_tree
+msgid "Payment configurations"
+msgstr "Configuraciones de pagos"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_configuration_form
+msgid "Payment configuration"
+msgstr "Configuración de pago"
+
+#. module: cf_cash_flow
+#: model:ir.actions.act_window,name:cf_cash_flow.action_cf_payment_configuration
+msgid "Payment configuration"
+msgstr "Configuración de pagos"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_tree
+msgid "Payment plans"
+msgstr "Planes de pagos"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Payment plan"
+msgstr "Plan de pagos"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Generate plan"
+msgstr "Generar plan"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Mark as done"
+msgstr "Marcar como ejecutado"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Reset to draft"
+msgstr "Volver a borrador"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Included configurations"
+msgstr "Configuraciones incluidas"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Payment lines"
+msgstr "Líneas de pago"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Projected payments"
+msgstr "Pagos proyectados"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_line_tree
+msgid "Payment plan lines"
+msgstr "Líneas de planes de pago"
+
+#. module: cf_cash_flow
+#: model:ir.actions.act_window,name:cf_cash_flow.action_cf_payment_plan
+msgid "Payment plans"
+msgstr "Planes de Pagos"
+
+# --- cf.payment.plan.week (model and state) ---
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_payment_plan_week
+msgid "Cash Flow Payment Plan Week"
+msgstr "Semana del plan de pagos - Flujo de caja"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_week__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_week__state__in_progress
+msgid "In Progress"
+msgstr "En progreso"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_week__state__complete
+msgid "Complete"
+msgstr "Completado"
+
+# --- cf.payment.plan.line state (selection) ---
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_line__state__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_line__state__executed
+msgid "Executed"
+msgstr "Ejecutado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_line__state__postponed
+msgid "Postponed"
+msgstr "Pospuesto"
+
+# --- Mensajes de error (UserError) ---
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Another plan already exists for this date range (company: %s). Plans cannot overlap. Conflicting plan: %s (%s - %s)."
+msgstr "Ya existe otro plan para este rango de fechas (compañía: %s). Los planes no pueden solaparse. Plan en conflicto: %s (%s - %s)."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Line in state '%s' cannot be modified. Only draft and pending lines can be edited."
+msgstr "La línea en estado '%s' no puede modificarse. Solo se pueden editar líneas en borrador o pendiente."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Cannot delete lines that are not in draft (pending, executed, postponed or cancelled)."
+msgstr "No se pueden eliminar líneas que no estén en borrador (pendiente, ejecutado, pospuesto o cancelado)."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "You do not have permission to revert plan lines to draft."
+msgstr "No tiene permiso para revertir líneas del plan a borrador."
+
+# --- Cadenas de código (Week, Lines – %s) ---
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Week"
+msgstr "Semana"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Week %s – %s"
+msgstr "Semana %s – %s"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Lines – %s"
+msgstr "Líneas – %s"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__week_ids
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Weeks"
+msgstr "Semanas"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__date_start
+msgid "Week start (Monday)"
+msgstr "Inicio semana (lunes)"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__date_end
+msgid "Week end (Sunday)"
+msgstr "Fin semana (domingo)"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__line_count
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__can_regenerate_plan
+msgid "Can regenerate"
+msgstr "Puede regenerar"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan__can_regenerate_plan
+msgid "True if all lines are in draft (regenerate is allowed)."
+msgstr "Verdadero si todas las líneas están en borrador (se permite regenerar)."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__state
+msgid "Draft: all lines in draft. In Progress: some lines not draft. Complete: all lines executed/postponed/cancelled."
+msgstr "Borrador: todas las líneas en borrador. En progreso: alguna línea no en borrador. Completado: todas las líneas ejecutadas/pospuestas/canceladas."
+
+# --- Campos de semana (totales) ---
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__total_to_pay
+msgid "Total to pay"
+msgstr "Valor total por pagar"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__total_to_pay
+msgid "Sum of payables (fixed, vendor bill) for this week."
+msgstr "Suma de todos los valores de las configuraciones calculados en la semana."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__total_to_receive
+msgid "Total to receive"
+msgstr "Valor total por cobrar"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__total_to_receive
+msgid "Sum of receivables (customer invoices) for this week."
+msgstr "Suma de los montos de facturas cliente en cartera por fecha de vencimiento."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__amount_paid
+msgid "Amount paid"
+msgstr "Valor pagado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__amount_paid
+msgid "Sum of payables marked as executed."
+msgstr "Suma de los ítems por semana marcados como ejecutados."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__amount_collected
+msgid "Amount collected"
+msgstr "Valor cobrado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__amount_collected
+msgid "Sum of receivables marked as collected."
+msgstr "Suma de las facturas cliente marcadas como cobradas."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__difference
+msgid "Difference"
+msgstr "Diferencia"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__difference
+msgid "Total to receive minus total to pay."
+msgstr "Diferencia entre valor total a cobrar y valor total a pagar."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__difference
+msgid "Total to receive minus total to pay, plus consolidated initial balance."
+msgstr "Total a recibir menos total a pagar, más saldo inicial consolidado."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__total_initial_balance
+msgid "Consolidated initial balance"
+msgstr "Saldo inicial consolidado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__total_initial_balance
+msgid "Sum of initial balances of all bank accounts for the week."
+msgstr "Suma de los saldos iniciales de todas las cuentas bancarias de la semana."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__projected_initial_balance_manual
+msgid "Manual projected balance"
+msgstr "Saldo proyectado manual"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__projected_initial_balance_manual
+msgid "If set, the projected initial balance can be edited manually and will be used in calculations, propagating to future weeks."
+msgstr "Si está activo, el saldo inicial proyectado se puede editar manualmente y se usará en los cálculos, propagándose a las semanas futuras."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__projected_initial_balance
+msgid "Projected initial balance"
+msgstr "Saldo inicial proyectado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__projected_initial_balance
+msgid "Value of the 'Difference' field from the previous week, or manual value when 'Manual projected balance' is checked."
+msgstr "Valor del campo 'Diferencia' de la semana anterior, o valor manual cuando está marcado 'Saldo proyectado manual'."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__executed_difference
+msgid "Executed difference"
+msgstr "Diferencia ejecutada"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__executed_difference
+msgid "Consolidated initial balance plus collected minus paid."
+msgstr "Saldo inicial consolidado más cobrado menos pagado."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__use_salary_percentages
+msgid "Salary percentages"
+msgstr "Porcentajes de salario"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__use_salary_percentages
+msgid "If enabled, amounts will be projected based on a percentage of salary over active contracts according to configured rules."
+msgstr "Si está activo, se proyectarán montos calculados por porcentaje del salario sobre contratos activos según las reglas configuradas."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__salary_percentage_rule_ids
+msgid "Percentage rules"
+msgstr "Reglas de porcentaje"
+
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_salary_percentage_rule
+msgid "Salary Percentage Rule"
+msgstr "Regla de porcentaje de salario"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_salary_percentage_rule__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_salary_percentage_rule__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_salary_percentage_rule__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_salary_percentage_rule__percentage
+msgid "Percentage (%)"
+msgstr "Porcentaje (%)"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_salary_percentage_rule__percentage
+msgid "Percentage to apply on the contract base field (e.g. 8.33 for bonus)."
+msgstr "Porcentaje a aplicar sobre el campo base del contrato (ej: 8.33 para prima)."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_salary_percentage_rule__base_field
+msgid "Base field"
+msgstr "Campo base"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_salary_percentage_rule__base_field
+msgid "Contract field on which the percentage is applied."
+msgstr "Campo del contrato sobre el cual se aplica el porcentaje."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_salary_percentage_rule__base_field__wage
+msgid "Total Wage (wage)"
+msgstr "Salario total (wage)"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_salary_percentage_rule__base_field__fix_wage_amount
+msgid "Fixed Wage (fix_wage_amount)"
+msgstr "Salario fijo (fix_wage_amount)"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_salary_percentage_rule__base_field__flex_wage_amount
+msgid "Variable Wage (flex_wage_amount)"
+msgstr "Salario variable (flex_wage_amount)"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_salary_percentage_rule__extra_amount
+msgid "Extra amount"
+msgstr "Monto adicional"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_salary_percentage_rule__extra_amount
+msgid "Fixed amount to add to the percentage result when the salary condition is met."
+msgstr "Monto fijo a sumar al resultado del porcentaje cuando se cumple la condición del salario."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_salary_percentage_rule__salary_condition_operator
+msgid "Salary condition"
+msgstr "Condición de salario"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_salary_percentage_rule__salary_condition_operator
+msgid "Operator to compare salary (base field) with the threshold. Extra amount is added per contract when the condition is met."
+msgstr "Operador para comparar el salario (campo base) con el umbral. El monto adicional se suma por contrato cuando se cumple la condición."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_salary_percentage_rule__salary_condition_value
+msgid "Salary threshold"
+msgstr "Umbral de salario"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_salary_percentage_rule__salary_condition_value
+msgid "Threshold value for the salary condition. Used when operator is not 'Always add'."
+msgstr "Valor umbral para la condición de salario. Se usa cuando el operador no es 'Siempre sumar'."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_salary_percentage_rule__salary_condition_operator__always
+msgid "Always add"
+msgstr "Siempre sumar"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_salary_percentage_rule__configuration_id
+msgid "Payment configuration"
+msgstr "Configuración de pago"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_salary_percentage_rule.py:0
+msgid "The percentage must be between 0 and 100."
+msgstr "El porcentaje debe estar entre 0 y 100."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week_bank_balance__previous_week_closing_balance
+msgid "Previous week closing balance"
+msgstr "Saldo inicial semana anterior"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week_bank_balance__previous_week_closing_balance
+msgid "Closing (new) balance of the same account in the previous week."
+msgstr "Saldo final (nuevo saldo) de la misma cuenta en la semana anterior."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week_bank_balance__initial_balance_difference
+msgid "Difference (previous vs initial)"
+msgstr "Diferencia (anterior vs inicial)"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week_bank_balance__initial_balance_difference
+msgid "Difference: Previous week closing balance minus current initial balance."
+msgstr "Diferencia: Saldo inicial semana anterior menos saldo inicial actual."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_res_partner_bank__is_credit_card
+msgid "Credit card"
+msgstr "Tarjeta de crédito"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week_bank_balance__weekly_collections
+msgid "Weekly collections"
+msgstr "Recaudos de la semana"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week_bank_balance__weekly_collections
+msgid "Sum of receivable amounts collected and allocated to this bank account in the week."
+msgstr "Suma de montos de cartera cobrados y asignados a esta cuenta bancaria en la semana."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week_bank_balance__receivable_line_count
+msgid "Receivables"
+msgstr "Cartera"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Record collections"
+msgstr "Registrar cobros"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Execute payments / Record collections"
+msgstr "Ejecutar pagos / Registrar cobros"
+
+# --- Línea receivable / is_collected ---
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_line__line_type__receivable
+msgid "Customer invoice"
+msgstr "Factura cliente"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__is_collected
+msgid "Collected"
+msgstr "Cobrado"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_line__is_collected
+msgid "Mark as collected when the customer has paid (for receivable lines)."
+msgstr "Marcar como cobrado cuando el cliente haya pagado (para líneas de cartera)."
+
+# --- Saldo en bancos / Bank balances ---
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_payment_plan_week_bank_balance
+msgid "Cash Flow Week Bank Balance"
+msgstr "Saldo en bancos por semana"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__bank_balance_ids
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan__bank_balance_ids
+msgid "Bank balances"
+msgstr "Saldo en bancos"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week_bank_balance__bank_account_id
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week_bank_balance__initial_balance
+msgid "Initial balance"
+msgstr "Saldo inicial"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week_bank_balance__line_sum_amount
+msgid "Sum of assigned lines"
+msgstr "Sumatoria de asignación en líneas de pago"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week_bank_balance__line_sum_amount
+msgid "Sum of amounts from payment lines assigned to this bank account in the week."
+msgstr "Suma de los montos de las líneas de pago asignadas a esta cuenta bancaria en la semana."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week_bank_balance__new_balance
+msgid "New balance"
+msgstr "Nuevo saldo"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week_bank_balance__new_balance
+msgid "Initial balance minus sum of assigned payments."
+msgstr "Saldo inicial menos sumatoria de pagos asignados."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__bank_account_id
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_line__bank_account_id
+msgid "Bank account from which this payment will be made."
+msgstr "Cuenta bancaria desde la cual se realizará este pago."
+
+# --- Vistas: Cartera, Ver líneas asignadas ---
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Bank balances"
+msgstr "Saldo en bancos"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Cartera"
+msgstr "Cartera (Montos a recibir)"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Payment lines"
+msgstr "Líneas de pago"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "View assigned lines"
+msgstr "Ver líneas asignadas"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+msgid "Customer invoices"
+msgstr "Facturas cliente"
+
+# --- cf.payment.plan.line.bank.allocation ---
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_payment_plan_line_bank_allocation
+msgid "Cash Flow Payment Line Bank Allocation"
+msgstr "Asignación de cuenta bancaria - Línea de pago"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line_bank_allocation__payment_line_id
+msgid "Payment line"
+msgstr "Línea de pago"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line_bank_allocation__week_id
+msgid "Week"
+msgstr "Semana"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line_bank_allocation__bank_account_id
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line_bank_allocation__amount
+msgid "Amount"
+msgstr "Monto"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line_bank_allocation__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+# --- cf.payment.plan.line (bank allocations) ---
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__bank_allocation_ids
+msgid "Bank allocations"
+msgstr "Asignaciones por cuenta"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_line__bank_allocation_ids
+msgid "Breakdown of amounts paid via each bank account (from execute wizard)."
+msgstr "Desglose de montos pagados por cada cuenta bancaria (desde el asistente de ejecución)."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__bank_allocation_count
+msgid "Allocation count"
+msgstr "Cantidad de asignaciones"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Bank breakdown – %s"
+msgstr "Desglose por cuenta – %s"
+
+# --- cf.payment.plan.execute.wizard ---
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_payment_plan_execute_wizard
+msgid "Execute Payments Wizard"
+msgstr "Asistente de ejecución de pagos"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_execute_wizard__week_id
+msgid "Week"
+msgstr "Semana"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_execute_wizard__allocation_line_ids
+msgid "Allocations"
+msgstr "Asignaciones"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_execute_wizard_form
+msgid "Execute payments"
+msgstr "Ejecutar pagos"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_execute_wizard_form
+msgid "Load pending lines"
+msgstr "Cargar líneas pendientes"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_execute_wizard_form
+msgid "Execute"
+msgstr "Ejecutar"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Execute payments – %s"
+msgstr "Ejecutar pagos – %s"
+
+# --- cf.payment.plan.execute.wizard.line ---
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_payment_plan_execute_wizard_line
+msgid "Execute Wizard Line"
+msgstr "Línea del asistente de ejecución"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_execute_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Asistente"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_execute_wizard_line__payment_line_id
+msgid "Payment line"
+msgstr "Línea de pago"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_execute_wizard_line__week_id
+msgid "Week"
+msgstr "Semana"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_execute_wizard_line__bank_account_id
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_execute_wizard_line__company_partner_id
+msgid "Company partner"
+msgstr "Tercero de la compañía"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_execute_wizard_line__amount
+msgid "Amount"
+msgstr "Monto"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_execute_wizard_line__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+# --- cf.payment.plan.regenerate.from.date.wizard ---
+#. module: cf_cash_flow
+#: model:ir.model,name:cf_cash_flow.model_cf_payment_plan_regenerate_from_date_wizard
+msgid "Regenerate Plan From Date Wizard"
+msgstr "Asistente regenerar plan desde fecha"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_regenerate_from_date_wizard__plan_id
+msgid "Payment plan"
+msgstr "Plan de pagos"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_regenerate_from_date_wizard__date_from
+msgid "From date"
+msgstr "Desde fecha"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_regenerate_from_date_wizard__date_from
+msgid "Only lines with date on or after this date will be cleared (draft) and regenerated."
+msgstr "Solo se eliminarán (borrador) y regenerarán las líneas con fecha igual o posterior a esta."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/wizard/cf_payment_plan_regenerate_from_date_wizard.py:0
+msgid "From date must be on or after the plan start date (%s)."
+msgstr "La fecha desde debe ser igual o posterior al inicio del plan (%s)."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/wizard/cf_payment_plan_regenerate_from_date_wizard.py:0
+msgid "From date must be on or before the plan end date (%s)."
+msgstr "La fecha desde debe ser igual o anterior al fin del plan (%s)."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/wizard/cf_payment_plan_regenerate_from_date_wizard.py:0
+msgid "No plan selected."
+msgstr "No hay plan seleccionado."
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_regenerate_from_date_wizard_form
+msgid "Regenerate plan from date"
+msgstr "Regenerar plan desde fecha"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_regenerate_from_date_wizard_form
+msgid "Regenerate from date"
+msgstr "Regenerar desde fecha"
+
+#. module: cf_cash_flow
+#: model:ir.actions.act_window,name:cf_cash_flow.action_cf_payment_plan_regenerate_from_date_wizard
+msgid "Regenerate from date"
+msgstr "Regenerar desde fecha"
+
+# --- Bank balance line_count ---
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week_bank_balance__line_count
+msgid "Lines"
+msgstr "Líneas"
+
+# --- Vistas: Bank account breakdown, View ---
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_line_form
+msgid "Bank breakdown"
+msgstr "Desglose por cuenta"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_line_form
+msgid "Bank account breakdown"
+msgstr "Desglose por cuenta bancaria"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "View"
+msgstr "Ver"
+
+# --- Wizard UserError ---
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/wizard/cf_payment_plan_execute_wizard.py:0
+msgid "Add at least one allocation."
+msgstr "Agregue al menos una asignación."
+
+# --- Semana: Mark complete, Reset to draft ---
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Mark complete"
+msgstr "Marcar como completado"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Reset to draft"
+msgstr "Volver a borrador"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Cannot complete week: all payment lines must not be in draft. There are %s payable line(s) in draft."
+msgstr "No se puede completar la semana: todas las líneas de pago deben estar en estado diferente a borrador. Hay %s línea(s) de pago en borrador."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Cannot complete week: all receivable lines must not be in draft. There are %s receivable line(s) in draft."
+msgstr "No se puede completar la semana: todas las líneas de cartera deben estar en estado diferente a borrador. Hay %s línea(s) de cartera en borrador."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Cannot complete week: all payment lines must not be pending. There are %s payable line(s) in pending."
+msgstr "No se puede completar la semana: todas las líneas de pago deben estar en estado diferente a pendiente. Hay %s línea(s) de pago en pendiente."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Cannot complete week: all receivable lines must not be pending. There are %s receivable line(s) in pending."
+msgstr "No se puede completar la semana: todas las líneas de cartera deben estar en estado diferente a pendiente. Hay %s línea(s) de cartera en pendiente."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "You do not have permission to revert weeks to draft."
+msgstr "No tiene permiso para revertir semanas a borrador."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Cannot modify a week in complete state. Use 'Reset to draft' if you have permission."
+msgstr "No se puede modificar una semana en estado completado. Use 'Volver a borrador' si tiene permiso."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Invoice %s was found in %s future projection(s) (draft/pending) and has been removed."
+msgstr "La factura %s fue encontrada en %s proyección(es) futura(s) (borrador/pendiente) y ha sido eliminada."
+
+# --- Vista: Planeación por semana, Semana ---
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_tree_standalone
+msgid "Weekly planning"
+msgstr "Planeación por semana"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Week"
+msgstr "Semana"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Projected"
+msgstr "Proyectado"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Executed"
+msgstr "Ejecutado"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_form
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Completed"
+msgstr "Completado"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_configuration_form
+msgid "Salary Percentage Rules"
+msgstr "Reglas de porcentaje de salario"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_configuration_form
+msgid "Percentage rules"
+msgstr "Reglas de porcentaje"
+
+# --- Menús: Lines, Bank allocations, Payable lines, Receivable lines ---
+#. module: cf_cash_flow
+#: model:ir.ui.menu,name:cf_cash_flow.menu_cf_lines
+msgid "Lines"
+msgstr "Líneas"
+#. module: cf_cash_flow
+#: model:ir.ui.menu,name:cf_cash_flow.menu_cf_payment_plan_week_bank_balance
+#: model:ir.actions.act_window,name:cf_cash_flow.action_cf_payment_plan_week_bank_balance
+msgid "Bank balances"
+msgstr "Saldos bancarios"
+
+#. module: cf_cash_flow
+#: model:ir.actions.act_window,name:cf_cash_flow.action_cf_payment_plan_line_payable
+msgid "Payable lines"
+msgstr "Líneas por pagar"
+
+#. module: cf_cash_flow
+#: model:ir.actions.act_window,name:cf_cash_flow.action_cf_payment_plan_line_receivable
+msgid "Receivable lines"
+msgstr "Cartera (por cobrar)"
+
+#. module: cf_cash_flow
+#: model:ir.ui.menu,name:cf_cash_flow.menu_cf_distributions
+msgid "Distribuciones"
+msgstr "Distribuciones"
+
+#. module: cf_cash_flow
+#: model:ir.ui.menu,name:cf_cash_flow.menu_cf_bank_allocation_paid
+#: model:ir.actions.act_window,name:cf_cash_flow.action_cf_bank_allocation_paid
+msgid "Paid lines by account"
+msgstr "Líneas pagadas por cuenta"
+
+#. module: cf_cash_flow
+#: model:ir.ui.menu,name:cf_cash_flow.menu_cf_bank_allocation_collected
+#: model:ir.actions.act_window,name:cf_cash_flow.action_cf_bank_allocation_collected
+msgid "Collections allocated to accounts"
+msgstr "Cobros asignados a cuentas"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_bank_allocation_paid_tree
+msgid "Paid lines by account"
+msgstr "Líneas pagadas por cuenta"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_bank_allocation_collected_tree
+msgid "Collections allocated to accounts"
+msgstr "Cobros asignados a cuentas"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_bank_balance_tree
+msgid "Bank balances"
+msgstr "Saldos bancarios"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_bank_balance_form
+msgid "Bank balance"
+msgstr "Saldo bancario"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan__payable_line_ids
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__payable_line_ids
+msgid "Projections and vendor bills."
+msgstr "Proyecciones y facturas a proveedor."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan__receivable_line_ids
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__receivable_line_ids
+msgid "Customer invoices (receivables)."
+msgstr "Facturas de cliente (cartera)."
+
+#. module: cf_cash_flow
+#: model:cf.payment.plan.line,constraint:cf_cash_flow._check_date_in_week_range
+msgid "The payment date must be between %s and %s (week range)."
+msgstr "La fecha de pago debe estar entre %s y %s (rango de la semana)."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan_week_bank_balance.py:0
+#, python-format
+msgid "Cannot modify bank balance lines for week %(week)s: the week is complete."
+msgstr "No se pueden modificar las líneas de saldo bancario de la semana %(week)s: la semana está completada."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan_week_bank_balance.py:0
+#, python-format
+msgid "Cannot create bank balance lines for week %(week)s: the week is complete."
+msgstr "No se pueden crear líneas de saldo bancario para la semana %(week)s: la semana está completada."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_configuration__account_deduction_ids
+msgid "Deduction accounts"
+msgstr "Cuentas a descontar"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_configuration__account_deduction_ids
+msgid ""
+"Posted move lines on these accounts (credit sum, same period as base "
+"accounts) are subtracted from the projected amount, similar to excluded "
+"salary rules."
+msgstr ""
+"Los apuntes publicados en estas cuentas (suma del haber, mismo periodo que "
+"las cuentas base) se restan del importe proyectado, de forma análoga a las "
+"reglas de nómina excluidas."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__preplan
+msgid "Pre-plan"
+msgstr "Preplanear"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_line__preplan
+msgid ""
+"If set, this line is included in weekly pre-planning (payables: outflows; "
+"receivables: cartera inflows)."
+msgstr ""
+"Si está marcado, la línea cuenta en la preplaneación semanal (pagos: "
+"egresos; cartera: ingresos esperados)."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__preplan_receivables_total
+msgid "Pre-planned receivables total"
+msgstr "Total cartera en preplaneación"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__preplan_receivables_total
+msgid "Sum of receivable (cartera) line amounts marked for pre-planning."
+msgstr ""
+"Suma de montos de líneas de cartera marcadas para preplanear."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__preplan_payments_total
+msgid "Pre-planned payments total"
+msgstr "Total pagos en preplaneación"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__preplan_payments_total
+msgid "Sum of payable line amounts marked for pre-planning."
+msgstr "Suma de montos de líneas de pago marcadas para preplanear."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_week__preplan_available_balance
+msgid "Pre-plan available balance"
+msgstr "Saldo disponible en preplaneación"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_week__preplan_available_balance
+msgid ""
+"Consolidated initial balance plus pre-planned receivables minus pre-planned "
+"payments."
+msgstr ""
+"Saldo inicial consolidado más total cartera en preplaneación menos total "
+"pagos en preplaneación."
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Pre-planning"
+msgstr "Preplaneación"
+
+#. module: cf_cash_flow
+#: model_terms:ir.ui.view,arch_db:cf_cash_flow.view_cf_payment_plan_week_form_standalone
+msgid "Initial balance (accounts)"
+msgstr "Saldo inicial (cuentas / bancos)"
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_configuration.py:0
+msgid "An account cannot appear in both 'Accounts' and 'Deduction accounts'."
+msgstr ""
+"Una misma cuenta no puede estar en «Cuentas contables» y en «Cuentas a "
+"descontar»."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid ""
+"Pre-plan can only be used on payables (fixed or vendor bill) or receivable "
+"(cartera) lines."
+msgstr ""
+"Preplanear solo aplica a líneas de pago (fijas o factura proveedor) o a "
+"líneas de cartera."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__registration_type
+msgid "Record type"
+msgstr "Tipo de registro"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_line__registration_type
+msgid ""
+"Automatically: created by plan generation. Manually: created from the cash "
+"flow screens."
+msgstr ""
+"Automáticamente: creada al generar el plan. Manualmente: creada desde las "
+"pantallas de flujo de caja."
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_line__registration_type__automatic
+msgid "Automatically"
+msgstr "Automáticamente"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields.selection,name:cf_cash_flow.selection__cf_payment_plan_line__registration_type__manual
+msgid "Manually"
+msgstr "Manualmente"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_description:cf_cash_flow.field_cf_payment_plan_line__date_max
+msgid "Maximum date"
+msgstr "Fecha máxima"
+
+#. module: cf_cash_flow
+#: model:ir.model.fields,field_help:cf_cash_flow.field_cf_payment_plan_line__date_max
+msgid "Optional latest date for this payment (payables only)."
+msgstr "Fecha límite opcional para este pago (solo líneas de pago)."
+
+#. module: cf_cash_flow
+#: code:addons/cf_cash_flow/models/cf_payment_plan.py:0
+msgid "Maximum date cannot be before the payment date."
+msgstr "La fecha máxima no puede ser anterior a la fecha de pago."

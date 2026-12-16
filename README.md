@@ -1,0 +1,1 @@
+# Repository odoo_destiny

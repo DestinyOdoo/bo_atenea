@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--Destiny S.A.S. - Copyright (2019-2022)-->
+<!--This file is part of partner_extended.-->
+<!--email: info@destiny.ws-->
+
+<odoo>
+    <data>
+        <record id="stock_warehouse_form_view_inherit_stock_extended" model="ir.ui.view">
+            <field name="name">stock.warehouse.form.inherit.stock_extended</field>
+            <field name="model">stock.warehouse</field>
+            <field name="inherit_id" ref="stock.view_warehouse"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='code']" position="after">
+                    <field name="street"/>
+                    <field name="attendance_ids" widget="section_one2many"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

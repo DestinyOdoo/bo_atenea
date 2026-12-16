@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Destiny S.A.S. - Copyright (2019-2022) -->
+<!-- Default records: Contrato, Orden de servicio, Licencia online -->
+
+<odoo>
+    <data noupdate="1">
+        <record id="contract_service_order_type_contract" model="res.partner.contract.service.type">
+            <field name="name">Contrato</field>
+            <field name="description">Tipo contrato</field>
+        </record>
+        <record id="contract_service_order_type_service_order" model="res.partner.contract.service.type">
+            <field name="name">Orden de servicio</field>
+            <field name="description">Tipo orden de servicio</field>
+        </record>
+        <record id="contract_service_order_type_online_license" model="res.partner.contract.service.type">
+            <field name="name">Licencia online</field>
+            <field name="description">Tipo licencia online</field>
+        </record>
+    </data>
+</odoo>

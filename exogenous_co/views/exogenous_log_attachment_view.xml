@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    upgrade v17 - change invisible by column_invisible in this version to tree view-->
+    <record id="view_exogenous_tree_attachment_log" model="ir.ui.view">
+        <field name="name">view.exogenous.tree.attachment.log</field>
+        <field name="model">exogenous.log.attachment</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" create="0" decoration-success="state == 'actual'" string="Generators"
+                  decoration-danger="state == 'past'" default_order="create_date desc">
+                <field name="create_date" readonly="True"/>
+                <field name="user_id" readonly="True"/>
+                <field name="file_name" column_invisible="1"/>
+                <field name="file" widget="binary" filename="file_name"/>
+                <field name="attachment_name" widget="char" column_invisible="1"/>
+                <field name="description" widget="text" column_invisible="1"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

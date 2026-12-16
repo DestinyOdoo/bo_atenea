@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Template principal: Lista de ausencias -->
+        <template id="portal_my_ausencias" name="Mis Ausencias">
+            <t t-call="portal.portal_layout">
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Ausencias</t>
+                </t>
+
+                <div class="container mt-4 mb-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <!-- Mensaje de éxito -->
+                            <div t-if="request.params.get('message') == 'created'" 
+                                 class="alert alert-success alert-dismissible fade show shadow-sm" 
+                                 role="alert"
+                                 style="border-left: 4px solid #28a745;">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa fa-check-circle fa-2x me-3" style="color: #28a745;"/>
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">¡Solicitud creada con éxito!</h6>
+                                        <small>Tu ausencia ha sido registrada y está pendiente de aprobación.</small>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+
+                            <!-- Header con título y botón -->
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div>
+                                    <h2 class="mb-1" style="color: #2c3e50; font-weight: 600;">Mis Ausencias</h2>
+                                    <p class="text-muted mb-0">Gestiona y visualiza tus solicitudes de tiempo libre</p>
+                                </div>
+                                <a href="/my/ausencias/nueva" 
+                                   class="btn btn-lg shadow-sm"
+                                   style="background: #b2dfdb; color: #00695c; border: none; border-radius: 10px; padding: 12px 30px; font-weight: 600;">
+                                    <i class="fa fa-plus me-2"/> Nueva Solicitud
+                                </a>
+                            </div>
+
+                            <!-- Sin ausencias -->
+                            <t t-if="not ausencias">
+                                <div class="text-center py-5">
+                                    <div class="card border-0 shadow-sm" style="background: #f8f9fa; border-radius: 15px;">
+                                        <div class="card-body py-5">
+                                            <i class="fa fa-calendar-times-o fa-4x mb-3" style="color: #95a5a6;"/>
+                                            <h4 class="text-muted">No tienes ausencias registradas</h4>
+                                            <p class="text-muted">Comienza solicitando tu primera ausencia</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <!-- Tabla de ausencias -->
+                            <t t-if="ausencias">
+                                <div class="card border-0 shadow-sm" style="border-radius: 15px; overflow: hidden;">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0" style="border-radius: 15px;">
+                                            <thead style="background: #b2dfdb; color: #00695c;">
+                                                <tr>
+                                                    <th class="py-3 ps-4" style="border: none; font-weight: 600;">Tipo</th>
+                                                    <th class="py-3" style="border: none; font-weight: 600;">Desde</th>
+                                                    <th class="py-3" style="border: none; font-weight: 600;">Hasta</th>
+                                                    <th class="py-3 text-center" style="border: none; font-weight: 600;">Días</th>
+                                                    <th class="py-3" style="border: none; font-weight: 600;">Descripción</th>
+                                                    <th class="py-3 text-center" style="border: none; font-weight: 600;">Estado</th>
+                                                    <th class="py-3 text-center pe-4" style="border: none; font-weight: 600;">Acciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr t-foreach="ausencias" t-as="ausencia" 
+                                                    style="transition: all 0.3s ease;"
+                                                    class="ausencia-row">
+                                                    <td class="align-middle ps-4">
+                                                        <div class="d-flex align-items-center">
+                                                            <i class="fa fa-calendar me-2" style="color: #4db6ac;"/>
+                                                            <span class="fw-semibold" t-field="ausencia.holiday_status_id"/>
+                                                        </div>
+                                                    </td>
+                                                    <td class="align-middle">
+                                                        <span t-field="ausencia.date_from" t-options='{"widget": "date"}'/>
+                                                    </td>
+                                                    <td class="align-middle">
+                                                        <span t-field="ausencia.date_to" t-options='{"widget": "date"}'/>
+                                                    </td>
+                                                    <td class="align-middle text-center">
+                                                        <span class="badge rounded-pill" 
+                                                              style="background: #e8f5e9; color: #2e7d32; padding: 8px 16px; font-weight: 600;">
+                                                            <span t-field="ausencia.number_of_days"/> días
+                                                        </span>
+                                                    </td>
+                                                    <td class="align-middle">
+                                                        <span t-field="ausencia.name" class="text-muted"/>
+                                                    </td>
+                                                    <td class="align-middle text-center">
+                                                        <t t-if="ausencia.state == 'draft'">
+                                                            <span class="badge rounded-pill" style="background: #e3f2fd; color: #1565c0; padding: 8px 16px; font-weight: 600;">
+                                                                <i class="fa fa-pencil me-1"/> Borrador
+                                                            </span>
+                                                        </t>
+                                                        <t t-elif="ausencia.state == 'confirm'">
+                                                            <span class="badge rounded-pill" style="background: #fff3e0; color: #e65100; padding: 8px 16px; font-weight: 600;">
+                                                                <i class="fa fa-clock-o me-1"/> Pendiente
+                                                            </span>
+                                                        </t>
+                                                        <t t-elif="ausencia.state == 'validate'">
+                                                            <span class="badge rounded-pill" style="background: #e8f5e9; color: #2e7d32; padding: 8px 16px; font-weight: 600;">
+                                                                <i class="fa fa-check me-1"/> Aprobada
+                                                            </span>
+                                                        </t>
+                                                        <t t-elif="ausencia.state == 'refuse'">
+                                                            <span class="badge rounded-pill" style="background: #ffebee; color: #c62828; padding: 8px 16px; font-weight: 600;">
+                                                                <i class="fa fa-times me-1"/> Rechazada
+                                                            </span>
+                                                        </t>
+                                                    </td>
+                                                    <td class="align-middle text-center pe-4">
+                                                        <a t-attf-href="/my/ausencias/#{ausencia.id}" 
+                                                           class="btn btn-sm"
+                                                           style="background: #e0f2f1; color: #00695c; border: none; border-radius: 8px; padding: 6px 20px; transition: all 0.3s; font-weight: 600;">
+                                                            <i class="fa fa-eye me-1"/> Ver
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div t-if="pager" class="o_portal_pager text-center mt-4">
+                                    <t t-call="portal.pager"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estilos CSS -->
+                <style>
+                    .ausencia-row:hover {
+                        background-color: #f8f9fa !important;
+                        transform: scale(1.01);
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+                    }
+                    
+                    .btn:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 4px 12px rgba(77, 182, 172, 0.3);
+                    }
+                </style>
+            </t>
+        </template>
+
+        <!-- Template: Detalle de ausencia -->
+        <template id="portal_ausencia_detail" name="Detalle de Ausencia">
+            <t t-call="portal.portal_layout">
+                <div class="container mt-4 mb-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <a href="/my/ausencias" class="btn btn-outline-secondary mb-4" style="border-radius: 10px;">
+                                <i class="fa fa-arrow-left me-2"/> Volver a Ausencias
+                            </a>
+
+                            <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+                                <div class="card-header py-4" 
+                                     style="background: #b2dfdb; color: #00695c; border-radius: 15px 15px 0 0;">
+                                    <h3 class="mb-0 fw-bold"><i class="fa fa-file-text-o me-2"/> Detalle de Ausencia</h3>
+                                </div>
+                                <div class="card-body p-4">
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <label class="text-muted small mb-2">TIPO DE AUSENCIA</label>
+                                            <p class="h5 mb-0"><span t-field="ausencia.holiday_status_id"/></p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="text-muted small mb-2">ESTADO</label>
+                                            <p class="mb-0">
+                                                <t t-if="ausencia.state == 'draft'">
+                                                    <span class="badge" style="background: #e3f2fd; color: #1565c0; padding: 10px 20px; font-size: 14px;">
+                                                        <i class="fa fa-pencil me-1"/> Borrador
+                                                    </span>
+                                                </t>
+                                                <t t-elif="ausencia.state == 'confirm'">
+                                                    <span class="badge" style="background: #fff3e0; color: #e65100; padding: 10px 20px; font-size: 14px;">
+                                                        <i class="fa fa-clock-o me-1"/> Pendiente de Aprobación
+                                                    </span>
+                                                </t>
+                                                <t t-elif="ausencia.state == 'validate'">
+                                                    <span class="badge" style="background: #e8f5e9; color: #2e7d32; padding: 10px 20px; font-size: 14px;">
+                                                        <i class="fa fa-check me-1"/> Aprobada
+                                                    </span>
+                                                </t>
+                                                <t t-elif="ausencia.state == 'refuse'">
+                                                    <span class="badge" style="background: #ffebee; color: #c62828; padding: 10px 20px; font-size: 14px;">
+                                                        <i class="fa fa-times me-1"/> Rechazada
+                                                    </span>
+                                                </t>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4"/>
+
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <label class="text-muted small mb-2">FECHA INICIO</label>
+                                            <p class="h6 mb-0">
+                                                <i class="fa fa-calendar-o me-2" style="color: #4db6ac;"/>
+                                                <span t-field="ausencia.date_from" t-options='{"widget": "datetime"}'/>
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="text-muted small mb-2">FECHA FIN</label>
+                                            <p class="h6 mb-0">
+                                                <i class="fa fa-calendar-check-o me-2" style="color: #4db6ac;"/>
+                                                <span t-field="ausencia.date_to" t-options='{"widget": "datetime"}'/>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-4 mt-2">
+                                        <div class="col-md-6">
+                                            <label class="text-muted small mb-2">DURACIÓN</label>
+                                            <p class="h6 mb-0">
+                                                <span class="badge" style="background: #e8f5e9; color: #2e7d32; padding: 8px 16px; font-size: 16px;">
+                                                    <span t-field="ausencia.number_of_days"/> días
+                                                </span>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4"/>
+
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <label class="text-muted small mb-2">DESCRIPCIÓN</label>
+                                            <div class="p-3 rounded" style="background: #f8f9fa;">
+                                                <p class="mb-0"><span t-field="ausencia.name"/></p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <t t-if="ausencia.report_note">
+                                        <hr class="my-4"/>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="text-muted small mb-2">NOTAS DEL GERENTE</label>
+                                                <div class="p-3 rounded" style="background: #fff3e0; border-left: 4px solid #ff9800;">
+                                                    <p class="mb-0"><span t-field="ausencia.report_note"/></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+        <!-- Template: Nueva ausencia -->
+        <template id="portal_nueva_ausencia" name="Nueva Ausencia">
+            <t t-call="portal.portal_layout">
+                <div class="container mt-4 mb-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <a href="/my/ausencias" class="btn btn-outline-secondary mb-4" style="border-radius: 10px;">
+                                <i class="fa fa-arrow-left me-2"/> Volver a Ausencias
+                            </a>
+
+                            <!-- Alertas de error -->
+                            <div t-if="request.params.get('error') == 'no_employee'" 
+                                 class="alert alert-danger alert-dismissible fade show shadow-sm" 
+                                 role="alert"
+                                 style="border-left: 4px solid #dc3545; border-radius: 10px;">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa fa-exclamation-circle fa-2x me-3"/>
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">Error de configuración</h6>
+                                        <small>No se encontró un empleado asociado a tu usuario. Contacta al administrador.</small>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+
+                            <div t-if="request.params.get('error') == 'missing_fields'" 
+                                 class="alert alert-warning alert-dismissible fade show shadow-sm" 
+                                 role="alert"
+                                 style="border-left: 4px solid #ffc107; border-radius: 10px;">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa fa-exclamation-triangle fa-2x me-3"/>
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">Campos incompletos</h6>
+                                        <small>Por favor, completa todos los campos requeridos.</small>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+
+                            <div t-if="request.params.get('error') == 'validation'" 
+                                 class="alert alert-warning alert-dismissible fade show shadow-sm" 
+                                 role="alert"
+                                 style="border-left: 4px solid #ff9800; border-radius: 10px;">
+                                <div class="d-flex align-items-start">
+                                    <i class="fa fa-exclamation-triangle fa-2x me-3" style="margin-top: 4px;"/>
+                                    <div>
+                                        <h6 class="mb-2 fw-bold">Error de Validación</h6>
+                                        <p class="mb-0 small" style="white-space: pre-line;" t-esc="request.params.get('error_message', 'Las fechas seleccionadas no son válidas.')"/>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+
+                            <!-- Formulario -->
+                            <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+                                <div class="card-header py-4" 
+                                     style="background: #b2dfdb; color: #00695c; border-radius: 15px 15px 0 0;">
+                                    <h3 class="mb-0 fw-bold"><i class="fa fa-plus-circle me-2"/> Nueva Solicitud de Ausencia</h3>
+                                </div>
+                                <div class="card-body p-4">
+                                    <form action="/my/ausencias/create" method="POST" enctype="multipart/form-data">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                        <div class="mb-4">
+                                            <label for="holiday_status_id" class="form-label fw-semibold">
+                                                <i class="fa fa-tag me-2" style="color: #4db6ac;"/> Tipo de Permiso *
+                                            </label>
+                                            <select name="holiday_status_id" id="holiday_status_id" 
+                                                    class="form-select form-select-lg" 
+                                                    required="required"
+                                                    style="border-radius: 10px; border: 2px solid #e9ecef;">
+                                                <option value="">Selecciona un tipo...</option>
+                                                <t t-foreach="leave_types" t-as="leave_type">
+                                                    <option t-att-value="leave_type.id">
+                                                        <t t-esc="leave_type.name"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-4">
+                                                <label for="date_from" class="form-label fw-semibold">
+                                                    <i class="fa fa-calendar me-2" style="color: #4db6ac;"/> Fecha Inicio *
+                                                </label>
+                                                <input type="date" name="date_from" id="date_from" 
+                                                       class="form-control form-control-lg" 
+                                                       required="required"
+                                                       style="border-radius: 10px; border: 2px solid #e9ecef;"/>
+                                            </div>
+                                            <div class="col-md-6 mb-4">
+                                                <label for="date_to" class="form-label fw-semibold">
+                                                    <i class="fa fa-calendar-check-o me-2" style="color: #4db6ac;"/> Fecha Fin *
+                                                </label>
+                                                <input type="date" name="date_to" id="date_to" 
+                                                       class="form-control form-control-lg" 
+                                                       required="required"
+                                                       style="border-radius: 10px; border: 2px solid #e9ecef;"/>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label for="description" class="form-label fw-semibold">
+                                                <i class="fa fa-file-text-o me-2" style="color: #4db6ac;"/> Descripción
+                                            </label>
+                                            <textarea name="description" id="description" 
+                                                      class="form-control" 
+                                                      rows="4" 
+                                                      placeholder="Agrega detalles sobre tu ausencia..."
+                                                      style="border-radius: 10px; border: 2px solid #e9ecef;"></textarea>
+                                        </div>
+
+                                        <div class="alert mb-4" 
+                                             style="background: #e0f2f1; border: none; border-left: 4px solid #4db6ac; border-radius: 10px; color: #00695c;">
+                                            <i class="fa fa-info-circle me-2"/> 
+                                            <strong>Nota:</strong> Asegúrate de que las fechas no se solapen con otras ausencias ya registradas.
+                                        </div>
+
+                                        <div class="d-flex justify-content-end gap-3">
+                                            <a href="/my/ausencias" 
+                                               class="btn btn-lg btn-outline-secondary"
+                                               style="border-radius: 10px; padding: 12px 30px;">
+                                                Cancelar
+                                            </a>
+                                            <button type="submit" 
+                                                    class="btn btn-lg shadow-sm"
+                                                    style="background: #b2dfdb; color: #00695c; border: none; border-radius: 10px; padding: 12px 30px; font-weight: 600;">
+                                                <i class="fa fa-check me-2"/> Guardar Solicitud
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+        <!-- Agregar contador al portal home -->
+        <template id="portal_my_home_ausencias" name="Portal My Home: Ausencias" inherit_id="portal.portal_my_home" priority="40">
+            <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="title">Ausencias</t>
+                    <t t-set="url" t-value="'/my/ausencias'"/>
+                    <t t-set="placeholder_count" t-value="'ausencias_count'"/>
+                </t>
+            </xpath>
+        </template>
+    </data>
+</odoo>

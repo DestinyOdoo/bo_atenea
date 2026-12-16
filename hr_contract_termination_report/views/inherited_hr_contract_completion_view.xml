@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_contract_completion_form_inherit" model="ir.ui.view">
+        <field name="name">view.hr.contract.completion.form.inherit</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="inherit_id" ref="hr_contract_completion.view_hr_contract_completion_form"/>
+        <field name="arch" type="xml">
+            <button name="action_reverse" position="after">
+            <button name="%(action_hr_contract_termination_select_report_wizard)d" type="action" string="Print"/>
+            </button>
+        </field>
+    </record>
+
+</odoo>

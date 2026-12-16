@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_documents_manage_manager,documents.manage.manager,model_documents_manage,des_document_manage.documents_manager_group,1,1,1,1
+access_documents_procedure_manager,documents.procedure.manager,model_documents_procedure,des_document_manage.documents_manager_group,1,1,1,1
+access_documents_procedure_step_manager,documents.procedure.step.manager,model_documents_procedure_step,des_document_manage.documents_manager_group,1,1,1,1
+access_documents_manage_user,documents.manage.user,model_documents_manage,des_document_manage.documents_user_group,1,1,0,0
+access_documents_procedure_user,documents.procedure.user,model_documents_procedure,des_document_manage.documents_user_group,1,1,0,0
+access_documents_procedure_step_user,documents.procedure.step.user,model_documents_procedure_step,des_document_manage.documents_user_group,1,1,0,0
