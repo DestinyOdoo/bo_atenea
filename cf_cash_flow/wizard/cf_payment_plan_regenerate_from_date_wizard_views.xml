@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cf_payment_plan_regenerate_from_date_wizard_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.regenerate.from.date.wizard.form</field>
+        <field name="model">cf.payment.plan.regenerate.from.date.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Regenerate plan from date">
+                <sheet>
+                    <group>
+                        <field name="plan_id"/>
+                        <field name="date_from"/>
+                    </group>
+                    <p class="text-muted">
+                        Draft lines (payables and receivables) with date on or after the selected date
+                        will be removed and regenerated. Lines before that date are not modified.
+                    </p>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Regenerate from date" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cf_payment_plan_regenerate_from_date_wizard" model="ir.actions.act_window">
+        <field name="name">Regenerate from date</field>
+        <field name="res_model">cf.payment.plan.regenerate.from.date.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_cf_payment_plan"/>
+    </record>
+</odoo>

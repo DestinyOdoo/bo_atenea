@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ========================================== -->
+    <!-- ACCIONES (Definidas primero) -->
+    <!-- ========================================== -->
+    
+    <!-- Acción: Exportaciones PILA -->
+    <record id="action_pila_export_config" model="ir.actions.act_window">
+        <field name="name">Exportaciones PILA</field>
+        <field name="res_model">pila.export.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Cree una nueva exportación PILA
+            </p>
+            <p>
+                El módulo de exportación PILA le permite generar archivos para la liquidación de aportes parafiscales y seguridad social.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Acción: Historial de Archivos -->
+    <record id="action_pila_export_record" model="ir.actions.act_window">
+        <field name="name">Historial de Archivos PILA</field>
+        <field name="res_model">pila.export.record</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+    
+    <!-- ========================================== -->
+    <!-- VISTAS: pila.export.config -->
+    <!-- ========================================== -->
+    
+    <!-- Vista Tree -->
+    <record id="view_pila_export_config_tree" model="ir.ui.view">
+        <field name="name">pila.export.config.tree</field>
+        <field name="model">pila.export.config</field>
+        <field name="arch" type="xml">
+            <tree string="Exportaciones PILA">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="period_month"/>
+                <field name="period_year"/>
+                <field name="total_employees"/>
+                <field name="line_count"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'preview'" decoration-success="state in ('validated', 'done')"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vista Form -->
+    <record id="view_pila_export_config_form" model="ir.ui.view">
+        <field name="name">pila.export.config.form</field>
+        <field name="model">pila.export.config</field>
+        <field name="arch" type="xml">
+            <form string="Exportación PILA">
+                <header>
+                    <button name="action_preview_data" string="1. Previsualizar Datos" type="object" class="oe_highlight" invisible="state != 'draft'" groups="pila_export.group_pila_user"/>
+                    <button name="action_validate_data" string="2. Validar Datos" type="object" class="oe_highlight" invisible="state != 'preview'" groups="pila_export.group_pila_user"/>
+                    <button name="action_generate_file" string="3. Generar Archivo" type="object" class="oe_highlight" invisible="state != 'validated'" groups="pila_export.group_pila_user"/>
+                    <button name="action_reset_to_draft" string="Volver a Borrador" type="object" invisible="state not in ['preview', 'validated']" groups="pila_export.group_pila_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,preview,validated,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(action_pila_export_record)d" type="action" class="oe_stat_button" icon="fa-file-text-o" context="{'default_config_id': id}">
+                            <field name="record_count" widget="statinfo" string="Archivos"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="period_info" string="Información del Período">
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            <field name="period_month" required="1"/>
+                            <field name="period_year" required="1"/>
+                        </group>
+                        <group name="stats" string="Estadísticas">
+                            <field name="total_employees"/>
+                            <field name="line_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Líneas de Datos" name="lines">
+                            <field name="line_ids" nolabel="1">
+                                <tree string="Empleados" editable="bottom">
+                                    <field name="employee_id" readonly="1"/>
+                                    <field name="document_type"/>
+                                    <field name="identification_number"/>
+                                    <field name="first_surname"/>
+                                    <field name="second_surname"/>
+                                    <field name="first_name"/>
+                                    <field name="second_name"/>
+                                    <field name="cotizante_type"/>
+                                    <field name="ing"/>
+                                    <field name="ret"/>
+                                    <field name="vsp"/>
+                                    <field name="sln"/>
+                                    <field name="ige"/>
+                                    <field name="afp_id"/>
+                                    <field name="eps_id"/>
+                                    <field name="arl_id"/>
+                                    <field name="ccf_id"/>
+                                    <field name="ibc_pension" sum="Total IBC Pensión"/>
+                                    <field name="ibc_salud" sum="Total IBC Salud"/>
+                                    <field name="cotization_days"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Validaciones" name="validations" invisible="state == 'draft'">
+                            <group>
+                                <field name="validation_errors" widget="text" invisible="not validation_errors"/>
+                                <field name="validation_warnings" widget="text" invisible="not validation_warnings"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vista Search -->
+    <record id="view_pila_export_config_search" model="ir.ui.view">
+        <field name="name">pila.export.config.search</field>
+        <field name="model">pila.export.config</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Exportaciones PILA">
+                <field name="name" string="Número"/>
+                <field name="period_month" string="Mes"/>
+                <field name="period_year" string="Año"/>
+                <filter name="filter_draft" string="Borrador" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_done" string="Generado" domain="[('state', '=', 'done')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_period_month" string="Mes" context="{'group_by': 'period_month'}"/>
+                    <filter name="group_period_year" string="Año" context="{'group_by': 'period_year'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- ========================================== -->
+    <!-- VISTAS: pila.export.record -->
+    <!-- ========================================== -->
+    
+    <!-- Vista Tree -->
+    <record id="view_pila_export_record_tree" model="ir.ui.view">
+        <field name="name">pila.export.record.tree</field>
+        <field name="model">pila.export.record</field>
+        <field name="arch" type="xml">
+            <tree string="Historial de Archivos">
+                <field name="name"/>
+                <field name="period"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="line_count"/>
+                <field name="date_generated"/>
+                <field name="user_id"/>
+                <button name="action_download_file" type="object" string="Descargar" icon="fa-download" class="btn-primary"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vista Form -->
+    <record id="view_pila_export_record_form" model="ir.ui.view">
+        <field name="name">pila.export.record.form</field>
+        <field name="model">pila.export.record</field>
+        <field name="arch" type="xml">
+            <form string="Archivo PILA Generado" create="0" edit="0">
+                <header>
+                    <button name="action_download_file" string="Descargar Archivo" type="object" class="oe_highlight" icon="fa-download"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="config_id"/>
+                            <field name="period"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="line_count"/>
+                            <field name="date_generated"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+</odoo>

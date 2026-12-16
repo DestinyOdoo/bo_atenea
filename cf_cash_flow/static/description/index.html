@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Flujo de Caja - Gestión de Pagos – Odoo Module</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        body { 
+            font-family: "Montserrat", sans-serif;
+            background-color: #f8f9fa;
+        }
+        .highlight-box {
+            border-radius: 12px;
+            border: 1px solid #B6BCCD;
+            background: #FFF;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .highlight-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+        }
+        .panel-blue {
+            background: linear-gradient(135deg, #f8fcff 0%, #e8f4ff 100%);
+            border: 1px solid #aed4f4;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(2,117,216,.12);
+            padding: 32px;
+            margin-bottom: 30px;
+        }
+        .panel-purple {
+            background: linear-gradient(135deg, #f8f7ff 0%, #f0eeff 100%);
+            border: 1px solid #d4c4f4;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.12);
+            padding: 32px;
+            margin-bottom: 30px;
+        }
+        .panel-green {
+            background: linear-gradient(135deg, #f0fff4 0%, #e0f7e8 100%);
+            border: 1px solid #a8e4c4;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.12);
+            padding: 32px;
+            margin-bottom: 30px;
+        }
+        .module-title {
+            color: #667eea;
+            font-size: 2.7rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+        .key-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            height: 50px;
+            width: 50px;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        .key-icon i { 
+            color: #fff; 
+            font-size: 24px; 
+        }
+        .feature-grid {
+            background: #faf8ff;
+            border-radius: 18px;
+            padding: 2rem;
+        }
+        .code-snippet {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        .section-title {
+            color: #1A202C;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .model-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-left: 5px solid #667eea;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .model-card:hover {
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+        .model-card h5 {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .badge-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 5px;
+            display: inline-block;
+        }
+        .integration-badge {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+        .security-badge {
+            background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+        }
+    </style>
+</head>
+<body>
+<div class="container my-5">
+    
+    <!-- Tags -->
+    <div class="my-3 d-flex align-items-center justify-content-end">
+        <div class="badge-custom">Odoo 17</div>
+        <div class="badge-custom">Multi-compañía</div>
+        <div class="badge-custom">OPL-1</div>
+    </div>
+
+    <!-- Overview -->
+    <div class="panel-blue">
+        <div class="row">
+            <div class="col-lg-10 mx-auto text-center">
+                <span style="letter-spacing: 4px; color: #667eea; font-weight: bold; text-transform: uppercase; font-size:14px;">
+                     CASH FLOW & PAYMENTS
+                </span>
+                <h1 class="module-title">💰 Flujo de Caja y Plan de Pagos</h1>
+                <p style="font-size: 1.15rem; color: #34495e; margin-bottom:1.5rem; line-height: 1.7;">
+                    Gestión integral de egresos recurrentes y planificación de pagos para Odoo 17. 
+                    Configura pagos periódicos, genera planes consolidados e integra automáticamente 
+                    facturas de proveedores para una visión completa del flujo de caja.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Objetivo Principal -->
+    <div class="panel-purple mb-5">
+        <div class="row align-items-center">
+            <div class="col-md-2 text-center">
+                <div class="key-icon mx-auto" style="height: 70px; width: 70px;">
+                    <i class="fa fa-bullseye" style="font-size: 36px;"></i>
+                </div>
+            </div>
+            <div class="col-md-10">
+                <h4 style="color: #667eea; font-weight: 700; margin-bottom: 0.5rem;">🎯 Objetivo Principal</h4>
+                <p style="font-size: 1.05rem; margin-bottom: 0; color: #555;">
+                    Proporcionar a Finanzas/Tesorería una <strong>visión proyectada de salidas de caja</strong> 
+                    sin depender de Excel y evitando duplicar lógica en otros módulos.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Principales Características -->
+    <h2 class="section-title">Principales Características</h2>
+    
+    <div class="row mb-4">
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box d-flex flex-column align-items-center text-center h-100">
+                <div class="key-icon mb-3"><i class="fa fa-tags"></i></div>
+                <h5 style="font-weight:bold; color: #667eea;">📋 Conceptos de Pago</h5>
+                <p style="color: #555;">Categorización funcional: nómina, créditos, impuestos, servicios, proveedores. Control granular de montos fijos vs facturas reales.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box d-flex flex-column align-items-center text-center h-100">
+                <div class="key-icon mb-3"><i class="fa fa-rotate"></i></div>
+                <h5 style="font-weight:bold; color: #667eea;">🔄 Pagos Recurrentes</h5>
+                <p style="color: #555;">Configuración de recurrencia: única, mensual, bimestral, trimestral, semestral, anual. Ajuste automático de días por mes.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box d-flex flex-column align-items-center text-center h-100">
+                <div class="key-icon mb-3"><i class="fa fa-calendar-days"></i></div>
+                <h5 style="font-weight:bold; color: #667eea;">📅 Planes de Pagos</h5>
+                <p style="color: #555;">Generación automática para cualquier rango de fechas, consolidando proyecciones y facturas reales con fecha de vencimiento.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box d-flex flex-column align-items-center text-center h-100">
+                <div class="key-icon mb-3"><i class="fa fa-link"></i></div>
+                <h5 style="font-weight:bold; color: #667eea;">🔗 Integración Contable</h5>
+                <p style="color: #555;">Conexión directa con facturas de proveedores (account.move) para incluir automáticamente pagos reales basados en fechas de vencimiento.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box d-flex flex-column align-items-center text-center h-100">
+                <div class="key-icon mb-3"><i class="fa fa-building"></i></div>
+                <h5 style="font-weight:bold; color: #667eea;">🏢 Multi-compañía</h5>
+                <p style="color: #555;">Soporte completo para entornos multi-compañía con segregación de datos y configuraciones independientes por empresa.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box d-flex flex-column align-items-center text-center h-100">
+                <div class="key-icon mb-3"><i class="fa fa-shield-halved"></i></div>
+                <h5 style="font-weight:bold; color: #667eea;">🔐 Control de Acceso</h5>
+                <p style="color: #555;">Dos niveles de permisos: Usuario (lectura y edición) y Manager (control total) con seguridad a nivel de modelo.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box d-flex flex-column align-items-center text-center h-100">
+                <div class="key-icon mb-3"><i class="fa fa-chart-line"></i></div>
+                <h5 style="font-weight:bold; color: #667eea;">📊 Trazabilidad</h5>
+                <p style="color: #555;">Sistema de logging completo para auditoría de creación de conceptos, configuraciones y generación de planes.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box d-flex flex-column align-items-center text-center h-100">
+                <div class="key-icon mb-3"><i class="fa fa-dollar-sign"></i></div>
+                <h5 style="font-weight:bold; color: #667eea;">💱 Multi-moneda</h5>
+                <p style="color: #555;">Gestión de pagos en diferentes monedas con soporte completo para conversión y reportes.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box d-flex flex-column align-items-center text-center h-100">
+                <div class="key-icon mb-3"><i class="fa fa-sitemap"></i></div>
+                <h5 style="font-weight:bold; color: #667eea;">🔄 Workflow Estados</h5>
+                <p style="color: #555;">Gestión de estados del plan: borrador, confirmado, ejecutado y cancelado con control de transiciones.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Características Detalladas -->
+    <div class="feature-grid mb-5">
+        <h3 class="text-center mb-4" style="color: #667eea; font-weight: 700;">✨ Funcionalidades Clave</h3>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-check-circle" style="color:#667eea; font-size: 28px; margin-right:16px;"></i>
+                    <span style="font-size:1.05rem; font-weight:600;">Ajuste automático de fechas según días del mes</span>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-check-circle" style="color:#667eea; font-size: 28px; margin-right:16px;"></i>
+                    <span style="font-size:1.05rem; font-weight:600;">Filtrado por proveedor específico o todos</span>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-check-circle" style="color:#667eea; font-size: 28px; margin-right:16px;"></i>
+                    <span style="font-size:1.05rem; font-weight:600;">Usa monto residual o total de facturas</span>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-check-circle" style="color:#667eea; font-size: 28px; margin-right:16px;"></i>
+                    <span style="font-size:1.05rem; font-weight:600;">Secuencia automática para planes de pago</span>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-check-circle" style="color:#667eea; font-size: 28px; margin-right:16px;"></i>
+                    <span style="font-size:1.05rem; font-weight:600;">Onchange inteligente para nombres de configuración</span>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-check-circle" style="color:#667eea; font-size: 28px; margin-right:16px;"></i>
+                    <span style="font-size:1.05rem; font-weight:600;">Constraint de código único por compañía</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Integración con Contabilidad -->
+    <div class="panel-blue mb-5">
+        <h3 style="color: #dc3545; font-weight: 700; margin-bottom: 1.5rem;">
+            <i class="fa fa-plug"></i> Integración con Contabilidad
+        </h3>
+        <p style="font-size: 1.05rem; color: #555; margin-bottom: 1rem;">
+            Cuando un concepto tiene activado <code style="background: #f4f4f4; padding: 3px 8px; border-radius: 4px;">use_vendor_bills = True</code>, el sistema realiza:
+        </p>
+        <ol style="font-size: 1.05rem; color: #555; line-height: 1.8;">
+            <li>Búsqueda de facturas de proveedor validadas (state = posted)</li>
+            <li>Filtrado por fecha de vencimiento dentro del rango del plan</li>
+            <li>Aplicación de filtros opcionales por proveedor específico</li>
+            <li>Creación de líneas automáticas usando el monto residual o total</li>
+            <li>Enlace de cada línea con su factura de origen (move_id)</li>
+        </ol>
+        <div class="mt-4 p-3" style="background: #fff; border-left: 4px solid #dc3545; border-radius: 8px;">
+            <strong style="color: #dc3545;">✓ Resultado:</strong> Plan de pagos que combina proyecciones fijas con obligaciones reales, proporcionando una visión completa y precisa del flujo de caja.
+        </div>
+    </div>
+
+    <!-- Seguridad -->
+    <div class="panel-green mb-5">
+        <h3 style="color: #28a745; font-weight: 700; margin-bottom: 1.5rem;">
+            <i class="fa fa-lock"></i> Seguridad y Permisos
+        </h3>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="p-3" style="background: white; border-radius: 10px; border: 2px solid #28a745;">
+                    <h5 style="color: #28a745; font-weight: 700;">👤 Usuario de Flujo de Caja</h5>
+                    <ul style="font-size: 0.95rem; color: #555;">
+                        <li>Lectura de conceptos</li>
+                        <li>Lectura, edición y creación de configuraciones</li>
+                        <li>Lectura, edición y creación de planes</li>
+                        <li>Solo lectura de líneas de planes</li>
+                        <li><strong>Sin permisos de eliminación</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="p-3" style="background: white; border-radius: 10px; border: 2px solid #28a745;">
+                    <h5 style="color: #28a745; font-weight: 700;">⚙️ Manager de Flujo de Caja</h5>
+                    <ul style="font-size: 0.95rem; color: #555;">
+                        <li><strong>Control total (CRUD)</strong> sobre todos los modelos</li>
+                        <li>Gestión completa de conceptos</li>
+                        <li>Gestión completa de configuraciones</li>
+                        <li>Eliminación de planes y líneas</li>
+                        <li>Acceso a todas las operaciones administrativas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modelos Principales -->
+    <h2 class="section-title">🗂️ Modelos del Sistema</h2>
+    
+    <div class="row mb-5">
+        <div class="col-md-6 mb-3">
+            <div class="model-card">
+                <h5><i class="fa fa-cube"></i> cf.payment.configuration</h5>
+                <p style="color: #555; margin-bottom: 0;">
+                    <strong>Reglas de pago (unificado):</strong> Tipo de gasto (nómina, crédito, impuesto, etc.), recurrencia, monto, tercero, vigencia, cuentas contables y reglas de nómina (incluir/excluir).
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="model-card">
+                <h5><i class="fa fa-cube"></i> cf.payment.plan</h5>
+                <p style="color: #555; margin-bottom: 0;">
+                    <strong>Plan de pagos:</strong> Consolidado de pagos proyectados para un rango de fechas con workflow de estados (draft, confirmed, done, cancelled).
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="model-card">
+                <h5><i class="fa fa-cube"></i> cf.payment.plan.line</h5>
+                <p style="color: #555; margin-bottom: 0;">
+                    <strong>Líneas de pago:</strong> Detalle de cada pago proyectado con regla de pago, tipo (fijo o factura), monto, fecha y enlace a factura de proveedor.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instalación -->
+    <h2 class="section-title">🚀 Instalación</h2>
+    <div class="panel-purple mb-5">
+        <h4 style="color: #667eea; font-weight: 700; margin-bottom: 1rem;">Método estándar (odoo-bin)</h4>
+        <ol style="font-size: 1.05rem; color: #555; line-height: 1.8;">
+            <li>Copiar la carpeta <code>cf_cash_flow</code> a una ruta incluida en <code>addons_path</code></li>
+            <li>Reiniciar el servicio de Odoo</li>
+            <li>Actualizar la lista de aplicaciones en el menú Apps</li>
+            <li>Buscar "Flujo de Caja" e instalar el módulo</li>
+        </ol>
+        
+        <h5 style="color: #667eea; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem;">Instalación desde línea de comandos</h5>
+        <div class="code-snippet">
+odoo-bin -c /ruta/a/odoo.conf -d nombre_bd -i cf_cash_flow --stop-after-init
+        </div>
+        
+        <h5 style="color: #667eea; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem;">Actualización del módulo</h5>
+        <div class="code-snippet">
+odoo-bin -c /ruta/a/odoo.conf -d nombre_bd -u cf_cash_flow --stop-after-init
+        </div>
+    </div>
+
+    <!-- Uso Básico -->
+    <h2 class="section-title">📝 Guía de Uso</h2>
+    <div class="panel-blue mb-5">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="text-center">
+                    <div class="key-icon mx-auto mb-3"><i class="fa fa-1"></i></div>
+                    <h5 style="color: #667eea; font-weight: 700;">Configurar Conceptos</h5>
+                    <p style="color: #555; font-size: 0.95rem;">
+                        Ir a <strong>Contabilidad → Flujo de Caja y Pagos → Conceptos</strong> para crear categorías como Nómina, Créditos, Impuestos.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="text-center">
+                    <div class="key-icon mx-auto mb-3"><i class="fa fa-2"></i></div>
+                    <h5 style="color: #667eea; font-weight: 700;">Crear Configuraciones</h5>
+                    <p style="color: #555; font-size: 0.95rem;">
+                        Ir a <strong>Configuración de Pagos</strong> para asociar conceptos, definir recurrencia, montos y fechas.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="text-center">
+                    <div class="key-icon mx-auto mb-3"><i class="fa fa-3"></i></div>
+                    <h5 style="color: #667eea; font-weight: 700;">Generar Plan</h5>
+                    <p style="color: #555; font-size: 0.95rem;">
+                        Ir a <strong>Plan de Pagos</strong>, especificar rango de fechas y presionar "Generar plan" para crear líneas automáticamente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stack Tecnológico -->
+    <h2 class="section-title">🛠️ Stack Tecnológico</h2>
+    <div class="feature-grid mb-5">
+        <div class="row text-center">
+            <div class="col-md-2 mb-3">
+                <div class="p-3">
+                    <i class="fab fa-python" style="font-size: 48px; color: #3776ab;"></i>
+                    <h6 class="mt-2" style="font-weight: 700;">Python 3.10+</h6>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="p-3">
+                    <i class="fa fa-code" style="font-size: 48px; color: #714B67;"></i>
+                    <h6 class="mt-2" style="font-weight: 700;">Odoo 17 ORM</h6>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="p-3">
+                    <i class="fa fa-database" style="font-size: 48px; color: #336791;"></i>
+                    <h6 class="mt-2" style="font-weight: 700;">PostgreSQL</h6>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="p-3">
+                    <i class="fa fa-file-code" style="font-size: 48px; color: #e44d26;"></i>
+                    <h6 class="mt-2" style="font-weight: 700;">XML</h6>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="p-3">
+                    <i class="fa fa-calendar" style="font-size: 48px; color: #667eea;"></i>
+                    <h6 class="mt-2" style="font-weight: 700;">dateutil</h6>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="p-3">
+                    <i class="fa fa-server" style="font-size: 48px; color: #28a745;"></i>
+                    <h6 class="mt-2" style="font-weight: 700;">Logging</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact / Support -->
+    <div class="panel-purple">
+        <div class="row align-items-center">
+            <div class="col-md-8 text-center text-md-start mb-3 mb-md-0">
+                <h4 style="color: #667eea; font-weight: 700; margin-bottom: 0.5rem;">
+                    <i class="fa fa-headset"></i> ¿Necesitas ayuda, personalización o soporte?
+                </h4>
+                <p style="font-size: 1.05rem; color: #555; margin-bottom: 0;">
+                    Nuestro equipo está listo para asistirte con cualquier consulta o necesidad específica.
+                </p>
+            </div>
+            <div class="col-md-4 text-center">
+                   <a style="border-radius:35px; font-size:1.1rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                    <i class="fa fa-envelope"></i> Contactar Soporte
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer / Release Notes -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="panel-blue">
+                <h4 style="font-weight:700; color:#667eea; margin-bottom: 1rem;">
+                    <i class="fa fa-tag"></i> Versión 17.0.1.0.0 
+                    <span style="font-size:14px; color:#7A7979;">(Diciembre 2025)</span>
+                </h4>
+                <ul style="color: #555; font-size: 1.05rem; line-height: 1.8;">
+                    <li>Primera versión pública del módulo</li>
+                    <li>Sistema completo de conceptos y configuraciones de pago</li>
+                    <li>Generación automática de planes de pagos</li>
+                    <li>Integración con facturas de proveedores</li>
+                    <li>Soporte multi-compañía y multi-moneda</li>
+                    <li>Sistema de permisos de usuario y manager</li>
+                    <li>Logging completo para auditoría</li>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

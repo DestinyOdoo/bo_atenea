@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_crm_lead_api_config_form" model="ir.ui.view">
+        <field name="name">crm.lead.api.config.form</field>
+        <field name="model">crm.lead.api.config</field>
+        <field name="arch" type="xml">
+            <form string="Configuración CRM Lead API">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>BackOffice CRM Lead API</h1>
+                    </div>
+                    <group>
+                        <field name="api_user_id" options="{'no_create': True}" required="1"/>
+                        <field name="wordpress_api_token" password="True"/>
+                        <field name="default_team_id" options="{'no_create': True}"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert">
+                        <p class="mb-0">
+                            El <strong>usuario de integración</strong> debe ser interno (no portal),
+                            activo y con permisos para crear oportunidades/leads en CRM
+                            (p. ej. grupo Vendedor o Responsable de ventas).
+                        </p>
+                    </div>
+                    <div class="alert alert-info" role="alert">
+                        <p class="mb-1">
+                            <strong>Endpoint:</strong>
+                            <code>POST /api/v1/webhook/wordpress_lead</code>
+                        </p>
+                        <p class="mb-0">
+                            <strong>Health check:</strong>
+                            <code>GET /api/v1/crm_lead/health</code>
+                        </p>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_save" string="Guardar" type="object" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_crm_lead_api_config" model="ir.actions.act_window">
+        <field name="name">Configuración API</field>
+        <field name="res_model">crm.lead.api.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

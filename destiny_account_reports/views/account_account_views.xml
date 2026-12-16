@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<record id="view_account_form_inherit_destiny" model="ir.ui.view">
+		<field name="name">account.account.form.inherit.destiny</field>
+		<field name="model">account.account</field>
+		<field name="inherit_id" ref="account.view_account_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//page[@name='accounting']" position="after">
+				<page string="Transaccional / Niveles">
+					<group>
+						<field name="transactional"/>
+						<field name="level"/>
+						<field name="clase_id" readonly="1"/>
+						<field name="grupo_id" readonly="1"/>
+						<field name="cuenta_id" readonly="1"/>
+						<field name="subcuenta_id" readonly="1"/>
+					</group>
+					<group invisible="1">
+						<button name="action_calculate_structure"
+							string="Actualizar jerarquía"
+							type="object"
+							class="oe_highlight"
+							invisible="1"/>
+				</group>
+				</page>
+			</xpath>
+		</field>
+	</record>
+</odoo>

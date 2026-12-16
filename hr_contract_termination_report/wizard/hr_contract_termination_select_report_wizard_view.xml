@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_contract_termination_select_report_wizard_form" model="ir.ui.view">
+        <field name="name">hr.contract.termination.select.report.wizard.form</field>
+        <field name="model">hr.contract.termination.select.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group conspan="4" col="4">
+                    <field name="ir_actions_report_id"
+                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"
+                        domain="[('model', '=', 'hr.contract.completion')]"/>
+                </group>
+                <footer>
+                    <button name="confirm" type="object" string="Confirm"
+                            class="oe_right oe_highlight"/>
+                    <button string="Cancel" class="oe_right"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_contract_termination_select_report_wizard" model="ir.actions.act_window">
+        <field name="name">Select Report to Send</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hr.contract.termination.select.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

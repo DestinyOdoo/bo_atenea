@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cf_payment_plan_execute_wizard_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.execute.wizard.form</field>
+        <field name="model">cf.payment.plan.execute.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Execute payments">
+                <sheet>
+                    <field name="allocation_line_ids" nolabel="1">
+                        <tree string="Allocations" editable="bottom" delete="1" create="1">
+                            <field name="payment_line_id" options="{'no_create': True}"/>
+                            <field name="bank_account_id" options="{'no_create': True}" domain="[('partner_id', '=', company_partner_id)]"/>
+                            <field name="amount"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="company_partner_id" column_invisible="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Execute" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista para cobros (cartera): excluye cuentas de tarjeta de crédito (vista independiente) -->
+    <record id="view_cf_payment_plan_execute_wizard_form_cartera" model="ir.ui.view">
+        <field name="name">cf.payment.plan.execute.wizard.form.cartera</field>
+        <field name="model">cf.payment.plan.execute.wizard</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Record collections">
+                <sheet>
+                    <field name="allocation_line_ids" nolabel="1">
+                        <tree string="Allocations" editable="bottom" delete="1" create="1">
+                            <field name="payment_line_id" options="{'no_create': True}"/>
+                            <field name="bank_account_id" options="{'no_create': True}" domain="[('partner_id', '=', company_partner_id), ('is_credit_card', '=', False)]"/>
+                            <field name="amount"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="company_partner_id" column_invisible="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Execute" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

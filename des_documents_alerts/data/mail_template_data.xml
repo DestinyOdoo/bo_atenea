@@ -1,0 +1,110 @@
+<odoo>
+    <!-- Enhanced Template for Status Alerts -->
+    <record id="email_template_document_status_alert" model="mail.template">
+        <field name="name">Document Status Alert</field>
+        <field name="model_id" ref="documents.model_documents_document"/>
+        <field name="subject">Status Alert: {{object.name or 'Document'}} - {{object.status_id.name or 'Status Update'}}</field>
+        <field name="email_from">{{user.email_formatted}}</field>
+        <field name="email_to">{{ctx.get('recipient').email if ctx.get('recipient') else ''}}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333; max-width: 600px; margin: 0 auto;">
+                <!-- Header -->
+                <div style="background-color: #f8f9fa; padding: 20px; border-bottom: 3px solid #dee2e6;">
+                    <h2 style="color: #2c3e50; margin: 0;">Document Status Update</h2>
+                </div>
+
+                <!-- Main Content -->
+                <div style="padding: 20px;">
+                    <p>Dear <t t-out="ctx.get('recipient').name if ctx.get('recipient') else 'Sir/Madam'"/>,</p>
+
+                    <p>This is an automated notification regarding a document status change in your system:</p>
+
+                    <!-- Document Details Box -->
+                    <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; padding: 15px; margin: 20px 0;">
+                        <p><strong>Document Name:</strong> <t t-out="object.name or 'Unnamed Document'"/></p>
+                        <p><strong>Current Status:</strong> <span style="background-color: #e9ecef; padding: 3px 8px; border-radius: 3px;"><t t-out="object.status_id.name or ''"/></span></p>
+                        <t t-if="object.last_status_id and object.last_status_id.name">
+                            <p><strong>Previous Status:</strong> <t t-out="object.last_status_id.name"/></p>
+                        </t>
+                        <t t-if="object.folder_id and object.folder_id.name">
+                            <p><strong>Folder:</strong> <t t-out="object.folder_id.name"/></p>
+                        </t>
+                        <t t-if="object.partner_id and object.partner_id.name">
+                            <p><strong>Partner:</strong> <t t-out="object.partner_id.name"/></p>
+                        </t>
+                        <t t-if="object.expiration_date">
+                            <p><strong>Due Date:</strong> <t t-out="object.expiration_date"/></p>
+                        </t>
+                    </div>
+
+                    <p><strong>Required Action:</strong> Please review the document and take any necessary actions based on the updated status.</p>
+
+                    <p style="color: #666; font-size: 12px; margin-top: 20px;">
+                        Note: This is an automated message. If you have any questions or need assistance,
+                        please contact your system administrator.
+                    </p>
+                </div>
+
+                <!-- Footer -->
+                <div style="border-top: 1px solid #dee2e6; padding: 20px; font-size: 12px; color: #666;">
+                    <p>Best regards,<br/>
+                    <t t-out="user.company_id.name or ''"/></p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- Enhanced Template for Expiry Alerts -->
+    <record id="email_template_document_expiry_alert" model="mail.template">
+        <field name="name">Document Expiry Alert</field>
+        <field name="model_id" ref="documents.model_documents_document"/>
+        <field name="subject">Expiry Alert: {{object.name or 'Document'}} - {{object.days_until_expiry}} days</field>
+        <field name="email_from">{{user.email_formatted}}</field>
+        <field name="email_to">{{ctx.get('recipient').email if ctx.get('recipient') else ''}}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <h2>Document Expiry Notification</h2>
+                <p>Dear <t t-out="ctx.get('recipient').name if ctx.get('recipient') else 'Sir/Madam'"/>,</p>
+
+                <div style="background-color: #f8f9fa; padding: 15px; margin: 20px 0;">
+                    <p><strong>Document Name:</strong> <t t-out="object.name or 'Unnamed Document'"/></p>
+                    <p><strong>Expiration Date:</strong> <t t-out="object.expiration_date"/></p>
+                    <p><strong>Days Until Expiry:</strong>
+                        <t t-if="object.days_until_expiry &lt; 0">
+                            <span style="color: #dc3545;">Expired (<t t-out="object.days_until_expiry"/> days ago)</span>
+                        </t>
+                        <t t-else="">
+                            <span><t t-out="object.days_until_expiry"/> days</span>
+                        </t>
+                    </p>
+                    <t t-if="object.folder_id">
+                        <p><strong>Folder:</strong> <t t-out="object.folder_id.name"/></p>
+                    </t>
+                    <t t-if="object.partner_id">
+                        <p><strong>Partner:</strong> <t t-out="object.partner_id.name"/></p>
+                    </t>
+                    <t t-if="object.status_id">
+                        <p><strong>Status:</strong> <t t-out="object.status_id.name"/></p>
+                    </t>
+                </div>
+
+                <div>
+                    <p><strong>Required Actions:</strong></p>
+                    <ul>
+                        <li>Review the document expiration timeline</li>
+                        <li>Prepare necessary renewal documentation</li>
+                        <li>Update the document status if needed</li>
+                    </ul>
+                </div>
+
+                <p style="color: #666; font-size: 12px;">
+                    Note: This is an automated message. Please contact your system administrator with any questions.
+                </p>
+
+                <p>Best regards,<br/>
+                    <t t-out="user.company_id.name or ''"/>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="paperformat_contract_termination" model="report.paperformat">
+        <field name="name">Contract Termination - Landscape Custom</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">50</field>
+        <field name="margin_bottom">30</field>
+        <field name="margin_left">40</field>
+        <field name="margin_right">20</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">110</field>
+    </record>
+
+    <record id="action_report_main" model="ir.actions.report">
+        <field name="name">All Contract Pages</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_contract_termination_report.report_all_contract</field>
+        <field name="report_file">hr_contract_termination_report.report_all_contract</field>
+        <field name="print_report_name">'Inventory Ageing Report PDF'</field>
+        <field name="paperformat_id" ref="paperformat_contract_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_laboral_certification" model="ir.actions.report">
+        <field name="name">Laboral Certification</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_contract_termination_report.report_laboral_certification</field>
+        <field name="report_file">hr_contract_termination_report.report_laboral_certification</field>
+        <field name="print_report_name">'Inventory Ageing Report PDF'</field>
+        <field name="paperformat_id" ref="paperformat_contract_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_entities_certification" model="ir.actions.report">
+        <field name="name">Entities Certification</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_contract_termination_report.report_entities_certification</field>
+        <field name="report_file">hr_contract_termination_report.report_entities_certification</field>
+        <field name="print_report_name">'Inventory Ageing Report PDF'</field>
+        <field name="paperformat_id" ref="paperformat_contract_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_medical_certification" model="ir.actions.report">
+        <field name="name">Medical Certification</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_contract_termination_report.report_medical_certification</field>
+        <field name="report_file">hr_contract_termination_report.report_medical_certification</field>
+        <field name="paperformat_id" ref="paperformat_contract_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_layoffs_certification" model="ir.actions.report">
+        <field name="name">Layoffs Certification</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_contract_termination_report.report_layoffs_certification</field>
+        <field name="report_file">hr_contract_termination_report.report_layoffs_certification</field>
+        <field name="paperformat_id" ref="paperformat_contract_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_answer_employee" model="ir.actions.report">
+        <field name="name">Answer Employee</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_contract_termination_report.report_answer_employee</field>
+        <field name="report_file">hr_contract_termination_report.report_answer_employee</field>
+        <field name="paperformat_id" ref="paperformat_contract_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_confidentiality_agreement" model="ir.actions.report">
+        <field name="name">Confidentiality Agreement</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_contract_termination_report.report_confidentiality_agreement</field>
+        <field name="report_file">hr_contract_termination_report.report_confidentiality_agreement</field>
+        <field name="paperformat_id" ref="paperformat_contract_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_hr_payslip_format" model="ir.actions.report">
+        <field name="name">Payslip</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_contract_termination_report.report_hr_payslip_format</field>
+        <field name="report_file">hr_contract_termination_report.report_hr_payslip_format</field>
+        <field name="paperformat_id" ref="paperformat_contract_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_new_certificate" model="ir.actions.report">
+        <field name="name">Labor Certification</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_contract_termination_report.report_new_certificate</field>
+        <field name="report_file">hr_contract_termination_report.report_new_certificate</field>
+        <field name="paperformat_id" ref="paperformat_contract_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_license_config_user,access.license.config.user,model_license_config,base.group_user,1,1,1,1

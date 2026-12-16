@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vista Form del Wizard -->
+    <record id="view_pila_export_wizard_form" model="ir.ui.view">
+        <field name="name">pila.export.wizard.form</field>
+        <field name="model">pila.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Nueva Exportación PILA">
+                <group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <label for="period_month" string="Período"/>
+                        <div class="o_row">
+                            <field name="period_month" required="1" class="oe_inline"/>
+                            <span>/</span>
+                            <field name="period_year" required="1" class="oe_inline" style="width: 80px;"/>
+                        </div>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_create_export" string="Crear Exportación" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Acción del Wizard -->
+    <record id="action_pila_export_wizard" model="ir.actions.act_window">
+        <field name="name">Nueva Exportación PILA</field>
+        <field name="res_model">pila.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="menu_hr_novelty_export_root"
+        name="Reportes novedades"
+        parent="hr.menu_hr_root"
+        sequence="11"/>
+
+    <menuitem
+        id="menu_hr_novelty_export_config"
+        name="Exportación Excel"
+        parent="menu_hr_novelty_export_root"
+        action="action_hr_novelty_export_config"
+        sequence="10"
+        groups="hr.group_hr_user"/>
+
+</odoo>

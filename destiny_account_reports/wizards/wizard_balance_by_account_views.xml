@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Formulario del Wizard -->
+    <record id="view_balance_by_account_wizard_form" model="ir.ui.view">
+        <field name="name">balance.by.account.wizard.form</field>
+        <field name="model">destiny.balance.by.account.wizard</field>
+        <field name="arch" type="xml">
+        <form string="📋 Reporte de Balance por Cuenta">
+            <sheet>
+            <div class="alert alert-info" style="margin-bottom:12px;">
+                <span style="font-size: 18px; vertical-align: middle;">💡</span>
+                Recuerda: Al generar el reporte con fecha de inicio <b>01-01</b>, el saldo inicial de cuentas de resultado/of-balance será <b>cero</b>.
+            </div>
+            <group>
+                <field name="company_ids" string="🏢 Compañías"
+                    widget="many2many_tags"
+                    options="{'no_create': True}"
+                    placeholder="Selecciona…"/>
+                <field name="date_from" string="📅 Fecha inicio"/>
+                <field name="date_to"   string="📅 Fecha fin"/>
+            </group>
+            </sheet>
+            <footer>
+            <!-- Generar Pivot -->
+            <button name="action_open_pivot"
+                    string="📈 Generar Pivot"
+                    type="object"
+                    class="btn-secondary"/>
+            <!-- Descargar Excel -->
+            <button name="action_generate_report"
+                    string="📊 Descargar Excel"
+                    type="object"
+                    class="btn-primary"/>
+            <!-- Cerrar -->
+            <button string="❌ Cerrar"
+                    class="btn-secondary"
+                    special="cancel"/>
+            </footer>
+        </form>
+        </field>
+    </record>
+
+    <!-- Acción para abrir el Wizard -->
+    <record id="action_balance_by_account_wizard" model="ir.actions.act_window">
+        <field name="name">Reporte Balance por Cuenta</field>
+        <field name="res_model">destiny.balance.by.account.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id"   ref="view_balance_by_account_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+    <!-- Opción “Reporte Balance por Cuenta” bajo Reportes Destiny -->
+    <record id="menu_destiny_balance_by_account" model="ir.ui.menu">
+        <field name="name">Reporte Balance por Cuenta</field>
+        <field name="parent_id" ref="menu_destiny_reports"/>
+        <field name="action"     ref="destiny_account_reports.action_balance_by_account_wizard"/>
+        <field name="sequence"   eval="2"/>
+    </record>
+    
+</odoo>

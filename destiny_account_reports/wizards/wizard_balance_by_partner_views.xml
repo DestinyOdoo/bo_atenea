@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vista FORM del Wizard -->
+    <record id="view_balance_by_partner_wizard_form" model="ir.ui.view">
+        <field name="name">balance.by.partner.wizard.form</field>
+        <field name="model">destiny.balance.by.partner.wizard</field>
+        <field name="arch" type="xml">
+            <form string="📋 Reporte de Balance por tercero">
+                <sheet>
+                <div class="alert alert-info" style="margin-bottom:12px;">
+                    <span style="font-size: 18px; vertical-align: middle;">💡</span>
+                    Recuerda: Al generar el reporte con fecha de inicio <b>01-01</b>, el saldo inicial de cuentas de resultado/of-balance será <b>cero</b>.
+                </div>                
+                    <group>
+                        <!-- Campo Compañía -->
+                        <field name="company_ids" string="🏢 Compañías"
+                               widget="many2many_tags"
+                               options="{'no_create': True}"
+                               placeholder="Elige una o varias…"/>
+                        <!-- Campos de fechas -->
+                        <field name="date_from" string="📅 Fecha inicio"/>
+                        <field name="date_to" string="📅 Fecha Fin"/>
+                    </group>
+                    <!-- Enlace de descarga (se muestra si existe file_data) -->
+                    <group invisible="file_data == False">
+                        <field name="file_data" filename="file_name" readonly="1"
+                               widget="download" string="⬇️ Descargar Excel"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <!-- El botón “Generar” permanece oculto cuando file_data ya existe -->
+                    <button string="📊 Generar"
+                            type="object"
+                            name="action_generate_report"
+                            class="btn-primary"
+                            invisible="file_data != False"/>
+                    <button string="❌ Cerrar"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción para abrir el Wizard -->
+    <record id="action_balance_by_partner_wizard" model="ir.actions.act_window">
+        <field name="name">Reporte de Balance por tercero</field>
+        <field name="res_model">destiny.balance.by.partner.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_balance_by_partner_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menú “Reportes Destiny” colgado de “Contabilidad / Reportes” -->
+    <record id="menu_destiny_reports" model="ir.ui.menu">
+        <field name="name">Reportes Contables</field>
+        <field name="parent_id" ref="account.menu_finance_reports"/>
+        <field name="sequence" eval="15"/>
+    </record>
+
+    <!-- Opción “Reporte de Balance por tercero” -->
+    <record id="menu_destiny_balance_by_partner" model="ir.ui.menu">
+        <field name="name">Reporte de Balance por tercero</field>
+        <field name="parent_id" ref="menu_destiny_reports"/>
+        <field name="action"     ref="destiny_account_reports.action_balance_by_partner_wizard"/>
+        <field name="sequence"   eval="1"/>
+    </record>
+</odoo>

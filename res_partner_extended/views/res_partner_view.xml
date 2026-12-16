@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Destiny S.A.S. - Copyright (2019-2022) -->
+<!-- This file is part of partner_extended. -->
+<!-- email: info@destiny.ws -->
+
+<odoo>
+    <data>
+        <!-- Inherit partner form: fiscal fields after vat -->
+        <record id="res_partner_form_view_inherit_partner_extended" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.partner_extended</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='vat']" position="after">
+                    <field name="document_type_id" placeholder="Document Type" required="1"/>
+                    <field name="number_wo_digit" readonly="1"/>
+                    <field name="digit" readonly="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- New notebook page: Extended Supplier Information -->
+        <record id="res_partner_form_view_extended_supplier_info" model="ir.ui.view">
+            <field name="name">res.partner.form.extended.supplier.info</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Extended Supplier Information" name="extended_supplier_info">
+                        <!-- Section: Supplier Information (two columns) -->
+                        <group string="Supplier Information" col="2">
+                            <group>
+                                <field name="entry_date"/>
+                                <field name="product_service_id"/>
+                            </group>
+                            <group>
+                                <field name="contact_person_id"/>
+                                <field name="supplier_contact_phone"/>
+                            </group>
+                        </group>
+                        <!-- Section: Supplier Selection Evaluation (two columns) -->
+                        <group string="Supplier Selection Evaluation" col="2">
+                            <group>
+                                <field name="quality_rating"/>
+                                <field name="price_rating"/>
+                                <field name="customer_service_rating"/>
+                            </group>
+                            <group>
+                                <field name="warranty_rating"/>
+                                <field name="delivery_rating"/>
+                                <field name="total_score" readonly="1"/>
+                            </group>
+                        </group>
+                        <!-- Section: Supplier Type (two columns) -->
+                        <group string="Supplier Type" col="2">
+                            <group>
+                                <field name="supplier_type_id"/>
+                            </group>
+                            <group>
+                                <field name="register"/>
+                            </group>
+                        </group>
+                        <!-- Section: Supplier Evaluations (one2many full width) -->
+                        <group string="Supplier Evaluations" colspan="2">
+                            <field name="supplier_evaluation_ids" nolabel="1" colspan="2">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="score"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <!-- Section: Documents (two columns) -->
+                        <group string="Documents" col="2">
+                            <group>
+                                <field name="confidentiality_agreement"/>
+                                <field name="personal_data_authorization"/>
+                                <field name="rut_status"/>
+                                <field name="chamber_of_commerce_status"/>
+                            </group>
+                            <group>
+                                <field name="legal_representative_id_status"/>
+                                <field name="bank_certification_status"/>
+                                <field name="contract_service_order_type_id"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

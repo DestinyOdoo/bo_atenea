@@ -1,0 +1,3 @@
+<odoo>
+    <function model="fleet.report" name="init_report_record"/>
+</odoo>

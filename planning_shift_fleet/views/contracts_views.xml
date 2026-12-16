@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_contract_section" model="ir.ui.view">
+        <field name="name">contract.section.form</field>
+        <field name="model">contracts.section</field>
+        <field name="arch" type="xml">
+            <form string="Contract">
+                <sheet>
+                    <header>
+                        <field name="status" widget="statusbar" statusbar_visible="New,In Process,Finalized"/>
+                        <button name="generate_weekly_payments" string="Generate Weekly Payments" type="object" invisible="status in 'Finalized' " class="oe_highlight"/>
+                        <button name="action_start_process" string="Start" type="object" invisible="status in ['In Process', 'Finalized']" class="oe_highlight"/>
+                        <button name="action_reset_to_new" string="Reset to New" type="object" invisible="status in ['New', 'Finalized']" class="oe_link"/>
+                        <button name="action_finalize_contract" string="Finalize" type="object" invisible="status in ['New', 'Finalized']" class="oe_highlight"/>
+                    </header>
+                    <group>
+                        <field name="sequence" readonly="1"/>
+                        <field name="contact" readonly="status != 'New'"/>
+                        <field name="date" readonly="status != 'New'"/>
+                        <field name="quotas" readonly="status != 'New'"/>
+                        <field name="weekly_fee" readonly="status != 'New'"/>
+                        <field name="reason_termination" odoo_if="status != 'New'" readonly="status == 'Finalized'"/>
+                    </group>
+                    <notebook>
+                        <page string="Payments">
+                            <field name="payment_ids">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="contract_status" string="Contract Status"/>
+                                    <field name="date" readonly="1"/>
+                                    <field name="contact" readonly="1"/>
+                                    <field name="amount" readonly="1"/>
+                                    <field name="status" readonly="1"/>
+                                    <field name="bank_id" readonly="status != 'Unpaid' or contract_status == 'Finalized'"/>
+                                    <button name="mark_as_paid" string="Mark as Paid" type="object" invisible="status == 'Paid' or contract_status == 'Finalized'" class="oe_highlight"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_contract_section_tree" model="ir.ui.view">
+        <field name="name">contract.section.tree</field>
+        <field name="model">contracts.section</field>
+        <field name="arch" type="xml">
+            <tree string="Contracts">
+                <field name="sequence"/>
+                <field name="date"/>
+                <field name="quotas"/>
+                <field name="contact"/>
+                <field name="status"/>
+                <field name="weekly_fee"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_contract_section" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">contracts.section</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_contract_section_tree"/>
+    </record>
+</odoo>
