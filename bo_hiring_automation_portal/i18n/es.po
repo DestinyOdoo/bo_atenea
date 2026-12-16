@@ -1,0 +1,766 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_hiring_automation_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-29 12:00+0000\n"
+"PO-Revision-Date: 2026-10-29 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bo_hiring_automation_portal
+#: model:ir.model.fields,field_description:bo_hiring_automation_portal.field_hr_novelty_event__portal_allowed_user_ids
+msgid "Allowed Users"
+msgstr "Usuarios permitidos"
+
+#. module: bo_hiring_automation_portal
+#: model:ir.model.fields,help:bo_hiring_automation_portal.field_hr_novelty_event__portal_allowed_user_ids
+msgid ""
+"Users who can open the hiring request in the employee portal. Portal users "
+"are allowed."
+msgstr ""
+"Usuarios que pueden abrir la solicitud de contratación en el portal de "
+"empleados. Se permiten usuarios de portal."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "You are not allowed to request a new hire."
+msgstr "No tiene permiso para solicitar una nueva contratación."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Select the recruitment event."
+msgstr "Seleccione el evento de contratación."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "The recruitment event needs a type and a subtype."
+msgstr "El evento de contratación necesita un tipo y un subtipo."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Select the hiring type."
+msgstr "Seleccione el tipo de contratación."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Select the job position."
+msgstr "Seleccione el puesto."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Select the experience."
+msgstr "Seleccione la experiencia."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Select the recruitment reason."
+msgstr "Seleccione el motivo de contratación."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Write the recruitment observation."
+msgstr "Escriba la observación de contratación."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Select the project type."
+msgstr "Seleccione el tipo de proyecto."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Write the required knowledge."
+msgstr "Escriba el conocimiento requerido."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Write the job functions."
+msgstr "Escriba las funciones del puesto."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Wage amounts must be numbers."
+msgstr "Los salarios deben ser numéricos."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "The assigned wage must be greater than zero."
+msgstr "El salario asignado debe ser mayor que cero."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "The fixed wage cannot be negative."
+msgstr "El salario fijo no puede ser negativo."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "The start of work date is not valid."
+msgstr "La fecha de inicio de labores no es válida."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Set the start of work."
+msgstr "Indique el inicio de labores."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Hiring request from the employee portal"
+msgstr "Solicitud de contratación desde el portal de empleados"
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "You are not allowed to open this hiring request."
+msgstr "No tiene permiso para abrir esta solicitud de contratación."
+
+#. module: bo_hiring_automation_portal
+#: model:website.menu,name:bo_hiring_automation_portal.menu_portal_hiring_requests
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_home_hiring_request
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Request a hire"
+msgstr "Requerir nueva contratación"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+msgid "Hiring request created. Access reference:"
+msgstr "Solicitud de contratación creada. Referencia de acceso:"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+msgid "Hiring requests sent from the employee portal."
+msgstr "Solicitudes de contratación enviadas desde el portal de empleados."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "New request"
+msgstr "Nueva solicitud"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+msgid "You have no hiring requests yet."
+msgstr "Todavía no tiene solicitudes de contratación."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Access reference"
+msgstr "Referencia de acceso"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+msgid "Job position"
+msgstr "Puesto"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Start of work"
+msgstr "Inicio de labores"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Status"
+msgstr "Estado"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+msgid "View"
+msgstr "Ver"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "The request is registered as a recruitment novelty. The bill-to contact is optional."
+msgstr "La solicitud queda registrada como una novedad de reclutamiento. El contacto de facturación es opcional."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Recruitment event"
+msgstr "Evento de contratación"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Experience"
+msgstr "Experiencia"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Hiring type"
+msgstr "Tipo de contratación"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Direct"
+msgstr "Directo"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Temporary"
+msgstr "Temporal"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Recruitment reason"
+msgstr "Motivo de contratación"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Project type"
+msgstr "Tipo de proyecto"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Assigned wage"
+msgstr "Salario asignado"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Assigned fixed wage"
+msgstr "Salario fijo asignado"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Bill to"
+msgstr "Facturar a"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Required knowledge"
+msgstr "Conocimiento requerido"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Job functions"
+msgstr "Funciones del puesto"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Requires knowledge tests"
+msgstr "Requiere pruebas de conocimiento"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Recruitment observation"
+msgstr "Observación de contratación"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Submit request"
+msgstr "Enviar solicitud"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Back"
+msgstr "Volver"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+msgid "Back to requests"
+msgstr "Volver a las solicitudes"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Yes"
+msgstr "Sí"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "No"
+msgstr "No"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Select the currency."
+msgstr "Seleccione la moneda."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_state_badge
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_state_badge
+msgid "Waiting"
+msgstr "Pendiente"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_state_badge
+msgid "Waiting for comments"
+msgstr "En espera de comentarios"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_state_badge
+msgid "Waiting for the second approval"
+msgstr "En espera de la segunda aprobación"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_state_badge
+msgid "Approved"
+msgstr "Aprobada"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_state_badge
+msgid "Processed"
+msgstr "Procesada"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_state_badge
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_state_badge
+msgid "Rejected"
+msgstr "Rechazada"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "The role"
+msgstr "El rol"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Compensation"
+msgstr "Compensación"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "The profile"
+msgstr "El perfil"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Who should we hire?"
+msgstr "¿A quién debemos contratar?"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Pay and start date"
+msgstr "Pago y fecha de inicio"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "What will this person do?"
+msgstr "¿Qué hará esta persona?"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Optional"
+msgstr "Opcional"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_my_hiring_requests
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Application feedback"
+msgstr "Feedback postulaciones"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+msgid "There are no applications for this request yet."
+msgstr "Todavía no hay postulaciones para esta solicitud."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+msgid "Applicant"
+msgstr "Postulante"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+msgid "Email"
+msgstr "Correo"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+msgid "AI Score"
+msgstr "Puntaje de IA"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Feedback Decision"
+msgstr "Decisión del feedback"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Back to applications"
+msgstr "Volver a las postulaciones"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Generate Feedback"
+msgstr "Generar feedback"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "The interview feedback was saved."
+msgstr "Se guardó el feedback de la entrevista."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Feedback draft"
+msgstr "Borrador del feedback"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Rejection draft"
+msgstr "Borrador de rechazo"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Used only when the application is discarded or not approved."
+msgstr "Solo se usa cuando la postulación se descarta o no se aprueba."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Congratulations message sent only when Chosen is selected. It must not be the rejection text."
+msgstr "Mensaje de felicitación que se envía solo al marcar Elegido. No debe ser el texto de rechazo."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Generating chosen feedback with AI…"
+msgstr "Generando el feedback del elegido con IA…"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "When you select Chosen, AI fills this congratulations message. You can edit it before saving."
+msgstr "Al marcar Elegido, la IA completa este mensaje de felicitación. Puedes editarlo antes de guardar."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Regenerate with AI"
+msgstr "Regenerar con IA"
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Could not generate the chosen feedback. Try again."
+msgstr "No se pudo generar el feedback del elegido. Inténtalo de nuevo."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid ""
+"The chosen feedback looks like a rejection message. "
+"Write a congratulations message for the selected applicant."
+msgstr ""
+"El feedback del elegido parece un mensaje de rechazo. "
+"Escribe un mensaje de felicitación para el postulante seleccionado."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Previous interviewer comments"
+msgstr "Comentarios previos de entrevistadores"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "No interviewer comments yet."
+msgstr "Aún no hay comentarios de entrevistadores."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Interviewer comment"
+msgstr "Comentario del entrevistador"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Saved with the other interviewer comments on the application."
+msgstr "Se guarda junto con los demás comentarios de entrevistadores en la postulación."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Approve feedback"
+msgstr "Aprobar feedback"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Reject feedback"
+msgstr "Rechazar feedback"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Save feedback"
+msgstr "Guardar feedback"
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "This hiring request has no job position yet."
+msgstr "Esta solicitud todavía no tiene un puesto."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "You are not allowed to open this application."
+msgstr "No puede abrir esta postulación."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Approve or reject the feedback."
+msgstr "Apruebe o rechace el feedback."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Interview feedback %(decision)s. %(notes)s"
+msgstr "Feedback de la entrevista %(decision)s. %(notes)s"
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "approved"
+msgstr "aprobado"
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "rejected"
+msgstr "rechazado"
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Choose selected, chosen, discarded or other."
+msgstr "Elija seleccionado, elegido, descartado u otro."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Write the reason before discarding the applicant."
+msgstr "Escriba el motivo antes de descartar la postulación."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Selection"
+msgstr "Selección"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Selected"
+msgstr "Seleccionado"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Chosen"
+msgstr "Elegido"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Discarded"
+msgstr "Descartado"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Other"
+msgstr "Otro"
+
+#. module: bo_hiring_automation_portal
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "The selection was saved."
+msgstr "La selección se guardó."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Minimum wage"
+msgstr "Salario mínimo"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Maximum wage"
+msgstr "Salario máximo"
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "The minimum wage must be greater than zero."
+msgstr "El salario mínimo debe ser mayor que cero."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "The maximum wage must be greater than zero."
+msgstr "El salario máximo debe ser mayor que cero."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "The minimum wage cannot be greater than the maximum wage."
+msgstr "El salario mínimo no puede ser mayor que el salario máximo."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Stage"
+msgstr "Etapa"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_applications
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+msgid "Refused"
+msgstr "Rechazada"
+
+#. module: bo_hiring_automation_portal
+msgid "Comments for the applicant"
+msgstr "Comentarios para el postulante"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "This text is sent to the applicant when the application is discarded or not approved."
+msgstr "Este texto se envía al postulante cuando la postulación se descarta o no se aprueba."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Choose a valid stage."
+msgstr "Elija una etapa válida."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Write the comments that will be sent to the applicant."
+msgstr "Escriba los comentarios que se enviarán al postulante."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Edit request"
+msgstr "Editar solicitud"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Update the hiring request"
+msgstr "Actualizar la solicitud de contratación"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Saving sends the request through the profile review again."
+msgstr "Al guardar, la solicitud vuelve a pasar por la revisión de la ficha."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+msgid "Send for review"
+msgstr "Enviar a revisión"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "The request was sent for review again."
+msgstr "La solicitud se envió de nuevo a revisión."
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Profile check"
+msgstr "Revisión de la ficha"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Edit"
+msgstr "Editar"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_profile_viewer
+msgid "Profile sheet"
+msgstr "Ficha de perfil"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Review profile sheet"
+msgstr "Revisar ficha de perfil"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_profile_viewer
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_new
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_request_detail
+msgid "Salary to be agreed"
+msgstr "Salario a convenir"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Chosen feedback"
+msgstr "Feedback del elegido"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "Discarded feedback"
+msgstr "Feedback de descartados"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application_feedback
+msgid "This text is sent to the applicant when Chosen is selected."
+msgstr "Este texto se envía al postulante cuando se selecciona Elegido."
+
+#. module: bo_hiring_automation_portal
+#: code:addons/bo_hiring_automation_portal/controllers/portal.py:0
+msgid "Write the feedback for the chosen applicant."
+msgstr "Escriba el feedback para el postulante elegido."
+
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+msgid "Benefit package"
+msgstr "Paquete de beneficios"
+
+#. module: bo_hiring_automation_portal
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation_portal.portal_hiring_application
+msgid "Benefits"
+msgstr "Beneficios"

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BackOffice Supplier Portal Documents – Odoo 17</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        body { font-family: "Inter", sans-serif; background-color: #f0f4f8; }
+        .highlight-box {
+            border-radius: 12px; border: 1px solid #e2e8f0;
+            background: #fff; padding: 28px; margin-bottom: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .highlight-box:hover {
+            transform: translateY(-4px); box-shadow: 0 12px 28px rgba(16, 185, 129, 0.15);
+        }
+        .panel-emerald {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 1px solid #6ee7b7; border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+            padding: 32px; margin-bottom: 30px;
+        }
+        .panel-slate {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #cbd5e1; border-radius: 12px;
+            padding: 32px; margin-bottom: 30px;
+        }
+        .module-title { color: #047857; font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .key-icon {
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            border-radius: 12px; height: 50px; width: 50px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+        }
+        .key-icon i { color: #fff; font-size: 24px; }
+        .badge-custom {
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            color: white; padding: 6px 18px; border-radius: 25px;
+            font-size: 0.9rem; font-weight: 600; margin: 5px; display: inline-block;
+        }
+        .section-title {
+            color: #0f172a; font-weight: 700; text-transform: uppercase;
+            font-size: 1.75rem; margin-bottom: 2rem; text-align: center;
+        }
+        .flow-step {
+            background: #fff; border-left: 4px solid #10b981;
+            padding: 12px 18px; margin-bottom: 10px; border-radius: 0 8px 8px 0;
+            color: #475569; font-size: 0.98rem;
+        }
+        code { background: #d1fae5; color: #047857; padding: 2px 8px; border-radius: 4px; }
+        .feature-list li { margin-bottom: 0.5rem; color: #475569; }
+    </style>
+</head>
+<body>
+<div class="container my-5">
+
+    <div class="my-3 d-flex flex-wrap align-items-center gap-2 justify-content-end">
+        <div class="badge-custom">Odoo 17</div>
+        <div class="badge-custom">OPL-1</div>
+        <div class="badge-custom">Portal · Website · Colombia</div>
+        <div class="badge-custom">v17.0.1.1.2</div>
+    </div>
+
+    <div class="panel-emerald text-center mb-5">
+        <span style="letter-spacing: 3px; color: #047857; font-weight: bold; text-transform: uppercase; font-size: 13px;">
+            Gestión documental de proveedores
+        </span>
+        <h1 class="module-title">📁 BackOffice Supplier Portal Documents</h1>
+        <p style="font-size: 1.15rem; color: #475569; margin-bottom: 1.5rem; line-height: 1.7;">
+            Solución integral para proveedores en Colombia: <strong>inscripción pública en el sitio web</strong>,
+            <strong>carga de documentos vía portal</strong>, revisión BackOffice, rechazo con motivo,
+            notificaciones por correo y trazabilidad en el chatter del contacto.
+        </p>
+        <p class="mb-0" style="color: #64748b; font-size: 0.95rem;">
+            Desarrollado por <strong>BackOffice SAS</strong> ·
+            <a href="https://boffice.cloud" target="_blank" style="color: #047857;">boffice.cloud</a>
+        </p>
+    </div>
+
+    <div class="panel-slate mb-5">
+        <div class="row align-items-center">
+            <div class="col-md-2 text-center">
+                <div class="key-icon mx-auto" style="height: 70px; width: 70px;">
+                    <i class="fa fa-bullseye" style="font-size: 36px;"></i>
+                </div>
+            </div>
+            <div class="col-md-10">
+                <h4 style="color: #047857; font-weight: 700;">Objetivo principal</h4>
+                <p style="font-size: 1.05rem; margin-bottom: 0; color: #475569;">
+                    Centralizar la <strong>documentación obligatoria de proveedores</strong> (RUT,
+                    certificación bancaria, documento de identidad, etc.) con un flujo completo:
+                    registro web → acceso portal → carga documentos → envío a validación →
+                    revisión BackOffice → aprobación o rechazo con notificación al proveedor.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Características principales</h2>
+    <div class="row mb-4">
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-list-alt"></i></div>
+                <h5 style="font-weight:bold; color: #047857;">Tipos de documento</h5>
+                <p style="color: #475569;">Configure documentos requeridos, si son obligatorios e instrucciones para el proveedor.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-magic"></i></div>
+                <h5 style="font-weight:bold; color: #047857;">Líneas automáticas</h5>
+                <p style="color: #475569;">Al activar proveedor o al ingresar al portal, se generan las líneas de documento pendientes.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-user-plus"></i></div>
+                <h5 style="font-weight:bold; color: #047857;">Inscripción web pública</h5>
+                <p style="color: #475569;">Formulario en <code>/proveedores/registro</code> con datos fiscales CO y cuenta bancaria.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-globe"></i></div>
+                <h5 style="font-weight:bold; color: #047857;">Portal de documentos</h5>
+                <p style="color: #475569;">Ruta <code>/my/supplier/documents</code> visible por defecto en <code>/my</code> para usuarios portal.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-paper-plane"></i></div>
+                <h5 style="font-weight:bold; color: #047857;">Enviar a validación</h5>
+                <p style="color: #475569;">Botón inteligente: visible solo cuando hay documentos listos; oculto tras el envío o en revisión.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-times-circle"></i></div>
+                <h5 style="font-weight:bold; color: #047857;">Rechazo con wizard</h5>
+                <p style="color: #475569;">BackOffice indica el motivo del rechazo; el proveedor lo ve en el portal y recibe correo.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-envelope"></i></div>
+                <h5 style="font-weight:bold; color: #047857;">Notificaciones email</h5>
+                <p style="color: #475569;">Correos de registro, rechazo y aviso interno al enviar documentación; quedan en el chatter.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-shield-alt"></i></div>
+                <h5 style="font-weight:bold; color: #047857;">Seguridad portal</h5>
+                <p style="color: #475569;">Cada proveedor portal solo ve y edita sus propias líneas de documento.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-check-double"></i></div>
+                <h5 style="font-weight:bold; color: #047857;">Validación BackOffice</h5>
+                <p style="color: #475569;">Revise archivos, valide o rechace líneas y apruebe al proveedor con un solo botón.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Inscripción web de proveedores</h2>
+    <div class="panel-emerald mb-5">
+        <p style="color: #475569; font-size: 1.05rem;">
+            Página pública accesible desde el menú del sitio <strong>Registro de Proveedores</strong>
+            o directamente en <code>/proveedores/registro</code>.
+        </p>
+        <div class="row">
+            <div class="col-md-6">
+                <h5 style="color: #047857; font-weight: 700;">Datos del contacto</h5>
+                <ul class="feature-list">
+                    <li>Nombre o razón social</li>
+                    <li>Dirección, ciudad, país y municipio</li>
+                    <li>Teléfono y correo electrónico</li>
+                    <li>Tipo y número de identificación</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5 style="color: #047857; font-weight: 700;">Facturación electrónica y banco</h5>
+                <ul class="feature-list">
+                    <li>Tipo de régimen y responsabilidad (DIAN / Jorels)</li>
+                    <li>Residente fiscal en Colombia</li>
+                    <li>Banco, número y tipo de cuenta (ahorros / corriente)</li>
+                </ul>
+            </div>
+        </div>
+        <p style="color: #475569; margin-bottom: 0;">
+            Al enviar el formulario: se crea el contacto como proveedor, se registra la cuenta bancaria,
+            se generan las líneas de documentos y se envía un <strong>correo con enlace al portal</strong>
+            (queda registrado en el chatter del proveedor).
+        </p>
+    </div>
+
+    <h2 class="section-title">Portal del proveedor</h2>
+    <div class="panel-slate mb-5">
+        <ul class="feature-list" style="font-size: 1.05rem; line-height: 2;">
+            <li>Tarjeta <em>Documentación de Proveedor</em> visible por defecto en <code>/my</code></li>
+            <li>Activación automática como proveedor al ingresar al portal</li>
+            <li>Carga de archivos por tipo de documento (PDF, imágenes, Office, ZIP)</li>
+            <li>Estado por línea: Pendiente, Listo para enviar, Cargado, Validado, Rechazado</li>
+            <li>Banner y avisos cuando hay documentos rechazados con el motivo indicado</li>
+            <li>Botón <em>Enviar para Validación</em> solo cuando corresponde (no duplica envíos)</li>
+            <li>Tras el envío, estado del proveedor: <em>En revisión</em></li>
+        </ul>
+    </div>
+
+    <h2 class="section-title">BackOffice y revisión</h2>
+    <div class="panel-emerald mb-5">
+        <div class="row">
+            <div class="col-md-6">
+                <h5 style="color: #047857; font-weight: 700;">Pestaña Documentación (contacto)</h5>
+                <ul class="feature-list">
+                    <li>Toggle <em>Supplier (Vendor)</em> para activar proveedor</li>
+                    <li>Estado global: Pendiente / En revisión / Validado</li>
+                    <li>Tree editable con archivos, estados y acciones</li>
+                    <li>Botón <em>Validar Proveedor</em> cuando todo está aprobado</li>
+                    <li>Fecha de inscripción web (<code>supplier_registration_date</code>)</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5 style="color: #047857; font-weight: 700;">Rechazo y correos</h5>
+                <ul class="feature-list">
+                    <li>Wizard de rechazo con motivo obligatorio</li>
+                    <li>Correo al proveedor: documento no admitido + motivo</li>
+                    <li>Mensaje de correo visible en el chatter del contacto</li>
+                    <li>Proveedor puede volver a cargar y reenviar a validación</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Configuración y notificaciones</h2>
+    <div class="panel-slate mb-5">
+        <p style="color: #475569; font-size: 1.05rem;">
+            En <strong>Ajustes → Contabilidad → Supplier Portal Documents</strong>:
+        </p>
+        <ul class="feature-list" style="font-size: 1.05rem;">
+            <li><strong>Review Notification User:</strong> usuario interno que recibe correo cuando un proveedor envía documentación a validación (incluye nombre del proveedor y enlace a su ficha).</li>
+        </ul>
+        <p style="color: #475569; margin-top: 1rem; margin-bottom: 0;">
+            Plantillas de correo incluidas: registro portal, documento rechazado y aviso de proveedor por validar.
+        </p>
+    </div>
+
+    <h2 class="section-title">Flujos funcionales</h2>
+    <div class="panel-slate mb-5">
+        <h5 style="color: #047857;">Flujo A — Registro desde el sitio web</h5>
+        <div class="flow-step"><strong>1.</strong> Proveedor completa <code>/proveedores/registro</code></div>
+        <div class="flow-step"><strong>2.</strong> Se crea contacto, cuenta bancaria y líneas de documento</div>
+        <div class="flow-step"><strong>3.</strong> Recibe correo con enlace para activar acceso al portal</div>
+        <div class="flow-step mb-4"><strong>4.</strong> Ingresa al portal y carga documentación</div>
+
+        <h5 style="color: #047857;">Flujo B — Portal documentos</h5>
+        <div class="flow-step"><strong>1.</strong> Accede a <code>/my/supplier/documents</code></div>
+        <div class="flow-step"><strong>2.</strong> Sube archivos → estado <em>Listo para enviar</em></div>
+        <div class="flow-step"><strong>3.</strong> Clic en <em>Enviar para Validación</em></div>
+        <div class="flow-step"><strong>4.</strong> BackOffice recibe notificación; proveedor queda <em>En revisión</em></div>
+        <div class="flow-step mb-4"><strong>5.</strong> BackOffice valida o rechaza cada línea</div>
+
+        <h5 style="color: #047857;">Flujo C — Rechazo</h5>
+        <div class="flow-step"><strong>1.</strong> BackOffice pulsa <em>Reject</em> → wizard con motivo</div>
+        <div class="flow-step"><strong>2.</strong> Proveedor recibe correo y ve motivo en portal</div>
+        <div class="flow-step mb-0"><strong>3.</strong> Vuelve a cargar el archivo y reenvía a validación</div>
+    </div>
+
+    <h2 class="section-title">Modelos y rutas</h2>
+    <div class="panel-emerald mb-5">
+        <div class="row">
+            <div class="col-md-6">
+                <h5 style="color: #047857; font-weight: 700;">Modelos</h5>
+                <ul class="feature-list">
+                    <li><code>supplier.document.type</code> — Tipos de documento</li>
+                    <li><code>supplier.document.line</code> — Línea + archivo + estado</li>
+                    <li><code>supplier.document.reject.wizard</code> — Motivo de rechazo</li>
+                    <li><code>res.partner</code> — Documentación, estados, registro web</li>
+                    <li><code>res.partner.bank</code> — Cuenta bancaria del registro</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5 style="color: #047857; font-weight: 700;">Rutas web</h5>
+                <ul class="feature-list">
+                    <li><code>/proveedores/registro</code> — Inscripción pública</li>
+                    <li><code>/my/supplier/documents</code> — Portal documentos</li>
+                    <li><code>/my/supplier/documents/upload</code> — Carga POST</li>
+                    <li><code>/my/supplier/documents/submit</code> — Envío a validación</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Dependencias</h2>
+    <div class="panel-slate mb-5">
+        <p style="color: #475569; margin-bottom: 1rem;">
+            <code>base</code> · <code>account</code> · <code>portal</code> · <code>website</code> ·
+            <code>purchase</code> · <code>mail</code> · <code>auth_signup</code> ·
+            <code>l10n_co</code> · <code>l10n_co_edi_jorels</code> · <code>partner_destiny</code>
+        </p>
+    </div>
+
+    <h2 class="section-title">Seguridad</h2>
+    <div class="row mb-5">
+        <div class="col-md-6 mb-3">
+            <div class="highlight-box">
+                <h5 style="color: #047857; font-weight: 700;"><i class="fa fa-user-shield"></i> Manager</h5>
+                <p style="color: #475569; margin-bottom: 0;">Grupo <code>group_supplier_document_manager</code>. Configuración, revisión, rechazo y validación completa.</p>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="highlight-box">
+                <h5 style="color: #047857; font-weight: 700;"><i class="fa fa-user"></i> Portal</h5>
+                <p style="color: #475569; margin-bottom: 0;">Grupo <code>base.group_portal</code>. Regla: solo sus propias líneas de documento.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Instalación</h2>
+    <div class="panel-emerald mb-5">
+        <ol style="font-size: 1.05rem; color: #475569; line-height: 1.9;">
+            <li>Copiar <code>supplier_portal_document</code> al <code>addons_path</code></li>
+            <li>Instalar dependencias de localización Colombia y <code>partner_destiny</code></li>
+            <li>Instalar o actualizar el módulo desde Apps</li>
+            <li>Configurar tipos de documento en <em>Documentación Proveedores</em></li>
+            <li>Configurar usuario de notificación en Ajustes → Contabilidad</li>
+            <li>Publicar menú <em>Registro de Proveedores</em> en el sitio web</li>
+        </ol>
+        <code style="display: block; padding: 12px; background: #fff; border-radius: 8px;">
+            odoo-bin -d NOMBRE_BD -u supplier_portal_document
+        </code>
+        <p class="mt-3 mb-0">
+            <a href="../../README.md" style="color: #047857; font-weight: 600; text-decoration: none;">
+                <i class="fa fa-book"></i> Manual completo de operación y pruebas (README.md)
+            </a>
+        </p>
+    </div>
+
+    <div class="panel-slate">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h4 style="color: #047857; font-weight: 700;"><i class="fa fa-building"></i> BackOffice SAS</h4>
+                <p class="mb-0" style="color: #475569;">
+                    Web: <a href="https://boffice.cloud" target="_blank" style="color: #047857;">boffice.cloud</a>
+                </p>
+            </div>
+            <div class="col-md-4 text-center">
+                <span class="badge-custom">supplier_portal_document</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

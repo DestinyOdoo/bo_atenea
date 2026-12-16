@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="purchase_order_form_inherit_portal_bill" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.portal.bill</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="portal_bill_status" widget="badge"
+                       decoration-info="portal_bill_status == 'received'"
+                       decoration-success="portal_bill_status == 'processed'"
+                       decoration-danger="portal_bill_status == 'error'"
+                       invisible="portal_bill_status == 'none'"/>
+                <field name="portal_bill_log_id"
+                       groups="bo_supplier_automation.group_bo_supplier_automation_user"
+                       invisible="not portal_bill_log_id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Supplier Documents" name="supplier_documents"
+                      groups="bo_supplier_automation.group_bo_supplier_automation_user">
+                    <div class="text-muted mb-2">All document submissions linked to this purchase order (portal uploads and emails that matched this order).</div>
+                    <field name="supplier_document_log_ids" nolabel="1" readonly="1">
+                        <tree decoration-success="state == 'processed'"
+                              decoration-danger="state == 'failed'"
+                              decoration-warning="state in ('queued', 'processing', 'draft')"
+                              default_order="date_received desc, id desc"
+                              create="false" delete="false">
+                            <field name="date_received"/>
+                            <field name="name"/>
+                            <field name="source"/>
+                            <field name="sender"/>
+                            <field name="portal_partner_id" optional="hide"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'processed'"
+                                   decoration-danger="state == 'failed'"
+                                   decoration-warning="state in ('queued', 'processing')"
+                                   decoration-info="state == 'draft'"/>
+                            <field name="document_kind" optional="show"/>
+                            <field name="fail_reason_id"/>
+                            <field name="invoice_id"/>
+                            <field name="attachment_ids" widget="many2many_tags" optional="hide"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_rfq_tree_inherit_portal_bill" model="ir.ui.view">
+        <field name="name">purchase.order.tree.inherit.portal.bill.rfq</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="portal_bill_status" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="purchase_order_tree_inherit_portal_bill" model="ir.ui.view">
+        <field name="name">purchase.order.view.tree.inherit.portal.bill</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="portal_bill_status" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

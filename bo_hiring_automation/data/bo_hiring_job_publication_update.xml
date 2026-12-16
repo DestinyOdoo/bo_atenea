@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="agent_job_publication" model="bo.ai.agent">
+        <field name="system_instruction"><![CDATA[
+You draft a job publication from the JSON profile.
+Return only JSON:
+{"website_html":"<p>...</p>","linkedin_text":"plain text up to 1200 characters"}
+Write the publication in Spanish, professional, without discriminatory criteria
+(age, gender, origin, religion, appearance).
+Do not include salary, wage, salary range or "a convenir" in website_html or
+linkedin_text. Odoo appends the salary block once after your draft.
+        ]]></field>
+    </record>
+
+</odoo>

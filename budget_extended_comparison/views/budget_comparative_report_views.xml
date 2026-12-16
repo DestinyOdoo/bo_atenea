@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View for Budget Comparative Report -->
+        <record id="view_budget_comparative_report_tree" model="ir.ui.view">
+            <field name="name">budget.comparative.report.tree</field>
+            <field name="model">budget.comparative.report</field>
+            <field name="arch" type="xml">
+                <tree string="Budget Comparative Analysis" create="false" delete="false" edit="false" decoration-danger="budget_status == 'over'" decoration-success="budget_status == 'under'">
+                    <field name="concept_id"/>
+                    <field name="subcategory_id" string="Subcategory"/>
+                    <field name="budgeted_value" sum="Total Budgeted"/>
+                    <field name="account_id"/>
+                    <field name="actual_value" sum="Total Actual"/>
+                    <field name="difference" sum="Total Difference"/>
+                    <field name="difference_percentage" avg="Average Difference %"/>
+                    <field name="budget_status" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="date_from" invisible="1"/>
+                    <field name="date_to" invisible="1"/>
+                    <field name="budget_line_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Search View for Budget Comparative Report -->
+        <record id="view_budget_comparative_report_search" model="ir.ui.view">
+            <field name="name">budget.comparative.report.search</field>
+            <field name="model">budget.comparative.report</field>
+            <field name="arch" type="xml">
+                <search string="Budget Comparative Analysis">
+                    <field name="concept_id"/>
+                    <field name="subcategory_id" string="Subcategory"/>
+                    <field name="account_id"/>
+                    <field name="budget_line_id"/>
+                    <separator/>
+                    <filter string="Over Budget" name="over_budget" domain="[('budget_status', '=', 'over')]"/>
+                    <filter string="Under Budget" name="under_budget" domain="[('budget_status', '=', 'under')]"/>
+                    <filter string="On Budget" name="on_budget" domain="[('budget_status', '=', 'on')]"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Budget Concept" name="group_by_concept" context="{'group_by': 'concept_id'}"/>
+                        <filter string="Account" name="group_by_account" context="{'group_by': 'account_id'}"/>
+                        <filter string="Budget" name="group_by_budget" context="{'group_by': 'budget_line_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action for Budget Comparative Report -->
+        <record id="action_budget_comparative_report" model="ir.actions.act_window">
+            <field name="name">Budget Comparative Analysis</field>
+            <field name="res_model">budget.comparative.report</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_budget_comparative_report_tree"/>
+            <field name="search_view_id" ref="view_budget_comparative_report_search"/>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Menu for Budget Comparative Report -->
+        <menuitem id="menu_budget_comparative_report"
+                  name="Budget Comparative Analysis"
+                  parent="account.menu_finance_entries"
+                  action="action_budget_comparative_report"
+                  sequence="50"/>
+    </data>
+</odoo>

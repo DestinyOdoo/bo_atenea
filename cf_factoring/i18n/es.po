@@ -1,0 +1,516 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#   * cf_factoring
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-27 12:00+0000\n"
+"PO-Revision-Date: 2026-01-27 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: es\n"
+
+#. module: cf_factoring
+#: model:ir.module.module,shortdesc:cf_factoring.module_meta_information
+msgid "Factoring - Gestión de Cesión de Facturas"
+msgstr "Factoring - Gestión de Cesión de Facturas"
+
+#. module: cf_factoring
+#: model:ir.module.module,summary:cf_factoring.module_meta_information
+msgid "Gestión del ciclo de vida de la cesión de derechos de cobro (factoring)."
+msgstr "Gestión del ciclo de vida de la cesión de derechos de cobro (factoring)."
+
+#. module: cf_factoring
+#: model:ir.actions.act_window,name:cf_factoring.action_cf_factoring_agreements
+msgid "Factoring Agreements"
+msgstr "Acuerdos de Factoring"
+
+#. module: cf_factoring
+#: model:ir.actions.act_window,name:cf_factoring.action_cf_factoring_lines_dashboard
+msgid "Factoring Dashboard"
+msgstr "Dashboard de Factoring"
+
+#. module: cf_factoring
+#: model:ir.actions.act_window,name:cf_factoring.action_cf_factoring_followup
+msgid "Factoring Follow-up"
+msgstr "Seguimiento de Factoring"
+
+#. module: cf_factoring
+#: model:ir.ui.menu,name:cf_factoring.menu_cf_factoring_root
+msgid "Factoring"
+msgstr "Factoring"
+
+#. module: cf_factoring
+#: model:ir.ui.menu,name:cf_factoring.menu_cf_factoring_dashboard
+msgid "Dashboard de Selección"
+msgstr "Dashboard de Selección"
+
+#. module: cf_factoring
+#: model:ir.ui.menu,name:cf_factoring.menu_cf_factoring_agreements
+msgid "Acuerdos de Factoring"
+msgstr "Acuerdos de Factoring"
+
+#. module: cf_factoring
+#: model:ir.ui.menu,name:cf_factoring.menu_cf_factoring_followup
+msgid "Panel de Seguimiento"
+msgstr "Panel de Seguimiento"
+
+#. module: cf_factoring
+#: model:res.groups,name:cf_factoring.group_cf_factoring_user
+msgid "Factoring User"
+msgstr "Usuario de Factoring"
+
+#. module: cf_factoring
+#: model:res.groups,name:cf_factoring.group_cf_factoring_manager
+msgid "Factoring Manager"
+msgstr "Administrador de Factoring"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__name
+msgid "Agreement Reference"
+msgstr "Referencia del Acuerdo"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__company_id
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__partner_id
+msgid "Financial Entity"
+msgstr "Entidad financiera"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__factoring_line_ids
+msgid "Factoring Lines"
+msgstr "Líneas de factoring"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__discount_rate
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__discount_rate
+msgid "Discount Rate (%)"
+msgstr "Tasa de descuento (%)"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_agreement__discount_rate
+msgid "Nominal discount rate applied by the financial entity."
+msgstr "Tasa de descuento nominal aplicada por la entidad financiera."
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__commission_rate
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__commission_rate
+msgid "Commission (%)"
+msgstr "Comisión (%)"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_agreement__commission_rate
+msgid "Percentage commission charged over the nominal amount."
+msgstr "Porcentaje de comisión cobrado sobre el valor nominal."
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__reserve_rate
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__reserve_rate
+msgid "Reserve Fund (%)"
+msgstr "Fondo de reserva (%)"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_agreement__reserve_rate
+msgid "Percentage of the nominal amount retained until customer payment."
+msgstr "Porcentaje del valor nominal retenido hasta el pago del cliente."
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__bank_journal_id
+msgid "Bank Journal"
+msgstr "Diario bancario"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_agreement__bank_journal_id
+msgid "Journal used to register the advance payment from the financial entity."
+msgstr "Diario usado para registrar el anticipo de la entidad financiera."
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__expense_account_id
+msgid "Factoring Expense Account"
+msgstr "Cuenta de gasto de factoring"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_agreement__expense_account_id
+msgid "Account used to register interests and commissions from factoring."
+msgstr "Cuenta usada para registrar intereses y comisiones de factoring."
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__reserve_account_id
+msgid "Reserve Fund Account"
+msgstr "Cuenta de fondo de reserva"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_agreement__reserve_account_id
+msgid "Account used to register the reserve fund retained by the financial entity."
+msgstr "Cuenta usada para registrar el fondo de reserva retenido por la entidad financiera."
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_agreement__state
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: cf_factoring
+#: model:ir.model.fields.selection,name:cf_factoring.selection__cf_factoring_agreement__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: cf_factoring
+#: model:ir.model.fields.selection,name:cf_factoring.selection__cf_factoring_agreement__state__in_progress
+msgid "In Progress"
+msgstr "En progreso"
+
+#. module: cf_factoring
+#: model:ir.model.fields.selection,name:cf_factoring.selection__cf_factoring_agreement__state__closed
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: cf_factoring
+#: model:ir.model.fields.selection,name:cf_factoring.selection__cf_factoring_agreement__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: cf_factoring
+#: model:ir.model,name:cf_factoring.model_cf_factoring_agreement
+msgid "Factoring Agreement"
+msgstr "Acuerdo de factoring"
+
+#. module: cf_factoring
+#: model:ir.model,name:cf_factoring.model_cf_factoring_line
+msgid "Factoring Line"
+msgstr "Línea de factoring"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__agreement_id
+msgid "Agreement"
+msgstr "Acuerdo"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__move_id
+msgid "Customer Invoice"
+msgstr "Factura de cliente"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__partner_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__invoice_date
+msgid "Invoice Date"
+msgstr "Fecha de factura"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__invoice_date_due
+msgid "Due Date"
+msgstr "Fecha de vencimiento"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__invoice_amount_total
+msgid "Invoice Total"
+msgstr "Total factura"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: cf_factoring
+#: model:ir.model.fields.selection,name:cf_factoring.selection__cf_factoring_line__state__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: cf_factoring
+#: model:ir.model.fields.selection,name:cf_factoring.selection__cf_factoring_line__state__negotiation
+msgid "In Negotiation"
+msgstr "En negociación"
+
+#. module: cf_factoring
+#: model:ir.model.fields.selection,name:cf_factoring.selection__cf_factoring_line__state__advanced
+msgid "Advanced"
+msgstr "Anticipada"
+
+#. module: cf_factoring
+#: model:ir.model.fields.selection,name:cf_factoring.selection__cf_factoring_line__state__reconciled
+msgid "Reconciled"
+msgstr "Conciliada"
+
+#. module: cf_factoring
+#: model:ir.model.fields.selection,name:cf_factoring.selection__cf_factoring_line__state__rejected
+msgid "Rejected"
+msgstr "Rechazada"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__days_to_due
+msgid "Days to Due"
+msgstr "Días al vencimiento"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_line__discount_rate
+msgid ""
+"Effective discount rate applied to this invoice. If empty, the agreement "
+"rate is used."
+msgstr ""
+"Tasa de descuento efectiva aplicada a esta factura. Si está vacío, se usa la "
+"tasa del acuerdo."
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_line__commission_rate
+msgid ""
+"Commission percentage for this invoice. If empty, the agreement commission "
+"is used."
+msgstr ""
+"Porcentaje de comisión para esta factura. Si está vacío, se usa la comisión "
+"del acuerdo."
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_line__reserve_rate
+msgid ""
+"Reserve percentage for this invoice. If empty, the agreement reserve is "
+"used."
+msgstr ""
+"Porcentaje de reserva para esta factura. Si está vacío, se usa la reserva "
+"del acuerdo."
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__discount_amount
+msgid "Interests / Discount"
+msgstr "Intereses / descuento"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__commission_amount
+msgid "Commission Amount"
+msgstr "Valor de la comisión"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__reserve_amount
+msgid "Reserve Amount"
+msgstr "Valor de la reserva"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__net_amount
+msgid "Net Amount to Receive"
+msgstr "Valor neto a recibir"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_line__net_amount
+msgid "Amount effectively received after discount, commissions and reserve."
+msgstr "Valor efectivamente recibido después de descuento, comisiones y reserva."
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__move_advance_id
+msgid "Advance Journal Entry"
+msgstr "Asiento de anticipo"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__receivable_account_id
+msgid "Receivable Account"
+msgstr "Cuenta por cobrar"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_line__receivable_account_id
+msgid "Receivable account used to reclassify the customer invoice for factoring."
+msgstr "Cuenta por cobrar usada para reclasificar la factura de cliente para factoring."
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_agreement_form
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_form
+msgid "Rates and Amounts"
+msgstr "Tasas y valores"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_form
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_form
+msgid "Send to Negotiation"
+msgstr "Enviar a negociación"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_form
+msgid "Mark Advanced"
+msgstr "Marcar como anticipada"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_form
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_agreement_form
+msgid "Factoring Agreement"
+msgstr "Acuerdo de factoring"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_form
+msgid "Factoring Line"
+msgstr "Línea de factoring"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_agreement_tree
+msgid "Factoring Agreements"
+msgstr "Acuerdos de factoring"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_tree
+msgid "Factoring Lines"
+msgstr "Líneas de factoring"
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+#, python-format
+msgid "Invoice %(inv)s is already used in another active factoring operation."
+msgstr "La factura %(inv)s ya se usa en otra operación de factoring activa."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "You must link a factoring agreement before advancing."
+msgstr "Debe vincular un acuerdo de factoring antes de anticipar."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Please configure a Bank Journal on the agreement."
+msgstr "Configure un diario bancario en el acuerdo."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Please configure a Factoring Expense Account on the agreement."
+msgstr "Configure una cuenta de gasto de factoring en el acuerdo."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Factoring line must be linked to an invoice."
+msgstr "La línea de factoring debe estar vinculada a una factura."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "An advance entry already exists for this factoring line."
+msgstr "Ya existe un asiento de anticipo para esta línea de factoring."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "The net amount to receive must be greater than zero."
+msgstr "El valor neto a recibir debe ser mayor que cero."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+#, python-format
+msgid "Factoring advance for %s"
+msgstr "Anticipo de factoring para %s"
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Factoring advance"
+msgstr "Anticipo de factoring"
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+#, python-format
+msgid "The bank journal %s has no default account configured."
+msgstr "El diario bancario %s no tiene una cuenta por defecto configurada."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Factoring interests and commissions"
+msgstr "Intereses y comisiones de factoring"
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Factoring receivable reclassification"
+msgstr "Reclasificación de cuentas por cobrar de factoring"
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+#, python-format
+msgid "The invoice %s has no receivable account line."
+msgstr "La factura %s no tiene una línea de cuenta por cobrar."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Please configure a Reserve Fund Account on the agreement."
+msgstr "Configure una cuenta de fondo de reserva en el acuerdo."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Factoring reserve fund"
+msgstr "Fondo de reserva de factoring"
+
+#. module: cf_factoring
+#: model:ir.model.fields,field_description:cf_factoring.field_cf_factoring_line__move_closing_id
+msgid "Closing Journal Entry"
+msgstr "Asiento de cierre"
+
+#. module: cf_factoring
+#: model:ir.model.fields,help:cf_factoring.field_cf_factoring_line__move_closing_id
+msgid "Journal entry that releases the reserve fund to bank when reconciling."
+msgstr "Asiento que libera el fondo de reserva al banco al conciliar."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "A closing entry already exists for this factoring line."
+msgstr "Ya existe un asiento de cierre para esta línea de factoring."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "The line must have an advance entry before reconciling."
+msgstr "La línea debe tener un asiento de anticipo antes de conciliar."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "You must link a factoring agreement before reconciling."
+msgstr "Debe vincular un acuerdo de factoring antes de conciliar."
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+#, python-format
+msgid "Factoring closing – reserve release for %s"
+msgstr "Cierre de factoring – liberación de reserva para %s"
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Factoring reserve released to bank"
+msgstr "Reserva de factoring liberada a banco"
+
+#. module: cf_factoring
+#: code:addons/cf_factoring/models/cf_factoring.py:0
+msgid "Factoring reserve fund clearance"
+msgstr "Liquidación fondo de reserva de factoring"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_form
+msgid "Mark Reconciled"
+msgstr "Marcar como conciliada"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_graph_state
+msgid "Factoring by Status"
+msgstr "Factoring por estado"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_graph_partner
+msgid "Factoring by Customer"
+msgstr "Factoring por cliente"
+
+#. module: cf_factoring
+#: model_terms:ir.ui.view,arch_db:cf_factoring.view_cf_factoring_line_graph_timeline
+msgid "Factoring by Invoice Date"
+msgstr "Factoring por fecha de factura"
+
+

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="provider_gemini" model="bo.ai.provider">
+        <field name="name">Google Gemini</field>
+        <field name="code">gemini</field>
+        <field name="sequence">10</field>
+        <field name="api_key_param">bo_ai_base.gemini_api_key</field>
+        <field name="default_model_param">bo_ai_base.gemini_model</field>
+        <field name="description">Google Generative Language API (Gemini models).</field>
+    </record>
+
+</odoo>

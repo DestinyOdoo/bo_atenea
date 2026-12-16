@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_applicant_form_inherit_bo_hiring" model="ir.ui.view">
+        <field name="name">hr.applicant.form.bo.hiring</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Hide Enterprise Salary "Generate Offer"; Destiny uses Prepare Offer / Sign. -->
+            <xpath expr="//button[@name='%(hr_contract_salary.generate_offer_link_action)d']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- Employee is created after contract Sign; hide manual Create Employee. -->
+            <xpath expr="//button[@name='create_employee_from_applicant']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- Distintivo: varias postulaciones pueden tener el mismo nombre y cargo. -->
+            <xpath expr="//field[@name='email_from']" position="before">
+                <field name="id" string="Nº de postulación" readonly="1"/>
+                <field name="create_date" string="Fecha de postulación" readonly="1"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <field name="bo_hiring_workflow_stage" invisible="1"/>
+                <field name="bo_hiring_survey_invite_sent" invisible="1"/>
+                <!-- LinkedIn: keep only postulants "Sync with LinkedIn"; vacancy share lives on the job. -->
+                <!-- Reject: keep only standard Refuse (Rechazar); hiring marks discard on archive. -->
+                <button name="action_bo_hiring_rank" type="object" string="Rank"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage not in ('new', 'preselection', 'selection', 'decision', 'unknown')"/>
+                <button name="action_bo_hiring_schedule_interview" type="object"
+                        string="Schedule Interview"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage not in ('preselection', 'selection', 'leader_interview', 'feedback_rejected', 'tendisc')"/>
+                <button name="action_bo_hiring_draft_feedback" type="object" string="Draft Feedback"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage not in ('preselection', 'selection', 'leader_interview', 'decision')"/>
+                <button name="action_bo_hiring_ethical_review" type="object" string="Ethical Review"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage not in ('preselection', 'selection')"/>
+                <button name="action_bo_hiring_send_feedback" type="object" string="Send Feedback"
+                        groups="bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage not in ('selection', 'feedback_rejected') or (bo_hiring_workflow_stage == 'selection' and bo_hiring_selection_outcome != 'chosen' and bo_hiring_ethical_state != 'approved')"/>
+                <button name="action_bo_hiring_send_survey" type="object" string="Send Survey"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage != 'tendisc'"/>
+                <button name="action_bo_hiring_survey_report" type="object" string="Survey Report"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="not bo_hiring_survey_invite_sent"/>
+                <button name="action_bo_hiring_download_tendisc_pdf" type="object"
+                        string="Download DISC PDF"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="not bo_hiring_survey_invite_sent"/>
+                <button name="action_bo_hiring_prepare_offer" type="object" string="Prepare Offer"
+                        groups="bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage != 'offer'"/>
+                <button name="action_bo_hiring_background_checklist" type="object"
+                        string="Background Checklist"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage != 'offer'"/>
+                <button name="action_bo_hiring_send_contract" type="object" string="Send Contract"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage != 'contract'"/>
+                <button name="action_bo_hiring_create_employee_from_contract" type="object"
+                        string="Create Employee from Contract"
+                        groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage != 'contract' or bo_hiring_contract_employee_created or not bo_hiring_contract_sign_request_id"/>
+                <button name="action_bo_hiring_send_onboarding" type="object"
+                        string="Send Onboarding"
+                        groups="bo_hiring_automation.group_bo_hiring_manager"
+                        invisible="bo_hiring_workflow_stage != 'onboarding'"/>
+            </xpath>
+            <xpath expr="//page[@name='application_summary']" position="after">
+                <page string="Applicant data" name="bo_hiring_contract"
+                      groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager">
+                    <group>
+                        <group string="Invitation / Sign">
+                            <field name="bo_hiring_contract_use_destiny"/>
+                            <field name="bo_hiring_contract_sent"/>
+                            <field name="bo_hiring_contract_data_done"/>
+                            <field name="bo_hiring_contract_template_id"/>
+                            <field name="bo_hiring_contract_signer_id"/>
+                            <field name="bo_hiring_contract_sign_request_id"/>
+                            <field name="bo_hiring_contract_employee_created"/>
+                            <field name="bo_hiring_contract_access_token" groups="base.group_no_one"/>
+                        </group>
+                        <group string="Personal">
+                            <field name="bo_hiring_contract_full_name"/>
+                            <field name="bo_hiring_contract_identification_type_id"/>
+                            <field name="bo_hiring_contract_identification"/>
+                            <field name="bo_hiring_contract_phone"/>
+                            <field name="bo_hiring_contract_email"/>
+                            <field name="bo_hiring_contract_nationality_id"/>
+                            <field name="bo_hiring_contract_birthday"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Address">
+                            <field name="bo_hiring_contract_country_id"/>
+                            <field name="bo_hiring_contract_state_id"/>
+                            <field name="bo_hiring_contract_city_id"/>
+                            <field name="bo_hiring_contract_zip"/>
+                            <field name="bo_hiring_contract_street"/>
+                        </group>
+                        <group string="Birth">
+                            <field name="bo_hiring_contract_country_of_birth_id"/>
+                            <field name="bo_hiring_contract_state_of_birth_id"/>
+                            <field name="bo_hiring_contract_city_of_birth_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Social security">
+                            <field name="bo_hiring_contract_eps_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="bo_hiring_contract_pension_fund_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="bo_hiring_contract_arl_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="bo_hiring_contract_cesantias_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                        <group string="Bank">
+                            <field name="bo_hiring_contract_bank_id"/>
+                            <field name="bo_hiring_contract_acc_type"/>
+                            <field name="bo_hiring_contract_acc_number"/>
+                            <field name="bo_hiring_contract_acc_holder"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Contract terms" name="bo_hiring_contract_terms"
+                      groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager">
+                    <group>
+                        <group string="Worker" name="bo_hiring_contract_worker">
+                            <field name="bo_hiring_contract_type_id"/>
+                            <field name="bo_hiring_contract_partner"/>
+                            <field name="bo_hiring_is_fixed_term" invisible="1"/>
+                            <field name="bo_hiring_needs_end_date" invisible="1"/>
+                            <field name="bo_hiring_is_apprenticeship" invisible="1"/>
+                            <field name="availability" string="Start date"
+                                     required="bo_hiring_needs_end_date or bo_hiring_is_apprenticeship"/>
+                            <field name="bo_hiring_contract_end_date"
+                                     invisible="not bo_hiring_needs_end_date and not bo_hiring_is_apprenticeship"
+                                     required="bo_hiring_needs_end_date"
+                                     readonly="bo_hiring_is_apprenticeship"
+                                     force_save="1"/>
+                            <field name="bo_hiring_payment_day" required="1"/>
+                            <field name="bo_hiring_worker_address"/>
+                            <field name="bo_hiring_benefit_package_id"
+                                   string="Benefit package"/>
+                            <field name="bo_hiring_onboarding_package_id"
+                                   string="Onboarding package"/>
+                        </group>
+                        <group string="Wage" name="bo_hiring_wage_info">
+                            <label for="bo_hiring_wage"/>
+                            <div class="o_row" name="bo_hiring_wage">
+                                <field name="bo_hiring_wage" nolabel="1"/>
+                                <span>/ month</span>
+                            </div>
+                            <label for="bo_hiring_fix_wage_amount"/>
+                            <div class="o_row" name="bo_hiring_fix_wage_amount">
+                                <field name="bo_hiring_fix_wage_amount" nolabel="1"/>
+                            </div>
+                            <label for="bo_hiring_flex_wage_amount"/>
+                            <div class="o_row" name="bo_hiring_flex_wage_amount">
+                                <field name="bo_hiring_flex_wage_amount" nolabel="1"/>
+                            </div>
+                            <label for="bo_hiring_fix_wage_perc"/>
+                            <div class="o_row" name="bo_hiring_fix_wage_perc">
+                                <field name="bo_hiring_fix_wage_perc" nolabel="1"/>
+                                <span>%</span>
+                            </div>
+                            <label for="bo_hiring_flex_wage_perc"/>
+                            <div class="o_row" name="bo_hiring_flex_wage_perc">
+                                <field name="bo_hiring_flex_wage_perc" nolabel="1"/>
+                                <span>%</span>
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Flexible wage details" name="bo_hiring_flex_wage">
+                        <field name="bo_hiring_flex_wage_ids" nolabel="1" colspan="2">
+                            <tree string="Flexible wage" editable="bottom">
+                                <field name="salary_rule_id"/>
+                                <field name="fixed"/>
+                                <field name="amount" sum="Total Amount"/>
+                                <field name="percentage" sum="Total Percentage"/>
+                            </tree>
+                        </field>
+                    </group>
+                </page>
+                <page string="Hiring AI" name="bo_hiring"
+                      groups="bo_hiring_automation.group_bo_hiring_user,bo_hiring_automation.group_bo_hiring_manager">
+                    <group>
+                        <group>
+                            <field name="bo_hiring_workflow_stage"/>
+                            <field name="bo_hiring_score"/>
+                            <field name="bo_hiring_recommendation"/>
+                            <field name="bo_hiring_survey_done"/>
+                            <field name="bo_hiring_survey_invite_sent"/>
+                            <field name="bo_hiring_survey_user_input_id"/>
+                            <field name="bo_hiring_survey_suitable"/>
+                            <field name="bo_hiring_offer_prepared"/>
+                            <field name="bo_hiring_ethical_state"/>
+                            <field name="bo_hiring_feedback_decision"/>
+                            <field name="bo_hiring_selection_outcome"/>
+                            <field name="bo_hiring_not_selected_notified"/>
+                            <field name="bo_hiring_background_state"/>
+                            <field name="bo_hiring_interview_event_id"/>
+                        </group>
+                        <group>
+                            <field name="bo_hiring_rank_reason"/>
+                            <field name="bo_hiring_ethical_notes"/>
+                            <field name="bo_hiring_rejection_reason"/>
+                            <field name="bo_hiring_rejection_review"/>
+                        </group>
+                    </group>
+                    <group string="Feedback">
+                        <field name="bo_hiring_feedback_subject"
+                               placeholder="AI subject for the rejection email"/>
+                        <field name="bo_hiring_feedback_draft"/>
+                        <field name="bo_hiring_chosen_feedback"
+                               placeholder="Message sent when the applicant is Chosen"/>
+                        <field name="bo_hiring_rejection_reason"/>
+                        <field name="bo_hiring_interview_notes"/>
+                    </group>
+                    <group string="Interviewer comments" colspan="2">
+                        <field name="bo_hiring_interview_comment_ids" nolabel="1" colspan="2">
+                            <tree editable="bottom">
+                                <field name="date"/>
+                                <field name="interviewer_id"/>
+                                <field name="comment"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <group string="Survey">
+                        <field name="bo_hiring_survey_report"/>
+                    </group>
+                    <group string="Offer">
+                        <field name="bo_hiring_offer_template_id"/>
+                        <field name="bo_hiring_offer_sign_request_id"/>
+                        <field name="bo_hiring_offer_body"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

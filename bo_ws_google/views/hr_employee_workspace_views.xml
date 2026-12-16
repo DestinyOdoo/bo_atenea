@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_employee_workspace_tree" model="ir.ui.view">
+        <field name="name">hr.employee.workspace.tree</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <tree string="Empleados Workspace">
+                <field name="name"/>
+                <field name="work_email"/>
+                <field name="department_id"/>
+                <field name="job_title"/>
+                <field name="gmail_status"/>
+                <field name="gmail_account_created"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_employee_workspace_form" model="ir.ui.view">
+        <field name="name">hr.employee.workspace.form</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <form string="Empleado Workspace">
+                <header>
+                    <button name="action_create_gmail_user"
+                            string="Crear en Gmail"
+                            type="object"
+                            class="oe_highlight"
+                            groups="bo_ws_google.group_bo_ws_google_user"
+                            invisible="gmail_account_created"/>
+
+                    <button name="%(action_bo_ws_google_change_password_wizard)d"
+                            string="Cambiar Contraseña"
+                            type="action"
+                            groups="bo_ws_google.group_bo_ws_google_user"
+                            context="{'default_employee_id': id}"
+                            invisible="not gmail_account_created"/>
+
+                    <button name="action_inactivate_gmail_user"
+                            string="Inactivar en Gmail"
+                            type="object"
+                            class="btn-danger"
+                            groups="bo_ws_google.group_bo_ws_google_user"
+                            invisible="gmail_status != 'active'"/>
+
+                    <button name="action_reactivate_gmail_user"
+                            string="Reactivar en Gmail"
+                            type="object"
+                            class="btn-primary"
+                            groups="bo_ws_google.group_bo_ws_google_user"
+                            invisible="gmail_status != 'suspended'"/>
+
+                    <field name="gmail_status" widget="statusbar"
+                           statusbar_visible="not_created,active,suspended"/>
+                </header>
+                <sheet>
+                    <field name="company_id" invisible="1"/>
+                    <group>
+                        <group string="Datos del Empleado" name="employee_workspace_data_group">
+                            <field name="name"/>
+                            <field name="work_email" required="1"/>
+                            <field name="department_id"/>
+                            <field name="job_title"/>
+                        </group>
+                        <group string="Información de Google Workspace">
+                            <field name="gmail_account_created"/>
+                            <field name="gmail_user_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Grupos de Gmail">
+                            <group>
+                                <button name="action_sync_gmail_groups"
+                                        string="Sincronizar Grupos con Gmail"
+                                        type="object"
+                                        class="btn-primary"
+                                        icon="fa-refresh"
+                                        groups="bo_ws_google.group_bo_ws_google_user"/>
+                            </group>
+                            <field name="gmail_group_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_employee_workspace_search" model="ir.ui.view">
+        <field name="name">hr.employee.workspace.search</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="work_email"/>
+                <filter string="Con cuenta Gmail" name="with_gmail"
+                        domain="[('gmail_account_created', '=', True)]"/>
+                <filter string="Sin cuenta Gmail" name="without_gmail"
+                        domain="[('gmail_account_created', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_workspace_employees" model="ir.actions.act_window">
+        <field name="name">Empleados Workspace</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_employee_workspace_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_employee_workspace_form')}),
+        ]"/>
+        <field name="search_view_id" ref="view_employee_workspace_search"/>
+    </record>
+
+</odoo>

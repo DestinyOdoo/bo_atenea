@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Force Spanish subject/body on existing DBs (base mail templates are noupdate). -->
+
+    <record id="mail_template_applicant_feedback" model="mail.template">
+        <field name="subject">{{ object.bo_hiring_feedback_subject or 'Actualización de su postulación' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <t t-out="object.bo_hiring_feedback_draft or ''"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_interview_invitation" model="mail.template">
+        <field name="subject">Entrevista para {{ object.job_id.name or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Está invitado(a) a una entrevista para el cargo
+                    <strong t-out="object.job_id.name or ''"/>.
+                </p>
+                <p>
+                    Postulante:
+                    <strong t-out="object.partner_name or object.display_name"/>.
+                </p>
+                <p>
+                    Fecha y hora:
+                    <strong t-out="object.bo_hiring_interview_event_id.start or ''"/>.
+                </p>
+                <t t-if="object.bo_hiring_interview_event_id.videocall_location">
+                    <p>
+                        Enlace de la reunión:
+                        <a t-att-href="object.bo_hiring_interview_event_id.videocall_location"
+                           t-out="object.bo_hiring_interview_event_id.videocall_location"/>
+                    </p>
+                </t>
+                <p>Responda este mensaje si necesita otro horario.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_applicant_chosen_feedback" model="mail.template">
+        <field name="subject">Actualización de su postulación para {{ object.job_id.name or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p style="white-space: pre-line;" t-out="object.bo_hiring_chosen_feedback or ''"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_applicant_not_selected" model="mail.template">
+        <field name="subject">Actualización de su postulación para {{ object.job_id.name or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Gracias por su interés en
+                    <strong t-out="object.job_id.name or ''"/>.
+                    En esta ocasión no continuaremos con su postulación.
+                </p>
+                <p t-out="object.bo_hiring_rejection_reason or ''"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_novelty_created" model="mail.template">
+        <field name="subject">La solicitud de contratación {{ object.name or '' }} fue creada</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    La solicitud de contratación
+                    <strong t-out="object.name or ''"/>
+                    fue creada para el cargo
+                    <strong t-out="object.hr_job_id.name or ''"/>.
+                </p>
+                <p>
+                    Se revisará automáticamente. Recibirá otro mensaje si
+                    se requieren cambios.
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_novelty_not_generated" model="mail.template">
+        <field name="subject">La solicitud de contratación {{ object.name or '' }} no se pudo generar</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    La solicitud de contratación
+                    <strong t-out="object.name or ''"/>
+                    no se pudo generar.
+                </p>
+                <p style="white-space: pre-line;" t-out="object.bo_hiring_profile_notes or ''"/>
+                <p>Por favor revise la solicitud y envíela de nuevo.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_applicant_survey" model="mail.template">
+        <field name="subject">Encuesta para {{ object.job_id.name or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Por favor complete la encuesta para el cargo
+                    <strong t-out="object.job_id.name or ''"/>.
+                </p>
+                <p>
+                    <a t-att-href="object.bo_hiring_survey_link" t-out="object.bo_hiring_survey_link or ''"/>
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_applicant_onboarding" model="mail.template">
+        <field name="subject">Paquete de onboarding</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>Aquí tiene su paquete de onboarding y los datos de la reunión.</p>
+                <div t-out="object.bo_hiring_onboarding_html or ''"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_employee_onboarding" model="mail.template">
+        <field name="subject">Paquete de onboarding</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>Aquí tiene su paquete de onboarding.</p>
+                <div t-out="object.bo_hiring_onboarding_html or ''"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_applicant_thanks" model="mail.template">
+        <field name="subject">Gracias por participar en {{ object.job_id.name or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Gracias por participar en el proceso de
+                    <strong t-out="object.job_id.name or ''"/>.
+                    En esta ocasión no fue seleccionado(a).
+                </p>
+                <p>Agradecemos el tiempo invertido y le deseamos éxito.</p>
+            </div>
+        </field>
+    </record>
+
+</odoo>

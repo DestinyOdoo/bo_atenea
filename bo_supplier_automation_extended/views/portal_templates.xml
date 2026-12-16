@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <template id="portal_my_home_tus_facturas" name="Portal home: your invoices"
+            inherit_id="portal.portal_my_home" priority="25">
+    <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+      <t t-set="portal_vendor_category_enable" t-value="True"/>
+    </xpath>
+    <div id="portal_vendor_category" position="inside">
+      <t t-call="portal.portal_docs_entry">
+        <t t-set="icon" t-value="'/bo_supplier_automation_extended/static/src/img/tus_facturas.svg'"/>
+        <t t-set="title">Your Invoices</t>
+        <t t-set="text">Upload the vendor bill or support document for each purchase order</t>
+        <t t-set="url" t-value="'/my/tus_facturas'"/>
+        <t t-set="placeholder_count" t-value="'tus_facturas_count'"/>
+        <t t-set="config_card" t-value="True"/>
+      </t>
+    </div>
+  </template>
+
+  <template id="portal_my_home_menu_tus_facturas" name="Portal breadcrumbs: your invoices"
+            inherit_id="portal.portal_breadcrumbs" priority="25">
+    <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+      <li t-if="page_name == 'tus_facturas'"
+          t-attf-class="breadcrumb-item #{'active ' if not tus_facturas_order else ''}">
+        <a t-if="tus_facturas_order" href="/my/tus_facturas">Your Invoices</a>
+        <t t-else="">Your Invoices</t>
+      </li>
+      <li t-if="tus_facturas_order" class="breadcrumb-item active text-truncate">
+        <span t-field="tus_facturas_order.name"/>
+      </li>
+    </xpath>
+  </template>
+
+  <template id="portal_tus_facturas" name="Your Invoices">
+    <t t-call="portal.portal_layout">
+      <t t-set="breadcrumbs_searchbar" t-value="True"/>
+      <t t-call="portal.portal_searchbar">
+        <t t-set="title">Your Invoices</t>
+      </t>
+
+      <div class="container mt-3 o_tus_facturas">
+        <t t-if="error_message">
+          <div class="alert alert-danger" t-esc="error_message"/>
+        </t>
+        <t t-if="success_message">
+          <div class="alert alert-success" t-esc="success_message"/>
+        </t>
+
+        <p class="text-muted">
+          Only confirmed purchase orders appear here.
+          You can upload <strong>one vendor bill or support document</strong> per order.
+        </p>
+
+        <t t-if="not orders">
+          <div class="alert alert-info mb-0">
+            There are no confirmed purchase orders for your account.
+          </div>
+        </t>
+        <t t-if="orders">
+          <div class="table-responsive">
+            <table class="table o_portal_my_doc_table">
+              <thead>
+                <tr>
+                  <th>Purchase Order</th>
+                  <th>Date</th>
+                  <th>Total</th>
+                  <th>Document Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <t t-foreach="orders" t-as="order">
+                  <tr>
+                    <td>
+                      <a t-attf-href="/my/tus_facturas/#{order.id}">
+                        <t t-esc="order.name"/>
+                      </a>
+                    </td>
+                    <td>
+                      <span t-field="order.date_order" t-options="{'widget': 'date'}"/>
+                    </td>
+                    <td>
+                      <span t-field="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                    </td>
+                    <td>
+                      <span t-attf-class="o_tf_badge o_tf_badge_#{order.portal_bill_status}">
+                        <t t-esc="order._portal_bill_status_label()"/>
+                      </span>
+                    </td>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+          </div>
+          <div t-if="pager" class="o_portal_pager text-center">
+            <t t-call="portal.pager"/>
+          </div>
+        </t>
+      </div>
+    </t>
+  </template>
+
+  <template id="portal_tus_facturas_order" name="Your Invoices — order">
+    <t t-call="portal.portal_layout">
+      <t t-set="o_portal_fullwidth_alert" groups="purchase.group_purchase_manager"/>
+
+      <t t-call="portal.portal_record_layout">
+        <t t-set="card_header">
+          <div class="row">
+            <div class="col-12 col-md">
+              <h5 class="mb-1">
+                <a href="/my/tus_facturas" class="text-muted small d-block mb-1">
+                  <i class="fa fa-angle-left"/> Back to your invoices
+                </a>
+                Order <span t-field="order.name"/>
+              </h5>
+              <div class="small text-muted">
+                <span t-field="order.date_order" t-options="{'widget': 'date'}"/>
+                ·
+                <span t-field="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+              </div>
+            </div>
+            <div class="col-auto text-end">
+              <span t-attf-class="o_tf_badge o_tf_badge_#{order.portal_bill_status}">
+                <t t-esc="order._portal_bill_status_label()"/>
+              </span>
+            </div>
+          </div>
+        </t>
+        <t t-set="card_body">
+          <t t-if="error_message">
+            <div class="alert alert-danger" t-esc="error_message"/>
+          </t>
+          <t t-if="success_message">
+            <div class="alert alert-success" t-esc="success_message"/>
+          </t>
+
+          <h6 class="mt-2">Order Lines</h6>
+          <div class="table-responsive mb-4">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th class="text-end">Quantity</th>
+                  <th class="text-end">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="order.order_line" t-as="line">
+                  <td t-esc="line.name"/>
+                  <td class="text-end" t-esc="line.product_qty"/>
+                  <td class="text-end">
+                    <span t-field="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <t t-if="order.portal_bill_log_id">
+            <div class="mb-3 small text-muted">
+              Last submission:
+              <span t-field="order.portal_bill_log_id.date_received"/>
+              <t t-if="order.portal_bill_log_id.document_kind == 'invoice'"> · Invoice</t>
+              <t t-if="order.portal_bill_log_id.document_kind == 'support_document'"> · Support document</t>
+              <t t-if="order.portal_bill_log_id.invoice_id">
+                · Internal document
+                <t t-esc="order.portal_bill_log_id.invoice_id.name"/>
+              </t>
+            </div>
+          </t>
+
+          <t t-if="order.portal_bill_status == 'error' and order.portal_bill_fail_description">
+            <div class="alert alert-warning">
+              <strong>The document could not be processed.</strong>
+              <div class="mt-1" t-esc="order.portal_bill_fail_description"/>
+              <div class="mt-2">You can fix the file and upload it again.</div>
+            </div>
+          </t>
+
+          <t t-if="order.portal_bill_status == 'processed'">
+            <div class="alert alert-success mb-0">
+              This order already has a processed vendor bill or support document.
+              A second document is not allowed.
+            </div>
+          </t>
+
+          <t t-elif="order.portal_bill_status == 'received'">
+            <div class="alert alert-info mb-0">
+              The document was received and is being processed. Wait a few minutes and reload this page.
+            </div>
+          </t>
+
+          <t t-elif="order.portal_bill_can_upload">
+            <form t-attf-action="/my/tus_facturas/#{order.id}/upload"
+                  method="post" enctype="multipart/form-data" class="o_tf_upload">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <label class="form-label fw-semibold">
+                Attach vendor bill or support document (cuenta de cobro)
+              </label>
+              <p class="small text-muted">
+                One main document per order. Accepts .xml (DIAN), .pdf, .zip,
+                images, .txt or Word (.doc/.docx). You may include the XML and PDF
+                of the same document.
+              </p>
+              <input type="file" name="attachment" class="form-control mb-3"
+                     multiple="multiple"
+                     t-att-accept="main_document_accept"
+                     required="required"/>
+
+              <label class="form-label fw-semibold mt-2">
+                Social security support
+                <t t-if="requires_social_security">
+                  <span class="text-danger">*</span>
+                </t>
+              </label>
+              <p class="small text-muted">
+                <t t-if="requires_social_security">
+                  Mandatory: the purchase order amount exceeds the current SMMLV
+                  (<t t-esc="'%.0f' % smmlv_amount"/>). Upload the social security
+                  payment support to complete the process.
+                </t>
+                <t t-else="">
+                  Optional when the order amount is below SMMLV
+                  (<t t-esc="'%.0f' % smmlv_amount"/>). You may still attach the
+                  social security support if available.
+                </t>
+              </p>
+              <input type="file" name="social_security_attachment"
+                     class="form-control mb-3"
+                     multiple="multiple"
+                     t-att-accept="social_security_accept"
+                     t-att-required="requires_social_security and 'required' or None"/>
+
+              <button type="submit" class="btn btn-primary">
+                Submit Document
+              </button>
+            </form>
+          </t>
+        </t>
+      </t>
+    </t>
+  </template>
+
+</odoo>

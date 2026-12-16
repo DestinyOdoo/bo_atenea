@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="agent_rejection_tone" model="bo.ai.agent">
+        <field name="name">Rejection message tone</field>
+        <field name="code">bo_hiring.rejection_tone</field>
+        <field name="module_name">bo_hiring_automation</field>
+        <field name="provider_id" ref="bo_ai_base.provider_gemini"/>
+        <field name="response_format">json</field>
+        <field name="temperature">0.1</field>
+        <field name="target_odoo_model">hr.applicant</field>
+        <field name="system_instruction"><![CDATA[
+Review the reason a hiring manager wrote to tell an applicant they were not selected.
+Correct spelling, grammar and tone. The polished text must be professional Spanish,
+specific to the reason, and safe to email. Remove slang, sarcasm, blame and heat.
+send must be false when the original is empty, is only symbols or placeholders,
+or contains insults, threats, discrimination or aggression that should not be sent
+even after rewriting. Do not invent a reason that was not in the original.
+Return only JSON:
+{"send": false, "polished": "texto pulido", "notes": "qué se corrigió o por qué no se envía"}
+        ]]></field>
+    </record>
+
+</odoo>

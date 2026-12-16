@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_novelty_bo_hiring_portal_own_rule" model="ir.rule">
+        <field name="name">Hiring portal: own recruitment novelties</field>
+        <field name="model_id" ref="hr_novelty.model_hr_novelty"/>
+        <field name="groups" eval="[(4, ref('group_bo_hiring_portal'))]"/>
+        <field name="domain_force">[
+            '&amp;',
+            ('event_id.is_recruitment', '=', True),
+            '|',
+                ('create_uid', '=', user.id),
+                ('employee_id.user_id', '=', user.id),
+        ]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="hr_novelty_event_bo_hiring_portal_rule" model="ir.rule">
+        <field name="name">Hiring portal: allowed recruitment events</field>
+        <field name="model_id" ref="hr_novelty.model_hr_novelty_event"/>
+        <field name="groups" eval="[(4, ref('group_bo_hiring_portal'))]"/>
+        <field name="domain_force">[
+            ('is_recruitment', '=', True),
+            ('portal_allowed_user_ids', 'in', user.id),
+        ]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="hr_job_bo_hiring_portal_rule" model="ir.rule">
+        <field name="name">Hiring portal: read job positions</field>
+        <field name="model_id" ref="hr.model_hr_job"/>
+        <field name="groups" eval="[(4, ref('group_bo_hiring_portal'))]"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="hr_applicant_bo_hiring_portal_rule" model="ir.rule">
+        <field name="name">Hiring portal: applicants of linked jobs</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="groups" eval="[(4, ref('group_bo_hiring_portal'))]"/>
+        <field name="domain_force">[
+            ('job_id.company_id', 'in', company_ids + [False]),
+        ]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+</odoo>

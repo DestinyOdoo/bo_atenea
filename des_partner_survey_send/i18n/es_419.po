@@ -1,0 +1,187 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* des_partner_survey_send
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-27 00:00+0000\n"
+"PO-Revision-Date: 2026-01-27 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: es_419\n"
+"X-Generator: manual\n"
+
+#. module: des_partner_survey_send
+#: model:ir.actions.act_window,name:des_partner_survey_send.action_partner_survey_send
+msgid "Generate Survey for Contact"
+msgstr "Generar encuesta para contacto"
+
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_survey_form_inherit_generate
+msgid "Generate Survey"
+msgstr "Generar encuesta"
+
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_survey_form_inherit_generate
+msgid "Select a contact and open the survey (real attempt, not test)"
+msgstr "Seleccione un contacto y abra la encuesta (intento real, no prueba)"
+
+# --- partner.survey.send (model and fields) ---
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_partner_survey_send__partner_id
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_partner_survey_send__survey_user_input_id
+msgid "Survey Answer"
+msgstr "Respuesta de encuesta"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_help:des_partner_survey_send.field_partner_survey_send__survey_user_input_id
+msgid "Survey response; can be in progress or completed. Send email only when completed."
+msgstr "Respuesta de la encuesta; puede estar en progreso o completada. El correo solo se envía cuando está completada."
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_partner_survey_send__survey_name
+msgid "Survey"
+msgstr "Encuesta"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_partner_survey_send__survey_input_state
+msgid "Answer Status"
+msgstr "Estado de respuesta"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_partner_survey_send__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields.selection,name:des_partner_survey_send.selection__partner_survey_send__state__pending
+msgid "Pending to Send"
+msgstr "Pendiente de envío"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields.selection,name:des_partner_survey_send.selection__partner_survey_send__state__sent
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_partner_survey_send__sent_date
+msgid "Sent Date"
+msgstr "Fecha de envío"
+
+# --- res.partner fields ---
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_res_partner__partner_survey_send_ids
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_res_partner__partner_survey_send_count
+msgid "Surveys to Send"
+msgstr "Encuestas a enviar"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_res_partner__partner_survey_send_count
+msgid "Surveys Count"
+msgstr "Cantidad de encuestas"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_res_partner__partner_survey_send_count
+msgid "Surveys"
+msgstr "Encuestas"
+
+# --- survey.user.input ---
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_survey_user_input__assigned
+msgid "Asignada a envío"
+msgstr "Asignada a envío"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_help:des_partner_survey_send.field_survey_user_input__assigned
+msgid "True cuando esta respuesta está asignada a un contacto en Partner Survey Send."
+msgstr "Verdadero cuando esta respuesta está asignada a un contacto en encuestas a enviar."
+
+# --- survey.generate.wizard ---
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_survey_generate_wizard__survey_id
+msgid "Survey"
+msgstr "Encuesta"
+
+#. module: des_partner_survey_send
+#: model:ir.model.fields,field_description:des_partner_survey_send.field_survey_generate_wizard__partner_id
+msgid "Contact"
+msgstr "Contacto"
+
+# --- Views (trees, forms, buttons) ---
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_partner_survey_send_tree
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_partner_form_inherit_survey_send
+#: model:ir.actions.act_window,help:des_partner_survey_send.action_partner_survey_send
+msgid "Surveys to Send"
+msgstr "Encuestas a enviar"
+
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_partner_survey_send_tree
+msgid "Send"
+msgstr "Enviar"
+
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_partner_survey_send_form
+msgid "Survey Send"
+msgstr "Envío de encuesta"
+
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_partner_survey_send_form
+msgid "Send Survey"
+msgstr "Enviar encuesta"
+
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_partner_survey_send_form
+msgid "Mark as Pending"
+msgstr "Marcar como pendiente"
+
+#. module: des_partner_survey_send
+#: model:ir.actions.act_window,help:des_partner_survey_send.action_partner_survey_send
+msgid "Create a new survey send line from a contact."
+msgstr "Cree una nueva línea de envío de encuesta desde un contacto."
+
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_survey_generate_wizard_form
+msgid "Generate Survey for Contact"
+msgstr "Generar encuesta para contacto"
+
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_survey_generate_wizard_form
+msgid "Continue to Survey"
+msgstr "Continuar a encuesta"
+
+#. module: des_partner_survey_send
+#: model_terms:ir.ui.view,arch_db:des_partner_survey_send.view_survey_generate_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: des_partner_survey_send
+#: code:addons/des_partner_survey_send/wizard/survey_generate_wizard.py:0
+msgid "Take Survey"
+msgstr "Realizar encuesta"
+
+# --- UserError messages ---
+#. module: des_partner_survey_send
+#: code:addons/des_partner_survey_send/models/partner_survey_send.py:0
+msgid "No se puede eliminar una solicitud ya enviada. Registros: %s"
+msgstr "No se puede eliminar una solicitud ya enviada. Registros: %s"
+
+#. module: des_partner_survey_send
+#: code:addons/des_partner_survey_send/models/partner_survey_send.py:0
+msgid "Survey must be completed before sending. Current status: %s."
+msgstr "La encuesta debe completarse antes de enviar. Estado actual: %s."
+
+#. module: des_partner_survey_send
+#: code:addons/des_partner_survey_send/models/partner_survey_send.py:0
+msgid "Contact %s has no email."
+msgstr "El contacto %s no tiene correo electrónico."

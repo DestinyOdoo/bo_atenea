@@ -1,0 +1,45 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_web_responsive
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bo_web_responsive
+#: model:ir.model.fields.selection,name:bo_web_responsive.selection__res_users__chatter_position__auto
+msgid "Automatic"
+msgstr "Automático"
+
+#. module: bo_web_responsive
+#: model:ir.model.fields.selection,name:bo_web_responsive.selection__res_users__chatter_position__bottom
+msgid "Bottom"
+msgstr "Inferior"
+
+#. module: bo_web_responsive
+#: model:ir.model.fields,field_description:bo_web_responsive.field_res_users__chatter_position
+msgid "Chatter Position"
+msgstr "Posición del chatter"
+
+#. module: bo_web_responsive
+#: model:ir.model.fields.selection,name:bo_web_responsive.selection__res_users__chatter_position__sided
+msgid "Sided"
+msgstr "Lateral"
+
+#. module: bo_web_responsive
+#: model:ir.model.fields,help:bo_web_responsive.field_res_users__chatter_position
+msgid ""
+"Automatic: standard Odoo behaviour by screen size.\n"
+"Bottom: chatter below the form.\n"
+"Sided: chatter on the right (large screens)."
+msgstr ""
+"Automático: comportamiento estándar de Odoo según el tamaño de pantalla.\n"
+"Inferior: el chatter queda debajo del formulario.\n"
+"Lateral: el chatter queda a la derecha (en pantallas grandes)."

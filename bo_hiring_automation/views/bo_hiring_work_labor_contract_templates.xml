@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+      Contrato por obra o labor. Suggested when hr.contract.type name/code
+      contains "obra" and "labor". The type form can still point at another
+      template. Salario mensual lists the fixed wage and one row per flexible
+      salary item. Signature page uses the same geometry as the other letters.
+    -->
+    <template id="bo_hiring_work_labor_contract" name="Hiring work or labor contract">
+        <div class="o_bo_hiring_contract_letter" style="font-family: DejaVu Sans, Arial, Helvetica, sans-serif; color: #222; font-size: 13px; line-height: 1.4;">
+            <h4 style="text-align: center; margin: 0 0 14px 0;">
+                <strong>CONTRATO DE TRABAJO POR LA OBRA O LABOR CONTRATADA.</strong>
+            </h4>
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px;">
+                <tr>
+                    <td style="width: 42%; padding: 2px 0; vertical-align: top;"><strong>Nombre del Empleador:</strong></td>
+                    <td><t t-out="company_name"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;"><strong>Nit:</strong></td>
+                    <td><t t-out="company_vat"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;"><strong>Representante Legal:</strong></td>
+                    <td><t t-out="legal_rep_name"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;"><strong>Identificación:</strong></td>
+                    <td>C.C. <t t-out="legal_rep_vat"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0; vertical-align: top;"><strong>Domicilio del Empleador:</strong></td>
+                    <td><t t-out="company_address"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;"><strong>Nombre del trabajador:</strong></td>
+                    <td><t t-out="worker_name"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;"><strong>Identificación del trabajador:</strong></td>
+                    <td><t t-out="worker_identification"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;"><strong>Ciudad donde ha sido contratado:</strong></td>
+                    <td><t t-out="city"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;"><strong>Fecha de iniciación de labores:</strong></td>
+                    <td><t t-out="start_label"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;"><strong>Fecha de finalización:</strong></td>
+                    <td><t t-out="end_label"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0;"><strong>Cargo desempeñado:</strong></td>
+                    <td><t t-out="job_name"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0; vertical-align: top;"><strong>Obra o labor contratada:</strong></td>
+                    <td>
+                        Diseño, planeación y creación de piezas gráficas para las diferentes
+                        necesidades que se requiera apoyar en la marca <t t-out="brand_name"/>.
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0; vertical-align: top;"><strong>Salario mensual:</strong></td>
+                    <td>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <t t-foreach="salary_lines" t-as="salary_line">
+                                <tr>
+                                    <td style="width: 58%; padding: 1px 8px 1px 0;"><t t-out="salary_line['name']"/></td>
+                                    <td><t t-out="salary_line['amount']"/></td>
+                                </tr>
+                            </t>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 0; vertical-align: top;"><strong>Pagadero:</strong></td>
+                    <td>
+                        Mensualmente el día <t t-out="payment_day"/> de cada mes o anterior día
+                        hábil. El pago incluirá la correspondiente liquidación de contrato, según
+                        la fecha de finalización pactada de la obra o labor contratada.
+                    </td>
+                </tr>
+            </table>
+            <p class="text-justify" style="font-size: 13px;">
+                Entre el empleador y el trabajador, de las condiciones ya dichas identificados como aparece al
+                pie de sus correspondientes firmas se ha celebrado el presente contrato individual de trabajo,
+                regido además por las siguientes cláusulas:
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Primera.</b> El empleador contrata los servicios personales del trabajador para
+                <t t-out="job_for_clause"/> y este se obliga: a) A poner al servicio del empleador toda su
+                capacidad normal de trabajo, en forma exclusiva en el desempeño de las funciones propias de la
+                labor arriba mencionada y las labores anexas y complementarias del mismo, de conformidad con
+                las órdenes e instrucciones que le imparta el empleador o sus representantes, y b) A no prestar
+                directa ni indirectamente servicios laborales a otros empleadores, ni a trabajar por cuenta
+                propia en el mismo oficio, durante la vigencia de este contrato.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Segunda.</b> La labor contratada es la señalada en el encabezado del presente contrato, la cual
+                durará por el tiempo estrictamente necesario solicitado al EMPLEADOR por el USUARIO. En
+                consecuencia, este contrato terminará en el momento en que el USUARIO comunique al
+                EMPLEADOR que ha dejado de requerir los servicios del TRABAJADOR, sin que el
+                EMPLEADOR tenga que reconocer indemnización alguna. En todo caso los (6) seis primeros
+                días del presente CONTRATO son de periodo de prueba y por consiguiente cualquiera de las
+                partes puede terminarlo unilateralmente, sin previo aviso y sin lugar a indemnización.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Tercera.</b> Las partes de común acuerdo y de conformidad con el numeral 1 del artículo 132 del
+                C.S.T, subrogado por el artículo 18 de la ley 50 de 1990, convienen que EL TRABAJADOR
+                devengará el salario arriba señalado y por el periodo descrito. El empleador pagará al
+                trabajador por la prestación de sus servicios el salario indicado, pagadero en las
+                oportunidades también señaladas al inicio del presente contrato. Dentro de este pago se
+                encuentra incluida la remuneración de los descansos dominicales y festivos que tratan los
+                capítulos I y II del título VII del Código Sustantivo del Trabajo. Se aclara y se conviene que en
+                los casos en los que el trabajador devengue comisiones o cualquier otra modalidad de salario
+                variable, el 82.5% de dichos ingresos, constituye remuneración ordinaria y el 17.5% restante
+                está destinado a remunerar el descanso en los días dominicales y festivos que tratan los
+                capítulos I y II del título VII del Código Sustantivo de Trabajo.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Cuarta.</b> Todo trabajo suplementario o en horas extras y todo trabajo en domingo o festivo en
+                los que legalmente debe concederse el descanso, se remuneran conforme a la Ley, así como
+                los correspondientes recargos nocturnos. Para el reconocimiento y pago del trabajo
+                suplementario, dominical o festivo el empleador o sus representantes deben autorizarlo
+                previamente por escrito. Cuando la necesidad de este trabajo se presente de manera
+                imprevista o inaplazable, deberá ejecutarse y darse cuenta de él por escrito, a la mayor
+                brevedad, al empleador o sus representantes. El empleador, en consecuencia, no reconocerá
+                ningún trabajo suplementario o en días de descanso legalmente obligatorio que no haya sido
+                autorizado previamente o avisado inmediatamente, como queda dicho.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Quinta.</b> En procura del cuidado integral de su salud y de autocuidado para mantener su salud
+                física y mental, el TRABAJADOR se obliga, de conformidad del numeral 7 del artículo 58 del
+                C.S.T, la ley 776 de 2002 a informar al empleador en vigencia del contrato de trabajo y a su
+                terminación, cualquier clase de afección de su estado actual de salud, cualquier antecedente
+                médico de cualquier naturaleza, cualquier enfermedad congénita que padezca o haya
+                padecido y cualquier clase de restricción médica ocupacional que se le haya prescrito, esté
+                vigente o no. Igualmente, cuando ocurra, el TRABAJADOR se obliga a radiar oportunamente
+                ante su EMPLEADOR las incapacidades médicas que le sean expedidas por su EPS o ARL y
+                que lo eximan de la prestación del servicio para el cual fue contratado. También se obliga a
+                informar oportunamente al EMPLEADOR acerca de los peligros latentes en su sitio de trabajo.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Sexta.</b> El trabajador se obliga a laborar la jornada ordinaria en los turnos y dentro de las horas
+                señaladas por el empleador, pudiendo hacer éste ajustes o cambios de horario cuando lo
+                estime conveniente. Por el acuerdo expreso o tácito de las partes, podrán repartirse las horas
+                jornada ordinaria de la forma prevista en el artículo 164 del Código Sustantivo del Trabajo,
+                modificado por el artículo 23 de la Ley 50 de 1990, teniendo en cuenta que los tiempos de
+                descanso entre las secciones de la jornada no se computan dentro de la misma, según el
+                artículo 167 ibídem.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Séptima.</b> El presente contrato se celebra por el tiempo que dure la realización de la obra (o
+                labor contratada), según se determinó en las fechas arriba descritas.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Octava. Confidencialidad:</b> El TRABAJADOR se abstendrá, durante la vigencia del presente
+                contrato o con posterioridad a su terminación por cualquier causa de revelar, suministrar,
+                vender, arrendar, publicar, copiar, reproducir, remover, disponer, transferir y en general utilizar
+                directa o indirectamente en favor propio o de otras personas en forma total o parcial,
+                cualquiera que sea su finalidad, información confidencial o privilegiada del EMPLEADOR o de
+                las sociedades filiales, subsidiarias, matrices, subordinadas, relacionadas o empresas,
+                personas naturales, accionistas, clientes terceros relacionados con éste, a la cual tenga
+                acceso o de la cual tenga conocimiento en desarrollo de su cargo o con ocasión de éste sin
+                que medie autorización previa, expresa y escrita del EMPLEADOR para el efecto.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                Las Partes declaran que es de carácter confidencial cualquier información, documento o
+                procedimiento del EMPLEADOR o de las sociedades filiales, subsidiarias, matrices,
+                subordinadas, relacionadas o empresas, personas naturales, accionistas, clientes o terceros
+                relacionados con éste o sobre el cual tenga conocimiento el TRABAJADOR en desarrollo de
+                su cargo o con ocasión de éste, que no sea de conocimiento público, especialmente aquella
+                información privilegiada respecto de operaciones, transacciones o negocios, o el valor de los
+                mismos, que resulte sensible para la operación del EMPLEADOR o de terceros. En tal
+                sentido, el TRABAJADOR no sólo se obliga a no dar a conocer la información confidencial que
+                llegue a conocer, sino que se abstendrá de utilizar dicha información para la obtención de un
+                provecho personal o para terceros.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                El TRABAJADOR, a la terminación de su contrato de trabajo por cualquier causa, devolverá
+                inmediatamente al EMPLEADOR cualquier documento, información o elemento que le haya
+                sido entregado para efecto del cumplimiento de sus funciones.
+                Las Partes acuerdan expresamente que el incumplimiento de las disposiciones contenidas en
+                la presente cláusula es considerado como una falta grave y en tal sentido justa causa para la
+                terminación del contrato de trabajo de acuerdo con lo dispuesto en el numeral 6 del literal a),
+                Artículo 7 del Decreto Ley 2351 de 1965, en concordancia con el numeral 1 del Artículo 58
+                del C.S.T. Lo anterior sin perjuicio de las acciones civiles o penales que puedan emprenderse
+                contra el TRABAJADOR por parte del EMPLEADOR o de terceros como consecuencia de
+                dicho incumplimiento.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                Esta cláusula de confidencialidad tendrá vigencia indefinida.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Novena.</b> Son justas causas para dar por terminado unilateralmente este contrato por
+                cualquiera de las partes, las enumeradas en el artículo 7º del decreto 2351 de 1965; y,
+                además, por parte del empleado, las faltas que para el efecto se califiquen como graves en el
+                espacio reservado para las cláusulas adicionales en el presente contrato. En general las
+                previstas por la ley.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Décima.</b> Las invenciones o descubrimientos realizados por el trabajador contratado para
+                investigar pertenecen al empleador, de conformidad con el artículo 539 del Código de
+                Comercio, así como el artículo 20 y concordantes de la ley 23 de 1982 sobre derechos de
+                autor. En cualquier otro caso el invento pertenece al trabajador, salvo cuando éste no haya
+                sido contratado para investigar y realice la invención mediante datos o medios conocidos o
+                utilizados en razón a la labor desempeñada, evento en el cual el trabajador, tendrá derecho a
+                una compensación que se fijará de acuerdo con el monto del salario, la importancia del
+                invento o descubrimiento, el beneficio que reporte al empleador u otros factores similares.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Décimo primera.</b> Las partes podrán convenir que el trabajo se preste en lugar distinto al
+                inicialmente contratado, siempre que tales traslados no desmejoran las condiciones laborales
+                o de remuneración del trabajador, o impliquen perjuicios para él. Los gastos que se originen
+                con el traslado serán cubiertos por el empleador de conformidad con el numeral 8º del artículo
+                57 del Código Sustantivo del Trabajo. El trabajador se obliga a aceptar los cambios de oficio
+                que decida el empleador dentro de su poder subordinante, siempre que se respeten las
+                condiciones laborales del trabajador y no se le causen perjuicios. Todo ello sin que se afecte
+                el honor, la dignidad y los derechos mínimos del trabajador, de conformidad con el artículo 23
+                del Código Sustantivo del Trabajo, modificado por el artículo 1º de la Ley 50 de 1990.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Décimo segunda.</b> Este contrato ha sido redactado estrictamente de acuerdo con la ley y la
+                jurisprudencia y será interpretado de buena fe y en consonancia con el Código Sustantivo del
+                Trabajo cuyo objeto, definido en su artículo 1º, es lograr la justicia en las relaciones entre
+                empleadores y trabajadores dentro de un espíritu de coordinación económica y equilibrio
+                social.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Décimo tercera.</b> El presente contrato reemplaza en su integridad y deja sin efecto alguno
+                cualquier otro contrato verbal o escrito celebrado por las partes con anterioridad.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Décimo cuarta.</b> El trabajador en forma expresa acepta y por tanto autoriza para que El
+                Empleador realice los pagos de sus salarios, prestaciones sociales, liquidación final y demás
+                acreencias laborales a que tenga derecho en vigencia del presente contrato de trabajo de
+                obra o labor y a la finalización de este, a la cuenta bancaria que suministre para tal efecto al
+                momento de su vinculación o en el transcurso de esta.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Décimo quinta.</b> Autorización del tratamiento de datos personales en razón al presente
+                contrato de trabajo. El trabajador de manera libre, voluntaria, previa y expresa autoriza a su
+                Empleador para que directamente o a través de terceros realice el tratamiento de su
+                información personal. El trabajador declara que ha sido informado sobre el tratamiento al que
+                será sometida su información por él suministrada, lo cual consiste en recolectar, almacenar,
+                usar, circular, registrar, información de carácter personal que haya sido suministrada. El
+                trabajador declara que comprende y está informado de los derechos que le asisten como
+                titular de la información a las cuales se refiere la Ley 1581 de 2012.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Décimo sexta.</b> Responsabilidad de datos personales. De igual forma, el trabajador que, sin
+                estar facultado para ello, destruya, dañe, deteriore, o altere datos informáticos, o un sistema
+                de información o sus partes o componentes lógicos, podrá ser denunciado por el delito de
+                daño informático. Así mismo El Trabajador que sin estar facultado para ello, con provecho
+                propio o de un tercero, obtenga, compile, sustraiga, ofrezca, venda, intercambie, envíe,
+                compre, divulgue, modifique o emplee códigos personales, datos personales contenidos en
+                ficheros, archivos, bases de datos, o medios semejantes, podrá ser denunciado por la
+                conducta de violación de datos personales, lo anterior, conforme a lo establecido en la ley
+                1273 de 2009. En todos los casos el trabajador podrá hacer uso de sus derechos de Habeas
+                Data (conocer, actualizar y rectificar su información) con excepción a lo establecido por la ley.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>Décimo séptima.</b> El trabajador declara que conoce y entiende las normas legales sobre
+                propiedad intelectual y competencia desleal, comprometiéndose por tanto a cumplirlas durante
+                la ejecución de su trabajo y con posterioridad a su terminación. Así mismo entiende y acepta
+                que la propiedad de los programas, los manuales de procedimientos y productos
+                desarrollados son propiedad exclusiva del Empleador y/o de la Empresa usuaria. Por lo tanto
+                todo desarrollo, avance, procedimiento, o resultado de tipo intelectual y/o tecnológico de
+                nuevos productos, aplicativos o soluciones que se produzcan como resultado del desarrollo
+                del trabajo por parte del Trabajador, no podrán ser utilizados por este en provecho propio o de
+                terceros, sin autorización previa.
+            </p>
+
+            <t t-call="bo_hiring_automation.bo_hiring_contract_signature_page">
+                <t t-set="sign_employer_title">EL EMPLEADOR</t>
+                <t t-set="sign_employer_name" t-value="legal_rep_name"/>
+                <t t-set="sign_employer_line2">Representante legal</t>
+                <t t-set="sign_employer_line3" t-value="company_name"/>
+                <t t-set="sign_worker_title">EL TRABAJADOR</t>
+                <t t-set="sign_worker_name" t-value="worker_name"/>
+                <t t-set="sign_worker_line2" t-value="'C.C. %s' % (worker_identification or '')"/>
+                <t t-set="sign_worker_line3" t-value="''"/>
+                Para constancia se firma en dos ejemplares del mismo tenor y valor, en <t t-out="city"/>, a los <t t-out="sign_day"/> días del mes de <t t-out="sign_month"/> del año <t t-out="sign_year"/>.
+            </t>
+        </div>
+    </template>
+
+    <template id="report_bo_hiring_work_labor_contract">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="company" t-value="doc._bo_hiring_contract_company()"/>
+                <div class="article"
+                     t-att-data-oe-model="doc._name"
+                     t-att-data-oe-id="doc.id">
+                    <div class="page" style="padding: 0 10mm;">
+                        <t t-set="vals" t-value="doc._bo_hiring_contract_letter_values()"/>
+                        <t t-set="extra" t-value="doc._bo_hiring_work_labor_placeholders()"/>
+                        <t t-call="bo_hiring_automation.bo_hiring_work_labor_contract">
+                            <t t-set="company_name" t-value="vals['company_name']"/>
+                            <t t-set="company_vat" t-value="vals['company_vat']"/>
+                            <t t-set="company_address" t-value="vals['company_address']"/>
+                            <t t-set="legal_rep_name" t-value="vals['legal_rep_name']"/>
+                            <t t-set="legal_rep_vat" t-value="vals['legal_rep_vat']"/>
+                            <t t-set="worker_name" t-value="vals['worker_name']"/>
+                            <t t-set="worker_identification" t-value="vals['worker_identification']"/>
+                            <t t-set="job_name" t-value="vals['job_name']"/>
+                            <t t-set="city" t-value="vals['city']"/>
+                            <t t-set="start_label" t-value="extra['start_label']"/>
+                            <t t-set="end_label" t-value="extra['end_label']"/>
+                            <t t-set="payment_day" t-value="extra['payment_day']"/>
+                            <t t-set="salary_lines" t-value="extra['salary_lines']"/>
+                            <t t-set="job_for_clause" t-value="extra['job_for_clause']"/>
+                            <t t-set="brand_name" t-value="extra['brand_name']"/>
+                            <t t-set="sign_day" t-value="extra['sign_day']"/>
+                            <t t-set="sign_month" t-value="extra['sign_month']"/>
+                            <t t-set="sign_year" t-value="extra['sign_year']"/>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_bo_hiring_work_labor_contract" model="ir.actions.report">
+        <field name="name">Hiring work or labor contract</field>
+        <field name="model">hr.applicant</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bo_hiring_automation.report_bo_hiring_work_labor_contract</field>
+        <field name="report_file">bo_hiring_automation.report_bo_hiring_work_labor_contract</field>
+        <field name="print_report_name">'Contrato obra o labor - %s' % (object.bo_hiring_contract_full_name or object.partner_name or object.display_name)</field>
+        <field name="paperformat_id" ref="paperformat_bo_hiring_contract_letter"/>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+</odoo>

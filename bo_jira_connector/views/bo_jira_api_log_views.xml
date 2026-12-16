@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_jira_api_log_tree" model="ir.ui.view">
+        <field name="name">bo.jira.api.log.tree</field>
+        <field name="model">bo.jira.api.log</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="success" decoration-danger="not success">
+                <field name="create_date"/>
+                <field name="endpoint"/>
+                <field name="http_status"/>
+                <field name="success"/>
+                <field name="error_message"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_jira_api_log_form" model="ir.ui.view">
+        <field name="name">bo.jira.api.log.form</field>
+        <field name="model">bo.jira.api.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="endpoint"/>
+                        <field name="http_status"/>
+                        <field name="success"/>
+                        <field name="error_message"/>
+                        <field name="create_date"/>
+                    </group>
+                    <group string="Request">
+                        <field name="request_summary" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Response">
+                        <field name="response_summary" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_jira_api_log" model="ir.actions.act_window">
+        <field name="name">Jira API Logs</field>
+        <field name="res_model">bo.jira.api.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

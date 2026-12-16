@@ -1,0 +1,511 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_ai_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-28 23:00+0000\n"
+"PO-Revision-Date: 2026-08-28 23:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: es\n"
+
+#. module: bo_ai_base
+#: model:ir.module.module,shortdesc:bo_ai_base.module_meta_information
+msgid "BackOffice AI Base"
+msgstr "BackOffice AI Base"
+
+#. module: bo_ai_base
+#: model:ir.module.module,summary:bo_ai_base.module_meta_information
+msgid "Plataforma base para agentes IA: conexión Gemini, registro y logs."
+msgstr "Plataforma base para agentes IA: conexión Gemini, registro y logs."
+
+#. module: bo_ai_base
+#: model:ir.module.category,name:bo_ai_base.module_category_bo_ai_base
+msgid "AI Base"
+msgstr "Base IA"
+
+#. module: bo_ai_base
+#: model:res.groups,name:bo_ai_base.group_bo_ai_base_user
+msgid "User"
+msgstr "Usuario"
+
+#. module: bo_ai_base
+#: model:res.groups,name:bo_ai_base.group_bo_ai_base_manager
+msgid "Manager"
+msgstr "Administrador"
+
+#. module: bo_ai_base
+#: model:ir.model,name:bo_ai_base.model_bo_ai_provider
+msgid "AI Provider"
+msgstr "Proveedor IA"
+
+#. module: bo_ai_base
+#: model:ir.model,name:bo_ai_base.model_bo_ai_agent
+msgid "AI Agent"
+msgstr "Agente IA"
+
+#. module: bo_ai_base
+#: model:ir.model,name:bo_ai_base.model_bo_ai_api_log
+msgid "AI API Log"
+msgstr "Registro API IA"
+
+#. module: bo_ai_base
+#: model:ir.model,name:bo_ai_base.model_bo_ai_service
+msgid "AI Service"
+msgstr "Servicio IA"
+
+#. module: bo_ai_base
+#: model:ir.actions.act_window,name:bo_ai_base.action_bo_ai_agent
+#: model:ir.ui.menu,name:bo_ai_base.menu_bo_ai_agent
+msgid "AI Agents"
+msgstr "Agentes IA"
+
+#. module: bo_ai_base
+#: model:ir.actions.act_window,name:bo_ai_base.action_bo_ai_api_log
+#: model:ir.ui.menu,name:bo_ai_base.menu_bo_ai_api_log
+msgid "AI API Logs"
+msgstr "Registros API IA"
+
+#. module: bo_ai_base
+#: model:ir.actions.act_window,name:bo_ai_base.action_bo_ai_provider
+#: model:ir.ui.menu,name:bo_ai_base.menu_bo_ai_provider
+msgid "AI Providers"
+msgstr "Proveedores IA"
+
+#. module: bo_ai_base
+#: model:ir.ui.menu,name:bo_ai_base.menu_bo_ai_base_root
+#: model:ir.ui.view,arch_db:bo_ai_base.res_config_settings_view_form_bo_ai_base
+msgid "AI Base"
+msgstr "Base IA"
+
+#. module: bo_ai_base
+#: model:bo.ai.provider,name:bo_ai_base.provider_gemini
+msgid "Google Gemini"
+msgstr "Google Gemini"
+
+#. module: bo_ai_base
+#: model:bo.ai.provider,description:bo_ai_base.provider_gemini
+msgid "Google Generative Language API (Gemini models)."
+msgstr "API Google Generative Language (modelos Gemini)."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_provider__name
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_provider__code
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__code
+msgid "Technical code"
+msgstr "Código técnico"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_provider__sequence
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_provider__active
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_provider__api_key_param
+msgid "API key parameter"
+msgstr "Parámetro de API key"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_provider__default_model_param
+msgid "Default model parameter"
+msgstr "Parámetro de modelo por defecto"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_provider__description
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__module_name
+msgid "Source module"
+msgstr "Módulo origen"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__provider_id
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__model_name
+msgid "Model override"
+msgstr "Modelo (override)"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__response_format
+msgid "Response format"
+msgstr "Formato de respuesta"
+
+#. module: bo_ai_base
+#: model:ir.model.fields.selection,name:bo_ai_base.selection__bo_ai_agent__response_format__json
+msgid "JSON"
+msgstr "JSON"
+
+#. module: bo_ai_base
+#: model:ir.model.fields.selection,name:bo_ai_base.selection__bo_ai_agent__response_format__text
+msgid "Plain text"
+msgstr "Texto plano"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__temperature
+msgid "Temperature"
+msgstr "Temperatura"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__system_instruction
+msgid "System instruction"
+msgstr "Instrucción de sistema"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__prompt_template
+msgid "Prompt template"
+msgstr "Plantilla de prompt"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__target_odoo_model
+msgid "Target Odoo model"
+msgstr "Modelo Odoo destino"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_agent__log_count
+msgid "Log Count"
+msgstr "Cantidad de registros"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__agent_id
+msgid "Agent"
+msgstr "Agente"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__call_type
+msgid "Call type"
+msgstr "Tipo de llamada"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__model_used
+msgid "Model"
+msgstr "Modelo"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__http_status
+msgid "HTTP status"
+msgstr "Estado HTTP"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__success
+msgid "Success"
+msgstr "Éxito"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__tokens_used
+msgid "Tokens used"
+msgstr "Tokens usados"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__estimated_cost
+msgid "Estimated cost (USD)"
+msgstr "Costo estimado (USD)"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__duration_ms
+msgid "Duration (ms)"
+msgstr "Duración (ms)"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__res_model
+msgid "Related model"
+msgstr "Modelo relacionado"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__res_id
+msgid "Related record"
+msgstr "Registro relacionado"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__request_summary
+msgid "Request summary"
+msgstr "Resumen de solicitud"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__response_summary
+msgid "Response summary"
+msgstr "Resumen de respuesta"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_bo_ai_api_log__error_message
+msgid "Error"
+msgstr "Error"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_res_config_settings__bo_ai_gemini_api_key
+msgid "Gemini API Key"
+msgstr "Clave API Gemini"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_res_config_settings__bo_ai_gemini_model
+msgid "Default Gemini model"
+msgstr "Modelo Gemini por defecto"
+
+#. module: bo_ai_base
+#: model:ir.model.fields,field_description:bo_ai_base.field_res_config_settings__bo_ai_gemini_timeout
+msgid "Gemini timeout (seconds)"
+msgstr "Timeout Gemini (segundos)"
+
+#. module: bo_ai_base
+#: model:ir.model.fields.selection,name:bo_ai_base.selection__bo_ai_agent__model_name__gemini-2.5-flash
+#: model:ir.model.fields.selection,name:bo_ai_base.selection__res_config_settings__bo_ai_gemini_model__gemini-2.5-flash
+msgid "Google Gemini 2.5 Flash"
+msgstr "Google Gemini 2.5 Flash"
+
+#. module: bo_ai_base
+#: model:ir.model.fields.selection,name:bo_ai_base.selection__bo_ai_agent__model_name__gemini-2.5-flash-lite
+#: model:ir.model.fields.selection,name:bo_ai_base.selection__res_config_settings__bo_ai_gemini_model__gemini-2.5-flash-lite
+msgid "Google Gemini 2.5 Flash Lite"
+msgstr "Google Gemini 2.5 Flash Lite"
+
+#. module: bo_ai_base
+#: model:ir.model.fields.selection,name:bo_ai_base.selection__bo_ai_agent__model_name__gemini-3.5-flash
+#: model:ir.model.fields.selection,name:bo_ai_base.selection__res_config_settings__bo_ai_gemini_model__gemini-3.5-flash
+msgid "Google Gemini 3.5 Flash"
+msgstr "Google Gemini 3.5 Flash"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_agent_tree
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_agent_search
+msgid "AI Agents"
+msgstr "Agentes IA"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_agent_form
+msgid "AI Agent"
+msgstr "Agente IA"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_agent_form
+msgid "Logs"
+msgstr "Registros"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_agent_form
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_agent_form
+msgid "Instructions"
+msgstr "Instrucciones"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_agent_search
+msgid "Active"
+msgstr "Activos"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_agent_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_agent_search
+msgid "Module"
+msgstr "Módulo"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_provider_tree
+msgid "AI Providers"
+msgstr "Proveedores IA"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_provider_form
+msgid "AI Provider"
+msgstr "Proveedor IA"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_api_log_tree
+msgid "AI API Logs"
+msgstr "Registros API IA"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_api_log_form
+msgid "AI API Log"
+msgstr "Registro API IA"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_api_log_form
+msgid "Request"
+msgstr "Solicitud"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.view_bo_ai_api_log_form
+msgid "Response"
+msgstr "Respuesta"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.res_config_settings_view_form_bo_ai_base
+msgid "Google Gemini"
+msgstr "Google Gemini"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.res_config_settings_view_form_bo_ai_base
+msgid "Global API key used by all Gemini agents unless a provider defines another parameter."
+msgstr "Clave API global usada por todos los agentes Gemini salvo que el proveedor defina otro parámetro."
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.res_config_settings_view_form_bo_ai_base
+msgid "Default model"
+msgstr "Modelo por defecto"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.res_config_settings_view_form_bo_ai_base
+msgid "Model used when an agent has no model override."
+msgstr "Modelo usado cuando el agente no tiene override de modelo."
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.res_config_settings_view_form_bo_ai_base
+msgid "Timeout"
+msgstr "Timeout"
+
+#. module: bo_ai_base
+#: model:ir.ui.view,arch_db:bo_ai_base.res_config_settings_view_form_bo_ai_base
+msgid "HTTP timeout in seconds for Gemini API calls."
+msgstr "Timeout HTTP en segundos para llamadas a la API Gemini."
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_service.py:0
+#, python-format
+msgid "AI provider API key is not configured. Go to Settings → AI Base."
+msgstr "La clave API del proveedor IA no está configurada. Vaya a Ajustes → Base IA."
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_service.py:0
+#, python-format
+msgid "No prompt content was provided for agent '%s'."
+msgstr "No se proporcionó contenido de prompt para el agente '%s'."
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_service.py:0
+#, python-format
+msgid "Provider '%s' is not supported yet."
+msgstr "El proveedor '%s' aún no está soportado."
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_service.py:0
+#, python-format
+msgid "AI agent '%s' returned invalid JSON: %s"
+msgstr "El agente IA '%s' devolvió JSON inválido: %s"
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_service.py:0
+msgid "Gemini API quota exceeded. Try again later or upgrade your plan."
+msgstr "Cuota de la API Gemini excedida. Intente más tarde o mejore su plan."
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_service.py:0
+msgid "Gemini API payment required. Check your Google Cloud billing."
+msgstr "Se requiere pago en la API Gemini. Revise la facturación de Google Cloud."
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_service.py:0
+#, python-format
+msgid "Gemini API error (%s): %s"
+msgstr "Error API Gemini (%s): %s"
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_agent.py:0
+#, python-format
+msgid "AI agent '%s' is not registered or is inactive."
+msgstr "El agente IA '%s' no está registrado o está inactivo."
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_agent.py:0
+msgid "Agent code must look like module.feature_name, e.g. cf_cash_flow.week_advisor."
+msgstr "El código del agente debe ser como modulo.nombre_funcion, ej. cf_cash_flow.week_advisor."
+
+#. module: bo_ai_base
+#: code:addons/bo_ai_base/models/bo_ai_agent.py:0
+msgid "Temperature must be between 0 and 2."
+msgstr "La temperatura debe estar entre 0 y 2."
+
+#. module: bo_ai_base
+#: model:ir.model.constraint,message:bo_ai_base.constraint_bo_ai_agent_code_uniq
+msgid "The agent code must be unique."
+msgstr "El código del agente debe ser único."
+
+#. module: bo_ai_base
+#: model:ir.model.constraint,message:bo_ai_base.constraint_bo_ai_provider_code_uniq
+msgid "The provider code must be unique."
+msgstr "El código del proveedor debe ser único."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_provider__code
+msgid "Unique provider identifier, e.g. gemini."
+msgstr "Identificador único del proveedor, ej. gemini."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_provider__api_key_param
+msgid "ir.config_parameter key that stores the API key for this provider."
+msgstr "Clave ir.config_parameter que almacena la API key de este proveedor."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_provider__default_model_param
+msgid "ir.config_parameter key for the default model when an agent has no override."
+msgstr "Clave ir.config_parameter del modelo por defecto cuando el agente no tiene override."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_agent__code
+msgid "Unique agent identifier used in code, e.g. cf_cash_flow.week_preplan_advisor."
+msgstr "Identificador único del agente usado en código, ej. cf_cash_flow.week_preplan_advisor."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_agent__module_name
+msgid "Technical name of the Odoo module that registered this agent."
+msgstr "Nombre técnico del módulo Odoo que registró este agente."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_agent__model_name
+msgid "Leave empty to use the global default model from settings."
+msgstr "Dejar vacío para usar el modelo global de ajustes."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_agent__temperature
+msgid "Generation temperature (0 = deterministic, 1 = creative)."
+msgstr "Temperatura de generación (0 = determinista, 1 = creativo)."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_agent__system_instruction
+msgid "Role and constraints sent as system instruction to the model."
+msgstr "Rol y restricciones enviados como instrucción de sistema al modelo."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_agent__prompt_template
+msgid "Optional default user prompt. Domain modules may append runtime context."
+msgstr "Prompt de usuario opcional por defecto. Los módulos de dominio pueden añadir contexto en ejecución."
+
+#. module: bo_ai_base
+#: model:ir.model.fields,help:bo_ai_base.field_bo_ai_agent__target_odoo_model
+msgid "Optional technical model name this agent is designed for (documentation/UI)."
+msgstr "Nombre técnico opcional del modelo Odoo para el que está diseñado el agente (documentación/UI)."

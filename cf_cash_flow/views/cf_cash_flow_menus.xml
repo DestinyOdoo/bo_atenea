@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menú principal en la barra de navegación de Contabilidad -->
+    <menuitem id="menu_cf_cash_flow_root"
+              name="Flujo de Caja y Pagos"
+              parent="account_accountant.menu_accounting"
+              sequence="40"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+
+    <!-- 1) Plan de Pagos (primero) -->
+    <menuitem id="menu_cf_payment_plan"
+              name="Plan de Pagos"
+              parent="menu_cf_cash_flow_root"
+              action="action_cf_payment_plan"
+              sequence="5"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+
+    <!-- Planeación por semana (después de Plan) -->
+    <menuitem id="menu_cf_payment_plan_week"
+              name="Planeación por semana"
+              parent="menu_cf_cash_flow_root"
+              action="action_cf_payment_plan_week"
+              sequence="6"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+
+    <!-- Lines submenu (Bank allocations, Payable, Receivable) -->
+    <menuitem id="menu_cf_lines"
+              name="Lines"
+              parent="menu_cf_cash_flow_root"
+              sequence="7"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+    <menuitem id="menu_cf_payment_plan_week_bank_balance"
+              name="Bank balances"
+              parent="menu_cf_lines"
+              action="action_cf_payment_plan_week_bank_balance"
+              sequence="10"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+    <menuitem id="menu_cf_payment_plan_line_payable"
+              name="Payable lines"
+              parent="menu_cf_lines"
+              action="action_cf_payment_plan_line_payable"
+              sequence="20"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+    <menuitem id="menu_cf_payment_plan_line_receivable"
+              name="Receivable lines"
+              parent="menu_cf_lines"
+              action="action_cf_payment_plan_line_receivable"
+              sequence="30"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+
+    <!-- Distribuciones -->
+    <menuitem id="menu_cf_distributions"
+              name="Distribuciones"
+              parent="menu_cf_cash_flow_root"
+              sequence="8"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+    <menuitem id="menu_cf_bank_allocation_paid"
+              name="Líneas pagadas por cuenta"
+              parent="menu_cf_distributions"
+              action="action_cf_bank_allocation_paid"
+              sequence="10"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+    <menuitem id="menu_cf_bank_allocation_collected"
+              name="Cobros asignados a cuentas"
+              parent="menu_cf_distributions"
+              action="action_cf_bank_allocation_collected"
+              sequence="20"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+
+    <!-- 2) Sección Configuración (sin acción, agrupa los siguientes) -->
+    <menuitem id="menu_cf_configuration"
+              name="Configuración"
+              parent="menu_cf_cash_flow_root"
+              sequence="10"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+
+    <menuitem id="menu_cf_cash_flow_settings"
+              name="Ajustes"
+              parent="menu_cf_configuration"
+              action="action_cf_cash_flow_config_settings"
+              sequence="5"
+              groups="cf_cash_flow.group_cf_cash_flow_manager"/>
+
+    <!-- Configuración de pagos -->
+    <menuitem id="menu_cf_payment_configuration"
+              name="Configuración de pagos"
+              parent="menu_cf_configuration"
+              action="action_cf_payment_configuration"
+              sequence="10"
+              groups="cf_cash_flow.group_cf_cash_flow_user"/>
+
+    <!-- Tipos de gasto -->
+    <menuitem id="menu_cf_expense_type"
+              name="Tipos de gasto"
+              parent="menu_cf_configuration"
+              action="action_cf_expense_type"
+              sequence="20"
+              groups="cf_cash_flow.group_cf_cash_flow_manager"/>
+
+</odoo>

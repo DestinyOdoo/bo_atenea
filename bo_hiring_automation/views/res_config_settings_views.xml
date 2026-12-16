@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_bo_hiring" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.bo.hiring</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Hiring Automation" string="Hiring Automation"
+                     name="bo_hiring_automation"
+                     groups="bo_hiring_automation.group_bo_hiring_manager">
+                    <block title="LinkedIn" name="bo_hiring_linkedin">
+                        <setting string="Access Token" help="OAuth token with permission to publish a post. Odoo 17 does not include an official LinkedIn Jobs connector.">
+                            <field name="bo_hiring_linkedin_access_token" password="True"/>
+                        </setting>
+                        <setting string="Author URN" help="urn:li:person:... or urn:li:organization:...">
+                            <field name="bo_hiring_linkedin_author_urn"/>
+                        </setting>
+                    </block>
+                    <block title="Hiring request" name="bo_hiring_novelty">
+                        <setting string="Created" help="Template posted on the chatter and emailed when the hiring request is created. The email is not deleted.">
+                            <field name="bo_hiring_novelty_created_mail_template_id"/>
+                        </setting>
+                        <setting string="Could Not Generate" help="Template posted on the chatter and emailed when the hiring request cannot be generated. The email is not deleted.">
+                            <field name="bo_hiring_novelty_blocked_mail_template_id"/>
+                        </setting>
+                    </block>
+                    <block title="Interview" name="bo_hiring_interview">
+                        <setting string="Invitation Template" help="Template posted on the chatter and emailed when an interview is scheduled. The email is not deleted.">
+                            <field name="bo_hiring_interview_mail_template_id"/>
+                        </setting>
+                        <setting string="Feedback notify users"
+                                 help="Internal users notified when interview feedback is added on an applicant. The author of the feedback is not notified.">
+                            <field name="bo_hiring_interview_feedback_user_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="Feedback notification template"
+                                 help="Optional. Email template used to notify the users above. Leave empty to use the default Hiring Automation template.">
+                            <field name="bo_hiring_interview_feedback_mail_template_id"/>
+                        </setting>
+                    </block>
+                    <block title="Selection" name="bo_hiring_selection">
+                        <setting string="Thanks for Participating" help="Template posted on the chatter and emailed when the only vacancy is filled. The email is not deleted.">
+                            <field name="bo_hiring_thanks_mail_template_id"/>
+                        </setting>
+                        <setting string="Not Selected" help="Template posted on the chatter and emailed after the tone review. The email is not deleted.">
+                            <field name="bo_hiring_rejection_mail_template_id"/>
+                        </setting>
+                        <setting string="Survey Invitation"
+                                 help="Template posted on the chatter and emailed with the survey link when the applicant is Chosen or Send Survey is used. The email is not deleted.">
+                            <field name="bo_hiring_survey_mail_template_id"/>
+                        </setting>
+                        <setting string="Chosen feedback"
+                                 help="Template posted on the chatter and emailed when the applicant is Chosen. The email is not deleted.">
+                            <field name="bo_hiring_chosen_feedback_mail_template_id"/>
+                        </setting>
+                        <setting string="Feedback" help="Template posted on the chatter and emailed when the approved feedback is sent. The email is not deleted.">
+                            <field name="bo_hiring_feedback_mail_template_id"/>
+                        </setting>
+                    </block>
+                    <block title="Onboarding" name="bo_hiring_onboarding">
+                        <setting string="Applicant Onboarding" help="Template posted on the applicant chatter with the onboarding pack. The email is not deleted.">
+                            <field name="bo_hiring_applicant_onboarding_mail_template_id"/>
+                        </setting>
+                        <setting string="Employee Onboarding" help="Template posted on the employee chatter with the onboarding pack. The email is not deleted.">
+                            <field name="bo_hiring_employee_onboarding_mail_template_id"/>
+                        </setting>
+                    </block>
+                    <block title="Offer" name="bo_hiring_offer">
+                        <setting string="Prepare offer automatically"
+                                 help="If enabled, a suitable Tendisk survey prepares the offer automatically. With no Sign template below, Destiny builds the offer letter Sign template.">
+                            <field name="bo_hiring_auto_prepare_offer"/>
+                        </setting>
+                        <setting string="Sign Template" help="Optional override. Leave empty to build the Destiny offer letter Sign template. Select another only to override the document.">
+                            <field name="bo_hiring_sign_template_id"/>
+                        </setting>
+                        <setting string="Offer Signature Invitation" help="General email with the Odoo Sign link. The offer letter text is not included; the applicant signs the PDF in Sign.">
+                            <field name="bo_hiring_offer_sign_mail_template_id"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

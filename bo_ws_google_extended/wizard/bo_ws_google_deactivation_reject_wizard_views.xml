@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_ws_google_deactivation_reject_wizard_form" model="ir.ui.view">
+        <field name="name">bo.ws.google.deactivation.reject.wizard.form</field>
+        <field name="model">bo.ws.google.deactivation.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rechazar solicitud de baja">
+                <group>
+                    <field name="request_id"/>
+                    <field name="employee_id"/>
+                    <field name="rejection_reason" placeholder="Indique el motivo del rechazo..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm_reject" string="Confirmar rechazo"
+                            type="object" class="btn-danger"/>
+                    <button string="Cancelar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_ws_google_deactivation_reject_wizard" model="ir.actions.act_window">
+        <field name="name">Rechazar solicitud de baja</field>
+        <field name="res_model">bo.ws.google.deactivation.reject.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

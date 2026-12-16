@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <menuitem id="menu_bo_ai_base_root"
+              name="AI Base"
+              web_icon="bo_ai_base,static/description/icon.png"
+              groups="bo_ai_base.group_bo_ai_base_user"
+              sequence="85"/>
+
+    <menuitem id="menu_bo_ai_agent"
+              name="Agents"
+              parent="menu_bo_ai_base_root"
+              action="action_bo_ai_agent"
+              sequence="10"/>
+
+    <menuitem id="menu_bo_ai_api_log"
+              name="API Logs"
+              parent="menu_bo_ai_base_root"
+              action="action_bo_ai_api_log"
+              sequence="20"
+              groups="bo_ai_base.group_bo_ai_base_manager"/>
+
+    <menuitem id="menu_bo_ai_gemini_model"
+              name="Gemini Models"
+              parent="menu_bo_ai_base_root"
+              action="action_bo_ai_gemini_model"
+              sequence="25"
+              groups="bo_ai_base.group_bo_ai_base_manager"/>
+
+    <menuitem id="menu_bo_ai_provider"
+              name="Providers"
+              parent="menu_bo_ai_base_root"
+              action="action_bo_ai_provider"
+              sequence="30"
+              groups="bo_ai_base.group_bo_ai_base_manager"/>
+
+</odoo>

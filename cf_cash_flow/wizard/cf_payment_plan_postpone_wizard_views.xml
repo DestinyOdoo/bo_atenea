@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cf_payment_plan_postpone_wizard_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.postpone.wizard.form</field>
+        <field name="model">cf.payment.plan.postpone.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Posponer">
+                <group>
+                    <field name="line_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="next_week_start" readonly="1"/>
+                    <field name="next_week_end" readonly="1"/>
+                    <field name="date"/>
+                    <field name="scheduled_payment_date"/>
+                    <field name="has_payable" invisible="1"/>
+                    <field name="date_max" invisible="not has_payable"
+                           required="has_payable"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Posponer" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

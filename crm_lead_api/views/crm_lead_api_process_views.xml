@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_crm_lead_api_process_tree" model="ir.ui.view">
+        <field name="name">crm.lead.api.process.tree</field>
+        <field name="model">crm.lead.api.process</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="company_id"/>
+                <field name="default_user_id"/>
+                <field name="default_team_id"/>
+                <field name="lead_type"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_api_process_form" model="ir.ui.view">
+        <field name="name">crm.lead.api.process.form</field>
+        <field name="model">crm.lead.api.process</field>
+        <field name="arch" type="xml">
+            <form string="Proceso API de leads">
+                <header>
+                    <button name="action_reveal_token"
+                            type="object"
+                            string="Ver / copiar token"
+                            class="btn-primary"
+                            invisible="not token_reveal_pending"/>
+                    <button name="action_generate_token"
+                            type="object"
+                            string="Generar token"
+                            class="btn-secondary"
+                            confirm="Se reemplazará el token actual. ¿Continuar?"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ej. Sitio web, Partners, Landing..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Identificación">
+                            <field name="code"/>
+                            <field name="active" invisible="1"/>
+                            <field name="token_reveal_pending" invisible="1"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="lead_type"/>
+                            <field name="default_team_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Autenticación">
+                            <field name="api_token" password="True"/>
+                        </group>
+                    </group>
+                    <group string="Usuarios">
+                        <field name="user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="default_user_id" options="{'no_create': True}"/>
+                    </group>
+                    <group string="Notas">
+                        <field name="note" nolabel="1" colspan="2" placeholder="Uso interno del proceso..."/>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        <p class="mb-1">
+                            <strong>Endpoint:</strong>
+                            <code>POST /api/v1/crm_lead</code>
+                        </p>
+                        <p class="mb-1">
+                            <strong>Cabecera:</strong>
+                            <code>X-Crm-Lead-Api-Token</code> o <code>Authorization: Bearer</code>
+                        </p>
+                        <p class="mb-0">
+                            El token se muestra en claro solo una vez para copiarlo.
+                            Después queda oculto. Si lo pierde, genere uno nuevo.
+                        </p>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_crm_lead_api_process" model="ir.actions.act_window">
+        <field name="name">Procesos API</field>
+        <field name="res_model">crm.lead.api.process</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer proceso API de leads.
+            </p>
+            <p>
+                Cada proceso tiene su propio token y puede tener múltiples usuarios internos.
+            </p>
+        </field>
+    </record>
+
+    <!-- Alias de la acción antigua de configuración -->
+    <record id="action_crm_lead_api_config" model="ir.actions.act_window">
+        <field name="name">Procesos API</field>
+        <field name="res_model">crm.lead.api.process</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

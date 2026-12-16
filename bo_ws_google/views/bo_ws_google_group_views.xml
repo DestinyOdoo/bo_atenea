@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_ws_google_group_tree" model="ir.ui.view">
+        <field name="name">bo.ws.google.group.tree</field>
+        <field name="model">bo.ws.google.group</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="google_group_id"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_ws_google_group_form" model="ir.ui.view">
+        <field name="name">bo.ws.google.group.form</field>
+        <field name="model">bo.ws.google.group</field>
+        <field name="arch" type="xml">
+            <form string="Grupo de Gmail">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="email"/>
+                        <field name="google_group_id"/>
+                        <field name="active"/>
+                    </group>
+                    <group string="Descripción">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_ws_google_group_search" model="ir.ui.view">
+        <field name="name">bo.ws.google.group.search</field>
+        <field name="model">bo.ws.google.group</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="email"/>
+                <filter string="Activos" name="active" domain="[('active', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bo_ws_google_group" model="ir.actions.act_window">
+        <field name="name">Grupos de Gmail</field>
+        <field name="res_model">bo.ws.google.group</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_bo_ws_google_group_search"/>
+    </record>
+
+</odoo>

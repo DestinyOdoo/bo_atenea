@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_budget_category,budget_category,model_budget_category,,1,1,1,1
+access_budget_concept,budget_concept,model_budget_concept,,1,1,1,1
+access_budget_subcategory,budget_subcategory,model_budget_subcategory,,1,1,1,1
+access_configuration_budget_lines,configuration_budget_lines,model_configuration_budget_lines,,1,1,1,1

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_payment_projection_form" model="ir.ui.view">
+        <field name="name">payment.projection.form</field>
+        <field name="model">payment.projection</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="state"/>
+                    </group>
+                    <field name="projection_line_ids">
+                        <tree editable="bottom">
+                            <field name="employee_id"/>
+                            <field name="concept"/>
+                            <field name="calculation_type"/>
+                            <field name="amount"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_payment_projection_tree" model="ir.ui.view">
+        <field name="name">payment.projection.tree</field>
+        <field name="model">payment.projection</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_payment_projection" model="ir.actions.act_window">
+        <field name="name">Payment Projections</field>
+        <field name="res_model">payment.projection</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_payment_projection_root" name="Payment Projections" parent="hr_work_entry_contract_enterprise.menu_hr_payroll_root"/>
+    <menuitem id="menu_payment_projection" name="Projections" action="action_payment_projection" parent="menu_payment_projection_root"/>
+</odoo>

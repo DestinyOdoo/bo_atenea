@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Parámetro legado; la config activa vive en crm.lead.api.process -->
+    <record id="config_param_crm_lead_api_wordpress_token" model="ir.config_parameter">
+        <field name="key">crm_lead_api.wordpress_api_token</field>
+        <field name="value"></field>
+    </record>
+</odoo>

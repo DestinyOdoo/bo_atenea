@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_applicant_feedback" model="mail.template">
+        <field name="name">Applicant: rejection feedback</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">{{ object.bo_hiring_feedback_subject or 'Actualización de su postulación' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <t t-out="object.bo_hiring_feedback_draft or ''"/>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_interview_invitation" model="mail.template">
+        <field name="name">Applicant: interview invitation</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Entrevista para {{ object.job_id.name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Está invitado(a) a una entrevista para el cargo
+                    <strong t-out="object.job_id.name or ''"/>.
+                </p>
+                <p>
+                    Postulante:
+                    <strong t-out="object.partner_name or object.display_name"/>.
+                </p>
+                <p>
+                    Fecha y hora:
+                    <strong t-out="object.bo_hiring_interview_event_id.start or ''"/>.
+                </p>
+                <t t-if="object.bo_hiring_interview_event_id.videocall_location">
+                    <p>
+                        Enlace de la reunión:
+                        <a t-att-href="object.bo_hiring_interview_event_id.videocall_location"
+                           t-out="object.bo_hiring_interview_event_id.videocall_location"/>
+                    </p>
+                </t>
+                <p>Responda este mensaje si necesita otro horario.</p>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_applicant_chosen_feedback" model="mail.template">
+        <field name="name">Applicant: chosen feedback</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Actualización de su postulación para {{ object.job_id.name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p style="white-space: pre-line;" t-out="object.bo_hiring_chosen_feedback or ''"/>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_applicant_not_selected" model="mail.template">
+        <field name="name">Applicant: not selected</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Actualización de su postulación para {{ object.job_id.name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Gracias por su interés en
+                    <strong t-out="object.job_id.name or ''"/>.
+                    En esta ocasión no continuaremos con su postulación.
+                </p>
+                <p t-out="object.bo_hiring_rejection_reason or ''"/>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_novelty_created" model="mail.template">
+        <field name="name">Hiring request: created</field>
+        <field name="model_id" ref="hr_novelty.model_hr_novelty"/>
+        <field name="subject">La solicitud de contratación {{ object.name or '' }} fue creada</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.employee_id.user_id.email or object.employee_id.work_contact_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    La solicitud de contratación
+                    <strong t-out="object.name or ''"/>
+                    fue creada para el cargo
+                    <strong t-out="object.hr_job_id.name or ''"/>.
+                </p>
+                <p>
+                    Se revisará automáticamente. Recibirá otro mensaje si
+                    se requieren cambios.
+                </p>
+            </div>
+        </field>
+        <field name="lang">{{ object.employee_id.user_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_novelty_not_generated" model="mail.template">
+        <field name="name">Hiring request: could not be generated</field>
+        <field name="model_id" ref="hr_novelty.model_hr_novelty"/>
+        <field name="subject">La solicitud de contratación {{ object.name or '' }} no se pudo generar</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.employee_id.user_id.email or object.employee_id.work_contact_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    La solicitud de contratación
+                    <strong t-out="object.name or ''"/>
+                    no se pudo generar.
+                </p>
+                <p style="white-space: pre-line;" t-out="object.bo_hiring_profile_notes or ''"/>
+                <p>Por favor revise la solicitud y envíela de nuevo.</p>
+            </div>
+        </field>
+        <field name="lang">{{ object.employee_id.user_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_applicant_survey" model="mail.template">
+        <field name="name">Applicant: survey invitation</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Encuesta para {{ object.job_id.name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Por favor complete la encuesta para el cargo
+                    <strong t-out="object.job_id.name or ''"/>.
+                </p>
+                <p>
+                    <a t-att-href="object.bo_hiring_survey_link" t-out="object.bo_hiring_survey_link or ''"/>
+                </p>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_applicant_onboarding" model="mail.template">
+        <field name="name">Applicant: onboarding pack</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Paquete de onboarding</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>Aquí tiene su paquete de onboarding y los datos de la reunión.</p>
+                <div t-out="object.bo_hiring_onboarding_html or ''"/>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_employee_onboarding" model="mail.template">
+        <field name="name">Employee: onboarding pack</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="subject">Paquete de onboarding</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.work_contact_id.email or object.user_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>Aquí tiene su paquete de onboarding.</p>
+                <div t-out="object.bo_hiring_onboarding_html or ''"/>
+            </div>
+        </field>
+        <field name="lang">{{ object.user_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_applicant_thanks" model="mail.template">
+        <field name="name">Applicant: thanks for participating</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Gracias por participar en {{ object.job_id.name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Gracias por participar en el proceso de
+                    <strong t-out="object.job_id.name or ''"/>.
+                    En esta ocasión no fue seleccionado(a).
+                </p>
+                <p>Agradecemos el tiempo invertido y le deseamos éxito.</p>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_applicant_contract_invite" model="mail.template">
+        <field name="name">Applicant: contract data invitation</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Complete sus datos y firme el contrato — {{ object.job_id.name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola <t t-out="object.bo_hiring_contract_full_name or object.partner_name or ''"/>,</p>
+                <p>
+                    Para continuar con su contratación en
+                    <strong t-out="object.job_id.name or ''"/>,
+                    complete sus datos y firme el contrato en el siguiente enlace:
+                </p>
+                <p>
+                    <a t-att-href="object._bo_hiring_contract_form_url()"
+                       t-out="object._bo_hiring_contract_form_url()"/>
+                </p>
+                <p>Primero diligencie el formulario y luego use Guardar y firmar contrato.</p>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_interview_feedback_notify" model="mail.template">
+        <field name="name">Hiring: interview feedback notification</field>
+        <field name="model_id" ref="model_bo_hiring_interview_comment"/>
+        <field name="subject">Nuevo feedback de entrevista — {{ object.applicant_id.partner_name or object.applicant_id.display_name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or object.applicant_id.company_id.email or user.email_formatted) }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Se registró un nuevo feedback de entrevista para el postulante
+                    <strong t-out="object.applicant_id.partner_name or object.applicant_id.display_name or ''"/>
+                    (<t t-out="object.applicant_id.job_id.name or ''"/>).
+                </p>
+                <p>
+                    Entrevistador:
+                    <strong t-out="object.interviewer_id.name or ''"/>.
+                </p>
+                <p>
+                    Fecha:
+                    <strong t-out="object.date or ''"/>.
+                </p>
+                <p><strong>Feedback:</strong></p>
+                <p style="white-space: pre-line;" t-out="object.comment or ''"/>
+            </div>
+        </field>
+        <field name="lang">{{ object.interviewer_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+    <record id="mail_template_applicant_offer_sign" model="mail.template">
+        <field name="name">Applicant: offer signature invitation</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Oferta laboral para firma — {{ object.job_id.name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola <t t-out="object.partner_name or object.partner_id.name or ''"/>,</p>
+                <p>
+                    Tenemos una oferta laboral para el cargo
+                    <strong t-out="object.job_id.name or ''"/>.
+                    Revísela y fírmela en Odoo con el siguiente enlace:
+                </p>
+                <p>
+                    <a t-att-href="object._bo_hiring_offer_sign_url()"
+                       style="background-color:#714B67;color:#FFFFFF;padding:8px 16px;text-decoration:none;border-radius:4px;display:inline-block;">
+                        Firmar oferta
+                    </a>
+                </p>
+                <p>
+                    <a t-att-href="object._bo_hiring_offer_sign_url()"
+                       t-out="object._bo_hiring_offer_sign_url()"/>
+                </p>
+                <p>Si acepta la propuesta, firme el documento en un plazo no mayor a un (1) día.</p>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+</odoo>

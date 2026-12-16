@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_ws_google_log_tree" model="ir.ui.view">
+        <field name="name">bo.ws.google.log.tree</field>
+        <field name="model">bo.ws.google.log</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="success" decoration-danger="not success" create="false">
+                <field name="create_date"/>
+                <field name="employee_id"/>
+                <field name="action_type"/>
+                <field name="http_status"/>
+                <field name="success"/>
+                <field name="detail"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_ws_google_log_form" model="ir.ui.view">
+        <field name="name">bo.ws.google.log.form</field>
+        <field name="model">bo.ws.google.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="create_date"/>
+                        <field name="employee_id"/>
+                        <field name="action_type"/>
+                        <field name="http_status"/>
+                        <field name="success"/>
+                    </group>
+                    <group string="Detalle">
+                        <field name="detail" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Error" invisible="not error_message">
+                        <field name="error_message" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_ws_google_log_search" model="ir.ui.view">
+        <field name="name">bo.ws.google.log.search</field>
+        <field name="model">bo.ws.google.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="action_type"/>
+                <filter string="Exitosos" name="success" domain="[('success', '=', True)]"/>
+                <filter string="Con error" name="failed" domain="[('success', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bo_ws_google_log" model="ir.actions.act_window">
+        <field name="name">Registros de Operación</field>
+        <field name="res_model">bo.ws.google.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_bo_ws_google_log_search"/>
+    </record>
+
+</odoo>

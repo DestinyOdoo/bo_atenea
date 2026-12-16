@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_move_form_inherit_projected_payment_date" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.projected.payment.date</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='due_date']" position="after">
+                <label for="projected_payment_date"
+                       string="Fecha proyectada de pago"
+                       invisible="move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="projected_payment_date"
+                       nolabel="1"
+                       invisible="move_type not in ('in_invoice', 'in_refund')"
+                       readonly="state == 'cancel'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_invoice_tree_inherit_projected_payment_date" model="ir.ui.view">
+        <field name="name">account.move.tree.inherit.projected.payment.date</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_date_due']" position="after">
+                <field name="projected_payment_date"
+                         string="Fecha proyectada de pago"
+                         optional="show"
+                         column_invisible="context.get('default_move_type') not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_inherit_projected_payment_date" model="ir.ui.view">
+        <field name="name">account.move.search.inherit.projected.payment.date</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date']" position="after">
+                <field name="projected_payment_date"
+                         string="Fecha proyectada de pago"/>
+            </xpath>
+            <xpath expr="//filter[@name='due_date']" position="after">
+                <filter string="Fecha proyectada de pago"
+                        name="filter_projected_payment_date"
+                        date="projected_payment_date"/>
+            </xpath>
+            <xpath expr="//filter[@name='duedate']" position="after">
+                <filter string="Fecha proyectada de pago"
+                        name="groupby_projected_payment_date"
+                        context="{'group_by': 'projected_payment_date'}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

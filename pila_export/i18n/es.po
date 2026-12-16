@@ -1,0 +1,119 @@
+# Translation for pila_export module
+# Spanish (es) translations
+
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-08 12:00:00+0000\n"
+"PO-Revision-Date: 2025-01-08 12:00:00+0000\n"
+"Last-Translator: Destiny\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_config__name
+msgid "Number"
+msgstr "Número"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_config__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_config__period_month
+msgid "Month"
+msgstr "Mes"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_config__period_year
+msgid "Year"
+msgstr "Año"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_config__state
+msgid "State"
+msgstr "Estado"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_line__document_type
+msgid "Document Type"
+msgstr "Tipo de Documento"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_line__identification_number
+msgid "Identification Number"
+msgstr "Número de Identificación"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_line__first_surname
+msgid "First Surname"
+msgstr "Primer Apellido"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_line__second_surname
+msgid "Second Surname"
+msgstr "Segundo Apellido"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_line__first_name
+msgid "First Name"
+msgstr "Primer Nombre"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_line__second_name
+msgid "Second Name"
+msgstr "Segundo Nombre"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_line__ibc_pension
+msgid "IBC Pension"
+msgstr "IBC Pensión"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_line__ibc_salud
+msgid "IBC Health"
+msgstr "IBC Salud"
+
+#. module: pila_export
+#: model:ir.model.fields,field_description:pila_export.field_pila_export_line__cotization_days
+msgid "Cotization Days"
+msgstr "Días Cotizados"
+
+#. module: pila_export
+#: model:ir.actions.act_window,name:pila_export.action_pila_export_wizard
+msgid "New PILA Export"
+msgstr "Nueva Exportación PILA"
+
+#. module: pila_export
+#: model:ir.actions.act_window,name:pila_export.action_pila_export_config
+msgid "PILA Exports"
+msgstr "Exportaciones PILA"
+
+#. module: pila_export
+#: model:ir.ui.menu,name:pila_export.menu_pila_root
+msgid "PILA"
+msgstr "PILA"
+
+#. module: pila_export
+#: code:addons/pila_export/models/pila_export_config.py:0
+#, python-format
+msgid "New"
+msgstr "Nuevo"
+
+#. module: pila_export
+#: code:addons/pila_export/models/pila_export_config.py:0
+#, python-format
+msgid "Preview generated: %d employees processed, %d warnings."
+msgstr "Previsualización generada: %d empleados procesados, %d advertencias."
+
+#. module: pila_export
+#: code:addons/pila_export/models/pila_export_config.py:0
+#, python-format
+msgid "PILA file generated successfully: %s"
+msgstr "Archivo PILA generado exitosamente: %s"

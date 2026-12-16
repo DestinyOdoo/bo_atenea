@@ -1,0 +1,27 @@
+<odoo>
+    <record id="view_partner_form_inherit_credit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.customer.credit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Customer Credit" groups="des_customer_credit.credit_manager_group">
+                    <field name="debit_ids" force_save='1'>
+                        <tree editable="bottom">
+                            <field name="name" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="create_date" />
+                            <field name="debit_amount" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" sum="Total" />
+                            <field name="credit_amount" readonly="1" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" sum="Total" />
+                        </tree>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="available_debit_balance" class="oe_subtotal_footer_separator" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_bank_form_cf_bank_code" model="ir.ui.view">
+        <field name="name">res.bank.form.cf.bank.code</field>
+        <field name="model">res.bank</field>
+        <field name="inherit_id" ref="base.view_res_bank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <separator string="Códigos que usa en su plantilla"/>
+                <field name="cf_code_assigned_ids" nolabel="1">
+                    <tree editable="bottom">
+                        <field name="bank_id" string="Banco"/>
+                        <field name="code" string="Código"/>
+                    </tree>
+                </field>
+                <separator string="Códigos con los que otros bancos lo reconocen"/>
+                <field name="cf_code_received_ids" nolabel="1">
+                    <tree editable="bottom">
+                        <field name="recognizer_id" string="Banco"/>
+                        <field name="code" string="Código"/>
+                    </tree>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>

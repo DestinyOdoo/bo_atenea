@@ -1,0 +1,20 @@
+.o_cf_state_badge {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    font-weight: 500;
+    line-height: 1.2;
+    min-width: 7.5rem;
+    padding: 0.35em 1.7em 0.35em 0.75em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.45rem center;
+    background-size: 0.65rem;
+
+    option {
+        background-color: #fff;
+        color: #212529;
+    }
+}

@@ -1,0 +1,20 @@
+{
+    'name': 'HR Contract Massive',
+    'version': '17.0',
+    'category': 'Generic Modules/Human Resources',
+    'author': 'Destiny',
+    'maintainer': 'Destiny',
+    'company': 'Destiny SAS',
+    'website': '',
+    'depends': ['hr',
+                'hr_contract_extended',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/hr_contract_massive_data.xml',
+        'views/hr_contract_massive_view.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'OPL-1',
+}

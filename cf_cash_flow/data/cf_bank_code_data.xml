@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="cf.bank.code" name="_cf_load_template_codes"/>
+</odoo>

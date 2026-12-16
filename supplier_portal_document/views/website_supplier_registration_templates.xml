@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="website_supplier_registration" name="Supplier Registration">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-10">
+                            <div class="text-center mb-4">
+                                <h1 class="display-6 fw-bold text-primary">
+                                    Inscripción de Proveedores
+                                </h1>
+                                <p class="text-muted">
+                                    Complete el formulario con sus datos. Al finalizar recibirá
+                                    un correo para acceder al portal y cargar su documentación.
+                                </p>
+                            </div>
+
+                            <t t-if="success_message">
+                                <div class="alert alert-success" role="alert">
+                                    <i class="fa fa-check-circle me-2"/>
+                                    <t t-esc="success_message"/>
+                                </div>
+                            </t>
+                            <t t-if="error_message">
+                                <div class="alert alert-danger" role="alert">
+                                    <i class="fa fa-exclamation-triangle me-2"/>
+                                    <t t-esc="error_message"/>
+                                </div>
+                            </t>
+
+                            <t t-if="not success_message">
+                                <form action="/proveedores/registro/submit" method="post"
+                                      class="o_mark_required" enctype="multipart/form-data">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <script type="application/json" id="supplier_registration_address_data" t-out="address_data_json"/>
+
+                                    <div class="card mb-4 shadow-sm">
+                                        <div class="card-header bg-primary text-white">
+                                            <h5 class="mb-0">
+                                                <i class="fa fa-building me-2"/>Datos del contacto
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row g-3">
+                                                <div class="col-md-12">
+                                                    <label class="form-label" for="name">Nombre o razón social *</label>
+                                                    <input type="text" class="form-control" name="name" id="name"
+                                                           required="required"
+                                                           t-att-value="form_data.get('name', '')"/>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <label class="form-label" for="street">Dirección *</label>
+                                                    <input type="text" class="form-control" name="street" id="street"
+                                                           required="required"
+                                                           t-att-value="form_data.get('street', '')"/>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label" for="country_id">País *</label>
+                                                    <select class="form-select" name="country_id" id="country_id" required="required">
+                                                        <t t-foreach="countries" t-as="country">
+                                                            <option t-att-value="country.id"
+                                                                    t-att-selected="str(form_data.get('country_id', default_country_id)) == str(country.id) and 'selected' or None">
+                                                                <t t-esc="country.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label" for="state_id">Departamento *</label>
+                                                    <select class="form-select" name="state_id" id="state_id" required="required">
+                                                        <option value="">Seleccione...</option>
+                                                        <t t-foreach="states" t-as="state">
+                                                            <option t-att-value="state.id"
+                                                                    t-att-selected="str(form_data.get('state_id', '')) == str(state.id) and 'selected' or None">
+                                                                <t t-esc="state.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label" for="city_id">Ciudad *</label>
+                                                    <select class="form-select" name="city_id" id="city_id" required="required">
+                                                        <option value="">Seleccione...</option>
+                                                        <t t-foreach="cities" t-as="city">
+                                                            <option t-att-value="city.id"
+                                                                    t-att-selected="str(form_data.get('city_id', '')) == str(city.id) and 'selected' or None">
+                                                                <t t-esc="city.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="phone">Teléfono *</label>
+                                                    <input type="tel" class="form-control" name="phone" id="phone"
+                                                           required="required"
+                                                           t-att-value="form_data.get('phone', '')"/>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="mobile">Celular</label>
+                                                    <input type="tel" class="form-control" name="mobile" id="mobile"
+                                                           t-att-value="form_data.get('mobile', '')"/>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="email">Correo electrónico *</label>
+                                                    <input type="email" class="form-control" name="email" id="email"
+                                                           required="required"
+                                                           t-att-value="form_data.get('email', '')"/>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="l10n_latam_identification_type_id">Tipo de identificación *</label>
+                                                    <select class="form-select" name="l10n_latam_identification_type_id"
+                                                            id="l10n_latam_identification_type_id" required="required">
+                                                        <option value="">Seleccione...</option>
+                                                        <t t-foreach="identification_types" t-as="id_type">
+                                                            <option t-att-value="id_type.id"
+                                                                    t-att-data-document-code="id_type.l10n_co_document_code or ''"
+                                                                    t-att-selected="str(form_data.get('l10n_latam_identification_type_id', '')) == str(id_type.id) and 'selected' or None">
+                                                                <t t-esc="id_type.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="vat">Número de identificación *</label>
+                                                    <input type="text" class="form-control" name="vat" id="vat"
+                                                           required="required"
+                                                           t-att-value="form_data.get('vat', '')"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-4 shadow-sm">
+                                        <div class="card-header bg-secondary text-white">
+                                            <h5 class="mb-0">
+                                                <i class="fa fa-file-text-o me-2"/>Facturación electrónica
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row g-3">
+                                                <div class="col-md-6" id="type_regime_wrapper">
+                                                    <label class="form-label" for="type_regime_id" id="type_regime_label">Tipo de régimen *</label>
+                                                    <select class="form-select" name="type_regime_id" id="type_regime_id" required="required">
+                                                        <option value="">Seleccione...</option>
+                                                        <t t-foreach="regime_types" t-as="regime">
+                                                            <option t-att-value="regime.id"
+                                                                    t-att-selected="str(form_data.get('type_regime_id', '')) == str(regime.id) and 'selected' or None">
+                                                                <t t-esc="regime.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6" id="type_liability_wrapper">
+                                                    <label class="form-label" for="type_liability_id" id="type_liability_label">Tipo de responsabilidad *</label>
+                                                    <select class="form-select" name="type_liability_id" id="type_liability_id" required="required">
+                                                        <option value="">Seleccione...</option>
+                                                        <t t-foreach="liability_types" t-as="liability">
+                                                            <option t-att-value="liability.id"
+                                                                    t-att-selected="str(form_data.get('type_liability_id', '')) == str(liability.id) and 'selected' or None">
+                                                                <t t-esc="liability.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox"
+                                                               name="tax_resident_co" id="tax_resident_co" value="1"
+                                                               t-att-checked="form_data.get('tax_resident_co', True) and 'checked' or None"/>
+                                                        <label class="form-check-label" for="tax_resident_co">
+                                                            Es residente fiscal en Colombia
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-4 shadow-sm">
+                                        <div class="card-header bg-info text-white">
+                                            <h5 class="mb-0">
+                                                <i class="fa fa-credit-card me-2"/>Método de pago
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="payment_method">Método de pago *</label>
+                                                    <select class="form-select" name="payment_method" id="payment_method" required="required">
+                                                        <option value="">Seleccione...</option>
+                                                        <option value="colombia_bank"
+                                                                t-att-selected="form_data.get('payment_method', 'colombia_bank') == 'colombia_bank' and 'selected' or None">
+                                                            Cuenta bancaria Colombia
+                                                        </option>
+                                                        <option value="payment_platform"
+                                                                t-att-selected="form_data.get('payment_method', '') == 'payment_platform' and 'selected' or None">
+                                                            Plataforma de pagos
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-4 shadow-sm" id="bank_account_section">
+                                        <div class="card-header bg-info text-white">
+                                            <h5 class="mb-0">
+                                                <i class="fa fa-university me-2"/>Cuenta bancaria
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="bank_id">Banco *</label>
+                                                    <select class="form-select" name="bank_id" id="bank_id" required="required">
+                                                        <option value="">Seleccione...</option>
+                                                        <t t-foreach="banks" t-as="bank">
+                                                            <option t-att-value="bank.id"
+                                                                    t-att-selected="str(form_data.get('bank_id', '')) == str(bank.id) and 'selected' or None">
+                                                                <t t-esc="bank.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="acc_number">Número de cuenta *</label>
+                                                    <input type="text" class="form-control" name="acc_number" id="acc_number"
+                                                           required="required"
+                                                           t-att-value="form_data.get('acc_number', '')"/>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="acc_type">Tipo de cuenta *</label>
+                                                    <select class="form-select" name="acc_type" id="acc_type" required="required">
+                                                        <option value="">Seleccione...</option>
+                                                        <t t-foreach="acc_types" t-as="acc_type">
+                                                            <option t-att-value="acc_type[0]"
+                                                                    t-att-selected="form_data.get('acc_type', '') == acc_type[0] and 'selected' or None">
+                                                                <t t-esc="acc_type[1]"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-4 shadow-sm d-none" id="payment_platform_section">
+                                        <div class="card-header bg-info text-white">
+                                            <h5 class="mb-0">
+                                                <i class="fa fa-mobile me-2"/>Plataforma de pagos
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="payment_platform_id">Nombre de la plataforma *</label>
+                                                    <select class="form-select" name="payment_platform_id" id="payment_platform_id">
+                                                        <option value="">Seleccione...</option>
+                                                        <t t-foreach="payment_platforms" t-as="platform">
+                                                            <option t-att-value="platform.id"
+                                                                    t-att-selected="str(form_data.get('payment_platform_id', '')) == str(platform.id) and 'selected' or None">
+                                                                <t t-esc="platform.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="payment_reference">Referencia para pagos *</label>
+                                                    <input type="text" class="form-control" name="payment_reference"
+                                                           id="payment_reference"
+                                                           placeholder="Correo, número u otro"
+                                                           t-att-value="form_data.get('payment_reference', '')"/>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <label class="form-label" for="additional_data">Datos adicionales</label>
+                                                    <textarea class="form-control" name="additional_data" id="additional_data"
+                                                              rows="3"><t t-esc="form_data.get('additional_data', '')"/></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                                            <i class="fa fa-paper-plane me-2"/>Enviar inscripción
+                                        </button>
+                                    </div>
+                                </form>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

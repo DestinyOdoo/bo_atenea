@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Secuencia para Configuración de Exportación -->
+        <record id="sequence_payroll_bank_export" model="ir.sequence">
+            <field name="name">Extracción Pagos Nómina</field>
+            <field name="code">payroll.bank.export.config</field>
+            <field name="prefix">BEX-%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+    </data>
+</odoo>
