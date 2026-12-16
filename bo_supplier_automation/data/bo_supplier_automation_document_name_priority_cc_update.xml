@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Force-create/update on module upgrade (base data file is noupdate=1). -->
+    <record id="document_name_priority_cc" model="bo.supplier.automation.document.name.priority">
+        <field name="name">cc</field>
+        <field name="priority">95</field>
+        <field name="match_mode">starts_with</field>
+        <field name="active" eval="True"/>
+        <field name="note">Abreviatura de cuenta de cobro (CC-001, CC123…)</field>
+    </record>
+</odoo>

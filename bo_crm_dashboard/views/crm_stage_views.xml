@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="crm_stage_form_bo_dashboard" model="ir.ui.view">
+        <field name="name">crm.stage.form.bo.dashboard</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_form"/>
+        <field name="arch" type="xml">
+            <field name="is_won" position="after">
+                <field name="bo_dashboard_bucket"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

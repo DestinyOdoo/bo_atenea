@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="address_city_id_filter" inherit_id="website_sale.address">
+        <xpath expr="//label[@for='city']" position="attributes">
+            <attribute name="for">city_id</attribute>
+        </xpath>
+
+        <xpath expr="//input[@name='city']" position="replace">
+            <select id="city_id"
+                    name="city_id"
+                    required="required"
+                    t-attf-class="form-select #{error.get('city_id') and 'is-invalid' or ''}">
+                <option value="">City...</option>
+                <t t-foreach="cities" t-as="c">
+                    <option t-att-value="c.id"
+                            t-att-data-state-id="c.state_id.id or ''"
+                            t-att-selected="'city_id' in checkout and checkout['city_id'] != '' and int(checkout['city_id']) == c.id">
+                        <t t-esc="c.name"/>
+                    </option>
+                </t>
+            </select>
+            <input type="hidden"
+                   id="city_name"
+                   name="city"
+                   t-att-value="'city' in checkout and checkout['city'] or ''"/>
+        </xpath>
+    </template>
+
+</odoo>

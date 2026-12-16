@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_partner_document_types" model="ir.module.category">
+        <field name="name">Partner Document Types</field>
+        <field name="description">Permissions to manage identification / document types on contacts.</field>
+        <field name="sequence">28</field>
+    </record>
+
+    <record id="group_manage_document_types" model="res.groups">
+        <field name="name">Manage Document Types</field>
+        <field name="category_id" ref="module_category_partner_document_types"/>
+        <field name="comment">Allows creating, editing and deleting identification document types (Contacts → Configuration → Identification Type).</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Keep Contact Creation able to read only; create/edit/delete require the new group. -->
+    <record id="l10n_latam_base.access_latam_identification_type_manager" model="ir.model.access">
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

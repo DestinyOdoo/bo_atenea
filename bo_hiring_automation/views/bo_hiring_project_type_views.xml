@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_hiring_project_type_tree" model="ir.ui.view">
+        <field name="name">bo.hiring.project.type.tree</field>
+        <field name="model">bo.hiring.project.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_hiring_project_type_form" model="ir.ui.view">
+        <field name="name">bo.hiring.project.type.form</field>
+        <field name="model">bo.hiring.project.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_hiring_project_type" model="ir.actions.act_window">
+        <field name="name">Project Types</field>
+        <field name="res_model">bo.hiring.project.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a project type for hiring requests.
+            </p>
+        </field>
+    </record>
+
+</odoo>

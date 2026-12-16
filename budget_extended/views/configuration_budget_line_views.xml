@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="configuration_budget_line_form_view" model="ir.ui.view">
+        <field name="name">configuration.budget.lines.form</field>
+        <field name="model">configuration.budget.lines</field>
+        <field eval="100" name="priority"/>
+        <field name="arch" type="xml">
+            <form string="Budget">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="crossovered_budget_lines_id"/>
+                            <field name="concept_id"/>
+                            <field name="category_id" domain="[('concept_id', '=', concept_id)]"/>
+                        </group>
+                        <group>
+                            <field name="subcategory_id" domain="[('category_id', '=', category_id)]"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="value"/>
+                            <field name="value_calculate"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="configuration_budget_line_tree_view" model="ir.ui.view">
+        <field name="name">configuration.budget.lines.tree</field>
+        <field name="model">configuration.budget.lines</field>
+        <field eval="100" name="priority"/>
+        <field name="arch" type="xml">
+            <tree string="Budget">
+                <field name="name"/>
+                <field name="crossovered_budget_lines_id"/>
+                <field name="concept_id"/>
+                <field name="category_id"/>
+                <field name="subcategory_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="value"/>
+                <field name="value_calculate" force_save="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="budget_extended_view_search" model="ir.ui.view">
+        <field name="name">crossovered.budget.lines.search</field>
+        <field name="model">crossovered.budget.lines</field>
+        <field name="inherit_id" ref="account_budget.view_crossovered_budget_line_search"/>
+        <field name="arch" type="xml">
+            <search position="inside">
+                <field name="general_budget_id" string="Budget Type"/>
+           </search>
+        </field>
+    </record>
+
+	<record id="action_account_budget_views" model="ir.actions.act_window">
+		<field name="name">New Budget</field>
+		<field name="res_model">configuration.budget.lines</field>
+		<field name="view_mode">tree,form</field>
+	</record>
+
+
+    <record id="budget_extended_view_inherited_form" model="ir.ui.view">
+        <field name="name">crossovered.budget.search</field>
+        <field name="model">crossovered.budget</field>
+        <field name="inherit_id" ref="account_budget.crossovered_budget_view_form"/>
+        <field name="arch" type="xml">
+            <field name="general_budget_id" position="after">
+                <field name="concept_id"/>
+            </field>
+            <button name="action_open_budget_entries" position="after">
+                <button type="action" name="%(budget_extended.action_account_budget_views)d" string="New Budget" icon="fa-arrow-circle-o-right"/>
+            </button>
+        </field>
+    </record>
+
+
+
+	<menuitem id="menuitem_budget" name="Budget" parent="account.menu_finance_entries" sequence="5">
+        <menuitem id="submenu_budget" name="Budget Extended"  action="budget_extended.action_account_budget_views" sequence="1"/>
+        <menuitem id="menu_budget_category" name="Budget Category"  action="budget_extended.action_budget_category_views" sequence="2"/>
+        <menuitem id="menu_budget_concept" name="Budget Concept"  action="budget_extended.action_budget_concept_views" sequence="3"/>
+        <menuitem id="menu_budget_subcategory" name="Budget Subcategory"  action="budget_extended.action_budget_subcategory_views" sequence="4"/>
+    </menuitem>
+</odoo>

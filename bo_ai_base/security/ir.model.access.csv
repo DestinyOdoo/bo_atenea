@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bo_ai_provider_user,bo.ai.provider user,model_bo_ai_provider,group_bo_ai_base_user,1,0,0,0
+access_bo_ai_provider_manager,bo.ai.provider manager,model_bo_ai_provider,group_bo_ai_base_manager,1,1,1,1
+access_bo_ai_agent_user,bo.ai.agent user,model_bo_ai_agent,group_bo_ai_base_user,1,0,0,0
+access_bo_ai_agent_manager,bo.ai.agent manager,model_bo_ai_agent,group_bo_ai_base_manager,1,1,1,1
+access_bo_ai_api_log_user,bo.ai.api.log user,model_bo_ai_api_log,group_bo_ai_base_user,1,0,0,0
+access_bo_ai_api_log_manager,bo.ai.api.log manager,model_bo_ai_api_log,group_bo_ai_base_manager,1,0,0,0
+access_bo_ai_gemini_model_user,bo.ai.gemini.model user,model_bo_ai_gemini_model,group_bo_ai_base_user,1,0,0,0
+access_bo_ai_gemini_model_manager,bo.ai.gemini.model manager,model_bo_ai_gemini_model,group_bo_ai_base_manager,1,1,1,1

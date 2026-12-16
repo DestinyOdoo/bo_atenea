@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_novelty_export_config_rule" model="ir.rule">
+        <field name="name">Exportación novedades: multi-compañía (config)</field>
+        <field name="model_id" ref="model_hr_novelty_export_config"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="hr_novelty_export_line_rule" model="ir.rule">
+        <field name="name">Exportación novedades: multi-compañía (líneas)</field>
+        <field name="model_id" ref="model_hr_novelty_export_line"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('config_id.company_id', '=', False), ('config_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="hr_novelty_export_record_rule" model="ir.rule">
+        <field name="name">Exportación novedades: multi-compañía (historial)</field>
+        <field name="model_id" ref="model_hr_novelty_export_record"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('config_id.company_id', '=', False), ('config_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

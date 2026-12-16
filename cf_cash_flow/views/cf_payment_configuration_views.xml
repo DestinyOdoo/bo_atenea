@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List -->
+    <record id="view_cf_payment_configuration_tree" model="ir.ui.view">
+        <field name="name">cf.payment.configuration.tree</field>
+        <field name="model">cf.payment.configuration</field>
+        <field name="arch" type="xml">
+            <tree string="Payment configurations">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="expense_type_id"/>
+                <field name="partner_id"/>
+                <field name="recurrence_type"/>
+                <field name="month"/>
+                <field name="day_of_month"/>
+                <field name="amount"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_cf_payment_configuration_form" model="ir.ui.view">
+        <field name="name">cf.payment.configuration.form</field>
+        <field name="model">cf.payment.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Payment configuration">
+                <sheet>
+                    <group string="Rule (type and description)">
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="expense_type_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="use_fixed_amount"/>
+                            <field name="use_vendor_bills"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Recurrence and amount">
+                        <group>
+                            <field name="recurrence_type"/>
+                            <field name="day_of_month" invisible="recurrence_type == 'once'"/>
+                            <field name="currency_id"/>
+                            <field name="amount"/>
+                            <field name="project_last_calculation"/>
+                        </group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="month"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Notes..."/>
+                    </group>
+                    <group string="Optional filters">
+                        <group>
+                            <field name="use_accounts" invisible="payroll_advanced or use_salary_percentages"/>
+                            <field name="payroll_advanced" invisible="use_accounts or use_salary_percentages"/>
+                            <field name="use_salary_percentages" invisible="use_accounts or payroll_advanced"/>
+                        </group>
+                    </group>
+                    <group string="Accounts" invisible="not use_accounts">
+                        <field name="account_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="account_deduction_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                    <group string="Salary Rules" invisible="not payroll_advanced">
+                        <group>
+                            <field name="rules_includes_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="rules_excludes_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook invisible="not use_salary_percentages">
+                        <page string="Salary Percentage Rules">
+                            <field name="salary_percentage_rule_ids">
+                                <tree editable="bottom" string="Percentage rules">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                    <field name="percentage" widget="float"/>
+                                    <field name="base_field"/>
+                                    <field name="extra_amount"/>
+                                    <field name="salary_condition_operator"/>
+                                    <field name="salary_condition_value" optional="show"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cf_payment_configuration" model="ir.actions.act_window">
+        <field name="name">Payment configuration</field>
+        <field name="res_model">cf.payment.configuration</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="domain">[]</field>
+    </record>
+</odoo>

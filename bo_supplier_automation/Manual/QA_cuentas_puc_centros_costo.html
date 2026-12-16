@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA — Cuentas PUC y centros de costo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --bg-2: #efe6d8;
+      --paper: #fffaf3;
+      --ink: #1c1915;
+      --muted: #5e574c;
+      --line: rgba(28, 25, 21, .12);
+      --brand: #0f4c45;
+      --brand-2: #1a6b61;
+      --accent: #c45c26;
+      --ok: #2d6a4f;
+      --warn: #9a6700;
+      --bad: #9b2c2c;
+      --info: #1d4e89;
+      --shadow: 0 18px 50px rgba(28, 25, 21, .08);
+      --radius: 18px;
+      --nav: 260px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Outfit, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 480px at -8% -15%, #e7d7b8 0%, transparent 55%),
+        radial-gradient(800px 360px at 110% 0%, #cde3dc 0%, transparent 50%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    a { color: var(--brand-2); }
+    code, kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .86em;
+      background: var(--bg-2);
+      padding: .12em .4em;
+      border-radius: 6px;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: var(--nav) 1fr;
+      min-height: 100vh;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 18px;
+      background: #102825;
+      color: #f3eee4;
+      overflow: auto;
+    }
+    .brand { display: flex; gap: 12px; margin-bottom: 20px; }
+    .mark {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(145deg, #2a8f82, #0f4c45);
+      display: grid; place-items: center; font-weight: 700; flex: 0 0 auto;
+    }
+    .brand h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.05rem; line-height: 1.2; margin: 0;
+    }
+    .brand p { margin: 4px 0 0; color: #c9d9d5; font-size: .78rem; }
+    .nav-links { display: grid; gap: 4px; }
+    .nav-links a {
+      color: #d7e4e1; text-decoration: none; padding: 8px 10px;
+      border-radius: 10px; font-size: .9rem;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.08); }
+    main { padding: 36px 40px 80px; max-width: 980px; }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow);
+      padding: 28px 30px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+    .hero p { margin: 0; color: var(--muted); max-width: 62ch; }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 16px;
+    }
+    .chip {
+      font-size: .78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #e8f2ef;
+      color: var(--brand);
+      border: 1px solid rgba(15, 76, 69, .15);
+    }
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(28, 25, 21, .04);
+    }
+    section h3 {
+      font-family: Fraunces, Georgia, serif;
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+    }
+    section h4 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--brand);
+    }
+    .note {
+      border-left: 4px solid var(--brand-2);
+      background: #eef6f4;
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      color: var(--muted);
+      margin: 12px 0;
+    }
+    .warn {
+      border-left-color: var(--accent);
+      background: #fff3ea;
+    }
+    .bad {
+      border-left-color: var(--bad);
+      background: #fdecec;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 10px 8px;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+    tr:last-child td { border-bottom: 0; }
+    .check {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .check li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .check li:last-child { border-bottom: 0; }
+    .check input { margin-top: 4px; width: 16px; height: 16px; }
+    pre {
+      background: #172523;
+      color: #e8f2ef;
+      padding: 14px 16px;
+      border-radius: 12px;
+      overflow: auto;
+      font-size: .86rem;
+      line-height: 1.45;
+    }
+    .steps { counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .steps li::before {
+      content: counter(step);
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      display: grid; place-items: center;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+    .pass { color: var(--ok); font-weight: 600; }
+    .fail { color: var(--bad); font-weight: 600; }
+    footer {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      nav { position: relative; height: auto; }
+      main { padding: 20px 16px 60px; }
+      table { display: block; overflow-x: auto; }
+    }
+    @media print {
+      nav { display: none; }
+      .app { grid-template-columns: 1fr; }
+      section, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <nav>
+      <div class="brand">
+        <div class="mark">QA</div>
+        <div>
+          <h1>Cuentas PUC y centros de costo</h1>
+          <p>Solo proceso PR #918</p>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#objetivo">Objetivo</a>
+        <a href="#setup">Ajustes previos</a>
+        <a href="#maestros">Datos maestros</a>
+        <a href="#casos">Casos I1–I11</a>
+        <a href="#textos">Textos de correo</a>
+        <a href="#revisar">Dónde revisar</a>
+        <a href="#fallas">Criterios de falla</a>
+        <a href="#automatizados">Tests automáticos</a>
+        <a href="#salida">Checklist de salida</a>
+      </div>
+    </nav>
+
+    <main>
+      <header class="hero" id="objetivo">
+        <span class="eyebrow">Supplier Automation · Bloque I</span>
+        <h2>QA enfocado: cuentas PUC y centros de costo</h2>
+        <p>
+          Guía corta para validar únicamente el proceso del PR
+          <strong>#918</strong> / módulo <code>bo_supplier_automation</code>
+          <code>17.0.1.22.0</code>: asignación de cuentas de gasto/costo del PUC
+          y match fuzzy de centros de costo desde el correo, respetando la OC.
+        </p>
+        <div class="meta">
+          <span class="chip">Base: stage</span>
+          <span class="chip">Módulo: bo_supplier_automation</span>
+          <span class="chip">Dependencia: analytic</span>
+          <span class="chip">PR: PIOD-350 #918</span>
+        </div>
+      </header>
+
+      <section id="setup">
+        <h3>1. Ajustes previos</h3>
+        <ol class="steps">
+          <li>
+            Actualizar el módulo:
+            <pre>odoo-bin -d NOMBRE_BD -u bo_supplier_automation --stop-after-init</pre>
+            Confirmar que <code>analytic</code> está instalado.
+          </li>
+          <li>
+            Entrar como Manager →
+            <strong>Ajustes → Contabilidad → Supplier Automation</strong>.
+          </li>
+          <li>
+            Pulsar <strong>Restore Default Prompts</strong> y guardar.
+            Sin esto Gemini puede no devolver <code>centro_costos</code> /
+            <code>cuenta_codigo</code>.
+          </li>
+          <li>
+            Dejar <strong>Async off</strong> y <strong>Auditor off</strong>
+            para el primer ciclo. Activar auditor solo en I11.
+          </li>
+        </ol>
+        <div class="note warn">
+          El match por texto del correo (asunto/cuerpo) funciona aunque Gemini
+          no devuelva centro/cuenta. Igual conviene restaurar prompts.
+        </div>
+      </section>
+
+      <section id="maestros">
+        <h3>2. Datos maestros a preparar</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Dato</th>
+              <th>Ejemplo</th>
+              <th>Para qué</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cuenta gasto A</td>
+              <td><code>510506 Gastos de publicidad</code></td>
+              <td>Match por código / nombre</td>
+            </tr>
+            <tr>
+              <td>Cuenta gasto B</td>
+              <td><code>511095 Otros servicios</code></td>
+              <td>Control negativo</td>
+            </tr>
+            <tr>
+              <td>Producto default</td>
+              <td>Con cuenta de gasto A o B</td>
+              <td>Fallback si no hay hint</td>
+            </tr>
+            <tr>
+              <td>Analítica 1</td>
+              <td><code>Marketing Digital</code> / <code>MKT-01</code></td>
+              <td>Match fuzzy del correo</td>
+            </tr>
+            <tr>
+              <td>Analítica 2</td>
+              <td><code>Nómina Operaciones</code> / <code>NOM-01</code></td>
+              <td>No debe elegirse si el correo habla de marketing</td>
+            </tr>
+            <tr>
+              <td>OC con centro</td>
+              <td>Líneas con distribución 100% Analítica 1</td>
+              <td>Probar que se <strong>conserva</strong></td>
+            </tr>
+            <tr>
+              <td>OC sin centro</td>
+              <td>Líneas sin analítica</td>
+              <td>Fallback al correo</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="casos">
+        <h3>3. Casos funcionales (I1–I11)</h3>
+        <div class="note">
+          Orden sugerido: I1 → I2 → I4 → I8 → I9 → I10. El resto según tiempo.
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Prueba</th>
+              <th>Cómo</th>
+              <th>Esperado</th>
+              <th>Dónde</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>I1</strong></td>
+              <td>Centro exacto</td>
+              <td>Asunto: <code>Centro de costos: Marketing Digital</code>, sin OC</td>
+              <td>Analítica = Marketing Digital</td>
+              <td>Líneas + chatter</td>
+            </tr>
+            <tr>
+              <td><strong>I2</strong></td>
+              <td>Centro fuzzy</td>
+              <td>Cuerpo: <code>CECO: Mark Dig</code></td>
+              <td>Match Marketing; <span class="fail">no</span> Nómina</td>
+              <td>Chatter con %</td>
+            </tr>
+            <tr>
+              <td><strong>I3</strong></td>
+              <td>Sin centro</td>
+              <td>Correo sin mención de centro</td>
+              <td>Factura OK; sin forzar analítica</td>
+              <td>Líneas</td>
+            </tr>
+            <tr>
+              <td><strong>I4</strong></td>
+              <td>Cuenta por código</td>
+              <td>Hint / Gemini <code>cuenta_codigo=510506</code></td>
+              <td><code>account_id</code> = 510506 de la company</td>
+              <td>Línea + chatter</td>
+            </tr>
+            <tr>
+              <td><strong>I5</strong></td>
+              <td>Cuenta por nombre</td>
+              <td>“Gastos de publicidad” sin código</td>
+              <td>Match similitud a cuenta A</td>
+              <td>Chatter</td>
+            </tr>
+            <tr>
+              <td><strong>I6</strong></td>
+              <td>Fallback producto</td>
+              <td>Sin hint de cuenta; producto con cuenta B</td>
+              <td>Usa cuenta del producto</td>
+              <td>Línea</td>
+            </tr>
+            <tr>
+              <td><strong>I7</strong></td>
+              <td>Otra company</td>
+              <td>Código que solo existe en otra company</td>
+              <td>No asignar; warning / <code>manual_review</code></td>
+              <td>Pendientes</td>
+            </tr>
+            <tr>
+              <td><strong>I8</strong></td>
+              <td>OC con centro</td>
+              <td>OC con analítica; correo con otro centro</td>
+              <td class="pass">Gana la OC</td>
+              <td>OC vs factura</td>
+            </tr>
+            <tr>
+              <td><strong>I9</strong></td>
+              <td>OC sin centro</td>
+              <td>OC vacía + correo con Marketing</td>
+              <td>Usa match del correo</td>
+              <td>Chatter fallback</td>
+            </tr>
+            <tr>
+              <td><strong>I10</strong></td>
+              <td>Portal + OC</td>
+              <td><code>/my/tus_facturas</code> sobre OC con centro</td>
+              <td>Igual que I8</td>
+              <td>Portal + bill</td>
+            </tr>
+            <tr>
+              <td><strong>I11</strong></td>
+              <td>Auditor</td>
+              <td>Auditor on; factura con cuenta y centro</td>
+              <td>Notas validan cuenta/analítica</td>
+              <td>Auditor + Gemini</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="textos">
+        <h3>4. Textos de correo recomendados</h3>
+        <p>Usar en asunto o cuerpo (uno por caso):</p>
+        <pre>Centro de costos: Marketing Digital
+CECO: Mark Dig
+Cost center: MKT-01
+C.C.: Nómina Operaciones</pre>
+        <p>
+          Patrones reconocidos:
+          <code>centro de costo(s)</code>,
+          <code>ceco</code>,
+          <code>c.c.</code>,
+          <code>cost center</code>,
+          <code>analytic</code>.
+        </p>
+      </section>
+
+      <section id="revisar">
+        <h3>5. Dónde revisar el resultado</h3>
+        <ul>
+          <li><strong>Factura → líneas:</strong> cuenta contable y distribución analítica.</li>
+          <li><strong>Chatter del mail log / factura:</strong> bloques <em>Accounting mapping</em> y <em>Accounting review</em>.</li>
+          <li><strong>Gemini API Logs → Extraction:</strong> JSON con <code>centro_costos</code>, <code>cuenta_codigo</code>, <code>cuenta_nombre</code>.</li>
+          <li><strong>Pendientes de revisión:</strong> si la cuenta no es de gasto/costo o no es de la company.</li>
+        </ul>
+      </section>
+
+      <section id="fallas">
+        <h3>6. Criterios de falla (reportar bug)</h3>
+        <div class="note bad">
+          <ul style="margin:0; padding-left:18px;">
+            <li>Elige un centro claramente no relacionado (Marketing → Nómina).</li>
+            <li>Con OC que sí tiene analítica, la pisa con la del correo.</li>
+            <li>Asigna cuenta de ingreso (4xxxx) o de otra company.</li>
+            <li>Hizo match y no dejó rastro en chatter.</li>
+            <li><code>manual_review</code> sin warning contable, o cuenta inválida quedando en draft normal.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="automatizados">
+        <h3>7. Tests automáticos (dev / CI)</h3>
+        <p>No sustituyen el correo real; cubren parseo y fuzzy unitario:</p>
+        <pre>odoo-bin -d NOMBRE_BD --test-enable \
+  --test-tags bo_supplier_automation \
+  --stop-after-init \
+  -u bo_supplier_automation</pre>
+        <p>Focos del PR:</p>
+        <ul>
+          <li><code>test_parse_gemini_keeps_cost_center_and_account_hints</code></li>
+          <li><code>test_match_analytic_account_fuzzy_from_email_hint</code></li>
+          <li>Prompt/appendix con <code>centro_costos</code> y catálogo PUC</li>
+        </ul>
+      </section>
+
+      <section id="salida">
+        <h3>8. Checklist de salida (solo este proceso)</h3>
+        <ul class="check">
+          <li><input type="checkbox"> Módulo 17.0.1.22.0 actualizado; <code>analytic</code> OK</li>
+          <li><input type="checkbox"> Prompts restaurados</li>
+          <li><input type="checkbox"> Cuentas PUC gasto + ≥2 centros analíticos listos</li>
+          <li><input type="checkbox"> I1 centro exacto desde correo</li>
+          <li><input type="checkbox"> I2 centro fuzzy correcto</li>
+          <li><input type="checkbox"> I4/I5/I6 cuenta PUC / fallback producto</li>
+          <li><input type="checkbox"> I8 OC con centro se conserva</li>
+          <li><input type="checkbox"> I9 OC sin centro usa correo</li>
+          <li><input type="checkbox"> I10 portal conserva OC (si aplica)</li>
+          <li><input type="checkbox"> Sin fallas de la sección 6</li>
+        </ul>
+      </section>
+
+      <footer>
+        Documento generado para QA del PR
+        <a href="https://github.com/DestinyOdoo/odoo_destiny/pull/918">#918</a>.
+        El instructivo completo sigue en
+        <code>Manual/Control_de_calidad.md</code> / <code>.html</code>.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

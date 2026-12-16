@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bo_api_key_user,bo.api.key.user,model_bo_api_key,bo_api_gateway.group_bo_api_gateway_user,1,1,1,0
+access_bo_api_key_manager,bo.api.key.manager,model_bo_api_key,bo_api_gateway.group_bo_api_gateway_manager,1,1,1,1
+access_bo_api_request_log_user,bo.api.request.log.user,model_bo_api_request_log,bo_api_gateway.group_bo_api_gateway_user,1,0,0,0
+access_bo_api_request_log_manager,bo.api.request.log.manager,model_bo_api_request_log,bo_api_gateway.group_bo_api_gateway_manager,1,0,0,0
+

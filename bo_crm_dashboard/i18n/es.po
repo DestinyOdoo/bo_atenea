@@ -1,0 +1,245 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_crm_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-24 12:00+0000\n"
+"PO-Revision-Date: 2026-09-24 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_bo_crm_project_type__active
+#: model:ir.model.fields.selection,name:bo_crm_dashboard.selection__crm_stage__bo_dashboard_bucket__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_crm_stage__bo_dashboard_bucket
+msgid "Dashboard bucket"
+msgstr "Grupo del dashboard"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,help:bo_crm_dashboard.field_crm_stage__bo_dashboard_bucket
+msgid "How this stage is counted on the commercial dashboard. Won stages without a bucket count as Approved. Lost opportunities count as Lost. Hot is the negotiation pipeline. Active is won work still in execution."
+msgstr "Cómo cuenta esta etapa en el dashboard comercial. Las etapas ganadas sin grupo cuentan como Aprobado. Las oportunidades perdidas cuentan como Perdido. Caliente es el pipeline en negociación. Activo es lo ganado que sigue en ejecución."
+
+#. module: bo_crm_dashboard
+#: model:ir.actions.client,name:bo_crm_dashboard.action_bo_crm_dashboard
+#: model:ir.ui.menu,name:bo_crm_dashboard.menu_bo_crm_dashboard
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: bo_crm_dashboard
+#: model:ir.model,name:bo_crm_dashboard.model_bo_crm_project_type
+msgid "Commercial Project Type"
+msgstr "Tipo de proyecto comercial"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_bo_crm_project_type__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_bo_crm_project_type__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_bo_crm_project_type__color
+msgid "Color"
+msgstr "Color"
+
+#. module: bo_crm_dashboard
+#: model:ir.actions.act_window,name:bo_crm_dashboard.action_bo_crm_project_type
+#: model:ir.ui.menu,name:bo_crm_dashboard.menu_bo_crm_project_type
+msgid "Project types"
+msgstr "Tipos de proyecto"
+
+#. module: bo_crm_dashboard
+#: model:bo.crm.project.type,name:bo_crm_dashboard.project_type_development
+msgid "Development"
+msgstr "Desarrollo"
+
+#. module: bo_crm_dashboard
+#: model:bo.crm.project.type,name:bo_crm_dashboard.project_type_consulting
+msgid "Consulting"
+msgstr "Consultoría"
+
+#. module: bo_crm_dashboard
+#: model:bo.crm.project.type,name:bo_crm_dashboard.project_type_training
+msgid "Training"
+msgstr "Formación"
+
+#. module: bo_crm_dashboard
+#: model:bo.crm.project.type,name:bo_crm_dashboard.project_type_operation_fee
+msgid "Operation / Fee"
+msgstr "Operación / Fee"
+
+#. module: bo_crm_dashboard
+#: model_terms:ir.ui.view,arch_db:bo_crm_dashboard.view_order_form_inherit_bo_crm_dashboard
+msgid "Commercial pipeline"
+msgstr "Pipeline comercial"
+
+#. module: bo_crm_dashboard
+#: model_terms:ir.ui.view,arch_db:bo_crm_dashboard.view_order_form_inherit_bo_crm_dashboard
+msgid "Proposal"
+msgstr "Propuesta"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_proposal_sent_date
+msgid "First proposal date"
+msgstr "Fecha de primer envío"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,help:bo_crm_dashboard.field_sale_order__bo_proposal_sent_date
+msgid "Date the first version of the proposal was sent. Used to compute the sales cycle."
+msgstr "Fecha en la que se envió la primera versión de la propuesta. Sirve para calcular el ciclo de venta."
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_project_type_id
+msgid "Project type"
+msgstr "Tipo de proyecto"
+
+#. module: bo_crm_dashboard
+#: model_terms:ir.ui.view,arch_db:bo_crm_dashboard.view_order_form_inherit_bo_crm_dashboard
+msgid "Investment"
+msgstr "Inversión"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_capex
+msgid "Capex"
+msgstr "Capex"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_opex_monthly
+msgid "Monthly Opex"
+msgstr "Opex mensual"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_opex_months
+msgid "Months"
+msgstr "Meses"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_opex_total
+msgid "Total Opex"
+msgstr "Total Opex"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_grand_total
+msgid "Grand total"
+msgstr "Gran total"
+
+#. module: bo_crm_dashboard
+#: model_terms:ir.ui.view,arch_db:bo_crm_dashboard.view_order_form_inherit_bo_crm_dashboard
+msgid "Commission"
+msgstr "Comisión"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_commission_percent
+msgid "Commission (%)"
+msgstr "% Comisión"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,help:bo_crm_dashboard.field_sale_order__bo_commission_percent
+msgid "Share of the grand total paid as commission. 10% is stored as 0.10."
+msgstr "Parte del gran total que se paga como comisión. 10% se guarda como 0,10."
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_commission_amount
+msgid "Commission"
+msgstr "Comisión"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_other_commissions
+msgid "Other commissions"
+msgstr "Otras comisiones"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_broker_id
+msgid "Broker"
+msgstr "Broker"
+
+#. module: bo_crm_dashboard
+#: model_terms:ir.ui.view,arch_db:bo_crm_dashboard.view_order_form_inherit_bo_crm_dashboard
+msgid "Result"
+msgstr "Resultado"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_project_cost
+msgid "Project cost"
+msgstr "Costo del proyecto"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_project_margin
+msgid "Project margin"
+msgstr "Utilidad del proyecto"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,help:bo_crm_dashboard.field_sale_order__bo_project_margin
+msgid "Grand total minus project cost, commission and other commissions."
+msgstr "Gran total menos costo del proyecto, comisión y otras comisiones."
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,field_description:bo_crm_dashboard.field_sale_order__bo_sales_cycle_days
+msgid "Sales cycle (days)"
+msgstr "Ciclo de venta (días)"
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields,help:bo_crm_dashboard.field_sale_order__bo_sales_cycle_days
+msgid "Days between the first proposal date and the opportunity close date."
+msgstr "Días entre la fecha de primer envío y la fecha de cierre de la oportunidad."
+
+#. module: bo_crm_dashboard
+#: model:ir.model.fields.selection,name:bo_crm_dashboard.selection__crm_stage__bo_dashboard_bucket__hot
+msgid "Hot"
+msgstr "Caliente"
+
+#. module: bo_crm_dashboard
+#: code:addons/bo_crm_dashboard/models/sale_order.py:0
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: bo_crm_dashboard
+#: code:addons/bo_crm_dashboard/models/sale_order.py:0
+msgid "Hot"
+msgstr "Caliente"
+
+#. module: bo_crm_dashboard
+#: code:addons/bo_crm_dashboard/models/sale_order.py:0
+msgid "Active"
+msgstr "Activo"
+
+#. module: bo_crm_dashboard
+#: code:addons/bo_crm_dashboard/models/sale_order.py:0
+msgid "Lost"
+msgstr "Perdido"
+
+#. module: bo_crm_dashboard
+#: code:addons/bo_crm_dashboard/models/sale_order.py:0
+msgid "No customer"
+msgstr "Sin cliente"
+
+#. module: bo_crm_dashboard
+#: code:addons/bo_crm_dashboard/models/sale_order.py:0
+msgid "No country"
+msgstr "Sin país"
+
+#. module: bo_crm_dashboard
+#: code:addons/bo_crm_dashboard/models/sale_order.py:0
+msgid "No type"
+msgstr "Sin tipo"
+
+#. module: bo_crm_dashboard
+#: model_terms:ir.ui.view,arch_db:bo_crm_dashboard.view_bo_crm_project_type_form
+msgid "Archived"
+msgstr "Archivado"

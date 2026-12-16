@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recorrido global · Automatización de contratación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e6eef8;
+      --ink: #0c1524;
+      --muted: #5a6a80;
+      --line: rgba(12, 21, 36, .1);
+      --paper: #ffffff;
+      --brand: #071526;
+      --mid: #15406f;
+      --accent: #2a7de1;
+      --cyan: #2eb8bc;
+      --ai: #0d7c86;
+      --ai-soft: #dff7f8;
+      --ok: #178a55;
+      --human: #1d4e89;
+      --shadow: 0 18px 48px rgba(7, 21, 38, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Sora, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 480px at 100% -10%, rgba(46, 184, 188, .22), transparent 55%),
+        radial-gradient(800px 420px at -10% 0%, rgba(42, 125, 225, .2), transparent 50%),
+        linear-gradient(180deg, #edf3fa, #d9e4f2);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 22px 16px 90px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 30px 28px 24px;
+      color: #f5f8fc;
+      background: linear-gradient(140deg, #071526, #12365f 55%, #1a5f88);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      animation: fadeUp .6s ease both;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      right: -50px; top: -70px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(46,184,188,.35), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+      font-weight: 700; color: #b9d4ff;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(46,184,188,.25);
+      animation: pulse 2s ease infinite;
+    }
+    h1 {
+      position: relative; z-index: 1;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.05;
+      margin: 12px 0 10px;
+      max-width: 14ch;
+    }
+    .lead {
+      position: relative; z-index: 1;
+      margin: 0; max-width: 58ch;
+      color: rgba(245,248,252,.84);
+    }
+    .hero-actions {
+      position: relative; z-index: 1;
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 18px;
+    }
+    .btn {
+      border: 0; border-radius: 999px;
+      padding: 11px 16px;
+      font: inherit; font-weight: 700; font-size: .86rem;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #2a7de1, #2eb8bc);
+      box-shadow: 0 10px 22px rgba(42, 125, 225, .28);
+    }
+    .btn-ghost {
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+    }
+    .btn-soft {
+      color: var(--mid);
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .link-def {
+      color: #9fd9ff;
+      text-decoration: none;
+      font-size: .84rem;
+      font-weight: 600;
+    }
+    .link-def:hover { text-decoration: underline; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      animation: fadeUp .6s ease .08s both;
+    }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: .78rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .chip .mark {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .chip .mark.human { background: var(--human); }
+    .chip .mark.ai {
+      background: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(46,184,188,.25);
+      animation: pulse 1.8s ease infinite;
+    }
+    .progress-card {
+      min-width: 220px;
+      flex: 1;
+      max-width: 320px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .progress-card .row {
+      display: flex; justify-content: space-between;
+      font-size: .76rem; font-weight: 700; color: var(--mid);
+      margin-bottom: 7px;
+    }
+    .bar {
+      height: 9px; border-radius: 999px;
+      background: rgba(21,64,111,.1); overflow: hidden;
+    }
+    .bar > span {
+      display: block; height: 100%; width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #15406f, #2a7de1 55%, #2eb8bc);
+      transition: width .45s ease;
+    }
+
+    .journey {
+      position: relative;
+      padding-left: 78px;
+    }
+    .journey:before {
+      content: "";
+      position: absolute;
+      left: 38px; top: 18px; bottom: 18px;
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2a7de1, #2eb8bc 50%, #178a55);
+      opacity: .35;
+    }
+
+    .process {
+      position: relative;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp .55s ease forwards;
+    }
+    .actor {
+      position: absolute;
+      left: -78px;
+      top: 8px;
+      width: 76px;
+      height: 76px;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+    .actor-bubble {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 2px solid #d7e4f5;
+      box-shadow: 0 10px 24px rgba(29, 78, 137, .14);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .actor-bubble svg {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+    .process.is-ai .actor-bubble {
+      border-color: rgba(46, 184, 188, .55);
+      background: linear-gradient(180deg, #effcfc, #fff);
+      box-shadow: 0 10px 24px rgba(14, 124, 134, .16);
+      animation: robotBob 2.2s ease-in-out infinite;
+    }
+    .process:not(.is-ai) .actor-bubble {
+      animation: humanIdle 3s ease-in-out infinite;
+    }
+    .process.is-active .actor-bubble {
+      transform: scale(1.08);
+      border-color: rgba(42, 125, 225, .65);
+      box-shadow: 0 14px 30px rgba(42, 125, 225, .22);
+    }
+    .process.is-ai.is-active .actor-bubble {
+      border-color: rgba(46, 184, 188, .85);
+      box-shadow: 0 14px 30px rgba(46, 184, 188, .28);
+    }
+    .process.is-done .actor-bubble {
+      border-color: rgba(23, 138, 85, .45);
+      background: linear-gradient(180deg, #eefaf3, #fff);
+      animation: none;
+    }
+    .actor-check {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ok);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 800;
+      display: none;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(23, 138, 85, .3);
+    }
+    .process.is-done .actor-check { display: grid; }
+
+    .card {
+      margin-left: 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .process.is-ai .card {
+      border-color: rgba(14, 124, 134, .28);
+      background:
+        linear-gradient(180deg, #f3fcfc 0%, #ffffff 38%);
+    }
+    .process.is-active .card {
+      border-color: rgba(42, 125, 225, .45);
+      transform: translateY(-1px);
+    }
+    .process.is-done .card {
+      border-color: rgba(23, 138, 85, .28);
+      background: linear-gradient(180deg, #effaf3, #fff);
+    }
+
+    .card-head {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 16px 16px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .idx {
+      width: 42px; height: 42px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-weight: 800;
+      background: #e8f1ff;
+      color: var(--mid);
+    }
+    .process.is-ai .idx {
+      background: var(--ai-soft);
+      color: var(--ai);
+    }
+    .process.is-done .idx {
+      background: #d8f3e4;
+      color: var(--ok);
+    }
+    .card-head h2 {
+      margin: 0 0 4px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.28rem;
+      line-height: 1.15;
+    }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 6px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .badge.user { background: #eef3f9; color: #3d5675; }
+    .badge.ai {
+      background: var(--ai-soft);
+      color: var(--ai);
+    }
+    .badge.ai .spark {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 1.4s ease infinite;
+    }
+    .badge.human { background: #e8f0ff; color: var(--human); }
+    .badge.done { background: #e4f7ed; color: var(--ok); }
+    .chev {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: #f3f6fa;
+      color: var(--mid);
+      transition: transform .25s ease;
+      font-size: .9rem;
+    }
+    .process.open .chev { transform: rotate(180deg); }
+
+    .card-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid transparent;
+    }
+    .process.open .card-body {
+      display: block;
+      animation: reveal .35s ease;
+    }
+    .hint {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .ai-note {
+      display: none;
+      margin: 0 0 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e7fbfc, #f4feff);
+      border: 1px solid rgba(14,124,134,.18);
+      color: #0f5560;
+      font-size: .86rem;
+    }
+    .process.is-ai .ai-note { display: block; }
+    .ai-note strong {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-right: 4px;
+    }
+
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .steps li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    .process.open .steps li {
+      animation: slideIn .35s ease forwards;
+    }
+    .process.open .steps li:nth-child(1) { animation-delay: .04s; }
+    .process.open .steps li:nth-child(2) { animation-delay: .08s; }
+    .process.open .steps li:nth-child(3) { animation-delay: .12s; }
+    .process.open .steps li:nth-child(4) { animation-delay: .16s; }
+    .process.open .steps li:nth-child(5) { animation-delay: .2s; }
+    .process.open .steps li:nth-child(6) { animation-delay: .24s; }
+    .step-n {
+      width: 28px; height: 28px;
+      border-radius: 9px;
+      display: grid; place-items: center;
+      font-size: .75rem; font-weight: 800;
+      background: #eef3f9; color: var(--mid);
+    }
+    .steps li.done {
+      background: #effaf3;
+      border-color: rgba(23,138,85,.25);
+    }
+    .steps li.done .step-n {
+      background: #d8f3e4;
+      color: var(--ok);
+    }
+    .steps h3 {
+      margin: 0 0 2px;
+      font-size: .92rem;
+    }
+    .steps p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .card-foot {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tour-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: 22px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, #178a55, #2fb873 55%, #2eb8bc);
+      box-shadow: var(--shadow);
+      animation: pop .45s ease;
+    }
+    .tour-banner.show { display: block; }
+    .tour-banner strong {
+      display: block;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: .84rem;
+      text-align: center;
+    }
+    .footer-note a { color: var(--mid); font-weight: 700; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: .7; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(46,184,188,.18); }
+      50% { box-shadow: 0 0 0 8px rgba(46,184,188,.08); }
+    }
+    @keyframes humanIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes robotBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-4px) rotate(-2deg); }
+      70% { transform: translateY(-1px) rotate(2deg); }
+    }
+    @keyframes pop {
+      from { transform: scale(.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding-left: 12px; padding-right: 12px; }
+      .journey { padding-left: 62px; }
+      .journey:before { left: 30px; }
+      .actor { left: -62px; width: 60px; height: 60px; }
+      .actor-bubble { width: 54px; height: 54px; border-radius: 18px; }
+      .actor-bubble svg { width: 38px; height: 38px; }
+      .card-head { grid-template-columns: auto 1fr; }
+      .chev { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span> Recorrido global · bo_hiring_automation</div>
+      <h1>Todo el flujo, de un vistazo</h1>
+      <p class="lead">
+        Camina proceso por proceso. Los pasos quedan consolidados debajo.
+        Si interviene un agente IA, se ve animado en cian. Al terminar cada
+        bloque llegas a Completado.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="btnPlay">▶ Recorrer automático</button>
+        <button type="button" class="btn btn-ghost" id="btnExpand">Expandir todos</button>
+        <button type="button" class="btn btn-ghost" id="btnReset">Reiniciar</button>
+        <a class="link-def" href="./definicion-automatizacion-contratacion.html">Ver definición técnica →</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="legend">
+        <span class="chip"><span class="mark human"></span> 👤 Usuario humano</span>
+        <span class="chip"><span class="mark ai"></span> 🤖 Agente robot / IA</span>
+      </div>
+      <div class="progress-card">
+        <div class="row"><span>Avance del recorrido</span><span id="pct">0%</span></div>
+        <div class="bar"><span id="bar"></span></div>
+      </div>
+    </div>
+
+    <div class="journey" id="journey"></div>
+
+    <div class="tour-banner" id="tour">
+      <strong>Recorrido completado</strong>
+      <span>Los 14 procesos del flujo de contratación quedaron al 100%.</span>
+    </div>
+
+    <p class="footer-note">
+      Vista simplificada del flujo TH-PR-01.
+      Detalle de módulos y API en
+      <a href="./definicion-automatizacion-contratacion.html">la definición técnica</a>.
+    </p>
+  </div>
+
+  <script>
+    const PROCESSES = [
+      {
+        id: "solicitud",
+        title: "Generar solicitud de nueva contratación",
+        user: "Director de área",
+        ai: false,
+        hint: "Desde Novedades se crea la solicitud y se llena la ficha de perfil.",
+        aiNote: "",
+        steps: [
+          "Abrir novedades",
+          "Crear novedad de contratación",
+          "Llenar ficha de perfil",
+          "Definir tiempo y remuneración",
+          "Definir tipo / vinculación",
+          "Enviar a aprobación"
+        ]
+      },
+      {
+        id: "definir-vacante",
+        title: "Recibir convocatoria y definir vacante",
+        user: "Talento + agente IA",
+        ai: true,
+        hint: "Talento verifica la novedad aprobada y abre la vacante en recruitment.",
+        aiNote: "El agente valida la ficha vs el job, completa gaps y prepara description/requirements antes de Create Recruitment.",
+        steps: [
+          "Recibir novedad aprobada",
+          "Verificar ficha y documentación",
+          "Ejecutar Create Recruitment",
+          "Dejar hr.job listo"
+        ]
+      },
+      {
+        id: "publicar",
+        title: "Publicar la convocatoria",
+        user: "Talento + agente IA",
+        ai: true,
+        hint: "Se publica en web Destiny y canales externos.",
+        aiNote: "El agente redacta el copy desde la ficha y puede publicar por API en /jobs y portales.",
+        steps: [
+          "Generar copy de la vacante",
+          "Publicar en sitio /jobs",
+          "Difundir en portales y redes",
+          "Activar alias de correo",
+          "Confirmar convocatoria activa"
+        ]
+      },
+      {
+        id: "inscripcion",
+        title: "Inscripción de candidatos",
+        user: "Candidatos · Talento",
+        ai: true,
+        hint: "Las hojas de vida entran por portal, email o API.",
+        aiNote: "El agente puede ingerir HV por API, crear hr.applicant y estructurar hr.cv.employee.",
+        steps: [
+          "Abrir canal de inscripción",
+          "Recibir hoja de vida",
+          "Crear/actualizar postulante",
+          "Estructurar CV en Destiny",
+          "Cerrar lote de inscripción"
+        ]
+      },
+      {
+        id: "preseleccion-ia",
+        title: "Preselección IA · match HV vs ficha",
+        user: "Agente IA Talento",
+        ai: true,
+        hint: "Ranking automático de los perfiles más opcionales según la ficha.",
+        aiNote: "Compara cada HV con la ficha de perfil (estudios, experiencia, skills, salario) y entrega el top N.",
+        steps: [
+          "Cargar ficha objetivo",
+          "Parsear hojas de vida",
+          "Calcular match y ranking",
+          "Escribir skills/tags en applicant",
+          "Entregar shortlist a Talento"
+        ]
+      },
+      {
+        id: "seleccion-th",
+        title: "Selección y entrevista de Talento",
+        user: "Talento humano",
+        ai: false,
+        hint: "Primer contacto humano: disponibilidad, motivación y fit cultural.",
+        steps: [
+          "Abrir shortlist IA",
+          "Agendar entrevista",
+          "Validar disponibilidad y salario",
+          "Evaluar fit cultural",
+          "Avanzar o notificar no avance"
+        ]
+      },
+      {
+        id: "informe",
+        title: "Informe de candidatos",
+        user: "Talento + agente IA",
+        ai: true,
+        hint: "Se consolida el paquete comparativo para el líder.",
+        aiNote: "El agente arma el informe (score, pros/contras) y lo notifica al líder.",
+        steps: [
+          "Recopilar datos del pipeline",
+          "Generar resumen por candidato",
+          "Publicar informe en Odoo",
+          "Enviar al líder"
+        ]
+      },
+      {
+        id: "revision-lider",
+        title: "Revisión del informe por el líder",
+        user: "Líder de área",
+        ai: false,
+        hint: "El líder entrevista, observa HV y puede pedir prueba.",
+        steps: [
+          "Abrir informe",
+          "Revisar HV con observaciones",
+          "Hacer entrevista de área",
+          "Enviar prueba de conocimiento",
+          "Marcar finalistas"
+        ]
+      },
+      {
+        id: "decision",
+        title: "Toma de decisiones",
+        user: "Líder de área",
+        ai: true,
+        hint: "Se elige al seleccionado con apoyo de recomendación IA.",
+        aiNote: "El agente sugiere 1 seleccionado + backup según presupuesto, skills y ficha.",
+        steps: [
+          "Comparar finalistas",
+          "Seleccionar candidato",
+          "Informar a Talento",
+          "Autorizar oferta"
+        ]
+      },
+      {
+        id: "feedback",
+        title: "Feedback a no seleccionados",
+        user: "Talento + agente IA",
+        ai: true,
+        hint: "Cierre respetuoso: la IA revisa el discurso antes de enviar.",
+        aiNote: "Revisa el texto contra sesgos (racismo, discriminación, tono ofensivo). Si el feedback no es adecuado, genera un proceso de corrección o escalamiento a Talento.",
+        steps: [
+          "Tomar motivos del líder",
+          "Redactar feedback con discurso adecuado",
+          "Revisión ética IA (sesgos / riesgo reputacional)",
+          "Si no es correcto: abrir proceso de corrección",
+          "Enviar feedback aprobado",
+          "Archivar postulaciones"
+        ]
+      },
+      {
+        id: "tendisc",
+        title: "Prueba TenDisc / validación psicológica",
+        user: "Talento + agente IA",
+        ai: true,
+        hint: "Se hace antes de la contratación formal del seleccionado.",
+        aiNote: "Dispara la prueba por API, espera resultado y resume fortalezas vs el rol.",
+        steps: [
+          "Enviar prueba",
+          "Recolectar resultados",
+          "Socializar con el área"
+        ]
+      },
+      {
+        id: "contratacion",
+        title: "Contratación · propuesta y documentos",
+        user: "Talento + agente IA",
+        ai: true,
+        hint: "Oferta formal y recolección documental Destiny.",
+        aiNote: "El agente genera la carta oferta, arma el checklist de documentos y valida legibilidad/completitud de adjuntos.",
+        steps: [
+          "Enviar propuesta formal",
+          "Crear contacto si falta",
+          "Solicitar documentos legales",
+          "Acuerdos y autorización de datos",
+          "Examen médico y antecedentes"
+        ]
+      },
+      {
+        id: "contrato",
+        title: "Contrato y formalización",
+        user: "Talento + agente IA",
+        ai: true,
+        hint: "Alta de empleado, firma y vacante cubierta.",
+        aiNote: "El agente rellena el contrato con datos de la novedad/candidato, verifica required_restriction y deja listo el envío a firma.",
+        steps: [
+          "Crear empleado",
+          "Generar contrato",
+          "Enviar a firma",
+          "Formalizar vacante cubierta"
+        ]
+      },
+      {
+        id: "onboarding",
+        title: "Onboarding del nuevo colaborador",
+        user: "Talento + agente IA",
+        ai: true,
+        hint: "Inducción Destiny con videos/temas IA, beneficios y cierre del proceso.",
+        aiNote: "Envía videos y temas de contexto Destiny generados/seleccionados por IA, explica beneficios/portal, cierra la contratación y agenda el onboarding.",
+        steps: [
+          "Presentar contexto Destiny: enviar videos y temas con IA",
+          "Explicar beneficios y portal",
+          "Cerrar proceso de contratación y agendar el onboarding"
+        ]
+      }
+    ];
+
+    const state = Object.fromEntries(
+      PROCESSES.map((p) => [p.id, { open: false, done: false, stepDone: Array(p.steps.length).fill(false) }])
+    );
+
+    const journey = document.getElementById("journey");
+    let playTimer = null;
+    let playing = false;
+
+    function pct() {
+      const total = PROCESSES.length;
+      const done = PROCESSES.filter((p) => state[p.id].done).length;
+      return total ? Math.round((done / total) * 100) : 0;
+    }
+
+    function updateProgress() {
+      const value = pct();
+      document.getElementById("pct").textContent = value + "%";
+      document.getElementById("bar").style.width = value + "%";
+      document.getElementById("tour").classList.toggle("show", value === 100);
+    }
+
+    const SVG_HUMAN = `
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#E8F1FF"/>
+        <circle cx="32" cy="24" r="10" fill="#F5C7A1"/>
+        <path d="M18 52c2.5-9 8-14 14-14s11.5 5 14 14" fill="#1D4E89"/>
+        <path d="M22 22c2-5 6-8 10-8s8 3 10 8" stroke="#2A3B55" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="28.5" cy="24" r="1.4" fill="#2A3B55"/>
+        <circle cx="35.5" cy="24" r="1.4" fill="#2A3B55"/>
+        <path d="M29 28.5c1.2 1.4 4.8 1.4 6 0" stroke="#C47B5A" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>`;
+
+    const SVG_ROBOT = `
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#DFF7F8"/>
+        <rect x="18" y="20" width="28" height="24" rx="8" fill="#1A6F78"/>
+        <rect x="22" y="24" width="20" height="12" rx="4" fill="#E8FFFE"/>
+        <circle cx="28" cy="30" r="2.4" fill="#2EB8BC">
+          <animate attributeName="cy" values="30;29;30" dur="1.6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="36" cy="30" r="2.4" fill="#2EB8BC">
+          <animate attributeName="cy" values="30;29;30" dur="1.6s" begin="0.2s" repeatCount="indefinite"/>
+        </circle>
+        <rect x="27" y="39" width="10" height="2.5" rx="1.2" fill="#9DE7EA"/>
+        <rect x="30.5" y="12" width="3" height="8" rx="1.5" fill="#2EB8BC"/>
+        <circle cx="32" cy="11" r="3" fill="#7BE3E7">
+          <animate attributeName="r" values="3;3.6;3" dur="1.4s" repeatCount="indefinite"/>
+        </circle>
+        <rect x="12" y="28" width="6" height="3" rx="1.5" fill="#2EB8BC"/>
+        <rect x="46" y="28" width="6" height="3" rx="1.5" fill="#2EB8BC"/>
+      </svg>`;
+
+    function render() {
+      journey.innerHTML = "";
+      PROCESSES.forEach((p, index) => {
+        const st = state[p.id];
+        const el = document.createElement("article");
+        el.className = "process"
+          + (p.ai ? " is-ai" : "")
+          + (st.open ? " open" : "")
+          + (st.done ? " is-done" : "")
+          + (st.open && !st.done ? " is-active" : "");
+        el.style.animationDelay = `${index * 0.05}s`;
+        el.dataset.id = p.id;
+
+        const stepsHtml = p.steps.map((step, i) => `
+          <li class="${st.stepDone[i] ? "done" : ""}">
+            <div class="step-n">${st.stepDone[i] ? "✓" : i + 1}</div>
+            <div>
+              <h3>${step}</h3>
+              <p>Paso ${i + 1} de ${p.steps.length}</p>
+            </div>
+          </li>
+        `).join("");
+
+        el.innerHTML = `
+          <div class="actor" aria-hidden="true">
+            <div class="actor-bubble">${p.ai ? SVG_ROBOT : SVG_HUMAN}</div>
+            <span class="actor-check">✓</span>
+          </div>
+          <div class="card">
+            <div class="card-head" data-toggle="${p.id}">
+              <div class="idx">${st.done ? "✓" : index + 1}</div>
+              <div>
+                <h2>${p.title}</h2>
+                <div class="meta">
+                  <span class="badge user">${p.user}</span>
+                  ${p.ai
+                    ? '<span class="badge ai"><span class="spark"></span> Agente IA</span>'
+                    : '<span class="badge human">Humano / Odoo</span>'}
+                  ${st.done ? '<span class="badge done">Completado</span>' : ""}
+                </div>
+              </div>
+              <div class="chev">▾</div>
+            </div>
+            <div class="card-body">
+              <p class="hint">${p.hint}</p>
+              <div class="ai-note"><strong><span class="spark" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2eb8bc;animation:pulse 1.4s ease infinite"></span> Qué hace la IA:</strong> ${p.aiNote || ""}</div>
+              <ul class="steps">${stepsHtml}</ul>
+              <div class="card-foot">
+                <button type="button" class="btn btn-primary" data-complete="${p.id}" ${st.done ? "disabled" : ""}>
+                  ${st.done ? "Completado" : "Completar proceso"}
+                </button>
+                <button type="button" class="btn btn-soft" data-next="${p.id}">Siguiente →</button>
+              </div>
+            </div>
+          </div>
+        `;
+        journey.appendChild(el);
+      });
+      updateProgress();
+    }
+
+    function openOnly(id) {
+      PROCESSES.forEach((p) => { state[p.id].open = p.id === id; });
+      render();
+      const node = journey.querySelector(`[data-id="${id}"]`);
+      if (node) node.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function completeProcess(id) {
+      const p = PROCESSES.find((x) => x.id === id);
+      state[id].stepDone = state[id].stepDone.map(() => true);
+      state[id].done = true;
+      state[id].open = true;
+      render();
+      const idx = PROCESSES.findIndex((x) => x.id === id);
+      if (idx < PROCESSES.length - 1) {
+        setTimeout(() => openOnly(PROCESSES[idx + 1].id), 350);
+      }
+    }
+
+    function nextProcess(id) {
+      const idx = PROCESSES.findIndex((x) => x.id === id);
+      if (idx < PROCESSES.length - 1) openOnly(PROCESSES[idx + 1].id);
+      else updateProgress();
+    }
+
+    journey.addEventListener("click", (ev) => {
+      const toggle = ev.target.closest("[data-toggle]");
+      if (toggle) {
+        const id = toggle.getAttribute("data-toggle");
+        state[id].open = !state[id].open;
+        render();
+        return;
+      }
+      const complete = ev.target.closest("[data-complete]");
+      if (complete && !complete.disabled) {
+        completeProcess(complete.getAttribute("data-complete"));
+        return;
+      }
+      const next = ev.target.closest("[data-next]");
+      if (next) nextProcess(next.getAttribute("data-next"));
+    });
+
+    document.getElementById("btnExpand").addEventListener("click", () => {
+      const allOpen = PROCESSES.every((p) => state[p.id].open);
+      PROCESSES.forEach((p) => { state[p.id].open = !allOpen; });
+      document.getElementById("btnExpand").textContent = allOpen ? "Expandir todos" : "Colapsar todos";
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      stopPlay();
+      PROCESSES.forEach((p) => {
+        state[p.id] = { open: false, done: false, stepDone: Array(p.steps.length).fill(false) };
+      });
+      document.getElementById("btnExpand").textContent = "Expandir todos";
+      document.getElementById("btnPlay").textContent = "▶ Recorrer automático";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function stopPlay() {
+      playing = false;
+      if (playTimer) clearTimeout(playTimer);
+      playTimer = null;
+      document.getElementById("btnPlay").textContent = "▶ Recorrer automático";
+    }
+
+    function playFrom(index) {
+      if (!playing) return;
+      if (index >= PROCESSES.length) {
+        stopPlay();
+        updateProgress();
+        document.getElementById("tour").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const p = PROCESSES[index];
+      openOnly(p.id);
+      playTimer = setTimeout(() => {
+        if (!playing) return;
+        // animate steps one by one
+        let step = 0;
+        const tick = () => {
+          if (!playing) return;
+          if (step < p.steps.length) {
+            state[p.id].stepDone[step] = true;
+            step += 1;
+            render();
+            const node = journey.querySelector(`[data-id="${p.id}"]`);
+            if (node) node.classList.add("open", "is-active");
+            playTimer = setTimeout(tick, 280);
+          } else {
+            state[p.id].done = true;
+            render();
+            playTimer = setTimeout(() => playFrom(index + 1), 450);
+          }
+        };
+        tick();
+      }, 400);
+    }
+
+    document.getElementById("btnPlay").addEventListener("click", () => {
+      if (playing) {
+        stopPlay();
+        return;
+      }
+      playing = true;
+      document.getElementById("btnPlay").textContent = "⏸ Pausar";
+      // restart soft if already complete
+      if (pct() === 100) {
+        PROCESSES.forEach((p) => {
+          state[p.id] = { open: false, done: false, stepDone: Array(p.steps.length).fill(false) };
+        });
+      }
+      playFrom(0);
+    });
+
+    render();
+  </script>
+</body>
+</html>

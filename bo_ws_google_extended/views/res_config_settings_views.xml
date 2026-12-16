@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit_ws_google_extended" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ws.google.extended</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="bo_ws_google.res_config_settings_view_form_inherit_ws_google"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='ws_google_settings']" position="after">
+                <block title="Correos y baja de cuentas" name="ws_google_extended_settings">
+                    <setting string="Plantilla: cuenta Gmail creada"
+                             help="Se envía al correo personal del empleado (Correo privado) con la contraseña temporal.">
+                        <field name="ws_google_mail_template_account_created_id"/>
+                    </setting>
+                    <setting string="Plantilla: asociación a grupo Gmail"
+                             help="Se envía cuando el empleado es agregado por primera vez a un grupo sincronizado.">
+                        <field name="ws_google_mail_template_group_assigned_id"/>
+                    </setting>
+                    <setting string="Plantilla: solicitud de baja"
+                             help="Notifica al aprobador cuando se envía una solicitud de baja.">
+                        <field name="ws_google_mail_template_deactivation_request_id"/>
+                    </setting>
+                    <setting string="Plantilla: baja aprobada">
+                        <field name="ws_google_mail_template_deactivation_approved_id"/>
+                    </setting>
+                    <setting string="Plantilla: baja rechazada">
+                        <field name="ws_google_mail_template_deactivation_rejected_id"/>
+                    </setting>
+                    <setting string="Aprobador predeterminado">
+                        <field name="ws_google_default_approver_user_id"/>
+                    </setting>
+                    <setting string="Bloquear contraseña al enviar solicitud"
+                             help="Cambia la contraseña de Gmail por una aleatoria mientras la solicitud está pendiente.">
+                        <field name="ws_google_lock_password_on_submit"/>
+                    </setting>
+                    <div class="mt-2 content-group">
+                        <button name="action_open_ws_google_mail_templates" type="object"
+                                string="Administrar plantillas de correo" class="btn btn-secondary"/>
+                    </div>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

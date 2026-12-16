@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BackOffice Jira Connector – Odoo 17</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        body { font-family: "Inter", sans-serif; background: #f0f4f8; }
+        .panel { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1px solid #93c5fd; border-radius: 12px; padding: 32px; margin-bottom: 30px; }
+        .module-title { color: #1d4ed8; font-size: 2.4rem; font-weight: 700; }
+        .badge-custom { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: #fff; padding: 6px 18px; border-radius: 25px; font-weight: 600; margin: 5px; display: inline-block; }
+        .highlight-box { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 24px; height: 100%; }
+        code { background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 4px; }
+        .step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #1d4ed8; color: #fff; border-radius: 50%; font-weight: 700; font-size: 0.85rem; margin-right: 8px; }
+        ul.check-list li { margin-bottom: 8px; }
+        .menu-tree { background: #fff; border-radius: 8px; padding: 16px 24px; font-family: monospace; font-size: 0.9rem; border: 1px solid #e2e8f0; }
+        .manual-link { display: inline-block; margin-top: 12px; color: #1d4ed8; font-weight: 600; text-decoration: none; }
+        .manual-link:hover { color: #1e40af; text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container my-5">
+    <div class="text-end mb-3">
+        <span class="badge-custom">Odoo 17</span>
+        <span class="badge-custom">OPL-1</span>
+        <span class="badge-custom">v17.0.1.0.4</span>
+        <span class="badge-custom">Aplicación</span>
+    </div>
+
+    <div class="panel text-center">
+        <h1 class="module-title"><i class="fa fa-link"></i> BackOffice Jira Connector</h1>
+        <p class="text-muted fs-5">
+            Conecta Odoo con <strong>Jira Cloud</strong> vía API token: sincroniza proyectos,
+            usuarios y horas registradas (worklogs) por mes, con enlaces a proyectos Odoo y empleados.
+        </p>
+        <p class="mb-0"><strong>BackOffice SAS</strong> · <a href="https://boffice.cloud">boffice.cloud</a></p>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="highlight-box">
+                <h5 class="text-primary"><i class="fa fa-plug"></i> Conexión API</h5>
+                <p>URL, email y token Atlassian con prueba de conexión y logs de auditoría.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="highlight-box">
+                <h5 class="text-primary"><i class="fa fa-folder-open"></i> Proyectos y usuarios</h5>
+                <p>Enlace automático proyecto Jira ↔ <code>project.project</code> y usuario ↔ empleado por email.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="highlight-box">
+                <h5 class="text-primary"><i class="fa fa-clock"></i> Horas mensuales</h5>
+                <p>Worklogs por usuario Jira, empleado, mes, año y proyecto con pivot y gráficos.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-primary"><i class="fa fa-download"></i> Instalación</h4>
+        <h6 class="mt-3">Dependencias requeridas</h6>
+        <ul class="check-list">
+            <li><code>project</code> — proyectos Odoo a enlazar</li>
+            <li><code>hr</code> — empleados para vincular usuarios Jira</li>
+            <li><code>mail</code> — notificaciones del conector</li>
+            <li>Python: <code>requests</code></li>
+        </ul>
+
+        <h6 class="mt-4">Comando de instalación</h6>
+        <p><code>odoo-bin -d NOMBRE_BD -i bo_jira_connector</code></p>
+
+        <h6 class="mt-3">Actualización</h6>
+        <p><code>odoo-bin -d NOMBRE_BD -u bo_jira_connector</code></p>
+
+        <div class="alert alert-light border mt-3 mb-0">
+            <strong><i class="fa fa-info-circle"></i> Nota:</strong>
+            Diseñado para <strong>Jira Cloud</strong> con worklogs nativos (no Tempo Timesheets API).
+            Tras instalar, asigna los permisos y cierra sesión para ver la app en el dashboard.
+        </div>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-primary"><i class="fa fa-cog"></i> Configuración</h4>
+
+        <h6 class="mt-3"><span class="step-num">1</span> Credenciales Jira</h6>
+        <p>Ruta: <strong>Ajustes → Proyecto → Jira Connector</strong></p>
+        <table class="table table-sm table-bordered bg-white">
+            <thead class="table-light">
+                <tr><th>Parámetro</th><th>Descripción</th><th>Ejemplo</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Jira URL</strong></td>
+                    <td>URL base de la instancia Atlassian</td>
+                    <td><code>https://tu-empresa.atlassian.net</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Jira Email</strong></td>
+                    <td>Email de la cuenta Atlassian con acceso a los proyectos</td>
+                    <td><code>usuario@empresa.com</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Jira API Token</strong></td>
+                    <td>Token generado en id.atlassian.com → Security → API tokens</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td><strong>API Timeout</strong></td>
+                    <td>Segundos de espera por petición HTTP</td>
+                    <td>60</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="mb-0 mt-2">Usa el botón <strong>Test Connection</strong> para validar credenciales antes de sincronizar.</p>
+
+        <h6 class="mt-4"><span class="step-num">2</span> Permisos de usuario</h6>
+        <p>Ruta: <strong>Ajustes → Usuarios → [usuario] → Derechos de acceso</strong></p>
+        <p>Categoría: <strong>Jira Connector</strong></p>
+        <table class="table table-sm table-bordered bg-white">
+            <thead class="table-light">
+                <tr><th>Grupo</th><th>Acceso</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>User</strong></td>
+                    <td>Consulta de proyectos, usuarios, horas por usuario y detalle de horas</td>
+                </tr>
+                <tr>
+                    <td><strong>Manager</strong></td>
+                    <td>Todo lo anterior + sincronización, wizard de worklogs y logs API</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h6 class="mt-4"><span class="step-num">3</span> Acciones de sincronización (Ajustes)</h6>
+        <ul class="check-list">
+            <li><strong>Sync Projects</strong> — importa proyectos Jira y enlaza por nombre con Odoo</li>
+            <li><strong>Sync Users</strong> — importa usuarios y enlaza empleados por email</li>
+            <li>Revisar enlaces manuales en pestaña Jira de empleados y proyectos</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-primary"><i class="fa fa-sitemap"></i> Menús de la aplicación</h4>
+        <p>La app aparece en el dashboard como <strong>Jira Connector</strong>:</p>
+        <div class="menu-tree">
+            Jira Connector<br/>
+            ├── Proyectos Jira<br/>
+            ├── Usuarios Jira<br/>
+            ├── Horas por Usuario<br/>
+            ├── Detalle de Horas<br/>
+            └── Sincronización <em>(solo Manager)</em><br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;├── Sincronizar Horas por Mes<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;└── Logs API Jira
+        </div>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-primary"><i class="fa fa-play-circle"></i> Flujo de operación</h4>
+
+        <h6 class="mt-3"><span class="step-num">1</span> Configurar y probar conexión</h6>
+        <p>Completar URL, email y token → <strong>Test Connection</strong> → notificación con usuario Jira conectado.</p>
+
+        <h6 class="mt-4"><span class="step-num">2</span> Sincronizar maestros</h6>
+        <ul class="check-list">
+            <li><strong>Sync Projects</strong> → verificar <code>odoo_project_id</code> en Proyectos Jira</li>
+            <li><strong>Sync Users</strong> → verificar <code>employee_id</code> en Usuarios Jira</li>
+            <li>Enlazar manualmente los registros sin coincidencia automática</li>
+        </ul>
+
+        <h6 class="mt-4"><span class="step-num">3</span> Importar horas del mes</h6>
+        <p><strong>Jira Connector → Sincronización → Sincronizar Horas por Mes</strong></p>
+        <ul class="check-list">
+            <li>Seleccionar año y mes → ejecutar sync</li>
+            <li>Genera resúmenes por usuario con líneas de horas por proyecto</li>
+            <li>Re-sincronizar el mismo mes es idempotente (actualiza, no duplica)</li>
+        </ul>
+
+        <h6 class="mt-4"><span class="step-num">4</span> Consultar y analizar</h6>
+        <ul class="check-list">
+            <li><strong>Horas por Usuario</strong> — resumen mensual con líneas One2many</li>
+            <li><strong>Detalle de Horas</strong> — pivot/gráfico por empleado, usuario Jira, proyecto, mes y año</li>
+            <li>Filtros y agrupaciones por <code>jira_user_id</code>, proyecto y periodo</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-primary"><i class="fa fa-database"></i> Modelos principales</h4>
+        <table class="table table-sm table-bordered bg-white">
+            <thead class="table-light">
+                <tr><th>Modelo</th><th>Descripción</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>bo.jira.project</code></td><td>Proyecto Jira enlazado a <code>project.project</code></td></tr>
+                <tr><td><code>bo.jira.user</code></td><td>Usuario Jira enlazado a <code>hr.employee</code></td></tr>
+                <tr><td><code>bo.jira.worklog.summary</code></td><td>Resumen de horas por usuario y periodo</td></tr>
+                <tr><td><code>bo.jira.worklog.line</code></td><td>Línea de horas: mes, año, proyecto, empleado y usuario Jira</td></tr>
+                <tr><td><code>bo.jira.api.log</code></td><td>Auditoría de peticiones HTTP a la API Jira</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-primary"><i class="fa fa-cloud"></i> Endpoints Jira utilizados</h4>
+        <table class="table table-sm table-bordered bg-white mb-3">
+            <thead class="table-light">
+                <tr><th>Endpoint</th><th>Uso</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>GET /rest/api/3/myself</code></td><td>Prueba de conexión</td></tr>
+                <tr><td><code>GET /rest/api/3/project/search</code></td><td>Listado de proyectos</td></tr>
+                <tr><td><code>GET /rest/api/3/user/search</code></td><td>Búsqueda de usuarios</td></tr>
+                <tr><td><code>POST /rest/api/3/search/jql</code></td><td>Issues con worklogs en el periodo (paginación <code>nextPageToken</code>)</td></tr>
+                <tr><td><code>GET /rest/api/3/issue/{key}/worklog</code></td><td>Detalle de horas por issue</td></tr>
+            </tbody>
+        </table>
+        <div class="alert alert-light border mb-0">
+            <strong><i class="fa fa-exclamation-triangle"></i> API Jira:</strong>
+            La búsqueda de issues usa el endpoint <code>search/jql</code> (reemplazo del antiguo
+            <code>POST /rest/api/3/search</code> deprecado con error HTTP 410).
+        </div>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-primary"><i class="fa fa-calendar-alt"></i> Cron programado</h4>
+        <table class="table table-sm table-bordered bg-white mb-0">
+            <thead class="table-light">
+                <tr><th>Campo</th><th>Valor</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Nombre</strong></td><td>Jira: Sync Worklogs (Current Month)</td></tr>
+                <tr><td><strong>Intervalo</strong></td><td>1 día</td></tr>
+                <tr><td><strong>Modelo</strong></td><td><code>bo.jira.worklog.summary</code></td></tr>
+                <tr><td><strong>Estado inicial</strong></td><td>Inactivo — activar en Acciones planificadas si se desea sync automática</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <h4 class="text-primary"><i class="fa fa-wrench"></i> Solución de problemas</h4>
+        <table class="table table-sm table-bordered bg-white mb-0">
+            <thead class="table-light">
+                <tr><th>Síntoma</th><th>Causa probable</th><th>Acción</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Error 401</td><td>Email o token incorrectos</td><td>Regenerar token en Atlassian</td></tr>
+                <tr><td>Error 403</td><td>Sin permisos en Jira</td><td>Verificar acceso a proyectos</td></tr>
+                <tr><td>Error 410 en búsqueda</td><td>Endpoint antiguo</td><td>Actualizar módulo a v17.0.1.0.4+</td></tr>
+                <tr><td>0 horas importadas</td><td>Sin worklogs en el mes</td><td>Verificar registros de tiempo en Jira</td></tr>
+                <tr><td>Proyectos no enlazan</td><td>Nombres distintos</td><td>Alinear nombres o asignar manualmente</td></tr>
+                <tr><td>Usuarios sin empleado</td><td>Email no disponible en Jira</td><td>Enlazar manualmente en Usuarios Jira</td></tr>
+                <tr><td>Timeout</td><td>Muchos issues/worklogs</td><td>Aumentar API Timeout en ajustes</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel mb-0">
+        <h4 class="text-primary"><i class="fa fa-shield-alt"></i> Parámetros del sistema</h4>
+        <table class="table table-sm table-bordered bg-white mb-3">
+            <thead class="table-light">
+                <tr><th>Clave técnica</th><th>Descripción</th><th>Default</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>bo_jira_connector.jira_url</code></td><td>URL de Jira Cloud</td><td>—</td></tr>
+                <tr><td><code>bo_jira_connector.jira_email</code></td><td>Email de autenticación</td><td>—</td></tr>
+                <tr><td><code>bo_jira_connector.jira_api_token</code></td><td>Token API Atlassian</td><td>—</td></tr>
+                <tr><td><code>bo_jira_connector.api_timeout</code></td><td>Timeout HTTP en segundos</td><td>60</td></tr>
+            </tbody>
+        </table>
+        <p class="mb-2"><strong>Tests automatizados (futuro):</strong></p>
+        <code style="display: block; padding: 12px; background: #fff; border-radius: 8px; font-size: 0.85rem;">
+            odoo-bin -d NOMBRE_BD --test-enable --test-tags bo_jira_connector --stop-after-init -u bo_jira_connector
+        </code>
+        <a class="manual-link" href="../../README.md">
+            <i class="fa fa-book"></i> Manual completo de operación y pruebas (README.md)
+        </a>
+    </div>
+</div>
+</body>
+</html>

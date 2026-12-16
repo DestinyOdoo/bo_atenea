@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- ========================================== -->
+        <!-- ADMINISTRADORAS DE PENSIÓN (AFP) -->
+        <!-- ========================================== -->
+        
+        <record id="afp_porvenir" model="pila.afp">
+            <field name="code">230101</field>
+            <field name="name">PORVENIR</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="afp_proteccion" model="pila.afp">
+            <field name="code">230102</field>
+            <field name="name">PROTECCION</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="afp_colfondos" model="pila.afp">
+            <field name="code">230103</field>
+            <field name="name">COLFONDOS</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="afp_old_mutual" model="pila.afp">
+            <field name="code">230104</field>
+            <field name="name">OLD MUTUAL</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="afp_colpensiones" model="pila.afp">
+            <field name="code">220301</field>
+            <field name="name">COLPENSIONES</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- ========================================== -->
+        <!-- ENTIDADES PROMOTORAS DE SALUD (EPS) -->
+        <!-- ========================================== -->
+        
+        <record id="eps_nueva_eps" model="pila.eps">
+            <field name="code">EPS037</field>
+            <field name="name">NUEVA EPS</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="eps_sanitas" model="pila.eps">
+            <field name="code">EPS005</field>
+            <field name="name">SANITAS</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="eps_sura" model="pila.eps">
+            <field name="code">EPS003</field>
+            <field name="name">SURA</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="eps_salud_total" model="pila.eps">
+            <field name="code">EPS016</field>
+            <field name="name">SALUD TOTAL</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="eps_famisanar" model="pila.eps">
+            <field name="code">EPS047</field>
+            <field name="name">FAMISANAR</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="eps_compensar" model="pila.eps">
+            <field name="code">EPS038</field>
+            <field name="name">COMPENSAR</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="eps_coomeva" model="pila.eps">
+            <field name="code">EPS030</field>
+            <field name="name">COOMEVA</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="eps_aliansalud" model="pila.eps">
+            <field name="code">EPS052</field>
+            <field name="name">ALIANSALUD</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- ========================================== -->
+        <!-- ADMINISTRADORAS DE RIESGOS LABORALES (ARL) -->
+        <!-- ========================================== -->
+        
+        <record id="arl_sura" model="pila.arl">
+            <field name="code">ARL001</field>
+            <field name="name">SURA</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="arl_positiva" model="pila.arl">
+            <field name="code">ARL002</field>
+            <field name="name">POSITIVA COMPAÑIA DE SEGUROS</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="arl_colmena" model="pila.arl">
+            <field name="code">ARL006</field>
+            <field name="name">SEGUROS DE VIDA COLMENA</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="arl_liberty" model="pila.arl">
+            <field name="code">ARL007</field>
+            <field name="name">LIBERTY SEGUROS</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="arl_bolivar" model="pila.arl">
+            <field name="code">ARL008</field>
+            <field name="name">SEGUROS BOLIVAR</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="arl_mapfre" model="pila.arl">
+            <field name="code">ARL009</field>
+            <field name="name">MAPFRE SEGUROS</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="arl_equidad" model="pila.arl">
+            <field name="code">ARL010</field>
+            <field name="name">LA EQUIDAD SEGUROS</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- ========================================== -->
+        <!-- CAJAS DE COMPENSACIÓN FAMILIAR (CCF) -->
+        <!-- ========================================== -->
+        
+        <record id="ccf_compensar" model="pila.ccf">
+            <field name="code">CCF01</field>
+            <field name="name">COMPENSAR</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="ccf_colsubsidio" model="pila.ccf">
+            <field name="code">CCF04</field>
+            <field name="name">COLSUBSIDIO</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="ccf_cafam" model="pila.ccf">
+            <field name="code">CCF16</field>
+            <field name="name">CAFAM</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="ccf_comfama" model="pila.ccf">
+            <field name="code">CCF19</field>
+            <field name="name">COMFAMA</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="ccf_comfenalco_valle" model="pila.ccf">
+            <field name="code">CCF33</field>
+            <field name="name">COMFENALCO VALLE</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="ccf_comfandi" model="pila.ccf">
+            <field name="code">CCF34</field>
+            <field name="name">COMFANDI</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="ccf_comfenalco_antioquia" model="pila.ccf">
+            <field name="code">CCF20</field>
+            <field name="name">COMFENALCO ANTIOQUIA</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="ccf_comfenalco_santander" model="pila.ccf">
+            <field name="code">CCF55</field>
+            <field name="name">COMFENALCO SANTANDER</field>
+            <field name="active">True</field>
+        </record>
+        
+    </data>
+</odoo>

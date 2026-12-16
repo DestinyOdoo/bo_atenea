@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- ========================================== -->
+        <!-- SALARIO MÍNIMO MENSUAL LEGAL VIGENTE -->
+        <!-- Valores oficiales para Colombia -->
+        <!-- ========================================== -->
+        
+        <!-- SMMLV 2024 -->
+        <record id="smmlv_2024" model="pila.smmlv.config">
+            <field name="year">2024</field>
+            <field name="amount">1300000</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- SMMLV 2025 -->
+        <record id="smmlv_2025" model="pila.smmlv.config">
+            <field name="year">2025</field>
+            <field name="amount">1423500</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- SMMLV 2023 (referencia histórica) -->
+        <record id="smmlv_2023" model="pila.smmlv.config">
+            <field name="year">2023</field>
+            <field name="amount">1160000</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- SMMLV 2022 (referencia histórica) -->
+        <record id="smmlv_2022" model="pila.smmlv.config">
+            <field name="year">2022</field>
+            <field name="amount">1000000</field>
+            <field name="active">True</field>
+        </record>
+        
+    </data>
+</odoo>

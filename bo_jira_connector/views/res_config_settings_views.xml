@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit_jira" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.jira</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Jira Connector"
+                     string="Jira Connector"
+                     name="bo_jira_connector"
+                     logo="/bo_jira_connector/static/description/icon.png">
+                    <block title="Conexión y sincronización" name="jira_connector_settings">
+                        <setting string="Jira URL"
+                                 help="Solo la raíz del sitio, p. ej. https://your-company.atlassian.net (no pegue rutas /jira/software/...).">
+                            <field name="jira_url" placeholder="https://your-company.atlassian.net"/>
+                        </setting>
+                        <setting string="Jira Account Email"
+                                 help="Cuenta Atlassian del API token. Preferible un admin con Browse users and groups para leer correos (necesario con SSO).">
+                            <field name="jira_email"/>
+                        </setting>
+                        <setting string="Jira API Token"
+                                 help="Créelo en id.atlassian.com → Security → API tokens. Con SSO, los correos suelen requerir /user/email; si no, Odoo los completa desde empleados coincidentes.">
+                            <field name="jira_api_token" password="True"/>
+                        </setting>
+                        <setting string="API Timeout (seconds)">
+                            <field name="jira_api_timeout"/>
+                        </setting>
+                        <div class="mt-2 content-group">
+                            <button name="action_jira_test_connection" type="object"
+                                    string="Probar conexión" class="btn btn-primary"/>
+                            <button name="action_jira_sync_projects" type="object"
+                                    string="Sincronizar proyectos" class="btn btn-secondary ms-2"/>
+                            <button name="action_jira_sync_users" type="object"
+                                    string="Sincronizar usuarios" class="btn btn-secondary ms-2"/>
+                            <button name="action_jira_sync_worklogs_current_month" type="object"
+                                    string="Sincronizar horas (mes actual)" class="btn btn-secondary ms-2"/>
+                        </div>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_bo_jira_config_settings" model="ir.actions.act_window">
+        <field name="name">Ajustes Jira</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'bo_jira_connector'}</field>
+    </record>
+
+</odoo>

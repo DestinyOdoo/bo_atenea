@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_bo_ws_google_deactivation_request"
+              name="Solicitudes de baja Gmail"
+              parent="bo_ws_google.menu_bo_ws_google_root"
+              action="action_bo_ws_google_deactivation_request"
+              sequence="15"
+              groups="bo_ws_google.group_bo_ws_google_user"/>
+
+</odoo>

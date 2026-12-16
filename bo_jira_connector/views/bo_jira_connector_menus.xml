@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_bo_jira_connector_root"
+              name="Jira Connector"
+              sequence="47"
+              web_icon="bo_jira_connector,static/description/icon.png"
+              groups="bo_jira_connector.group_bo_jira_connector_user"/>
+
+    <menuitem id="menu_bo_jira_project"
+              name="Proyectos Jira"
+              parent="menu_bo_jira_connector_root"
+              action="action_bo_jira_project"
+              sequence="10"
+              groups="bo_jira_connector.group_bo_jira_connector_user"/>
+
+    <menuitem id="menu_bo_jira_user"
+              name="Usuarios Jira"
+              parent="menu_bo_jira_connector_root"
+              action="action_bo_jira_user"
+              sequence="20"
+              groups="bo_jira_connector.group_bo_jira_connector_user"/>
+
+    <menuitem id="menu_bo_jira_worklog_summary"
+              name="Horas por Usuario"
+              parent="menu_bo_jira_connector_root"
+              action="action_bo_jira_worklog_summary"
+              sequence="30"
+              groups="bo_jira_connector.group_bo_jira_connector_user"/>
+
+    <menuitem id="menu_bo_jira_worklog_line"
+              name="Detalle de Horas"
+              parent="menu_bo_jira_connector_root"
+              action="action_bo_jira_worklog_line"
+              sequence="35"
+              groups="bo_jira_connector.group_bo_jira_connector_user"/>
+
+    <menuitem id="menu_bo_jira_sync"
+              name="Sincronización"
+              parent="menu_bo_jira_connector_root"
+              sequence="80"
+              groups="bo_jira_connector.group_bo_jira_connector_manager"/>
+
+    <menuitem id="menu_bo_jira_sync_worklog_wizard"
+              name="Sincronizar Horas por Mes"
+              parent="menu_bo_jira_sync"
+              action="action_bo_jira_sync_worklog_wizard"
+              sequence="10"
+              groups="bo_jira_connector.group_bo_jira_connector_manager"/>
+
+    <menuitem id="menu_bo_jira_api_log"
+              name="Logs API Jira"
+              parent="menu_bo_jira_sync"
+              action="action_bo_jira_api_log"
+              sequence="20"
+              groups="bo_jira_connector.group_bo_jira_connector_manager"/>
+
+    <menuitem id="menu_bo_jira_config"
+              name="Configuración"
+              parent="menu_bo_jira_connector_root"
+              sequence="90"
+              groups="bo_jira_connector.group_bo_jira_connector_manager"/>
+
+    <menuitem id="menu_bo_jira_config_settings"
+              name="Ajustes de sincronización"
+              parent="menu_bo_jira_config"
+              action="action_bo_jira_config_settings"
+              sequence="10"
+              groups="bo_jira_connector.group_bo_jira_connector_manager"/>
+
+</odoo>

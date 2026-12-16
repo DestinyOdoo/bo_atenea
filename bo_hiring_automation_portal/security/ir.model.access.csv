@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_novelty_bo_hiring_portal,hr.novelty.bo.hiring.portal,hr_novelty.model_hr_novelty,group_bo_hiring_portal,1,1,1,0
+access_hr_novelty_event_bo_hiring_portal,hr.novelty.event.bo.hiring.portal,hr_novelty.model_hr_novelty_event,group_bo_hiring_portal,1,0,0,0
+access_hr_novelty_type_bo_hiring_portal,hr.novelty.type.bo.hiring.portal,hr_novelty.model_hr_novelty_type,group_bo_hiring_portal,1,0,0,0
+access_hr_novelty_subtype_bo_hiring_portal,hr.novelty.type.subtype.bo.hiring.portal,hr_novelty.model_hr_novelty_type_subtype,group_bo_hiring_portal,1,0,0,0
+access_hr_job_bo_hiring_portal,hr.job.bo.hiring.portal,hr.model_hr_job,group_bo_hiring_portal,1,0,0,0
+access_hr_department_bo_hiring_portal,hr.department.bo.hiring.portal,hr.model_hr_department,group_bo_hiring_portal,1,0,0,0
+access_hr_applicant_bo_hiring_portal,hr.applicant.bo.hiring.portal,hr_recruitment.model_hr_applicant,group_bo_hiring_portal,1,1,0,0
+access_hr_recruitment_stage_bo_hiring_portal,hr.recruitment.stage.bo.hiring.portal,hr_recruitment.model_hr_recruitment_stage,group_bo_hiring_portal,1,0,0,0
+access_hr_experience_time_bo_hiring_portal,hr.experience.time.bo.hiring.portal,hr_curriculum_vitae.model_hr_experience_time,group_bo_hiring_portal,1,0,0,0
+access_recruitment_reason_bo_hiring_portal,recruitment.reason.bo.hiring.portal,recruitment_reason.model_recruitment_reason,group_bo_hiring_portal,1,0,0,0
+access_bo_hiring_project_type_portal,bo.hiring.project.type.portal,bo_hiring_automation.model_bo_hiring_project_type,group_bo_hiring_portal,1,0,0,0
+access_bo_hiring_benefit_package_portal,bo.hiring.benefit.package.portal,bo_hiring_automation.model_bo_hiring_benefit_package,group_bo_hiring_portal,1,0,0,0
+access_bo_hiring_benefit_package_item_portal,bo.hiring.benefit.package.item.portal,bo_hiring_automation.model_bo_hiring_benefit_package_item,group_bo_hiring_portal,1,0,0,0
+access_bo_hiring_interview_comment_portal,bo.hiring.interview.comment.portal,bo_hiring_automation.model_bo_hiring_interview_comment,group_bo_hiring_portal,1,1,1,0
+access_res_partner_bo_hiring_portal,res.partner.bo.hiring.portal,base.model_res_partner,group_bo_hiring_portal,1,0,0,0
+access_res_currency_bo_hiring_portal,res.currency.bo.hiring.portal,base.model_res_currency,group_bo_hiring_portal,1,0,0,0

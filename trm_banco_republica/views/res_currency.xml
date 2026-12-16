@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_currency_form_inherit_trm" model="ir.ui.view">
+        <field name="name">view.currency.form.inherit.trm</field>
+        <field name="model">res.currency</field>
+        <field name="inherit_id" ref="base.view_currency_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="import_trm_from_api"
+                            string="💵 Importar TRM"
+                            type="object"
+                            class="btn o_form_button text-success"
+                            context="{'show_message': True}"
+                            invisible="name != 'USD'"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

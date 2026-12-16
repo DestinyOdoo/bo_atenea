@@ -1,0 +1,28 @@
+.o_tus_facturas .o_tf_badge,
+.o_tf_badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.o_tf_badge_none {
+  background: #eef0f2;
+  color: #5b6570;
+}
+.o_tf_badge_received {
+  background: #e7f1fb;
+  color: #1d4e89;
+}
+.o_tf_badge_processed {
+  background: #ddf3e7;
+  color: #1b7a46;
+}
+.o_tf_badge_error {
+  background: #fde8e8;
+  color: #b42318;
+}
+.o_tf_upload .form-control {
+  max-width: 28rem;
+}

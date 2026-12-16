@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="jd_demo_1" model="jca.details">
+            <field name="name">Destiny Talent Base</field>
+            <field name="code">BtDestiny</field>
+            <field name="type_of_level">Base</field>
+            <field name="description">destiny Talent Base</field>
+        </record>
+
+        <record id="jd_demo_2" model="jca.details">
+            <field name="name">Strategic destiny</field>
+            <field name="code">EsDestiny</field>
+            <field name="type_of_level">Strategic</field>
+            <field name="description">Strategic destiny</field>
+        </record>
+
+        <record id="jd_demo_3" model="jca.details">
+            <field name="name">Tactical destiny</field>
+            <field name="code">Tadestiny</field>
+            <field name="type_of_level">Tactical</field>
+            <field name="description">Tactical Destiny</field>
+        </record>
+    </data>
+</odoo>

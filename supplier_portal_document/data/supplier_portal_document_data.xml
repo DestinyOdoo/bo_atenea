@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="document_type_rut" model="supplier.document.type">
+            <field name="name">RUT</field>
+            <field name="sequence">10</field>
+            <field name="required" eval="True"/>
+            <field name="description">Registro Único Tributario vigente.</field>
+        </record>
+
+        <record id="document_type_bank_cert" model="supplier.document.type">
+            <field name="name">Certificación Bancaria</field>
+            <field name="sequence">20</field>
+            <field name="required" eval="True"/>
+            <field name="description">Certificación bancaria no mayor a 30 días.</field>
+        </record>
+
+        <record id="document_type_id" model="supplier.document.type">
+            <field name="name">Documento de Identidad</field>
+            <field name="sequence">30</field>
+            <field name="required" eval="True"/>
+            <field name="description">Cédula o documento de identificación del representante legal.</field>
+        </record>
+
+        <record id="document_type_commercial_registry" model="supplier.document.type">
+            <field name="name">Cámara de Comercio</field>
+            <field name="sequence">40</field>
+            <field name="required" eval="False"/>
+            <field name="description">Certificado de existencia y representación legal (opcional).</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_contract_payments" model="ir.actions.act_window">
+        <field name="name">Payments</field>
+        <field name="res_model">contracts.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <record id="view_mark_payment_form" model="ir.ui.view">
+        <field name="name">contracts.payment.mark.as.paid.form</field>
+        <field name="model">contracts.payment</field>
+        <field name="arch" type="xml">
+            <form string="Payment" default_order="contract_sequence asc" create="false">
+                <sheet>      
+                    <group>
+                        <field name="contract_status" string="Contract Status"/>
+                        <field name="status" string="Payment Status" invisible="1"/>
+                        <field name="date" readonly="1"/>
+                        <field name="contact" readonly="1"/>
+                        <field name="amount" readonly="1"/>
+                        <field name="bank_id" readonly="status != 'Unpaid' or contract_status == 'Finalized'"/>
+                        <field name="readonly_receipt" invisible="1"/>
+                        <field name="payment_receipt" filename="receipt_filename" readonly="readonly_receipt or contract_status == 'Finalized'" required="1" options="{'no_open': False}"/>
+                        <button name="confirm_payment" string="Confirm Payment" type="object" class="btn btn-primary" 
+                        style="white-space: nowrap;" invisible="status == 'Paid' or contract_status == 'Finalized'" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="contracts_payment_tree" model="ir.ui.view">
+        <field name="name">contracts.payment.tree</field>
+        <field name="model">contracts.payment</field>
+        <field name="arch" type="xml">
+            <tree string="Payments" default_order="date desc" create="false">
+                <field name="payment_sequence" string="Payment Sequence"/>
+                <field name="date"/>
+                <field name="contact"/>
+                <field name="amount"/>
+                <field name="bank_id"/>
+                <field name="status"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

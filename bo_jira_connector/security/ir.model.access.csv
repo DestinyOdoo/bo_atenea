@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bo_jira_project_user,bo.jira.project user,model_bo_jira_project,group_bo_jira_connector_user,1,0,0,0
+access_bo_jira_project_manager,bo.jira.project manager,model_bo_jira_project,group_bo_jira_connector_manager,1,1,1,1
+access_bo_jira_user_user,bo.jira.user user,model_bo_jira_user,group_bo_jira_connector_user,1,0,0,0
+access_bo_jira_user_manager,bo.jira.user manager,model_bo_jira_user,group_bo_jira_connector_manager,1,1,1,1
+access_bo_jira_worklog_summary_user,bo.jira.worklog.summary user,model_bo_jira_worklog_summary,group_bo_jira_connector_user,1,0,0,0
+access_bo_jira_worklog_summary_manager,bo.jira.worklog.summary manager,model_bo_jira_worklog_summary,group_bo_jira_connector_manager,1,1,1,1
+access_bo_jira_worklog_line_user,bo.jira.worklog.line user,model_bo_jira_worklog_line,group_bo_jira_connector_user,1,0,0,0
+access_bo_jira_worklog_line_manager,bo.jira.worklog.line manager,model_bo_jira_worklog_line,group_bo_jira_connector_manager,1,1,1,1
+access_bo_jira_api_log_manager,bo.jira.api.log manager,model_bo_jira_api_log,group_bo_jira_connector_manager,1,0,0,0
+access_bo_jira_sync_worklog_wizard_manager,bo.jira.sync.worklog.wizard manager,model_bo_jira_sync_worklog_wizard,group_bo_jira_connector_manager,1,1,1,1

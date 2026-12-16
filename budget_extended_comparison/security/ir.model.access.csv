@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_budget_comparative_report_user,budget.comparative.report.user,model_budget_comparative_report,account.group_account_user,1,1,1,1
+access_budget_comparative_wizard_user,budget.comparative.wizard.user,model_budget_comparative_wizard,account.group_account_user,1,1,1,1

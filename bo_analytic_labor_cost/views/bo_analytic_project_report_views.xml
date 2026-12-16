@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_analytic_project_report_tree" model="ir.ui.view">
+        <field name="name">bo.analytic.project.report.tree</field>
+        <field name="model">bo.analytic.project.report</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="state == 'final'">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="state"
+                         decoration-info="state == 'generated'"
+                         decoration-success="state == 'final'"
+                         widget="badge"/>
+                <field name="line_count"/>
+                <field name="total_debit" sum="Total Debit"/>
+                <field name="total_credit" sum="Total Credit"/>
+                <field name="total_balance" sum="Total Balance"/>
+                <field name="create_date"/>
+                <field name="currency_id" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_project_report_form" model="ir.ui.view">
+        <field name="name">bo.analytic.project.report.form</field>
+        <field name="model">bo.analytic.project.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_reprocess" type="object"
+                            string="Reprocess" class="btn-primary"
+                            invisible="state != 'generated'"
+                            confirm="This will delete current lines and regenerate the report. Continue?"/>
+                    <button name="action_set_final" type="object"
+                            string="Mark as Final"
+                            invisible="state != 'generated'"
+                            confirm="Final reports become read-only and cannot be reprocessed. Continue?"/>
+                    <button name="action_set_generated" type="object"
+                            string="Set to Generated"
+                            groups="bo_analytic_labor_cost.group_bo_analytic_labor_cost_reopen_final"
+                            invisible="state != 'final'"
+                            confirm="This will reopen the Final report so it can be reprocessed. Continue?"/>
+                    <button name="action_open_dashboard" type="object"
+                            string="Open Dashboard" class="btn-secondary"/>
+                    <button name="action_open_lines" type="object"
+                            string="Open Lines"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="generated,final"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="create_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="line_count"/>
+                            <field name="total_debit"/>
+                            <field name="total_credit"/>
+                            <field name="total_balance"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines">
+                            <field name="line_ids" readonly="state == 'final'">
+                                <tree>
+                                    <field name="date"/>
+                                    <field name="line_type"/>
+                                    <field name="cost_expense_type"/>
+                                    <field name="project_id"/>
+                                    <field name="partner_id"/>
+                                    <field name="brand_id"/>
+                                    <field name="leader_partner_id" optional="show"/>
+                                    <field name="project_reference"/>
+                                    <field name="analytic_account_id"/>
+                                    <field name="general_account_id" optional="show"/>
+                                    <field name="move_partner_id" optional="show"/>
+                                    <field name="employee_id" optional="show"/>
+                                    <field name="debit" sum="Debit"/>
+                                    <field name="credit" sum="Credit"/>
+                                    <field name="balance" sum="Balance"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_project_report_search" model="ir.ui.view">
+        <field name="name">bo.analytic.project.report.search</field>
+        <field name="model">bo.analytic.project.report</field>
+        <field name="arch" type="xml">
+            <search string="Project Reports">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <separator/>
+                <filter name="filter_generated" string="Generated"
+                        domain="[('state', '=', 'generated')]"/>
+                <filter name="filter_final" string="Final"
+                        domain="[('state', '=', 'final')]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_company" string="Company"
+                            context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_project_report_line_tree" model="ir.ui.view">
+        <field name="name">bo.analytic.project.report.line.tree</field>
+        <field name="model">bo.analytic.project.report.line</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date"/>
+                <field name="line_type"/>
+                <field name="cost_expense_type"/>
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <field name="brand_id"/>
+                <field name="leader_partner_id" optional="show"/>
+                <field name="project_reference"/>
+                <field name="analytic_account_id"/>
+                <field name="general_account_id" optional="show"/>
+                <field name="move_partner_id" optional="show"/>
+                <field name="employee_id" optional="show"/>
+                <field name="hours" optional="hide"/>
+                <field name="hourly_rate" optional="hide"/>
+                <field name="name"/>
+                <field name="debit" sum="Total Debit"/>
+                <field name="credit" sum="Total Credit"/>
+                <field name="balance" sum="Total Balance"/>
+                <field name="report_state" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_project_report_line_form" model="ir.ui.view">
+        <field name="name">bo.analytic.project.report.line.form</field>
+        <field name="model">bo.analytic.project.report.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="report_id"/>
+                            <field name="report_state"/>
+                            <field name="line_type"/>
+                            <field name="cost_expense_type"/>
+                            <field name="date"/>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                            <field name="brand_id"/>
+                            <field name="leader_partner_id"/>
+                            <field name="project_reference"/>
+                            <field name="analytic_account_id"/>
+                            <field name="general_account_id"/>
+                            <field name="move_partner_id"/>
+                        </group>
+                    </group>
+                    <group string="Labor Details" invisible="line_type != 'labor'">
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="hours"/>
+                            <field name="hourly_rate"/>
+                        </group>
+                    </group>
+                    <group string="Amounts">
+                        <group>
+                            <field name="debit"/>
+                            <field name="credit"/>
+                            <field name="balance"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="analytic_line_id"/>
+                            <field name="labor_cost_id"/>
+                            <field name="contract_id"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_project_report_line_search" model="ir.ui.view">
+        <field name="name">bo.analytic.project.report.line.search</field>
+        <field name="model">bo.analytic.project.report.line</field>
+        <field name="arch" type="xml">
+            <search string="Project Analytic Report">
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <field name="brand_id"/>
+                <field name="leader_partner_id"/>
+                <field name="project_reference"/>
+                <field name="analytic_account_id"/>
+                <field name="general_account_id"/>
+                <field name="move_partner_id"/>
+                <field name="employee_id"/>
+                <field name="name"/>
+                <field name="date"/>
+                <separator/>
+                <filter name="filter_analytic" string="Analytic Lines"
+                        domain="[('line_type', '=', 'analytic')]"/>
+                <filter name="filter_labor" string="Labor Costs"
+                        domain="[('line_type', '=', 'labor')]"/>
+                <separator/>
+                <filter name="filter_cost" string="Cost"
+                        domain="[('cost_expense_type', '=', 'cost')]"/>
+                <filter name="filter_expense" string="Expense"
+                        domain="[('cost_expense_type', '=', 'expense')]"/>
+                <filter name="filter_income" string="Income"
+                        domain="[('cost_expense_type', '=', 'income')]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_project" string="Project"
+                            context="{'group_by': 'project_id'}"/>
+                    <filter name="group_partner" string="Customer"
+                            context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_brand" string="Brand"
+                            context="{'group_by': 'brand_id'}"/>
+                    <filter name="group_leader" string="Project Leader"
+                            context="{'group_by': 'leader_partner_id'}"/>
+                    <filter name="group_reference" string="Reference"
+                            context="{'group_by': 'project_reference'}"/>
+                    <filter name="group_analytic" string="Analytic Account"
+                            context="{'group_by': 'analytic_account_id'}"/>
+                    <filter name="group_general_account" string="Financial Account"
+                            context="{'group_by': 'general_account_id'}"/>
+                    <filter name="group_move_partner" string="Third Party"
+                            context="{'group_by': 'move_partner_id'}"/>
+                    <filter name="group_cost_expense" string="Cost / Expense"
+                            context="{'group_by': 'cost_expense_type'}"/>
+                    <filter name="group_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_line_type" string="Line Type"
+                            context="{'group_by': 'line_type'}"/>
+                    <filter name="group_date" string="Date"
+                            context="{'group_by': 'date'}"/>
+                    <filter name="group_project_date" string="Project and Date"
+                            context="{'group_by': 'project_id:date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_project_report_line_pivot" model="ir.ui.view">
+        <field name="name">bo.analytic.project.report.line.pivot</field>
+        <field name="model">bo.analytic.project.report.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Project Analytic Report">
+                <field name="project_id" type="row"/>
+                <field name="brand_id" type="row"/>
+                <field name="cost_expense_type" type="row"/>
+                <field name="analytic_account_id" type="row"/>
+                <field name="partner_id" type="col"/>
+                <field name="line_type" type="col"/>
+                <field name="debit" type="measure"/>
+                <field name="credit" type="measure"/>
+                <field name="balance" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_project_report_line_graph" model="ir.ui.view">
+        <field name="name">bo.analytic.project.report.line.graph</field>
+        <field name="model">bo.analytic.project.report.line</field>
+        <field name="arch" type="xml">
+            <graph string="Project Analytic Report" type="bar" stacked="True">
+                <field name="project_id"/>
+                <field name="cost_expense_type"/>
+                <field name="line_type"/>
+                <field name="credit" type="measure"/>
+                <field name="debit" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_bo_analytic_project_report" model="ir.actions.act_window">
+        <field name="name">Project Reports</field>
+        <field name="res_model">bo.analytic.project.report</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Generate a project cost report to keep history by period.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_bo_analytic_project_report_line" model="ir.actions.act_window">
+        <field name="name">Project Report Lines</field>
+        <field name="res_model">bo.analytic.project.report.line</field>
+        <field name="view_mode">tree,pivot,graph,form</field>
+        <field name="context">{'search_default_group_project': 1}</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_supplier_portal_document_root"
+              name="Documentación Proveedores"
+              sequence="46"
+              web_icon="supplier_portal_document,static/description/icon.png"
+              groups="supplier_portal_document.group_supplier_document_manager"/>
+
+    <menuitem id="menu_supplier_document_type"
+              name="Tipos de Documento"
+              parent="menu_supplier_portal_document_root"
+              action="action_supplier_document_type"
+              sequence="10"
+              groups="supplier_portal_document.group_supplier_document_manager"/>
+
+    <menuitem id="menu_supplier_payment_platform"
+              name="Plataformas de Pago"
+              parent="menu_supplier_portal_document_root"
+              action="action_supplier_payment_platform"
+              sequence="15"
+              groups="supplier_portal_document.group_supplier_document_manager"/>
+
+    <menuitem id="menu_supplier_document_line"
+              name="Documentos de Proveedores"
+              parent="menu_supplier_portal_document_root"
+              action="action_supplier_document_line"
+              sequence="20"
+              groups="supplier_portal_document.group_supplier_document_manager"/>
+
+    <menuitem id="menu_supplier_partners_pending_review"
+              name="Proveedores en Revisión"
+              parent="menu_supplier_portal_document_root"
+              action="action_supplier_partners_pending_review"
+              sequence="30"
+              groups="supplier_portal_document.group_supplier_document_manager"/>
+
+    <menuitem id="menu_supplier_portal_document_config"
+              name="Configuración"
+              parent="menu_supplier_portal_document_root"
+              sequence="90"
+              groups="supplier_portal_document.group_supplier_document_manager"/>
+
+    <menuitem id="menu_supplier_document_notify_config"
+              name="Usuarios de notificación"
+              parent="menu_supplier_portal_document_config"
+              action="action_supplier_document_notify_config"
+              sequence="10"
+              groups="supplier_portal_document.group_supplier_document_manager"/>
+
+</odoo>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sin noupdate: aplica el bloque de puntaje al actualizar el módulo. -->
+    <record id="partner_completed_survey_email" model="mail.template">
+        <field name="body_html" type="html">
+            <t t-name="completed_survey_email">
+                <div style="max-width: 600px; margin: 0 auto; font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333;">
+                    <div style="background-color: #f4f4f4; padding: 20px; text-align: center; margin-bottom: 20px;">
+                        <img t-att-src="object.company_id.logo" alt="Company Logo"
+                             style="max-height: 50px; max-width: 200px;"/>
+                    </div>
+
+                    <div style="padding: 0 20px;">
+                        <h2 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">
+                            Dear <t t-out="object.name"/>,
+                        </h2>
+
+                        <p>Please find below the completed survey results for your reference.</p>
+
+                        <div style="background-color: #f9f9f9; border-left: 4px solid #3498db; padding: 10px; margin: 15px 0;">
+                            <strong>Survey: <t t-out="ctx.get('survey_name')"/></strong>
+                        </div>
+
+                        <div style="margin: 20px 0;">
+                            <strong>Answers:</strong>
+                            <div style="margin-top: 10px;">
+                                <t t-out="ctx.get('survey_answers_html') or ''"/>
+                            </div>
+                        </div>
+
+                        <div style="background-color: #eaf6ff; border-left: 4px solid #3498db; padding: 12px; margin: 20px 0;">
+                            <strong>Tu puntaje es: <t t-out="ctx.get('survey_score') or '0'"/></strong>
+                        </div>
+
+                        <p style="text-align: center; margin: 25px 0;">
+                            <a t-att-href="ctx.get('survey_print_url')" style="display: inline-block; background-color: #3498db; color: white; padding: 12px 25px;
+                           text-decoration: none; border-radius: 5px; font-weight: bold; text-transform: uppercase;
+                           box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: background-color 0.3s ease;">
+                                View Full Survey
+                            </a>
+                        </p>
+
+                        <p style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #ecf0f1;">
+                            Best regards,
+                            <br/>
+                            <strong>
+                                <t t-out="object.company_id.name"/>
+                                Team
+                            </strong>
+                        </p>
+                    </div>
+
+                    <div style="background-color: #f4f4f4; color: #7f8c8d; text-align: center; padding: 10px; font-size: 0.8em; margin-top: 20px;">
+                        ©
+                        <t t-out="ctx.get('year', '2024')"/>
+                        <t t-out="object.company_id.name"/>. All rights reserved.
+                    </div>
+                </div>
+            </t>
+        </field>
+    </record>
+</odoo>

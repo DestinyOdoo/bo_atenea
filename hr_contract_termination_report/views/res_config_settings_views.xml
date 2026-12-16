@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_hr_contract_termination" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.contract.termination</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr']" position="inside">
+                <block title="Terminación de contrato" name="hr_contract_termination_sign_settings">
+                    <setting string="Notificación al firmar documentos"
+                             help="Correos que reciben un aviso por cada documento firmado (desistimiento o liquidación). Separe varios correos con coma, punto y coma o un correo por línea.">
+                        <field name="termination_sign_notify_emails"
+                               placeholder="verificacion@empresa.com, contabilidad@empresa.com"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

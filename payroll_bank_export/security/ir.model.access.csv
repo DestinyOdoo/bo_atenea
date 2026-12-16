@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payroll_bank_export_config_user,payroll.bank.export.config.user,model_payroll_bank_export_config,hr_payroll.group_hr_payroll_user,1,1,1,0
+access_payroll_bank_export_config_manager,payroll.bank.export.config.manager,model_payroll_bank_export_config,hr_payroll.group_hr_payroll_manager,1,1,1,1
+access_payroll_bank_export_line_user,payroll.bank.export.line.user,model_payroll_bank_export_line,hr_payroll.group_hr_payroll_user,1,0,0,0
+access_payroll_bank_export_line_manager,payroll.bank.export.line.manager,model_payroll_bank_export_line,hr_payroll.group_hr_payroll_manager,1,1,1,1
+access_payroll_bank_export_record_user,payroll.bank.export.record.user,model_payroll_bank_export_record,hr_payroll.group_hr_payroll_user,1,0,0,0
+access_payroll_bank_export_record_manager,payroll.bank.export.record.manager,model_payroll_bank_export_record,hr_payroll.group_hr_payroll_manager,1,1,1,1

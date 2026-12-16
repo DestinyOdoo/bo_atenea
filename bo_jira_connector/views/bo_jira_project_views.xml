@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_jira_project_tree" model="ir.ui.view">
+        <field name="name">bo.jira.project.tree</field>
+        <field name="model">bo.jira.project</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="not active">
+                <field name="jira_key"/>
+                <field name="name"/>
+                <field name="odoo_project_id"/>
+                <field name="last_sync_date"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_jira_project_form" model="ir.ui.view">
+        <field name="name">bo.jira.project.form</field>
+        <field name="model">bo.jira.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="sync_from_jira" type="object" string="Sync from Jira"
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="jira_key"/>
+                            <field name="jira_id"/>
+                            <field name="odoo_project_id"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="last_sync_date"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_jira_project" model="ir.actions.act_window">
+        <field name="name">Jira Projects</field>
+        <field name="res_model">bo.jira.project</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

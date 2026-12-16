@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+      Prestación de servicios. Chosen when hr.contract.type name/code matches
+      prestación + servicios. Signature page uses the same geometry as the
+      indefinite letter so the Sign coordinates stay valid.
+    -->
+    <template id="bo_hiring_service_contract" name="Hiring service contract">
+        <div class="o_bo_hiring_contract_letter" style="font-family: DejaVu Sans, Arial, Helvetica, sans-serif; color: #222; font-size: 13px; line-height: 1.4;">
+            <h4 style="text-align: center; margin: 0 0 18px 0;">
+                <strong>CONTRATO DE PRESTACIÓN DE SERVICIOS</strong>
+            </h4>
+            <p class="text-justify" style="font-size: 13px;">
+                <strong t-out="legal_rep_name"/>, mayor de edad, identificado con cédula de ciudadanía No.
+                <t t-out="legal_rep_vat"/>, actuando en nombre y representación de
+                <strong t-out="company_name"/> con Nit. <t t-out="company_vat"/>,
+                quien en adelante se denominará el CONTRATANTE,
+                <strong t-out="worker_name"/>, mayor de edad con documento de identificación
+                <strong t-out="worker_identification"/> y quien para los efectos
+                del presente documento se denominará el CONTRATISTA, acuerdan celebrar el presente.
+            </p>
+            <p style="text-align: center; font-size: 13px; margin: 12px 0;">
+                <strong>ACUERDO</strong>
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                El cual se regirá por las siguientes cláusulas:
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>PRIMERA.- OBJETO:</b> El CONTRATISTA se obliga con el CONTRATANTE a ejecutar de forma
+                independiente, con plena autonomía y cumpliendo con las fechas de entrega y calidad exigida
+                por el CONTRATANTE los trabajos y demás actividades propias del servicio contratado, el cual
+                deberá realizar de forma autónoma e independiente, todo esto sujeto a la demanda del cliente. El
+                servicio contratado consistirá en cumplir con las funciones de <strong t-out="job_name"/>.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>SEGUNDA-DURACIÓN O PLAZO:</b> El presente contrato tendrá una duración de
+                <strong t-out="duration_label"/>,
+                contados a partir del <t t-out="start_day"/> de <t t-out="start_month"/> de <t t-out="start_year"/>
+                hasta el día <t t-out="end_day"/> de <t t-out="end_month"/> de <t t-out="end_year"/>
+                y será renovado por mutuo acuerdo entre las partes previa suscripción del correspondiente otrosí.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>TERCERA.- VALOR DEL SERVICIO:</b> EL CONTRATANTE pagará a EL CONTRATISTA la suma de
+                <strong t-out="service_wage_words"/>, (<t t-out="service_wage"/>) mensuales<t t-if="show_flex_benefits">
+                distribuidos en una remuneración de <strong t-out="fix_wage_words"/> (<t t-out="fix_wage"/>)
+                y beneficios adicionales <strong t-out="flex_wage_words"/> (<t t-out="flex_wage"/>)</t>,
+                previa presentación del respectivo soporte de cobro, la cual será
+                realizada por el CONTRATISTA y deberá adjuntar los documentos exigidos por la ley.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>CUARTA: FORMA DE PAGO.-</b> EL CONTRATANTE pagará las cuentas de cobro presentadas por EL
+                CONTRATISTA dentro de los ocho (8) días hábiles siguientes a su radicación previa verificación y
+                aprobación.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>QUINTA. PRESTACIÓN DEL SERVICIO CONTRATADO.-</b> De conformidad con lo señalado en la
+                cláusula primera de este documento, EL CONTRATISTA prestará sus servicios dentro de los
+                horarios de disponibilidad de EL CONTRATANTE, y con observancia de los requerimientos y
+                necesidades del mismo.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>SEXTA. OBLIGACIONES DEL CONTRATANTE.-</b> deberá facilitar acceso a la información y
+                elementos que sean necesarios, de manera oportuna, para la debida ejecución del objeto del
+                contrato, y, se obliga a pagar el precio pactado en la cláusula tercera de este contrato.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>SÉPTIMA. OBLIGACIONES DE EL CONTRATISTA.-</b> En desarrollo del presente contrato EL
+                CONTRATISTA se obliga a 1) Dar cumplimiento a las pautas que le señale EL CONTRATANTE para
+                la prestación del servicio objeto del presente contrato; 2) Utilizar los instrumentos que considere
+                necesarios para el efectivo desarrollo del objeto del presente contrato; 3) Presentarse en las
+                instalaciones de EL CONTRATANTE para ejecutar el servicio contratado cuando éste así lo
+                requiera; 4) Asumir de manera directa los riesgos propios de la ejecución del objeto del presente
+                contrato; 5) Allegar las cuentas de cobro o el soporte correspondiente que se presenten al final de
+                cada mes para efectos del pago del servicio prestado.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>OCTAVA. EXCLUSIÓN DE RELACIÓN LABORAL.-</b> Las partes reconocen que EL CONTRATISTA
+                actuará en forma independiente, con plena autonomía técnica y de dirección en la ejecución del
+                servicio contratado. De esta forma, las partes reconocen que EL CONTRATISTA tiene plena
+                libertad para cumplir sus obligaciones y ejecutar los servicios contratados de acuerdo con su
+                disponibilidad y necesidades y por sus propios medios. En consecuencia, la relación jurídica que
+                se crea mediante la suscripción del presente contrato es de carácter netamente comercial y se
+                regirá por las normas propias del Derecho Comercial, quedando excluido del presente contrato
+                cualquier tipo de vínculo de carácter laboral.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>NOVENA. SUPERVISIÓN.-</b> El CONTRATANTE o su representante supervisará la ejecución del
+                servicio encomendado, y podrá formular las observaciones del caso, para ser analizadas
+                conjuntamente con El CONTRATISTA.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>DÉCIMA. CONFIDENCIALIDAD.-</b> EL CONTRATISTA se abstendrá de divulgar, publicar o comunicar,
+                directa o indirectamente a terceros la información, documentos, videos, imágenes, grabaciones o
+                cualquier otro tipo de instrumento al cual tenga acceso durante la ejecución de la investigación o
+                que se encuentre relacionada con la realización o ejecución de este contrato y, en especial con la
+                información relacionada con los negocios y actividades de EL CONTRATANTE, sin perjuicio de
+                que la información sea o no considerada como confidencial o importante, puesto que ambas
+                partes convienen expresamente que toda información que reciba EL CONTRATISTA de parte de
+                EL CONTRATANTE, con ocasión de este convenio se considera importante y confidencial y, por lo
+                tanto, divulgar o transmitirla a terceros no autorizados puede llegar a causar daño en la
+                conducción de los negocios y actividades de EL CONTRATANTE, o en su reputación. Por
+                consiguiente, la violación de lo expresado en esta cláusula se considerará grave incumplimiento
+                de este convenio y dará derecho a EL CONTRATANTE, a terminarlo unilateralmente y con justa
+                causa, sin perjuicio de cualquier otro derecho que pueda tener, conforme a la ley para reclamar
+                las indemnizaciones del caso. Las Partes declaran que es de carácter confidencial cualquier
+                información, documento o procedimiento de EL CONTRATANTE o de las sociedades filiales,
+                subsidiarias, matrices, subordinadas, relacionadas o empresas, personas naturales, accionistas,
+                clientes o terceros relacionados con éste o sobre el cual tenga conocimiento el CONTRATISTA en
+                desarrollo del presente convenio de práctica o con ocasión de éste, que no sea de conocimiento
+                público, especialmente aquella información privilegiada respecto de operaciones, transacciones o
+                negocios, o el valor de los mismos, que resulte sensible para la operación del CONTRATANTE o
+                de terceros. En tal sentido, el CONTRATISTA no sólo se obliga a no dar a conocer la información
+                confidencial que llegue a conocer, sino que se abstendrá de utilizar dicha información para la
+                obtención de un provecho personal o para terceros. El CONTRATISTA, a la terminación de su
+                contrato de prestación de servicios por cualquier causa, devolverá inmediatamente a EL
+                CONTRATANTE cualquier documento, información o elemento que le haya sido entregado para
+                efecto del cumplimiento de sus funciones.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>DÉCIMA PRIMERA. PROPIEDAD INTELECTUAL.-</b> Teniendo en cuenta el objeto del contrato de
+                prestación de servicios suscrito entre las partes, EL CONTRATANTE y El CONTRATISTA acuerdan
+                que todas las invenciones y trabajos originales de autor (incluyendo descubrimientos, ideas,
+                mejoras, software, hardware o diseños de sistemas, ya sean patentables/registrables o no),
+                concebidos o hechos por el CONTRATISTA durante la ejecución del presente convenio y que de
+                alguna manera se relacionen con el objeto de este, pertenecerán al EL CONTRATANTE. En
+                consecuencia, de lo anterior, el CONTRATISTA se obliga a informar a EL CONTRATANTE sobre la
+                existencia de dichas invenciones y/o trabajos originales. El CONTRATISTA accederá a facilitar el
+                cumplimiento oportuno de las correspondientes formalidades y dará su firma o extenderá los
+                poderes y documentos que eventualmente sean necesarios para el reconocimiento formal de los
+                derechos patrimoniales de autor al EL CONTRATANTE cuando así se lo solicite el CONTRATANTE,
+                sin que éste quede obligado al pago de compensación adicional alguna. Igualmente convienen
+                las partes que todo lo que cree, invente, descubra, desarrolle o mejore el CONTRATISTA, con
+                ocasión del presente convenio, pertenece al el CONTRATANTE, sin necesidad de autorización
+                alguna, de conformidad con lo dispuesto en el Artículo 539 del Código de Comercio en
+                concordancia con el primer inciso de los Artículos 22, 88, 114 de la Decisión 486 de 2000 de la
+                Comisión de la Comunidad Andina de Naciones. En consecuencia, el CONTRATANTE tendrá el
+                derecho de hacer patentar o registrar a su nombre o a nombre de terceros esos inventos, mejoras,
+                diseños o esquemas, respetándose el derecho del CONTRATISTA de ser mencionado como
+                inventor o descubridor si así lo desea. <b>PARÁGRAFO.</b> En todo caso, las partes reconocen y aceptan,
+                que todas las invenciones y trabajos originales de autor (incluyendo descubrimientos, ideas,
+                mejoras, software, hardware o diseños de sistemas, ya sean patentables/registrables o no),
+                concebidos o hechos por el CONTRATISTA durante la ejecución del presente convenio, se
+                consideran y acuerdan por las partes necesarios para el ejercicio de las actividades habituales del
+                CONTRATISTA, por lo que conforme lo establecido en el Artículo 20 de la Ley 23 de 1982,
+                modificado por el Artículo 28 de la Ley 1450 de 2011, los derechos patrimoniales que se deriven
+                de los mismos pertenecerán al EL CONTRATANTE.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>DÉCIMA SEGUNDA. TERMINACIÓN.-</b> El presente contrato terminará por acuerdo entre las partes y
+                unilateralmente por el incumplimiento de las obligaciones derivadas del contrato.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>DÉCIMA TERCERA. TERMINACIÓN ANTICIPADA DEL CONTRATO.-</b> Sin perjuicio de lo establecido
+                en la cláusula anterior, EL CONTRATANTE podrá en cualquier momento dar por terminado el
+                presente contrato, dando aviso por escrito a EL CONTRATISTA con una antelación no inferior a
+                quince (15) días calendario, sin que esté obligado a pagar suma alguna como indemnización, salvo
+                el pago de las horas acreditadas por EL CONTRATISTA para el período mensual correspondiente,
+                y sin que se entienda como un incumplimiento de su parte.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>DÉCIMA CUARTA. GASTOS E IMPUESTOS.-</b> Los gastos e impuestos que demande la legalización
+                y ejecución del presente contrato correrán por cuenta de EL CONTRATISTA.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>DÉCIMA QUINTA. DOMICILIO.-</b> Para todos los efectos legales, se fija como domicilio contractual a
+                la ciudad de <t t-out="city"/> en el país de Colombia.
+            </p>
+
+            <t t-call="bo_hiring_automation.bo_hiring_contract_signature_page">
+                <t t-set="sign_employer_title">EL CONTRATANTE</t>
+                <t t-set="sign_employer_name" t-value="legal_rep_name"/>
+                <t t-set="sign_employer_line2">Representante legal</t>
+                <t t-set="sign_employer_line3" t-value="company_name"/>
+                <t t-set="sign_worker_title">EL CONTRATISTA</t>
+                <t t-set="sign_worker_name" t-value="worker_name"/>
+                <t t-set="sign_worker_line2" t-value="'C.C. %s' % (worker_identification or '')"/>
+                <t t-set="sign_worker_line3" t-value="''"/>
+                Las partes suscriben el presente documento el día <t t-out="sign_day"/> de <t t-out="sign_month"/> del año <t t-out="sign_year"/>, en la ciudad de <t t-out="city"/> D.C.
+            </t>
+        </div>
+    </template>
+
+    <template id="report_bo_hiring_service_contract">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="company" t-value="doc._bo_hiring_contract_company()"/>
+                <div class="article"
+                     t-att-data-oe-model="doc._name"
+                     t-att-data-oe-id="doc.id">
+                    <div class="page" style="padding: 0 10mm;">
+                        <t t-set="vals" t-value="doc._bo_hiring_contract_letter_values()"/>
+                        <t t-set="extra" t-value="doc._bo_hiring_service_contract_placeholders()"/>
+                        <t t-call="bo_hiring_automation.bo_hiring_service_contract">
+                            <t t-set="company_name" t-value="vals['company_name']"/>
+                            <t t-set="company_vat" t-value="vals['company_vat']"/>
+                            <t t-set="legal_rep_name" t-value="vals['legal_rep_name']"/>
+                            <t t-set="legal_rep_vat" t-value="vals['legal_rep_vat']"/>
+                            <t t-set="worker_name" t-value="vals['worker_name']"/>
+                            <t t-set="worker_identification" t-value="vals['worker_identification']"/>
+                            <t t-set="job_name" t-value="vals['job_name']"/>
+                            <t t-set="city" t-value="vals['city']"/>
+                            <t t-set="duration_label" t-value="extra['duration_label']"/>
+                            <t t-set="start_day" t-value="extra['start_day']"/>
+                            <t t-set="start_month" t-value="extra['start_month']"/>
+                            <t t-set="start_year" t-value="extra['start_year']"/>
+                            <t t-set="end_day" t-value="extra['end_day']"/>
+                            <t t-set="end_month" t-value="extra['end_month']"/>
+                            <t t-set="end_year" t-value="extra['end_year']"/>
+                            <t t-set="sign_day" t-value="extra['sign_day']"/>
+                            <t t-set="sign_month" t-value="extra['sign_month']"/>
+                            <t t-set="sign_year" t-value="extra['sign_year']"/>
+                            <t t-set="service_wage" t-value="extra['service_wage']"/>
+                            <t t-set="service_wage_words" t-value="extra['service_wage_words']"/>
+                            <t t-set="fix_wage" t-value="extra['fix_wage']"/>
+                            <t t-set="fix_wage_words" t-value="extra['fix_wage_words']"/>
+                            <t t-set="flex_wage" t-value="extra['flex_wage']"/>
+                            <t t-set="flex_wage_words" t-value="extra['flex_wage_words']"/>
+                            <t t-set="show_flex_benefits" t-value="extra['show_flex_benefits']"/>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_bo_hiring_service_contract" model="ir.actions.report">
+        <field name="name">Hiring service contract</field>
+        <field name="model">hr.applicant</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bo_hiring_automation.report_bo_hiring_service_contract</field>
+        <field name="report_file">bo_hiring_automation.report_bo_hiring_service_contract</field>
+        <field name="print_report_name">'Prestacion de servicios - %s' % (object.bo_hiring_contract_full_name or object.partner_name or object.display_name)</field>
+        <field name="paperformat_id" ref="paperformat_bo_hiring_contract_letter"/>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+</odoo>

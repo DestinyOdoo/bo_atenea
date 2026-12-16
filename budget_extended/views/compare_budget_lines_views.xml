@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- 	<record id="compare_budget_lines_form_view" model="ir.ui.view">
+        <field name="name">compare.budget.lines.form</field>
+        <field name="model">compare.budget.lines</field>
+        <field eval="100" name="priority"/>
+        <field name="arch" type="xml">
+            <form string="Budget">
+                <sheet>
+                    <group>
+                        <field name="general_budget_id"/>
+                        <field name="account_id"/>
+                        <field name="account_name"/>
+                        <field name="company_id"/>
+                        <field name="currency_id"/>
+                        <field name="debit"/>
+                        <field name="credit"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+ -->
+    <record id="view_compare_budget_lines_tree" model="ir.ui.view">
+        <field name="name">compare.budget.lines.tree</field>
+        <field name="model">compare.budget.lines</field>
+        <field name="arch" type="xml">
+            <tree string="Compare Budget Lines">
+                <field name="general_budget_id"/>
+                <field name="analytic_account_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="planned_amount"/>
+                <field name="practical_amount"/>
+                <field name="theoritical_amount"/>
+                <field name="currency_id"/>
+                <field name="is_above_budget"/>
+            </tree>
+        </field>
+    </record>
+
+
+    
+    <record id="action_compare_budget_lines" model="ir.actions.act_window">
+        <field name="name">Compare Budget Lines</field>
+        <field name="res_model">compare.budget.lines</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="budget_extended.view_compare_budget_lines_tree"/>
+        <field name="context">{}</field>
+        <field name="domain">[]</field>
+    </record>
+
+
+</odoo>

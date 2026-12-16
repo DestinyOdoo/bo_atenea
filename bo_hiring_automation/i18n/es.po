@@ -1,0 +1,1469 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_hiring_automation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-19 12:00+0000\n"
+"PO-Revision-Date: 2026-10-19 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bo_hiring_automation
+#: model:ir.module.category,name:bo_hiring_automation.module_category_bo_hiring_automation
+msgid "Hiring Automation"
+msgstr "Automatización de contratación"
+
+#. module: bo_hiring_automation
+#: model:res.groups,name:bo_hiring_automation.group_bo_hiring_user
+msgid "User"
+msgstr "Usuario"
+
+#. module: bo_hiring_automation
+#: model:res.groups,name:bo_hiring_automation.group_bo_hiring_manager
+msgid "Administrator"
+msgstr "Administrador"
+
+#. module: bo_hiring_automation
+#: model:ir.actions.act_window,name:bo_hiring_automation.action_bo_hiring_onboarding_document
+#: model:ir.ui.menu,name:bo_hiring_automation.menu_bo_hiring_onboarding_document
+msgid "Onboarding Documents"
+msgstr "Documentos de onboarding"
+
+#. module: bo_hiring_automation
+#: model:ir.model,name:bo_hiring_automation.model_bo_hiring_onboarding_document
+msgid "Hiring Onboarding Document"
+msgstr "Documento de onboarding de contratación"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_onboarding_document__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_onboarding_document__document_type
+msgid "Type"
+msgstr "Tipo"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_onboarding_document__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_onboarding_document__attachment_id
+msgid "File"
+msgstr "Archivo"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_onboarding_document__url
+msgid "URL"
+msgstr "URL"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_onboarding_document__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__bo_hiring_onboarding_document__document_type__document
+msgid "Document"
+msgstr "Documento"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__bo_hiring_onboarding_document__document_type__video
+msgid "Video"
+msgstr "Video"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__bo_hiring_onboarding_document__document_type__topic
+msgid "Topic"
+msgstr "Tema"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__bo_hiring_onboarding_document__document_type__link
+msgid "Link"
+msgstr "Enlace"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_job__bo_hiring_survey_id
+msgid "Mandatory Survey"
+msgstr "Encuesta obligatoria"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_job__bo_hiring_publication
+msgid "Publication Draft"
+msgstr "Borrador de convocatoria"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_job__bo_hiring_linkedin_text
+msgid "LinkedIn Text"
+msgstr "Texto de LinkedIn"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_job__bo_hiring_report_html
+msgid "Candidate Report"
+msgstr "Informe de candidatos"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_score
+msgid "AI Score"
+msgstr "Puntaje IA"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_rank_reason
+msgid "Ranking Reason"
+msgstr "Motivo del ranking"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_recommendation
+msgid "AI Recommendation"
+msgstr "Recomendación IA"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_feedback_draft
+msgid "Feedback Draft"
+msgstr "Borrador de feedback"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_ethical_state
+msgid "Feedback Review"
+msgstr "Revisión del feedback"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_ethical_notes
+msgid "Ethical Review Notes"
+msgstr "Notas de la revisión ética"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_survey_report
+msgid "Survey Report"
+msgstr "Informe de encuesta"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_offer_body
+msgid "Offer Draft"
+msgstr "Borrador de oferta"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_background_state
+msgid "Background Check"
+msgstr "Antecedentes"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_survey_done
+msgid "Survey Completed"
+msgstr "Encuesta completada"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_novelty__bo_hiring_profile_ready
+msgid "Profile Ready"
+msgstr "Ficha lista"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_novelty__bo_hiring_profile_notes
+msgid "Profile Check"
+msgstr "Revisión de la ficha"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_res_config_settings__bo_hiring_linkedin_access_token
+msgid "LinkedIn Access Token"
+msgstr "Token de acceso de LinkedIn"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_res_config_settings__bo_hiring_linkedin_author_urn
+msgid "LinkedIn Author URN"
+msgstr "URN del autor en LinkedIn"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_res_config_settings__bo_hiring_sign_template_id
+msgid "Offer Sign Template"
+msgstr "Plantilla de Sign de la oferta"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_recommendation__pending
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_background_state__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_recommendation__selected
+msgid "Selected"
+msgstr "Seleccionado"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_recommendation__backup
+msgid "Backup"
+msgstr "Suplente"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_recommendation__discard
+msgid "Not recommended"
+msgstr "No recomendado"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_ethical_state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_ethical_state__approved
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_ethical_state__blocked
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_ethical_state__sent
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_background_state__clear
+msgid "Clear"
+msgstr "Sin anotaciones"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_background_state__records
+msgid "Records found"
+msgstr "Con anotaciones"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_job_form_inherit_bo_hiring
+msgid "Draft Publication"
+msgstr "Redactar convocatoria"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_job_form_inherit_bo_hiring
+msgid "Share on LinkedIn"
+msgstr "Compartir en LinkedIn"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_job_form_inherit_bo_hiring
+msgid "Rank Applicants"
+msgstr "Rankear postulantes"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_job_form_inherit_bo_hiring
+msgid "Publication"
+msgstr "Convocatoria"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_job_form_inherit_bo_hiring
+msgid "Comparison"
+msgstr "Comparación"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_job_form_inherit_bo_hiring
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_novelty_form_inherit_bo_hiring
+msgid "Hiring AI"
+msgstr "IA de contratación"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Rank"
+msgstr "Rankear"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Send Survey"
+msgstr "Enviar encuesta"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Survey Report"
+msgstr "Informe de encuesta"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Draft Feedback"
+msgstr "Borrador de feedback"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Ethical Review"
+msgstr "Revisión ética"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Send Feedback"
+msgstr "Enviar feedback"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Prepare Offer"
+msgstr "Preparar oferta"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Background Checklist"
+msgstr "Lista de antecedentes"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Send Onboarding"
+msgstr "Enviar onboarding"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Feedback"
+msgstr "Feedback"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Survey"
+msgstr "Encuesta"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Offer"
+msgstr "Oferta"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_employee_form_inherit_bo_hiring
+msgid "Send Onboarding Pack"
+msgstr "Enviar paquete de onboarding"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_novelty_form_inherit_bo_hiring
+msgid "Check Recruitment Profile"
+msgstr "Revisar ficha de contratación"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_bo_hiring_onboarding_document_form
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "Access Token"
+msgstr "Token de acceso"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "Author URN"
+msgstr "URN del autor"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "Sign Template"
+msgstr "Plantilla de Sign"
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_applicant_feedback
+msgid "Applicant: rejection feedback"
+msgstr "Postulante: feedback de no selección"
+
+#. module: bo_hiring_automation
+#: model:mail.template,subject:bo_hiring_automation.mail_template_applicant_feedback
+msgid "Actualización de su postulación"
+msgstr "Actualización de su postulación"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hiring_common.py:0
+msgid "You need the Hiring Automation user group."
+msgstr "Necesita el grupo Usuario de Automatización de contratación."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Only a Hiring Automation administrator can send the feedback."
+msgstr "Solo un administrador de Automatización de contratación puede enviar el feedback."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Only a Hiring Automation administrator can prepare the offer."
+msgstr "Solo un administrador de Automatización de contratación puede preparar la oferta."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+#: code:addons/bo_hiring_automation/models/hr_employee.py:0
+msgid "Only a Hiring Automation administrator can send the onboarding pack."
+msgstr "Solo un administrador de Automatización de contratación puede enviar el paquete de onboarding."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_job.py:0
+msgid "Only a Hiring Automation administrator can share the job on LinkedIn."
+msgstr "Solo un administrador de Automatización de contratación puede compartir el cargo en LinkedIn."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Set the offer Sign template in Hiring Automation settings."
+msgstr "Defina la plantilla de Sign de la oferta en los ajustes de Automatización de contratación."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_job.py:0
+msgid "Set the LinkedIn access token and author URN in Hiring Automation settings."
+msgstr "Defina el token de LinkedIn y el URN del autor en los ajustes de Automatización de contratación."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Set the mandatory survey on job \"%s\" before preparing an offer."
+msgstr "Defina la encuesta obligatoria en el cargo \"%s\" antes de preparar una oferta."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Applicant \"%s\" must complete the survey \"%s\" before the offer. This step cannot be skipped."
+msgstr "El postulante \"%s\" debe completar la encuesta \"%s\" antes de la oferta. Este paso no se puede saltar."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Applicant \"%s\" has no job."
+msgstr "El postulante \"%s\" no tiene cargo."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Set the mandatory survey on the job first."
+msgstr "Defina primero la encuesta obligatoria en el cargo."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The applicant needs an email or a contact."
+msgstr "El postulante necesita un correo o un contacto."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "No completed survey was found for \"%s\"."
+msgstr "No se encontró una encuesta completada para \"%s\"."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Draft the feedback before the ethical review."
+msgstr "Redacte el feedback antes de la revisión ética."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Feedback for \"%s\" is not approved. Run the ethical review again."
+msgstr "El feedback de \"%s\" no está aprobado. Ejecute de nuevo la revisión ética."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The applicant has no email."
+msgstr "El postulante no tiene correo."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Create the applicant contact before the offer."
+msgstr "Cree el contacto del postulante antes de la oferta."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The Sign template \"%s\" has no signer role."
+msgstr "La plantilla de Sign \"%s\" no tiene un rol de firmante."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+#: code:addons/bo_hiring_automation/models/hr_employee.py:0
+msgid "Configure at least one onboarding document."
+msgstr "Configure al menos un documento de onboarding."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_job.py:0
+msgid "Generate the publication draft before sharing on LinkedIn."
+msgstr "Genere el borrador de la convocatoria antes de compartirla en LinkedIn."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_job.py:0
+msgid "This job has no active applicants to rank."
+msgstr "Este cargo no tiene postulantes activos para rankear."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "Profile check applies only to recruitment novelties."
+msgstr "La revisión de ficha aplica solo a novedades de contratación."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hiring_onboarding_document.py:0
+msgid "Onboarding item \"%s\" needs a file."
+msgstr "El elemento de onboarding \"%s\" necesita un archivo."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hiring_onboarding_document.py:0
+msgid "Onboarding item \"%s\" needs a URL."
+msgstr "El elemento de onboarding \"%s\" necesita una URL."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_employee.py:0
+msgid "Employee \"%s\" has no work contact to receive the onboarding pack."
+msgstr "El empleado \"%s\" no tiene un contacto de trabajo para recibir el paquete de onboarding."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hiring_common.py:0
+msgid "The AI agent returned an unexpected response."
+msgstr "El agente de IA devolvió una respuesta inesperada."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The hiring request could not be reviewed automatically. It stays in draft."
+msgstr "No se pudo revisar la solicitud de contratación de forma automática. Queda en borrador."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The hiring request could not be approved: %s"
+msgstr "No se pudo aprobar la solicitud de contratación: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The hiring profile is complete. The request was approved automatically."
+msgstr "La ficha de contratación está completa. La solicitud se aprobó automáticamente."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The hiring profile is complete and is waiting for the second approval."
+msgstr "La ficha de contratación está completa y queda a la espera de la segunda aprobación."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The profile is incomplete."
+msgstr "La ficha está incompleta."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "Missing: %s"
+msgstr "Falta: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The hiring request needs changes."
+msgstr "La solicitud de contratación necesita cambios."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "Hiring request %s"
+msgstr "Solicitud de contratación %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "Hiring request"
+msgstr "Solicitud de contratación"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The hiring request needs changes. The requester was notified by email."
+msgstr "La solicitud de contratación necesita cambios. Se notificó por correo a quien la solicitó."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The job position was published for recruitment."
+msgstr "El puesto se publicó para la convocatoria."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/ir_attachment.py:0
+msgid "The resume was saved, but the applicant could not be ranked automatically."
+msgstr "La hoja de vida se guardó, pero no se pudo rankear al postulante de forma automática."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+#: model:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+#: model:ir.ui.view,arch_db:bo_hiring_automation.view_bo_hiring_interview_wizard_form
+msgid "Schedule Interview"
+msgstr "Programar entrevista"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Configure the interview invitation template."
+msgstr "Configure la plantilla de invitación a la entrevista."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Interview invitation"
+msgstr "Invitación a la entrevista"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Set the interview date."
+msgstr "Indique la fecha de la entrevista."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The interview duration must be greater than zero."
+msgstr "La duración de la entrevista debe ser mayor que cero."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Interview: %s"
+msgstr "Entrevista: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/bo_hiring_interview_wizard.py:0
+msgid "Select the applicant."
+msgstr "Seleccione el postulante."
+
+#. module: bo_hiring_automation
+#: model:ir.ui.view,arch_db:bo_hiring_automation.view_bo_hiring_interview_wizard_form
+msgid "Schedule"
+msgstr "Programar"
+
+#. module: bo_hiring_automation
+#: model:ir.ui.view,arch_db:bo_hiring_automation.view_bo_hiring_interview_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_interview_wizard__start
+msgid "Start"
+msgstr "Inicio"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_interview_wizard__duration
+msgid "Duration"
+msgstr "Duración"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_interview_notes
+msgid "Interview Notes"
+msgstr "Observaciones de la entrevista"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_feedback_decision
+msgid "Feedback Decision"
+msgstr "Decisión del feedback"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_res_config_settings__bo_hiring_interview_mail_template_id
+msgid "Interview Invitation"
+msgstr "Invitación a la entrevista"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_selection_outcome
+msgid "Selection"
+msgstr "Selección"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_selection_outcome__chosen
+msgid "Chosen"
+msgstr "Elegido"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_selection_outcome__discarded
+msgid "Discarded"
+msgstr "Descartado"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_selection_outcome__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_rejection_reason
+msgid "Rejection Reason"
+msgstr "Motivo del rechazo"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_rejection_review
+msgid "Rejection Review"
+msgstr "Revisión del rechazo"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_not_selected_notified
+msgid "Not Selected Notice Sent"
+msgstr "Aviso de no selección enviado"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_res_config_settings__bo_hiring_thanks_mail_template_id
+msgid "Thanks for Participating"
+msgstr "Agradecimiento por participar"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_res_config_settings__bo_hiring_rejection_mail_template_id
+msgid "Not Selected"
+msgstr "No seleccionado"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The request has placeholder or incoherent text in: %s"
+msgstr "La solicitud tiene texto de relleno o sin coherencia en: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Configure the not-selected email template."
+msgstr "Configure la plantilla de correo de no seleccionado."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The not-selected message was sent with the polished reason."
+msgstr "Se envió el mensaje de no seleccionado con el motivo pulido."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Configure the thanks-for-participating email template."
+msgstr "Configure la plantilla de agradecimiento por participar."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The thanks message was not sent because this applicant has no email."
+msgstr "No se envió el agradecimiento porque esta postulación no tiene correo."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "One vacancy is open. %(count)s other applicant(s) were thanked for participating."
+msgstr "Hay una vacante. Se agradeció la participación a %(count)s postulación(es)."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Without email: %s"
+msgstr "Sin correo: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Portal selection: %(outcome)s. %(notes)s"
+msgstr "Selección del portal: %(outcome)s. %(notes)s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The rejection was saved, but it was not sent. The tone review blocked the message. See the chatter."
+msgstr "El rechazo se guardó, pero no se envió. La revisión de tono bloqueó el mensaje. Revise el chatter."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The rejection was reviewed, polished and sent."
+msgstr "El rechazo se revisó, se pulió y se envió."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "There is more than one vacancy. The survey was already sent."
+msgstr "Hay más de una vacante. La encuesta ya estaba enviada."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "There is more than one vacancy. The survey was sent."
+msgstr "Hay más de una vacante. Se envió la encuesta."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The selection was saved. No email was sent."
+msgstr "La selección se guardó. No se envió correo."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The selection was saved, but the follow-up could not be completed."
+msgstr "La selección se guardó, pero no se pudo completar el seguimiento."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The selection was saved, but the follow-up could not be completed. See the chatter."
+msgstr "La selección se guardó, pero no se pudo completar el seguimiento. Revise el chatter."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Rejection review: %s"
+msgstr "Revisión del rechazo: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "ready to send"
+msgstr "listo para enviar"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "blocked"
+msgstr "bloqueado"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Original: %s"
+msgstr "Texto original: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Polished: %s"
+msgstr "Pulido: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Application update"
+msgstr "Actualización de la postulación"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_novelty__bo_hiring_wage_min
+msgid "Minimum wage"
+msgstr "Salario mínimo"
+
+#. module: bo_hiring_automation
+#: model:ir.ui.view,arch_db:bo_hiring_automation.view_hr_novelty_form_inherit_bo_hiring
+msgid "Maximum wage"
+msgstr "Salario máximo"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The minimum wage cannot be negative."
+msgstr "El salario mínimo no puede ser negativo."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The minimum wage cannot be greater than the maximum wage."
+msgstr "El salario mínimo no puede ser mayor que el salario máximo."
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_res_config_settings__bo_hiring_novelty_blocked_mail_template_id
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "Could Not Generate"
+msgstr "No se pudo generar"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,help:bo_hiring_automation.field_res_config_settings__bo_hiring_novelty_blocked_mail_template_id
+msgid "Email posted on the hiring request chatter when it cannot be generated. The message is kept."
+msgstr "Correo publicado en el chatter de la solicitud cuando no se puede generar. El mensaje se conserva."
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "Template posted on the chatter and emailed when the hiring request cannot be generated. The email is not deleted."
+msgstr "Plantilla publicada en el chatter y enviada por correo cuando la solicitud no se puede generar. El correo no se borra."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "The hiring request could not be generated."
+msgstr "No se pudo generar la solicitud de contratación."
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_novelty_not_generated
+msgid "Hiring request: could not be generated"
+msgstr "Solicitud de contratación: no se pudo generar"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,help:bo_hiring_automation.field_res_config_settings__bo_hiring_interview_mail_template_id
+msgid "Email posted on the applicant chatter when an interview is scheduled. The message is kept."
+msgstr "Correo publicado en el chatter del postulante cuando se agenda la entrevista. El mensaje se conserva."
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "Template posted on the chatter and emailed when an interview is scheduled. The email is not deleted."
+msgstr "Plantilla publicada en el chatter y enviada por correo cuando se agenda la entrevista. El correo no se borra."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The interview was scheduled, but the feedback draft could not be created: %s"
+msgstr "La entrevista quedó agendada, pero no se pudo crear el borrador del feedback: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The interview was scheduled, but the feedback draft could not be created."
+msgstr "La entrevista quedó agendada, pero no se pudo crear el borrador del feedback."
+
+#. module: bo_hiring_automation
+msgid "Survey Invitation"
+msgstr "Invitación a la encuesta"
+
+#. module: bo_hiring_automation
+msgid "Applicant Onboarding"
+msgstr "Onboarding del postulante"
+
+#. module: bo_hiring_automation
+msgid "Employee Onboarding"
+msgstr "Onboarding del empleado"
+
+#. module: bo_hiring_automation
+msgid "Onboarding"
+msgstr "Incorporación"
+
+#. module: bo_hiring_automation
+msgid "Onboarding Pack"
+msgstr "Paquete de onboarding"
+
+#. module: bo_hiring_automation
+msgid "Onboarding pack"
+msgstr "Paquete de onboarding"
+
+#. module: bo_hiring_automation
+msgid "Survey Link"
+msgstr "Enlace de la encuesta"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Configure the survey invitation template."
+msgstr "Configure la plantilla de invitación a la encuesta."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Configure the feedback email template."
+msgstr "Configure la plantilla del correo de feedback."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Configure the applicant onboarding template."
+msgstr "Configure la plantilla de onboarding del postulante."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_employee.py:0
+msgid "Configure the employee onboarding template."
+msgstr "Configure la plantilla de onboarding del empleado."
+
+#. module: bo_hiring_automation
+msgid "Email posted on the applicant chatter when a single vacancy is filled. The message is kept."
+msgstr "Correo publicado en el chatter del postulante cuando se cubre la única vacante. El mensaje se conserva."
+
+#. module: bo_hiring_automation
+msgid "Email posted on the applicant chatter after the tone review. The message is kept."
+msgstr "Correo publicado en el chatter del postulante después de la revisión de tono. El mensaje se conserva."
+
+#. module: bo_hiring_automation
+msgid "Email posted on the applicant chatter with the survey link. The message is kept."
+msgstr "Correo publicado en el chatter del postulante con el enlace de la encuesta. El mensaje se conserva."
+
+#. module: bo_hiring_automation
+msgid "Email posted on the applicant chatter when the approved feedback is sent. The message is kept."
+msgstr "Correo publicado en el chatter del postulante cuando se envía el feedback aprobado. El mensaje se conserva."
+
+#. module: bo_hiring_automation
+msgid "Email posted on the applicant chatter with the onboarding pack. The message is kept."
+msgstr "Correo publicado en el chatter del postulante con el paquete de onboarding. El mensaje se conserva."
+
+#. module: bo_hiring_automation
+msgid "Email posted on the employee chatter with the onboarding pack. The message is kept."
+msgstr "Correo publicado en el chatter del empleado con el paquete de onboarding. El mensaje se conserva."
+
+#. module: bo_hiring_automation
+msgid "Template posted on the chatter and emailed when the only vacancy is filled. The email is not deleted."
+msgstr "Plantilla publicada en el chatter y enviada por correo cuando se cubre la única vacante. El correo no se borra."
+
+#. module: bo_hiring_automation
+msgid "Template posted on the chatter and emailed after the tone review. The email is not deleted."
+msgstr "Plantilla publicada en el chatter y enviada por correo después de la revisión de tono. El correo no se borra."
+
+#. module: bo_hiring_automation
+msgid "Template posted on the chatter and emailed with the survey link. The email is not deleted."
+msgstr "Plantilla publicada en el chatter y enviada por correo con el enlace de la encuesta. El correo no se borra."
+
+#. module: bo_hiring_automation
+msgid "Template posted on the chatter and emailed when the approved feedback is sent. The email is not deleted."
+msgstr "Plantilla publicada en el chatter y enviada por correo cuando se envía el feedback aprobado. El correo no se borra."
+
+#. module: bo_hiring_automation
+msgid "Template posted on the applicant chatter with the onboarding pack. The email is not deleted."
+msgstr "Plantilla publicada en el chatter del postulante con el paquete de onboarding. El correo no se borra."
+
+#. module: bo_hiring_automation
+msgid "Template posted on the employee chatter with the onboarding pack. The email is not deleted."
+msgstr "Plantilla publicada en el chatter del empleado con el paquete de onboarding. El correo no se borra."
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_interview_event_id
+msgid "Interview"
+msgstr "Entrevista"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_interview_feedback_ready
+msgid "Interview Feedback Drafted"
+msgstr "Borrador del feedback de la entrevista"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_calendar_event__bo_hiring_interview
+msgid "Hiring Interview"
+msgstr "Entrevista de contratación"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_feedback_decision__rejected
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "Invitation Template"
+msgstr "Plantilla de invitación"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,help:bo_hiring_automation.field_hr_novelty__bo_hiring_wage_min
+msgid "Lower end of the salary range. The assigned wage is the maximum."
+msgstr "Extremo inferior del rango salarial. El salario asignado es el máximo."
+
+#. module: bo_hiring_automation
+msgid "Profile Sheet"
+msgstr "Ficha de perfil"
+
+#. module: bo_hiring_automation
+msgid "Profile Sheet Filename"
+msgstr "Nombre del archivo de la ficha"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_job.py:0
+msgid "The profile sheet must be a PDF file."
+msgstr "La ficha de perfil debe ser un archivo PDF."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The survey was already sent."
+msgstr "La encuesta ya fue enviada."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The survey was sent."
+msgstr "Se envió la encuesta."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Hiring Request"
+msgstr "Solicitud de contratación"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Survey Fit"
+msgstr "Aptitud de la encuesta"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Suitable"
+msgstr "Apto"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Not suitable"
+msgstr "No apto"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Offer Prepared"
+msgstr "Oferta preparada"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "This job has no hiring request."
+msgstr "Este puesto no tiene una solicitud de contratación."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The applicant is suitable, but no Hiring Automation administrator was found to prepare the offer."
+msgstr "El postulante es apto, pero no se encontró un administrador de automatización de contratación para preparar la oferta."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The survey was completed, but the review could not be created: %s"
+msgstr "La encuesta se completó, pero no se pudo crear la revisión: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The survey was completed, but the review could not be created."
+msgstr "La encuesta se completó, pero no se pudo crear la revisión."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The Tendisk analyst did not mark the applicant as suitable for the job. The offer was not sent."
+msgstr "El analista de Tendisk no marcó al postulante como apto para el cargo. No se envió la oferta."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The applicant is suitable, but the offer could not be prepared: %s"
+msgstr "El postulante es apto, pero no se pudo preparar la oferta: %s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The applicant is suitable, but the offer could not be prepared."
+msgstr "El postulante es apto, pero no se pudo preparar la oferta."
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_novelty__bo_hiring_wage_negotiable
+msgid "Salary to be agreed"
+msgstr "Salario a convenir"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,help:bo_hiring_automation.field_hr_novelty__bo_hiring_wage_negotiable
+msgid "When enabled, minimum and maximum wages are not required."
+msgstr "Si se activa, el salario mínimo y máximo no son obligatorios."
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_novelty__bo_hiring_applicant_ids
+msgid "Applicants"
+msgstr "Postulaciones"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_novelty__bo_hiring_applicant_count
+msgid "Applications"
+msgstr "Cantidad de postulaciones"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_novelty_form_inherit_bo_hiring
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_novelty_form_notifications_inherit_bo_hiring
+msgid "Recruitment progress"
+msgstr "Avance del reclutamiento"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_process_stage
+msgid "Hiring Process"
+msgstr "Proceso de contratación"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_process_stage__new
+msgid "Application received"
+msgstr "Postulación recibida"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_process_stage__ranked
+msgid "Ranked"
+msgstr "Ranqueado"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_process_stage__interview
+msgid "Interview"
+msgstr "Entrevista"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_process_stage__feedback
+msgid "Requester feedback"
+msgstr "Feedback del solicitante"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_process_stage__survey
+msgid "Survey"
+msgstr "Encuesta"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_process_stage__offer
+msgid "Offer"
+msgstr "Oferta"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_process_stage__hired
+msgid "Hiring"
+msgstr "Contratación"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields.selection,name:bo_hiring_automation.selection__hr_applicant__bo_hiring_process_stage__discarded
+msgid "Discarded"
+msgstr "Descartado"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_novelty_form_inherit_bo_hiring
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_novelty_form_notifications_inherit_bo_hiring
+msgid "Applicant"
+msgstr "Postulante"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_chosen_feedback
+msgid "Chosen feedback"
+msgstr "Feedback del elegido"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,help:bo_hiring_automation.field_hr_applicant__bo_hiring_chosen_feedback
+msgid "Message sent to the applicant when the selection is Chosen. Editable before sending."
+msgstr "Mensaje que se envía al postulante cuando la selección es Elegido. Editable antes de enviarlo."
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_applicant_chosen_feedback
+msgid "Applicant: chosen feedback"
+msgstr "Postulante: feedback del elegido"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Write the chosen feedback before sending it."
+msgstr "Escriba el feedback del elegido antes de enviarlo."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Configure the chosen-feedback email template."
+msgstr "Configure la plantilla de correo del feedback del elegido."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The chosen feedback was sent to the applicant."
+msgstr "Se envió el feedback del elegido al postulante."
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Message sent when the applicant is Chosen"
+msgstr "Mensaje que se envía cuando el postulante es Elegido"
+
+#. module: bo_hiring_automation
+#: model:ir.model,name:bo_hiring_automation.model_bo_hiring_interview_comment
+msgid "Hiring Interview Comment"
+msgstr "Comentario de entrevista"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_interview_comment_ids
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Interviewer comments"
+msgstr "Comentarios de entrevistadores"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_interview_comment__interviewer_id
+msgid "Interviewer"
+msgstr "Entrevistador"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_interview_comment__comment
+msgid "Feedback"
+msgstr "Feedback"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_interview_comment__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_interview_comment__applicant_id
+msgid "Applicant"
+msgstr "Postulante"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_res_config_settings__bo_hiring_novelty_created_mail_template_id
+msgid "Hiring Request Created"
+msgstr "Solicitud de contratación creada"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,help:bo_hiring_automation.field_res_config_settings__bo_hiring_novelty_created_mail_template_id
+msgid "Email posted on the hiring request chatter when it is created. The message is kept."
+msgstr "Correo publicado en el chatter de la solicitud cuando se crea. El mensaje se conserva."
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "Created"
+msgstr "Creada"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.res_config_settings_view_form_bo_hiring
+msgid "Template posted on the chatter and emailed when the hiring request is created. The email is not deleted."
+msgstr "Plantilla publicada en el chatter y enviada por correo cuando se crea la solicitud. El correo no se borra."
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_novelty_created
+msgid "Hiring request: created"
+msgstr "Solicitud de contratación: creada"
+
+#. module: bo_hiring_automation
+#: model:mail.template,subject:bo_hiring_automation.mail_template_novelty_created
+msgid "La solicitud de contratación {{ object.name or '' }} fue creada"
+msgstr "La solicitud de contratación {{ object.name or '' }} fue creada"
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_interview_invitation
+msgid "Applicant: interview invitation"
+msgstr "Postulante: invitación a entrevista"
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_applicant_not_selected
+msgid "Applicant: not selected"
+msgstr "Postulante: no seleccionado"
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_applicant_survey
+msgid "Applicant: survey invitation"
+msgstr "Postulante: invitación a encuesta"
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_applicant_onboarding
+msgid "Applicant: onboarding pack"
+msgstr "Postulante: paquete de onboarding"
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_employee_onboarding
+msgid "Employee: onboarding pack"
+msgstr "Empleado: paquete de onboarding"
+
+#. module: bo_hiring_automation
+#: model:mail.template,name:bo_hiring_automation.mail_template_applicant_thanks
+msgid "Applicant: thanks for participating"
+msgstr "Postulante: gracias por participar"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "Profile reviewed."
+msgstr "Perfil revisado."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "Job"
+msgstr "Cargo"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_novelty.py:0
+msgid "Another recruitment process already used %(origin)s. A temporary job %(copy)s was created for this request."
+msgstr "Otro proceso de reclutamiento ya usaba %(origin)s. Se creó el cargo temporal %(copy)s para esta solicitud."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_job.py:0
+msgid "Salary range: %(min)s - %(max)s %(currency)s"
+msgstr "Rango salarial: %(min)s - %(max)s %(currency)s"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Hiring completed for %(applicant)s. The recruitment request was set to Processed."
+msgstr "Contratación completada para %(applicant)s. La solicitud de reclutamiento pasó a Procesada."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "The applicant was marked as Selected. No email was sent; continue the process when Chosen is set."
+msgstr "El postulante quedó como Seleccionado. No se envió correo; continúe el proceso cuando marque Elegido."
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_interview_wizard__user_ids
+msgid "Invite users"
+msgstr "Invitar usuarios"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,help:bo_hiring_automation.field_bo_hiring_interview_wizard__user_ids
+msgid "Internal users invited to the interview. All of them receive the invitation email."
+msgstr "Usuarios internos invitados a la entrevista. Todos reciben el correo de invitación."
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_bo_hiring_interview_wizard_form
+msgid "Add interviewers or observers..."
+msgstr "Agregar entrevistadores u observadores..."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Meeting link:"
+msgstr "Enlace de la reunión:"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "No email address found for the applicant or invited users."
+msgstr "No hay correo del postulante ni de los usuarios invitados."
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,help:bo_hiring_automation.field_bo_hiring_interview_wizard__user_ids
+msgid "Internal users invited with the applicant. One email is sent to the applicant and these users together."
+msgstr "Usuarios internos invitados junto con el postulante. Se envía un solo correo al postulante y a estos usuarios."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "applicant"
+msgstr "postulante"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "the position"
+msgstr "el puesto"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"Thank you for taking part in the selection process for %(job)s. "
+"We are pleased to let you know that you have been chosen to continue. "
+"We will contact you soon with the next steps.\n"
+"\n"
+"Best regards."
+msgstr ""
+"Hola %(name)s,\n"
+"\n"
+"Gracias por participar en el proceso de selección para %(job)s. "
+"Nos complace informarle que ha sido elegido para continuar. "
+"Pronto nos pondremos en contacto con los siguientes pasos.\n"
+"\n"
+"Saludos cordiales."
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Applicant data"
+msgstr "Datos del postulante"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Contract terms"
+msgstr "Datos del contrato"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_contract_type_id
+msgid "Contract type"
+msgstr "Tipo de contrato"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_worker_address
+msgid "Worker address"
+msgstr "Dirección del trabajador"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_wage
+msgid "Full wage"
+msgstr "Salario completo"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_fix_wage_amount
+msgid "Fixed wage"
+msgstr "Salario fijo"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_flex_wage_amount
+msgid "Flexible wage"
+msgstr "Salario flexible"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_fix_wage_perc
+msgid "Fixed wage percentage"
+msgstr "Porcentaje salario fijo"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_flex_wage_perc
+msgid "Flexible wage percentage"
+msgstr "Porcentaje salario flexible"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_flex_wage_ids
+msgid "Flexible wage details"
+msgstr "Detalle salario flexible"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Flexible wage details"
+msgstr "Detalle salario flexible"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant_contract.py:0
+msgid "Fixed wage cannot exceed the full wage."
+msgstr "El salario fijo no puede superar el salario completo."
+
+
+#. module: bo_hiring_automation
+#: model:ir.model,name:bo_hiring_automation.model_bo_hiring_benefit_package
+msgid "Hiring Benefit Package"
+msgstr "Paquete de beneficios"
+
+#. module: bo_hiring_automation
+#: model:ir.model,name:bo_hiring_automation.model_bo_hiring_benefit_package_item
+msgid "Hiring Benefit Package Item"
+msgstr "Ítem del paquete de beneficios"
+
+#. module: bo_hiring_automation
+#: model:ir.actions.act_window,name:bo_hiring_automation.action_bo_hiring_benefit_package
+#: model:ir.ui.menu,name:bo_hiring_automation.menu_bo_hiring_benefit_package
+msgid "Benefit Packages"
+msgstr "Paquetes de beneficios"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_benefit_package_id
+msgid "Benefit package"
+msgstr "Paquete de beneficios"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_bo_hiring_benefit_package__item_ids
+msgid "Benefit items"
+msgstr "Ítems de beneficios"
+
+#. module: bo_hiring_automation
+#: model:ir.model.fields,field_description:bo_hiring_automation.field_hr_applicant__bo_hiring_workflow_stage
+msgid "Hiring workflow stage"
+msgstr "Etapa del flujo de contratación"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Sync with LinkedIn"
+msgstr "Sincronizar con LinkedIn"
+
+#. module: bo_hiring_automation
+#: model_terms:ir.ui.view,arch_db:bo_hiring_automation.view_hr_applicant_form_inherit_bo_hiring
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Applicant rejected from Hiring Automation."
+msgstr "Postulante rechazado desde Hiring Automation."
+
+#. module: bo_hiring_automation
+#: code:addons/bo_hiring_automation/models/hr_applicant.py:0
+msgid "Set a job position before syncing with LinkedIn."
+msgstr "Define un puesto antes de sincronizar con LinkedIn."

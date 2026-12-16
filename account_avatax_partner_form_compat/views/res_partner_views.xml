@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Must be a CHILD of hr_destiny.view_partner_form_inherit, not a sibling
+        of base.view_partner_form.
+
+        Sibling inherits are ordered by (priority, id). account_avatax uses
+        default priority 16; a priority-99 sibling runs AFTER Avatax and the
+        xpath still fails during install.
+
+        Child views are applied immediately after their parent in the combine
+        tree, so the div exists before Avatax's xpath is evaluated.
+    -->
+    <record id="view_partner_form_avatax_compat" model="ir.ui.view">
+        <field name="name">res.partner.form.avatax.compat</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="hr_destiny.view_partner_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_address_format')]/field[@name='country_id'][not(parent::div[@name='partner_address_country'])]"
+                   position="replace"
+                   optional="True">
+                <div name="partner_address_country" class="d-flex justify-content-between">
+                    <field name="country_id"
+                           placeholder="Country"
+                           class="o_address_country"
+                           options="{'no_open': True, 'no_create': True}"
+                           readonly="type == 'contact' and parent_id"/>
+                </div>
+            </xpath>
+            <!-- Ensure the named div exists even if country was already wrapped
+                 without the name Avatax expects (defensive). -->
+            <xpath expr="//div[hasclass('o_address_format')]/div[@name='partner_address_country']"
+                   position="attributes"
+                   optional="True">
+                <attribute name="name">partner_address_country</attribute>
+                <attribute name="class">d-flex justify-content-between</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

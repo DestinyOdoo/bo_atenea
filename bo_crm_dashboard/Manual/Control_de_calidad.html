@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de calidad — BackOffice CRM Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#142033; --muted:#5c6b80; --line:rgba(20,32,51,.1); --brand:#1d4e89; --ok:#1d4e89; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Outfit,system-ui,sans-serif; color:var(--ink); background:#e8eef6; line-height:1.5; }
+    .app { display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+    nav { position:sticky; top:0; height:100vh; padding:24px 16px; background:#0d1f3d; color:#e8eef8; overflow:auto; }
+    nav h1 { font-family:Fraunces,Georgia,serif; font-size:1.15rem; margin:8px 0 4px; }
+    nav p { margin:0 0 16px; opacity:.7; font-size:.85rem; }
+    nav a { display:block; color:#d6e4f5; text-decoration:none; padding:7px 0; font-size:.92rem; }
+    main { padding:28px 22px 64px; max-width:980px; }
+    header.hero { background:linear-gradient(145deg,#0d1f3d,#1d4e89); color:#fff; border-radius:22px; padding:26px; margin-bottom:14px; }
+    header.hero h2 { font-family:Fraunces,Georgia,serif; font-weight:560; margin:8px 0; font-size:2rem; }
+    .pills { display:flex; gap:8px; flex-wrap:wrap; }
+    .pills span { border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:4px 10px; font-size:.8rem; }
+    section { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; margin-bottom:12px; }
+    h3 { font-family:Fraunces,Georgia,serif; color:var(--brand); margin:0 0 8px; font-weight:560; }
+    h4 { margin:14px 0 6px; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+    code { background:#e7eef8; padding:.1em .35em; border-radius:5px; }
+    .cmd { background:#0d1f3d; color:#d6e6ff; border-radius:12px; padding:12px 14px; font-family:ui-monospace,monospace; font-size:.88rem; }
+    .check { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px dashed #e4ebf5; }
+    .check.on { background:#eef5ff; }
+    .progress { height:8px; background:#e4ebf5; border-radius:999px; overflow:hidden; margin:8px 0; }
+    .progress span { display:block; height:100%; width:0; background:linear-gradient(90deg,#1d4e89,#7eb6ff); }
+    .stop { background:#fff4ec; border-radius:12px; padding:10px 12px; }
+    @media (max-width:800px) { .app { grid-template-columns:1fr; } nav { position:relative; height:auto; } }
+    @media print { nav { display:none; } .app { display:block; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <nav>
+      <div style="letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;opacity:.6">Informe QA</div>
+      <h1>CRM Dashboard</h1>
+      <p>17.0.1.0.0</p>
+      <a href="#instalar">1. Instalar</a>
+      <a href="#config">2. Configuración</a>
+      <a href="#reglas">3. Reglas</a>
+      <a href="#plan">4. Plan de pruebas</a>
+      <a href="#salida">5. Salida</a>
+    </nav>
+    <main>
+      <header class="hero">
+        <div class="pills">
+          <span>bo_crm_dashboard</span>
+          <span>BackOffice SAS</span>
+          <span>Odoo 17</span>
+        </div>
+        <h2>Control de calidad</h2>
+        <p>Cómo dejar el ambiente, qué probar y dónde mirar el resultado. El uso diario está en el manual.</p>
+      </header>
+
+      <section id="instalar">
+        <h3>1. Instalar</h3>
+        <div class="cmd">odoo-bin -d NOMBRE_BD -i bo_crm_dashboard --stop-after-init</div>
+        <p>Hace falta <code>sale_management</code>, <code>sale_crm</code>, <code>crm</code> y <code>bo_quotation_extended</code>. Entre con un usuario de Ventas y el idioma en español.</p>
+      </section>
+
+      <section id="config">
+        <h3>2. Configuración que debe existir</h3>
+        <table>
+          <thead><tr><th>Qué</th><th>Dónde</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>Tipos iniciales</td><td>Ventas → Configuración → Tipos de proyecto</td><td>Desarrollo, Consultoría, Formación, Operación / Fee</td></tr>
+            <tr><td>Tipo nuevo</td><td>La misma lista</td><td>Se puede elegir en la cotización</td></tr>
+            <tr><td>Caliente</td><td>CRM → Etapas → Grupo del dashboard</td><td>Esas oportunidades entran como Caliente</td></tr>
+            <tr><td>Activo</td><td>Grupo Activo en una etapa ganada</td><td>No se suma como venta aprobada</td></tr>
+            <tr><td>Enlace</td><td>HTML Proposal</td><td>Se ve en Pipeline comercial, sin capturarlo de nuevo</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="reglas">
+        <h3>3. Reglas del informe</h3>
+        <table>
+          <tbody>
+            <tr><td>Borrador sin etapa caliente</td><td>Fuera del tablero.</td></tr>
+            <tr><td>Cotización enviada</td><td>Caliente, aunque la etapa no tenga grupo.</td></tr>
+            <tr><td>Pedido confirmado o etapa ganada</td><td>Aprobado.</td></tr>
+            <tr><td>Ganada con grupo Activo</td><td>Activo.</td></tr>
+            <tr><td>Oportunidad perdida o cotización cancelada</td><td>Perdido.</td></tr>
+            <tr><td>Hay Capex u Opex</td><td>El valor es el gran total.</td></tr>
+            <tr><td>No hay Capex ni Opex</td><td>El valor es el monto sin impuestos.</td></tr>
+            <tr><td>Comisiones de la tarjeta</td><td>Suman todo el pipeline.</td></tr>
+            <tr><td>Ciclo</td><td>Cierre real de la oportunidad menos fecha de primer envío.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="plan">
+        <h3>4. Plan de pruebas</h3>
+        <div class="progress"><span id="bar"></span></div>
+        <p id="count" style="color:#5c6b80">0 aprobados</p>
+
+        <h4>A. Instalación</h4>
+        <label class="check"><input type="checkbox"><span><b>A1.</b> Instalar el módulo sin error.</span></label>
+        <label class="check"><input type="checkbox"><span><b>A2.</b> Ventas muestra Dashboard.</span></label>
+        <label class="check"><input type="checkbox"><span><b>A3.</b> Tipos de proyecto trae los cuatro valores y deja crear otro.</span></label>
+        <label class="check"><input type="checkbox"><span><b>A4.</b> Un usuario sin Ventas no ve el menú.</span></label>
+
+        <h4>B. Cotización</h4>
+        <label class="check"><input type="checkbox"><span><b>B1.</b> La pestaña Pipeline comercial tiene Propuesta, Inversión, Comisión y Resultado.</span></label>
+        <label class="check"><input type="checkbox"><span><b>B2.</b> Capex 100, Opex 10, meses 3 y 10 % dejan total Opex 30, gran total 130 y comisión 13.</span></label>
+        <label class="check"><input type="checkbox"><span><b>B3.</b> Costo 40 y otras comisiones 5 dejan utilidad 72.</span></label>
+        <label class="check"><input type="checkbox"><span><b>B4.</b> Con fecha de primer envío y cierre de la oportunidad, el ciclo es la diferencia en días.</span></label>
+        <label class="check"><input type="checkbox"><span><b>B5.</b> Al procesar el ZIP, el enlace aparece en Pipeline comercial.</span></label>
+
+        <h4>C. Estados</h4>
+        <label class="check"><input type="checkbox"><span><b>C1.</b> Borrador en etapa Caliente entra como Caliente.</span></label>
+        <label class="check"><input type="checkbox"><span><b>C2.</b> Cotización enviada sin grupo entra como Caliente.</span></label>
+        <label class="check"><input type="checkbox"><span><b>C3.</b> Pedido confirmado entra como Aprobado.</span></label>
+        <label class="check"><input type="checkbox"><span><b>C4.</b> Etapa ganada con grupo Activo entra como Activo y no suma en ventas aprobadas.</span></label>
+        <label class="check"><input type="checkbox"><span><b>C5.</b> Oportunidad perdida entra como Perdido.</span></label>
+        <label class="check"><input type="checkbox"><span><b>C6.</b> Borrador sin grupo no aparece.</span></label>
+
+        <h4>D. Tablero</h4>
+        <label class="check"><input type="checkbox"><span><b>D1.</b> Se ven la franja, las ocho tarjetas, el top 5, la dona, país, tipo y la tabla.</span></label>
+        <label class="check"><input type="checkbox"><span><b>D2.</b> Sin Capex ni Opex, el valor es el monto sin impuestos.</span></label>
+        <label class="check"><input type="checkbox"><span><b>D3.</b> Dos aprobadas del mismo cliente se suman en el top 5.</span></label>
+        <label class="check"><input type="checkbox"><span><b>D4.</b> Un clic en la fila abre esa cotización.</span></label>
+        <label class="check"><input type="checkbox"><span><b>D5.</b> Actualizar refleja un cambio recién guardado.</span></label>
+        <label class="check"><input type="checkbox"><span><b>D6.</b> La tasa de cierre no mete Activo en el numerador.</span></label>
+        <label class="check"><input type="checkbox"><span><b>D7.</b> La comisión de la tarjeta incluye caliente, activo, aprobado y perdido.</span></label>
+      </section>
+
+      <section id="salida">
+        <h3>5. Salida</h3>
+        <div class="stop"><strong>Fallo bloqueante.</strong> El módulo no instala, el gran total no es Capex + Opex × meses, o una cotización enviada no entra al tablero.</div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const boxes = [...document.querySelectorAll(".check input")];
+    const bar = document.getElementById("bar");
+    const count = document.getElementById("count");
+    function paint() {
+      const n = boxes.filter((box) => box.checked).length;
+      boxes.forEach((box) => box.closest(".check").classList.toggle("on", box.checked));
+      bar.style.width = (n / boxes.length * 100) + "%";
+      count.textContent = n + " de " + boxes.length + " pruebas marcadas";
+    }
+    boxes.forEach((box) => box.addEventListener("change", paint));
+    paint();
+  </script>
+</body>
+</html>

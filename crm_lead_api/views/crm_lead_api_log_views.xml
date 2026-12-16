@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_crm_lead_api_log_tree" model="ir.ui.view">
+        <field name="name">crm.lead.api.log.tree</field>
+        <field name="model">crm.lead.api.log</field>
+        <field name="arch" type="xml">
+            <tree string="Logs API CRM" create="false" edit="false" delete="true"
+                  decoration-danger="not success"
+                  decoration-success="success">
+                <field name="create_date"/>
+                <field name="process_id" optional="show"/>
+                <field name="endpoint"/>
+                <field name="success"/>
+                <field name="http_status"/>
+                <field name="lead_id"/>
+                <field name="remote_addr" optional="show"/>
+                <field name="error_message" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_api_log_form" model="ir.ui.view">
+        <field name="name">crm.lead.api.log.form</field>
+        <field name="model">crm.lead.api.log</field>
+        <field name="arch" type="xml">
+            <form string="Log API CRM" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="create_date"/>
+                        <field name="process_id"/>
+                        <field name="endpoint"/>
+                        <field name="http_status"/>
+                        <field name="success"/>
+                        <field name="lead_id"/>
+                        <field name="remote_addr"/>
+                    </group>
+                    <group string="Error" invisible="success">
+                        <field name="error_message" colspan="2"/>
+                    </group>
+                    <notebook>
+                        <page string="Request">
+                            <field name="request_payload" widget="text"/>
+                        </page>
+                        <page string="Response">
+                            <field name="response_payload" widget="text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_api_log_search" model="ir.ui.view">
+        <field name="name">crm.lead.api.log.search</field>
+        <field name="model">crm.lead.api.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="endpoint"/>
+                <field name="process_id"/>
+                <field name="lead_id"/>
+                <field name="error_message"/>
+                <separator/>
+                <filter name="filter_success" string="Exitosas" domain="[('success', '=', True)]"/>
+                <filter name="filter_failed" string="Con error" domain="[('success', '=', False)]"/>
+                <group>
+                    <filter name="group_process" string="Proceso" context="{'group_by': 'process_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_crm_lead_api_log" model="ir.actions.act_window">
+        <field name="name">Logs API</field>
+        <field name="res_model">crm.lead.api.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aún no hay peticiones registradas.
+            </p>
+            <p>
+                Las llamadas a <code>/api/v1/crm_lead</code> quedan auditadas aquí.
+            </p>
+        </field>
+    </record>
+
+</odoo>

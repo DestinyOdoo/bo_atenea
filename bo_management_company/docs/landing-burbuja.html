@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestiona tu empresa · Menú burbuja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0c1524;
+      --muted: #5a6a80;
+      --line: rgba(12, 21, 36, .1);
+      --mid: #15406f;
+      --accent: #2a7de1;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Sora, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 480px at 80% -10%, rgba(42, 125, 225, .28), transparent 55%),
+        radial-gradient(700px 420px at 8% 0%, rgba(109, 75, 181, .16), transparent 50%),
+        linear-gradient(180deg, #eaf1f9 0%, #d5e2f2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px 0;
+    }
+    .brand, .hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .brand {
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: .72rem;
+      color: var(--mid);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #2a7de1;
+      box-shadow: 0 0 0 4px rgba(42, 125, 225, .18);
+    }
+    .back {
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: .82rem;
+      font-weight: 650;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .back:hover { border-color: var(--accent); color: var(--mid); }
+    .links { display: flex; gap: 8px; flex-shrink: 0; }
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 560px;
+      margin: 8px 16px 20px;
+    }
+    .bubble {
+      position: absolute;
+      z-index: 2;
+      border: 0;
+      margin: 0;
+      padding: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 18px 36px rgba(7, 21, 38, .16);
+      transform: translate(-50%, -50%);
+    }
+    .bubble:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .bubble small {
+      display: block;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .62rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .bubble span { max-width: 88%; }
+    .bubble b {
+      display: block;
+      font-size: .84rem;
+      line-height: 1.15;
+    }
+    .bubble em {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: .74rem;
+      line-height: 1.35;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .bubble.root, .bubble.home {
+      color: #f5f8fc;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(126,182,255,.5), transparent 46%),
+        linear-gradient(160deg, #16325c, #071526);
+      box-shadow: 0 22px 48px rgba(7, 21, 38, .32), inset 0 0 0 1px rgba(255,255,255,.14);
+    }
+    .bubble.root b {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      line-height: 1.05;
+    }
+    .bubble.root small, .bubble.home small { color: #b9d4ff; }
+    .bubble.detail {
+      padding: 28px;
+      cursor: default;
+    }
+    .bubble.detail b {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+    .bubble.spawn { animation: spawn .72s cubic-bezier(.16, 1, .3, 1) both; }
+    .bubble.leave { animation: leave .4s ease forwards; pointer-events: none; }
+    .ring, .spark {
+      position: absolute;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 50%;
+    }
+    .ring {
+      width: 140px;
+      height: 140px;
+      border: 2px solid rgba(42, 125, 225, .55);
+      transform: translate(-50%, -50%) scale(.2);
+      opacity: 0;
+    }
+    .ring.go { animation: shock .65s ease-out forwards; }
+    .spark {
+      width: 8px;
+      height: 8px;
+      transform: translate(-50%, -50%);
+      animation: spark .62s ease-out forwards;
+    }
+    @keyframes spawn {
+      0% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.12);
+      }
+      55% { opacity: 1; }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+    @keyframes leave {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      40% { opacity: 1; transform: translate(-50%, -50%) scale(1.16); }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2);
+      }
+    }
+    @keyframes shock {
+      0% { opacity: .85; transform: translate(-50%, -50%) scale(.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3); }
+    }
+    @keyframes spark {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(.3); }
+    }
+    @media (max-width: 720px) {
+      .hint { display: none; }
+      .stage { min-height: 480px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bubble.spawn, .bubble.leave, .ring.go, .spark { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> bo_management_company</div>
+    <p class="hint" id="hint">Toca la burbuja para abrir las áreas.</p>
+    <nav class="links">
+      <a class="back" href="landing-burbuja-viva.html">Versión viva</a>
+      <a class="back" href="presentacion-gestiona-tu-empresa.html">Mapa y explorador</a>
+    </nav>
+  </header>
+  <div class="stage" id="stage"></div>
+  <script>
+    const AREAS = [
+      {
+        id: "A",
+        code: "A",
+        name: "Administración",
+        label: "A-. Administración",
+        color: "#c4840d",
+        summary: "Proveedores, bodega, compras, servicios generales y archivo.",
+        children: [
+          ["A.1", "Gestión de Proveedores", "Registro, evaluación y mantenimiento de base de datos de proveedores."],
+          ["A.2", "Control de Inventarios y Bodega", "Monitoreo de entradas, salidas y stock mínimo de productos o insumos."],
+          ["A.3", "Compras y Órdenes de Pedido", "Generación y aprobación de solicitudes de compra para la operación."],
+          ["A.4", "Gestión de Servicios Generales", "Control de mantenimiento de instalaciones, activos fijos y suministros."],
+          ["A.5", "Archivo y Correspondencia", "Custodia de documentos oficiales, contratos e historial administrativo."]
+        ]
+      },
+      {
+        id: "B",
+        code: "B",
+        name: "Contabilidad",
+        label: "B-. Contabilidad",
+        color: "#2a7de1",
+        summary: "Causación, cartera, tesorería, bancos e impuestos.",
+        children: [
+          ["B.1", "Causación de Facturas y Gastos", "Registro contable de compras, facturas de venta y comprobantes de egreso."],
+          ["B.2", "Cuentas por Cobrar y Cobranza", "Monitoreo de cartera, cartera vencida y seguimiento a pagos de clientes."],
+          ["B.3", "Cuentas por Pagar y Tesorería", "Programación de pagos a proveedores, dispersiones bancarias y flujo de caja."],
+          ["B.4", "Conciliación Bancaria", "Cruce de información entre extractos bancarios y registros contables."],
+          ["B.5", "Cierre Contable e Impuestos", "Elaboración de balances, estados financieros y presentación de tributos."]
+        ]
+      },
+      {
+        id: "C",
+        code: "C",
+        name: "Nómina",
+        label: "C-. Nómina",
+        color: "#6d4bb5",
+        summary: "Novedades, liquidación, prenómina, aprobación y DIAN.",
+        children: [
+          ["C.1", "Procesamiento de novedades", "Reporte de incapacidades, horas extras, bonificaciones y ausencias."],
+          ["C.2", "Liquidación de contratos", "Cálculo de prestaciones sociales, indemnizaciones y finiquitos."],
+          ["C.3", "Generación de prenómina", "Pre-cálculo y revisión de valores antes del cierre definitivo de nómina."],
+          ["C.4", "Aprobación de nómina", "Visto bueno por parte de gerencia o dirección financiera para dispersión."],
+          ["C.5", "Envío y transmisión a la DIAN", "Emisión de nómina electrónica hacia la entidad tributaria oficial."]
+        ]
+      }
+    ];
+
+    const stage = document.getElementById("stage");
+    const hint = document.getElementById("hint");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let screen = "root";
+    let areaId = null;
+    let processId = null;
+    let busy = false;
+
+    function areaById(id) {
+      for (let i = 0; i < AREAS.length; i++) {
+        if (AREAS[i].id === id) return AREAS[i];
+      }
+      return null;
+    }
+
+    function currentItems() {
+      if (screen === "root") {
+        return [{
+          id: "root",
+          role: "center",
+          size: 230,
+          kind: "root",
+          action: "areas",
+          html: "<span><small>Nivel 1</small><b>Gestiona tu empresa</b></span>"
+        }];
+      }
+      if (screen === "areas") {
+        const items = [{
+          id: "home",
+          role: "center",
+          size: 108,
+          kind: "home",
+          action: "root",
+          html: "<span><small>Volver</small><b>Inicio</b></span>"
+        }];
+        AREAS.forEach(function (area) {
+          items.push({
+            id: area.id,
+            role: "orbit",
+            size: 158,
+            kind: "area",
+            action: "area",
+            color: area.color,
+            html: "<span><b>" + area.name + "</b><small>" + area.code + "</small></span>"
+          });
+        });
+        return items;
+      }
+      const area = areaById(areaId);
+      if (screen === "area") {
+        const items = [{
+          id: "back-area",
+          role: "center",
+          size: 112,
+          kind: "home",
+          action: "areas",
+          html: "<span><small>Volver</small><b>" + area.code + "</b></span>"
+        }];
+        area.children.forEach(function (row) {
+          items.push({
+            id: row[0],
+            role: "orbit",
+            size: 136,
+            kind: "process",
+            action: "process",
+            color: area.color,
+            html: "<span><small>" + row[0] + "</small><b>" + row[1] + "</b></span>"
+          });
+        });
+        return items;
+      }
+      const selected = area.children.filter(function (row) { return row[0] === processId; })[0];
+      const items = [{
+        id: selected[0],
+        role: "center",
+        size: 292,
+        kind: "detail",
+        action: "stay",
+        color: area.color,
+        html: "<span><small>" + selected[0] + "</small><b>" + selected[1] + "</b><em>" + selected[2] + "</em></span>"
+      }, {
+        id: "back-process",
+        role: "orbit",
+        size: 96,
+        kind: "home",
+        action: "area",
+        html: "<span><small>Volver</small><b>" + area.code + "</b></span>"
+      }];
+      area.children.forEach(function (row) {
+        if (row[0] === processId) return;
+        items.push({
+          id: row[0],
+          role: "orbit",
+          size: 112,
+          kind: "process",
+          action: "process",
+          color: area.color,
+          html: "<span><small>" + row[0] + "</small><b>" + row[1] + "</b></span>"
+        });
+      });
+      return items;
+    }
+
+    function place(items) {
+      const rect = stage.getBoundingClientRect();
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const orbit = items.filter(function (item) { return item.role === "orbit"; });
+      const center = items.filter(function (item) { return item.role === "center"; })[0];
+      const maxOrbit = orbit.reduce(function (max, item) { return Math.max(max, item.size); }, 0);
+      const centerSize = center ? center.size : 0;
+      const needed = centerSize / 2 + maxOrbit / 2 + 28;
+      const maxFit = Math.min(rect.width, rect.height) / 2 - maxOrbit / 2 - 10;
+      const radius = Math.min(Math.max(needed, 150), Math.max(130, maxFit));
+      orbit.forEach(function (item, index) {
+        const angle = -Math.PI / 2 + (index * 2 * Math.PI) / orbit.length;
+        item.x = cx + Math.cos(angle) * radius;
+        item.y = cy + Math.sin(angle) * radius;
+      });
+      if (center) {
+        center.x = cx;
+        center.y = cy;
+      }
+    }
+
+    function paint(origin, animate) {
+      const items = currentItems();
+      place(items);
+      const ox = origin ? origin.x : stage.getBoundingClientRect().width / 2;
+      const oy = origin ? origin.y : stage.getBoundingClientRect().height / 2;
+      stage.querySelectorAll(".bubble").forEach(function (button) { button.remove(); });
+      stage.insertAdjacentHTML("beforeend", items.map(function (item, index) {
+        const dx = ox - item.x;
+        const dy = oy - item.y;
+        const ring = item.color ? "inset 0 0 0 3px " + item.color + ", " : "";
+        const cls = "bubble " + item.kind + (animate ? " spawn" : "");
+        const tint = item.color ? ' data-color="' + item.color + '"' : "";
+        return '<button class="' + cls + '" type="button" data-action="' + item.action + '" data-id="' + item.id + '"' + tint + ' style="left:' + item.x + 'px;top:' + item.y + 'px;width:' + item.size + 'px;height:' + item.size + 'px;box-shadow:' + ring + '0 18px 36px rgba(7,21,38,.16);--dx:' + dx + 'px;--dy:' + dy + 'px;animation-delay:' + (index * 45) + 'ms">' + item.html + '</button>';
+      }).join(""));
+      if (screen === "root") hint.textContent = "Toca la burbuja para abrir las áreas.";
+      else if (screen === "areas") hint.textContent = "Elige un área. Inicio regresa a la burbuja principal.";
+      else if (screen === "area") hint.textContent = "Elige un proceso. La burbuja del centro regresa.";
+      else hint.textContent = "El detalle está en la burbuja central.";
+    }
+
+    function burst(x, y, color) {
+      if (reduced) return;
+      const ring = document.createElement("div");
+      ring.className = "ring go";
+      ring.style.left = x + "px";
+      ring.style.top = y + "px";
+      ring.style.borderColor = color || "rgba(42, 125, 225, .6)";
+      stage.appendChild(ring);
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement("span");
+        const angle = (Math.PI * 2 * i) / 8;
+        spark.className = "spark";
+        spark.style.left = x + "px";
+        spark.style.top = y + "px";
+        spark.style.background = color || "#2a7de1";
+        spark.style.setProperty("--sx", Math.cos(angle) * 96 + "px");
+        spark.style.setProperty("--sy", Math.sin(angle) * 96 + "px");
+        stage.appendChild(spark);
+      }
+    }
+
+    function go(next, origin, color) {
+      if (busy) return;
+      const buttons = stage.querySelectorAll(".bubble");
+      if (reduced || !buttons.length) {
+        apply(next);
+        paint(origin, false);
+        return;
+      }
+      busy = true;
+      burst(origin.x, origin.y, color);
+      buttons.forEach(function (button) {
+        const left = parseFloat(button.style.left);
+        const top = parseFloat(button.style.top);
+        button.style.setProperty("--dx", (origin.x - left) + "px");
+        button.style.setProperty("--dy", (origin.y - top) + "px");
+        button.classList.add("leave");
+      });
+      window.setTimeout(function () {
+        apply(next);
+        paint(origin, true);
+      }, 380);
+      window.setTimeout(function () { busy = false; }, 980);
+    }
+
+    function apply(next) {
+      screen = next.screen;
+      if (next.areaId !== undefined) areaId = next.areaId;
+      if (next.processId !== undefined) processId = next.processId;
+    }
+
+    stage.addEventListener("click", function (event) {
+      const button = event.target.closest(".bubble");
+      if (!button || busy || button.dataset.action === "stay") return;
+      const origin = {
+        x: button.offsetLeft,
+        y: button.offsetTop
+      };
+      const color = button.dataset.color || "#7eb6ff";
+      const action = button.dataset.action;
+      const id = button.dataset.id;
+      if (action === "areas") go({ screen: "areas", processId: null }, origin, color);
+      else if (action === "root") go({ screen: "root", areaId: null, processId: null }, origin, color);
+      else if (action === "area" && screen !== "process") go({ screen: "area", areaId: id, processId: null }, origin, color);
+      else if (action === "area") go({ screen: "area", processId: null }, origin, color);
+      else if (action === "process") go({ screen: "process", processId: id }, origin, color);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || busy) return;
+      const origin = {
+        x: stage.getBoundingClientRect().width / 2,
+        y: stage.getBoundingClientRect().height / 2
+      };
+      if (screen === "process") go({ screen: "area", processId: null }, origin, "#7eb6ff");
+      else if (screen === "area") go({ screen: "areas", processId: null }, origin, "#7eb6ff");
+      else if (screen === "areas") go({ screen: "root", areaId: null, processId: null }, origin, "#7eb6ff");
+    });
+
+    window.addEventListener("resize", function () {
+      if (!busy) paint(null, false);
+    });
+
+    paint(null, false);
+  </script>
+</body>
+</html>

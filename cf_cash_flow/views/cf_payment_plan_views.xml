@@ -1,0 +1,787 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lista de planes -->
+    <record id="view_cf_payment_plan_tree" model="ir.ui.view">
+        <field name="name">cf.payment.plan.tree</field>
+        <field name="model">cf.payment.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Payment plans">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="total_amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Formulario de plan -->
+    <record id="view_cf_payment_plan_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.form</field>
+        <field name="model">cf.payment.plan</field>
+        <field name="arch" type="xml">
+            <form string="Payment plan">
+                <header>
+                    <button name="action_generate_plan"
+                            string="Generate plan"
+                            type="object"
+                            invisible="state != 'draft'"
+                            class="btn-primary"/>
+                    <button name="action_regenerate_from_date"
+                            string="Regenerate from date"
+                            type="object"
+                            invisible="state not in ('draft', 'confirmed')"
+                            class="btn-secondary"/>
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            invisible="state != 'draft'"
+                            class="btn-secondary"/>
+                    <button name="action_set_done"
+                            string="Mark as done"
+                            type="object"
+                            invisible="state != 'confirmed'"
+                            class="btn-secondary"/>
+                    <button name="action_reset_to_draft"
+                            string="Reset to draft"
+                            type="object"
+                            invisible="state not in ('confirmed', 'done', 'cancelled')"
+                            class="btn-secondary"/>
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            invisible="state not in ['draft', 'confirmed']"
+                            class="btn-secondary"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="currency_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="total_amount" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Included configurations">
+                        <field name="configuration_ids" widget="many2many_tags"
+                               domain="[('company_id', '=', company_id)]"
+                               options="{'no_create_edit': True}"/>
+                    </group>
+                    <notebook>
+                        <page string="Weeks" name="weeks">
+                            <field name="week_ids">
+                                <tree string="Weeks" create="0" delete="0" editable="top">
+                                    <field name="name"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="projected_initial_balance_manual" optional="show"/>
+                                    <field name="projected_initial_balance"/>
+                                    <field name="total_to_receive"/>
+                                    <field name="total_to_pay"/>
+                                    <field name="difference"/>
+                                    <field name="total_initial_balance"/>
+                                    <field name="preplan_receivables_total" optional="hide"/>
+                                    <field name="preplan_payments_total" optional="hide"/>
+                                    <field name="preplan_available_balance" optional="hide"/>
+                                    <field name="amount_paid"/>
+                                    <field name="amount_collected"/>
+                                    <field name="executed_difference"/>
+                                    <button name="action_open_week_lines" type="object" string="View lines" icon="fa-list" class="btn-link"/>
+                                    <field name="state"
+                                        decoration-warning="state == 'draft'"
+                                        decoration-info="state == 'in_progress'"
+                                        decoration-success="state == 'complete'"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Bank balances" name="bank_balances">
+                            <field name="bank_balance_ids" readonly="0" nolabel="1">
+                                <tree string="Bank balances" create="1" delete="0" editable="top">
+                                    <field name="week_state" column_invisible="1"/>
+                                    <field name="week_id" readonly="week_state == 'complete'"/>
+                                    <field name="bank_account_id" options="{'no_create': True}" readonly="week_state == 'complete'"/>
+                                    <field name="previous_week_closing_balance"/>
+                                    <field name="initial_balance" readonly="week_state == 'complete'"/>
+                                    <field name="initial_balance_difference"/>
+                                    <field name="weekly_collections"/>
+                                    <field name="line_sum_amount"/>
+                                    <field name="new_balance"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="line_count" column_invisible="1"/>
+                                    <field name="receivable_line_count" column_invisible="1"/>
+                                    <button name="action_open_assigned_lines" type="object"
+                                            string="View" icon="fa-list" class="oe_stat_button"
+                                            invisible="line_count == 0">
+                                        <field name="line_count" widget="statinfo" string="Lines"/>
+                                    </button>
+                                    <button name="action_open_receivable_lines" type="object"
+                                            string="Receivables" icon="fa-money" class="oe_stat_button"
+                                            invisible="receivable_line_count == 0">
+                                        <field name="receivable_line_count" widget="statinfo" string="Receivables"/>
+                                    </button>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Cartera" name="receivables">
+                            <field name="receivable_line_ids" context="{'default_line_type': 'receivable', 'default_registration_type': 'manual'}">
+                                <tree editable="bottom" string="Customer invoices" delete="0" limit="200">
+                                    <field name="week_id" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="date" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="scheduled_payment_date" optional="show" readonly="state not in ('draft', 'pending', 'planeado')"/>
+                                    <field name="partner_id" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="amount" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="line_type" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="registration_type" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="move_id" domain="[('partner_id', '=', partner_id)]"/>
+                                    <field name="name"/>
+                                    <field name="preplan" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="state" widget="cf_state_badge"
+                                           decoration-success="state in ('executed', 'paid_previously')"
+                                           decoration-warning="state in ('draft', 'parcialmente_ejecutado')"
+                                           decoration-info="state in ('pending', 'planeado')"
+                                           decoration-primary="state == 'postponed'"
+                                           decoration-danger="state == 'cancelled'"
+                                           decoration-muted="state == 'processed_manually'"/>
+                                    <field name="is_omitted" column_invisible="1"/>
+                                    <button name="action_noop" type="object" string="Completed" icon="fa-check-circle" class="btn-link text-muted"
+                                            invisible="state in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_executed" type="object" string="Record collection" icon="fa-check" class="btn-link"
+                                            invisible="state not in ('draft', 'pending')"/>
+                                    <button name="action_open_postpone_wizard" type="object" string="Postpone" icon="fa-calendar-plus-o" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_cancelled" type="object" string="Cancel" icon="fa-times" class="btn-link"
+                                            invisible="1"/>
+                                    <button name="action_set_processed_manually" type="object" string="Processed manually" icon="fa-hand-paper-o" class="btn-link"
+                                            invisible="state not in ('draft', 'pending')"/>
+                                    <button name="action_set_paid_previously" type="object" string="Already paid previously" icon="fa-history" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'cancelled', 'processed_manually', 'postponed')"/>
+                                    <button name="action_omit_line" type="object" string="Omit" icon="fa-archive" class="btn-link"
+                                            invisible="is_omitted"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Payment lines" name="lines">
+                            <field name="payable_line_ids" context="{'default_line_type': 'fixed', 'default_registration_type': 'manual'}">
+                                <tree editable="bottom" string="Projected payments" delete="0" limit="200">
+                                    <field name="week_id" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="date" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="scheduled_payment_date" optional="show" readonly="state not in ('draft', 'pending', 'planeado')"/>
+                                    <field name="date_max" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="configuration_id" options="{'no_create': True}" domain="[('company_id', '=', company_id)]" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="partner_id" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="company_partner_id" optional="show" invisible="1"/>
+                                    <field name="line_type" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="registration_type" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="amount" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="preplan" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="name"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="move_id" domain="[('partner_id', '=', partner_id)]"/>
+                                    <field name="state" widget="cf_state_badge"
+                                           decoration-success="state in ('executed', 'paid_previously')"
+                                           decoration-warning="state in ('draft', 'parcialmente_ejecutado')"
+                                           decoration-info="state in ('pending', 'planeado')"
+                                           decoration-primary="state == 'postponed'"
+                                           decoration-danger="state == 'cancelled'"
+                                           decoration-muted="state == 'processed_manually'"/>
+                                    <field name="is_omitted" column_invisible="1"/>
+                                    <button name="action_noop" type="object" string="Completed" icon="fa-check-circle" class="btn-link text-muted"
+                                            invisible="state in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_executed" type="object" string="Ejecutar" icon="fa-check" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_planned" type="object" string="Planear" icon="fa-calendar" class="btn-link"
+                                            invisible="state not in ('draft', 'pending')"/>
+                                    <button name="action_view_subpayments" type="object" string="Ver subpagos" icon="fa-list" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado', 'executed', 'postponed')"/>
+                                    <button name="action_open_postpone_wizard" type="object" string="Postpone" icon="fa-calendar-plus-o" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_cancelled" type="object" string="Cancel" icon="fa-times" class="btn-link"
+                                            invisible="1"/>
+                                    <button name="action_set_processed_manually" type="object" string="Processed manually" icon="fa-hand-paper-o" class="btn-link"
+                                            invisible="state not in ('draft', 'pending')"/>
+                                    <button name="action_set_paid_previously" type="object" string="Already paid previously" icon="fa-history" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'cancelled', 'processed_manually', 'postponed')"/>
+                                    <button name="action_reset_line_to_draft" type="object" string="To draft" icon="fa-undo" class="btn-link"
+                                            invisible="state in ('draft', 'postponed')"
+                                            groups="cf_cash_flow.group_cf_cash_flow_line_revert"/>
+                                    <button name="action_omit_line" type="object" string="Omit" icon="fa-archive" class="btn-link"
+                                            invisible="is_omitted"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Omitted lines" name="omitted_lines">
+                            <field name="omitted_line_ids" readonly="1">
+                                <tree string="Omitted lines" create="0" delete="0" edit="0" limit="200"
+                                      decoration-muted="1">
+                                    <field name="week_id" optional="show"/>
+                                    <field name="date"/>
+                                    <field name="date_max" optional="hide"/>
+                                    <field name="line_type"/>
+                                    <field name="registration_type" optional="show"/>
+                                    <field name="configuration_id" optional="show"/>
+                                    <field name="partner_id"/>
+                                    <field name="amount"/>
+                                    <field name="move_id"/>
+                                    <field name="name"/>
+                                    <field name="state" widget="cf_state_badge"/>
+                                    <field name="omit_source"/>
+                                    <field name="omit_date"/>
+                                    <field name="omitted_by_id"/>
+                                    <field name="omit_reason"/>
+                                    <button name="action_restore_omitted_line" type="object"
+                                            string="Restore" icon="fa-undo" class="btn-link"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Lista de líneas (acceso directo) -->
+    <record id="view_cf_payment_plan_line_tree" model="ir.ui.view">
+        <field name="name">cf.payment.plan.line.tree</field>
+        <field name="model">cf.payment.plan.line</field>
+        <field name="arch" type="xml">
+            <tree string="Payment plan lines">
+                <field name="plan_id"/>
+                <field name="week_id" optional="show"/>
+                <field name="date"/>
+                <field name="scheduled_payment_date" optional="hide"/>
+                <field name="date_max" optional="hide"/>
+                <field name="configuration_id" domain="[('company_id', '=', company_id)]"/>
+                <field name="partner_id"/>
+                <field name="line_type"/>
+                <field name="registration_type" optional="hide"/>
+                <field name="amount"/>
+                <field name="company_id"/>
+                <field name="move_id" domain="[('partner_id', '=', partner_id)]"/>
+                <field name="preplan" optional="hide"/>
+                <field name="is_omitted" optional="hide"/>
+                <field name="omit_reason" optional="hide"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Formulario de línea con estado y botones (solo edición/borrado en borrador) -->
+    <record id="view_cf_payment_plan_line_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.line.form</field>
+        <field name="model">cf.payment.plan.line</field>
+        <field name="arch" type="xml">
+            <form string="Payment plan line" edit="1" delete="0">
+                <!--div class="oe_button_box" name="button_box">
+                    <button name="action_view_allocations" type="object" class="oe_stat_button" icon="fa-university"
+                            invisible="bank_allocation_count == 0">
+                        <field name="bank_allocation_count" widget="statinfo" string="Bank breakdown"/>
+                    </button>
+                </div-->
+                <header>
+                    <button name="action_set_executed" string="Ejecutar" type="object" class="btn-primary"
+                            invisible="is_omitted or state not in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado') or line_type == 'receivable'"/>
+                    <button name="action_set_planned" string="Planear" type="object" class="btn-primary"
+                            invisible="is_omitted or state not in ('draft', 'pending') or line_type == 'receivable'"/>
+                    <button name="action_view_subpayments" string="Ver subpagos" type="object" class="btn-secondary"
+                            invisible="is_omitted or state not in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado', 'executed', 'postponed') or line_type == 'receivable'"/>
+                    <button name="action_set_executed" string="Mark executed" type="object" class="btn-primary"
+                            invisible="is_omitted or state not in ('draft', 'pending') or line_type != 'receivable'"/>
+                    <button name="action_open_postpone_wizard" string="Postpone (next week)" type="object" class="btn-secondary"
+                            invisible="is_omitted or state not in ('draft', 'pending', 'parcialmente_ejecutado')"/>
+                    <button name="action_set_cancelled" string="Cancel" type="object" class="btn-secondary"
+                            invisible="1"/>
+                    <button name="action_set_processed_manually" string="Processed manually" type="object" class="btn-secondary"
+                            invisible="is_omitted or state not in ('draft', 'pending')"/>
+                    <button name="action_set_paid_previously" string="Already paid previously" type="object" class="btn-secondary"
+                            invisible="is_omitted or state not in ('draft', 'pending', 'cancelled', 'processed_manually', 'postponed')"/>
+                    <button name="action_reset_line_to_draft" string="Reset to draft" type="object" class="btn-secondary"
+                            invisible="state in ('draft', 'postponed') or is_omitted"
+                            groups="cf_cash_flow.group_cf_cash_flow_line_revert"/>
+                    <button name="action_omit_line" string="Omit" type="object" class="btn-secondary"
+                            invisible="is_omitted"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,planeado,parcialmente_ejecutado,executed,postponed,cancelled,processed_manually,paid_previously"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="plan_id" readonly="state not in ('draft', 'pending')"/>
+                            <field name="week_id" readonly="state not in ('draft', 'pending')"/>
+                            <field name="date" readonly="state not in ('draft', 'pending')"/>
+                            <field name="scheduled_payment_date" readonly="state not in ('draft', 'pending', 'planeado')"/>
+                            <field name="date_max" invisible="line_type == 'receivable'" readonly="state not in ('draft', 'pending')"/>
+                            <field name="configuration_id" domain="[('company_id', '=', company_id)]" readonly="state not in ('draft', 'pending')"/>
+                            <field name="partner_id" readonly="state not in ('draft', 'pending')"/>
+                            <field name="line_type" readonly="state not in ('draft', 'pending')"/>
+                            <field name="registration_type" readonly="state not in ('draft', 'pending')"/>
+                        </group>
+                        <group>
+                            <field name="amount" readonly="state not in ('draft', 'pending')"/>
+                            <field name="preplan" invisible="line_type not in ('fixed', 'invoice', 'receivable')" readonly="state not in ('draft', 'pending')"/>
+                            <field name="currency_id" readonly="state not in ('draft', 'pending')"/>
+                            <field name="company_id" readonly="state not in ('draft', 'pending')"/>
+                            <field name="company_partner_id" optional="show" invisible="1"/>
+                            <field name="move_id" domain="[('partner_id', '=', partner_id)]"/>
+                            <field name="name"/>
+                            <field name="is_omitted" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Omission" invisible="not is_omitted">
+                        <group>
+                            <field name="omit_source" readonly="1"/>
+                            <field name="omit_date" readonly="1"/>
+                            <field name="omitted_by_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="omit_reason" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="bank_allocation_ids" nolabel="1">
+                        <tree string="Bank allocations" create="0" delete="0" editable="bottom">
+                            <field name="schedule_date" readonly="state == 'pospuesto' or parent.state not in ('planeado', 'parcialmente_ejecutado')"/>
+                            <field name="bank_account_id" readonly="1"/>
+                            <field name="amount" readonly="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="state" widget="cf_state_badge" readonly="state in ('devuelto', 'pospuesto')"/>
+                            <field name="payment_file_id" string="Archivo de pago" readonly="1" options="{'no_open': True}"/>
+                            <button name="action_bank_return" type="object"
+                                    string="Devuelto por el banco" icon="fa-reply" class="btn-link"
+                                    invisible="state != 'ejecutado'"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Bank balances: tree and form -->
+    <record id="view_cf_payment_plan_week_bank_balance_tree" model="ir.ui.view">
+        <field name="name">cf.payment.plan.week.bank.balance.tree</field>
+        <field name="model">cf.payment.plan.week.bank.balance</field>
+        <field name="arch" type="xml">
+            <tree string="Bank balances">
+                <field name="week_id"/>
+                <field name="bank_account_id"/>
+                <field name="previous_week_closing_balance"/>
+                <field name="initial_balance"/>
+                <field name="weekly_collections"/>
+                <field name="initial_balance_difference"/>
+                <field name="line_sum_amount"/>
+                <field name="new_balance"/>
+                <field name="currency_id" column_invisible="1"/>
+                <button name="action_open_assigned_lines" type="object" string="View" icon="fa-list" class="oe_stat_button" invisible="line_count == 0">
+                    <field name="line_count" widget="statinfo" string="Lines"/>
+                </button>
+                <button name="action_open_receivable_lines" type="object" string="Receivables" icon="fa-money" class="oe_stat_button" invisible="receivable_line_count == 0">
+                    <field name="receivable_line_count" widget="statinfo" string="Receivables"/>
+                </button>
+            </tree>
+        </field>
+    </record>
+    <record id="view_cf_payment_plan_week_bank_balance_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.week.bank.balance.form</field>
+        <field name="model">cf.payment.plan.week.bank.balance</field>
+        <field name="arch" type="xml">
+            <form string="Bank balance">
+                <sheet>
+                    <group>
+                        <field name="week_id"/>
+                        <field name="bank_account_id"/>
+                        <field name="previous_week_closing_balance"/>
+                        <field name="initial_balance"/>
+                        <field name="weekly_collections"/>
+                        <field name="initial_balance_difference"/>
+                        <field name="line_sum_amount"/>
+                        <field name="new_balance"/>
+                        <field name="currency_id"/>
+                        <field name="receivable_line_count" invisible="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_open_assigned_lines" string="View payment lines" type="object" class="btn-primary"/>
+                    <button name="action_open_receivable_lines" string="View receivable lines" type="object" class="btn-secondary" invisible="receivable_line_count == 0"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acciones de ventana para bank balances, líneas de pago, cartera -->
+    <record id="action_cf_payment_plan_week_bank_balance" model="ir.actions.act_window">
+        <field name="name">Bank balances</field>
+        <field name="res_model">cf.payment.plan.week.bank.balance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No bank balance records</p>
+            <p>Bank balances are created per week when generating a payment plan.</p>
+        </field>
+    </record>
+    <record id="action_cf_payment_plan_line_payable" model="ir.actions.act_window">
+        <field name="name">Payable lines</field>
+        <field name="res_model">cf.payment.plan.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('line_type', 'in', ['fixed', 'invoice']), ('is_omitted', '=', False)]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No payable lines</p>
+            <p>Payable lines are fixed projections and vendor bills. Generate a plan to create them.</p>
+        </field>
+    </record>
+    <record id="action_cf_payment_plan_line_receivable" model="ir.actions.act_window">
+        <field name="name">Receivable lines</field>
+        <field name="res_model">cf.payment.plan.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('line_type', '=', 'receivable'), ('is_omitted', '=', False)]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No receivable lines</p>
+            <p>Receivable lines come from customer invoices. Generate a plan to load them.</p>
+        </field>
+    </record>
+
+    <!-- Acción de ventana para planes -->
+    <record id="action_cf_payment_plan" model="ir.actions.act_window">
+        <field name="name">Payment plans</field>
+        <field name="res_model">cf.payment.plan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="domain">[]</field>
+    </record>
+
+    <!-- Vista árbol de semanas (para menú Planeación por semana) -->
+    <record id="view_cf_payment_plan_week_tree_standalone" model="ir.ui.view">
+        <field name="name">cf.payment.plan.week.tree.standalone</field>
+        <field name="model">cf.payment.plan.week</field>
+        <field name="arch" type="xml">
+            <tree string="Weekly planning" create="0" delete="0">
+                <field name="plan_id"/>
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="projected_initial_balance_manual" optional="hide"/>
+                <field name="projected_initial_balance"/>
+                <field name="total_to_pay"/>
+                <field name="total_to_receive"/>
+                <field name="difference"/>
+                <field name="total_initial_balance"/>
+                <field name="preplan_receivables_total" optional="show"/>
+                <field name="preplan_payments_total" optional="show"/>
+                <field name="preplan_available_balance" optional="show"/>
+                <field name="amount_paid"/>
+                <field name="amount_collected"/>
+                <field name="executed_difference"/>
+                <field name="line_count"/>
+                <button name="action_open_week_lines" type="object" string="View lines" icon="fa-list" class="btn-link"/>
+                <field name="state" widget="cf_state_badge"
+                        decoration-success="state == 'complete'"
+                        decoration-warning="state == 'draft'"
+                        decoration-info="state == 'in_progress'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Formulario de semana (opcional al abrir desde el menú) -->
+    <record id="view_cf_payment_plan_week_form_standalone" model="ir.ui.view">
+        <field name="name">cf.payment.plan.week.form.standalone</field>
+        <field name="model">cf.payment.plan.week</field>
+        <field name="arch" type="xml">
+            <form string="Week" edit="state != 'complete'" create="0" delete="0">
+                <header>
+                    <button name="action_pay_all" string="Pagar todo" type="object"
+                            class="btn-primary" icon="fa-money"
+                            invisible="state == 'complete'"/>
+                    <button name="action_generate_bank_files" string="Generar Archivo" type="object"
+                            class="btn-secondary" icon="fa-file-excel-o"/>
+                    <button name="action_set_complete" string="Mark complete" type="object" class="btn-primary" icon="fa-check"
+                            invisible="state == 'complete'"/>
+                    <button name="action_reset_week_to_draft" string="Reset to draft" type="object" class="btn-secondary" icon="fa-undo"
+                            invisible="state != 'complete'"
+                            groups="cf_cash_flow.group_cf_cash_flow_week_revert"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,complete"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="plan_id"/>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <field name="date_end"/>
+                        <field name="date_start"/>
+                    </group>
+                    <group>
+                        <group string="Projected">
+                            <field name="projected_initial_balance_manual"/>
+                            <field name="projected_initial_balance"/>
+                            <field name="total_to_pay"/>
+                            <field name="total_to_receive"/>
+                            <field name="difference"/>
+                        </group>
+                        <group string="Executed">
+                            <field name="total_initial_balance"/>
+                            <field name="amount_paid"/>
+                            <field name="amount_collected"/>
+                            <field name="executed_difference"/>
+                        </group>
+                        <group string="Pre-planning">
+                            <field name="total_initial_balance" string="Initial balance (accounts)"/>
+                            <field name="preplan_receivables_total"/>
+                            <field name="preplan_payments_total"/>
+                            <field name="preplan_available_balance"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bank balances" name="bank_balances">
+                            <field name="bank_balance_ids" nolabel="1">
+                                <tree string="Bank balances" editable="bottom">
+                                    <field name="week_state" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="company_partner_id" invisible="1"/>
+                                    <field name="bank_account_id" options="{'no_create': True}" domain="[('partner_id', '=', company_partner_id)]"
+                                           readonly="week_state == 'complete'"/>
+                                    <field name="previous_week_closing_balance"/>
+                                    <field name="initial_balance" readonly="week_state == 'complete'"/>
+                                    <field name="weekly_collections"/>
+                                    <field name="initial_balance_difference"/>
+                                    <field name="line_sum_amount"/>
+                                    <field name="new_balance"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="line_count" column_invisible="1"/>
+                                    <field name="receivable_line_count" column_invisible="1"/>
+                                    <button name="action_open_assigned_lines" type="object"
+                                            string="View" icon="fa-list" class="oe_stat_button"
+                                            invisible="line_count == 0">
+                                        <field name="line_count" widget="statinfo" string="Lines"/>
+                                    </button>
+                                    <button name="action_open_receivable_lines" type="object"
+                                            string="Receivables" icon="fa-money" class="oe_stat_button"
+                                            invisible="receivable_line_count == 0">
+                                        <field name="receivable_line_count" widget="statinfo" string="Receivables"/>
+                                    </button>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Cartera" name="receivables">
+                            <field name="receivable_line_ids" nolabel="1" context="{'default_plan_id': plan_id, 'default_line_type': 'receivable', 'default_registration_type': 'manual'}">
+                                <tree editable="bottom" delete="0" limit="200">
+                                    <field name="date" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="scheduled_payment_date" optional="show" readonly="state not in ('draft', 'pending', 'planeado')"/>
+                                    <field name="partner_id" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="amount" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="line_type" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="registration_type" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="move_id" optional="show" domain="[('partner_id', '=', partner_id)]"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="preplan" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="state" optional="show" widget="cf_state_badge"
+                                           decoration-success="state in ('executed', 'paid_previously')"
+                                           decoration-warning="state in ('draft', 'parcialmente_ejecutado')"
+                                           decoration-info="state in ('pending', 'planeado')"
+                                           decoration-primary="state == 'postponed'"
+                                           decoration-danger="state == 'cancelled'"
+                                           decoration-muted="state == 'processed_manually'"/>
+                                    <field name="is_omitted" column_invisible="1"/>
+                                    <button name="action_noop" type="object" string="Completed" icon="fa-check-circle" class="btn-link text-muted"
+                                            invisible="state in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_executed" type="object" string="Record collection" icon="fa-check" class="btn-link"
+                                            invisible="state not in ('draft', 'pending')"/>
+                                    <button name="action_open_postpone_wizard" type="object" string="Postpone" icon="fa-calendar-plus-o" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_cancelled" type="object" string="Cancel" icon="fa-times" class="btn-link"
+                                            invisible="1"/>
+                                    <button name="action_set_processed_manually" type="object" string="Processed manually" icon="fa-hand-paper-o" class="btn-link"
+                                            invisible="state not in ('draft', 'pending')"/>
+                                    <button name="action_set_paid_previously" type="object" string="Already paid previously" icon="fa-history" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'cancelled', 'processed_manually', 'postponed')"/>
+                                    <button name="action_reset_line_to_draft" type="object" string="To draft" icon="fa-undo" class="btn-link"
+                                            invisible="state in ('draft', 'postponed')"
+                                            groups="cf_cash_flow.group_cf_cash_flow_line_revert"/>
+                                    <button name="action_omit_line" type="object" string="Omit" icon="fa-archive" class="btn-link"
+                                            invisible="is_omitted"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Payment lines" name="lines">
+                            <field name="payable_line_ids" nolabel="1" context="{'default_plan_id': plan_id, 'default_line_type': 'fixed', 'default_registration_type': 'manual'}">
+                                <tree editable="bottom" delete="0" limit="200">
+                                    <field name="date" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="scheduled_payment_date" optional="show" readonly="state not in ('draft', 'pending', 'planeado')"/>
+                                    <field name="date_max" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="configuration_id" optional="show" domain="[('company_id', '=', company_id)]" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="partner_id" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="company_id" optional="show" column_invisible="1"/>
+                                    <field name="company_partner_id" optional="show" invisible="1"/>
+                                    <field name="line_type" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="registration_type" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="amount" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="preplan" optional="show" readonly="state not in ('draft', 'pending')"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="move_id" optional="show" domain="[('partner_id', '=', partner_id)]"/>
+                                    <field name="state" optional="show" widget="cf_state_badge"
+                                           decoration-success="state in ('executed', 'paid_previously')"
+                                           decoration-warning="state in ('draft', 'parcialmente_ejecutado')"
+                                           decoration-info="state in ('pending', 'planeado')"
+                                           decoration-primary="state == 'postponed'"
+                                           decoration-danger="state == 'cancelled'"
+                                           decoration-muted="state == 'processed_manually'"/>
+                                    <field name="is_omitted" column_invisible="1"/>
+                                    <button name="action_noop" type="object" string="Completed" icon="fa-check-circle" class="btn-link text-muted"
+                                            invisible="state in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_executed" type="object" string="Ejecutar" icon="fa-check" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_planned" type="object" string="Planear" icon="fa-calendar" class="btn-link"
+                                            invisible="state not in ('draft', 'pending')"/>
+                                    <button name="action_view_subpayments" type="object" string="Ver subpagos" icon="fa-list" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'planeado', 'parcialmente_ejecutado', 'executed', 'postponed')"/>
+                                    <button name="action_open_postpone_wizard" type="object" string="Postpone" icon="fa-calendar-plus-o" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'parcialmente_ejecutado')"/>
+                                    <button name="action_set_cancelled" type="object" string="Cancel" icon="fa-times" class="btn-link"
+                                            invisible="1"/>
+                                    <button name="action_set_processed_manually" type="object" string="Processed manually" icon="fa-hand-paper-o" class="btn-link"
+                                            invisible="state not in ('draft', 'pending')"/>
+                                    <button name="action_set_paid_previously" type="object" string="Already paid previously" icon="fa-history" class="btn-link"
+                                            invisible="state not in ('draft', 'pending', 'cancelled', 'processed_manually', 'postponed')"/>
+                                    <button name="action_reset_line_to_draft" type="object" string="To draft" icon="fa-undo" class="btn-link"
+                                            invisible="state in ('draft', 'postponed')"
+                                            groups="cf_cash_flow.group_cf_cash_flow_line_revert"/>
+                                    <button name="action_omit_line" type="object" string="Omit" icon="fa-archive" class="btn-link"
+                                            invisible="is_omitted"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Omitted lines" name="omitted_lines">
+                            <field name="omitted_line_ids" readonly="1" nolabel="1">
+                                <tree string="Omitted lines" create="0" delete="0" edit="0" limit="200"
+                                      decoration-muted="1">
+                                    <field name="date"/>
+                                    <field name="date_max" optional="hide"/>
+                                    <field name="line_type"/>
+                                    <field name="registration_type" optional="show"/>
+                                    <field name="configuration_id" optional="show"/>
+                                    <field name="partner_id"/>
+                                    <field name="amount"/>
+                                    <field name="move_id"/>
+                                    <field name="name"/>
+                                    <field name="state" widget="cf_state_badge"/>
+                                    <field name="omit_source"/>
+                                    <field name="omit_date"/>
+                                    <field name="omitted_by_id"/>
+                                    <field name="omit_reason"/>
+                                    <button name="action_restore_omitted_line" type="object"
+                                            string="Restore" icon="fa-undo" class="btn-link"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Historial de Archivos" name="bank_files">
+                            <field name="bank_file_ids" readonly="1" nolabel="1">
+                                <tree string="Archivos generados" create="0" delete="0" edit="0">
+                                    <field name="name"/>
+                                    <field name="bank_id" optional="show"/>
+                                    <field name="schedule_date" optional="show"/>
+                                    <field name="date_generated"/>
+                                    <field name="user_id"/>
+                                    <field name="line_count"/>
+                                    <field name="total_amount" widget="monetary"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="file_data" column_invisible="1"/>
+                                    <field name="file_name" column_invisible="1"/>
+                                    <field name="state" widget="cf_state_badge"/>
+                                    <button name="action_set_en_proceso" type="object"
+                                            string="En proceso" icon="fa-hourglass-half" class="btn-link"
+                                            invisible="state not in ('generado', 'ejecutado')"/>
+                                    <button name="action_set_generado" type="object"
+                                            string="Generado" icon="fa-file-text-o" class="btn-link"
+                                            invisible="state != 'en_proceso'"/>
+                                    <button name="action_set_ejecutado" type="object"
+                                            string="Ejecutado" icon="fa-check" class="btn-link"
+                                            invisible="state != 'en_proceso'"/>
+                                    <button name="action_download_file" type="object"
+                                            string="Descargar" icon="fa-download" class="btn-link"
+                                            invisible="state == 'deshabilitado'"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cf_payment_line_subpayment_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.line.subpayment.form</field>
+        <field name="model">cf.payment.plan.line</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Subpagos" create="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="move_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="amount" readonly="1"/>
+                            <field name="scheduled_payment_date" readonly="1"/>
+                            <field name="state" widget="cf_state_badge" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="bank_allocation_ids" nolabel="1">
+                        <tree string="Subpagos" create="0" delete="0" editable="bottom">
+                            <field name="schedule_date" readonly="state == 'pospuesto' or parent.state not in ('planeado', 'parcialmente_ejecutado')"/>
+                            <field name="bank_account_id" readonly="1"/>
+                            <field name="amount" readonly="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="state" widget="cf_state_badge" readonly="state in ('devuelto', 'pospuesto') or parent.state not in ('planeado', 'parcialmente_ejecutado')"/>
+                            <field name="payment_file_id" string="Archivo de pago" readonly="1" options="{'no_open': True}"/>
+                            <field name="return_reason" string="Razón" readonly="1"/>
+                            <button name="action_bank_return" type="object"
+                                    string="Devuelto por el banco" icon="fa-reply" class="btn-link"
+                                    invisible="state != 'ejecutado'"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción: Planeación por semana -->
+    <record id="action_cf_payment_plan_week" model="ir.actions.act_window">
+        <field name="name">Planeación por semana</field>
+        <field name="res_model">cf.payment.plan.week</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Las semanas se generan al ejecutar «Generar plan» en un plan de pagos.
+            </p>
+            <p>Abra un plan de pagos y pulse «Generar plan» para crear las semanas y líneas.</p>
+        </field>
+    </record>
+</odoo>

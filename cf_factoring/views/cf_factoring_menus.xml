@@ -1,0 +1,29 @@
+<odoo>
+    <menuitem id="menu_cf_factoring_root"
+              name="Factoring"
+              parent="account.menu_finance"
+              sequence="40"
+              groups="cf_factoring.group_cf_factoring_user"/>
+
+    <menuitem id="menu_cf_factoring_dashboard"
+              name="Dashboard de Selección"
+              parent="menu_cf_factoring_root"
+              action="action_cf_factoring_lines_dashboard"
+              sequence="10"
+              groups="cf_factoring.group_cf_factoring_user"/>
+
+    <menuitem id="menu_cf_factoring_agreements"
+              name="Acuerdos de Factoring"
+              parent="menu_cf_factoring_root"
+              action="action_cf_factoring_agreements"
+              sequence="20"
+              groups="cf_factoring.group_cf_factoring_user"/>
+
+    <menuitem id="menu_cf_factoring_followup"
+              name="Panel de Seguimiento"
+              parent="menu_cf_factoring_root"
+              action="action_cf_factoring_followup"
+              sequence="30"
+              groups="cf_factoring.group_cf_factoring_user"/>
+</odoo>
+

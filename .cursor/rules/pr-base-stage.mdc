@@ -1,0 +1,15 @@
+---
+description: Pull requests target stage, not main
+alwaysApply: true
+---
+
+# Pull request base branch
+
+For `DestinyOdoo/odoo_destiny` (this repo):
+
+- Default PR **base branch is `stage`**, not `main`.
+- When the user asks to create or update a pull request and does not name a base, use `--base stage`.
+- Only use `--base main` if the user explicitly asks for production / `main`.
+- Prefer draft PRs unless the user asks for ready.
+- After push, create or update the PR against `stage` with `gh pr create` / `gh pr edit`.
+- If a draft PR was opened against `main` by mistake, retarget it to `stage` with `gh pr edit --base stage` when the head still has commits ahead of `stage`; otherwise close it and point to the merge already on `stage`.

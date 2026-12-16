@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ir_logging_search_webhook" model="ir.ui.view">
+        <field name="name">ir.logging.search.webhook</field>
+        <field name="model">ir.logging</field>
+        <field name="arch" type="xml">
+            <search string="Logs">
+                <!-- filtros típicos -->
+                <field name="name"/>
+                <field name="message"/>
+                <field name="level"/>
+                <field name="type"/>
+                <field name="path"/>
+                <field name="func"/>
+                <field name="create_date"/>
+                <!-- nuestro group-by -->
+                <filter string="Webhook Rule" name="groupby_webhook_rule"
+                        context="{'group_by': 'webhook_rule_id'}"/>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Acción que usará nuestra search view -->
+    <record id="action_ir_logging_webhook" model="ir.actions.act_window">
+        <field name="name">Webhook Logs</field>
+        <field name="res_model">ir.logging</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="automation_webhook_json.view_ir_logging_search_webhook"/>
+        <field name="domain">[('webhook_rule_id','!=',False)]</field>
+        <field name="context">{}</field>
+    </record>
+
+
+</odoo>

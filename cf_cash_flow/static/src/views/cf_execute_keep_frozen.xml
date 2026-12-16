@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cf_cash_flow.ListRenderer.RecordRow" t-inherit="web.ListRenderer.RecordRow" t-inherit-mode="extension">
+        <xpath expr="//button[@name='delete']" position="attributes">
+            <attribute name="t-if">!cfFrozenExecuteRow(record)</attribute>
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de calidad — Hiring Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --bg-2: #efe6d8;
+      --paper: #fffaf3;
+      --ink: #1c1915;
+      --muted: #5e574c;
+      --line: rgba(28, 25, 21, .12);
+      --brand: #0f4c45;
+      --brand-2: #1a6b61;
+      --accent: #c45c26;
+      --ok: #2d6a4f;
+      --warn: #9a6700;
+      --bad: #9b2c2c;
+      --info: #1d4e89;
+      --shadow: 0 18px 50px rgba(28, 25, 21, .08);
+      --radius: 18px;
+      --nav: 280px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Outfit, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at -10% -20%, #e7d7b8 0%, transparent 55%),
+        radial-gradient(900px 400px at 110% 0%, #cde3dc 0%, transparent 50%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    a { color: var(--brand-2); }
+    code, kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .86em;
+      background: var(--bg-2);
+      padding: .12em .4em;
+      border-radius: 6px;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: var(--nav) 1fr;
+      min-height: 100vh;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 18px;
+      background: #102825;
+      color: #f3eee4;
+      overflow: auto;
+    }
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+    .mark {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #2a8f82, #0f4c45);
+      display: grid; place-items: center;
+      font-weight: 700;
+      letter-spacing: .04em;
+      flex: 0 0 auto;
+    }
+    .brand h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      margin: 0;
+      font-weight: 700;
+    }
+    .brand p { margin: 4px 0 0; color: #c9d9d5; font-size: .78rem; }
+    .search {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .search::placeholder { color: #b7c8c4; }
+    .nav-links { display: grid; gap: 4px; }
+    .nav-links a {
+      color: #d7e4e1;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: .9rem;
+    }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,.1); color: #fff; }
+    .nav-progress {
+      margin-top: 22px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.07);
+    }
+    .nav-progress strong { display: block; font-size: .82rem; margin-bottom: 8px; }
+    .bar { height: 8px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; width: 0; background: #e8a060; transition: width .3s; }
+    .nav-progress small { color: #c9d9d5; }
+
+    main { padding: 36px 48px 80px; max-width: 1180px; }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #e8f0ee;
+      color: var(--brand);
+    }
+    .pill.warn { background: #f8e6d4; color: var(--accent); }
+    .hero h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.08;
+      margin: 0 0 12px;
+    }
+    .hero .lead { font-size: 1.08rem; color: var(--muted); max-width: 70ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn {
+      appearance: none; border: 0; cursor: pointer; text-decoration: none;
+      background: var(--brand); color: #fff;
+      padding: 10px 16px; border-radius: 12px; font-weight: 600;
+      font-family: inherit;
+    }
+    .btn.ghost { background: transparent; color: var(--brand); border: 1px solid var(--line); }
+    section.block {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin: 18px 0;
+      scroll-margin-top: 20px;
+    }
+    section.block h2 {
+      font-family: Fraunces, Georgia, serif;
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+    }
+    .kicker { color: var(--accent); font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+    ol.setup { padding-left: 18px; }
+    .grid-2, .grid-3 { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .note, .warnbox, .stop {
+      border-radius: 14px; padding: 14px 16px; margin: 16px 0;
+    }
+    .note { background: #e7f1ee; border: 1px solid #c5ddd7; }
+    .warnbox { background: #f8e6d4; border: 1px solid #efd0b2; }
+    .stop { background: #f7e1e1; border: 1px solid #ecc0c0; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 14px; }
+    .cmd {
+      position: relative;
+      background: #102825;
+      color: #e8f0ee;
+      border-radius: 14px;
+      padding: 16px 48px 16px 16px;
+      overflow: auto;
+    }
+    .cmd code { background: none; color: inherit; padding: 0; white-space: pre; }
+    .copy {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(255,255,255,.12); color: #fff; border: 0;
+      border-radius: 8px; padding: 6px 8px; cursor: pointer; font-family: inherit;
+    }
+    .tree {
+      display: grid; gap: 8px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: .88rem;
+    }
+    .tree .row { display: flex; gap: 10px; align-items: baseline; background: var(--bg); padding: 8px 12px; border-radius: 10px; }
+    .tree b { font-family: Outfit, sans-serif; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 9px; font-size: .75rem; font-weight: 700; }
+    .b-queued { background: #efe6c8; color: #7a5b00; }
+    .b-proc { background: #d9e8f8; color: var(--info); }
+    .b-ok { background: #d8eee3; color: var(--ok); }
+    .b-bad { background: #f5d6d6; color: var(--bad); }
+    .tips { display: grid; gap: 10px; }
+    .tip {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .num {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--brand); color: #fff;
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .tabs button {
+      border: 1px solid var(--line); background: #fff; border-radius: 999px;
+      padding: 7px 12px; cursor: pointer; font-family: inherit; font-weight: 600;
+    }
+    .tabs button.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .test-panel { display: none; }
+    .test-panel.on { display: block; }
+    .check {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 0; border-bottom: 1px solid var(--line);
+    }
+    .check:last-child { border-bottom: 0; }
+    .check input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--brand); }
+    .idchip {
+      font-weight: 700; color: var(--brand); min-width: 2.4rem;
+    }
+    .verdicts { display: flex; gap: 6px; flex-wrap: wrap; }
+    .verdicts button {
+      border: 1px solid var(--line); background: #fff; border-radius: 8px;
+      font-size: .72rem; font-weight: 700; padding: 4px 7px; cursor: pointer; font-family: inherit;
+    }
+    .verdicts button.sel-pass { background: #d8eee3; border-color: #b7dcc8; }
+    .verdicts button.sel-fail { background: #f5d6d6; border-color: #ecc0c0; }
+    .verdicts button.sel-skip { background: #efe6c8; border-color: #e2d49e; }
+    footer { color: var(--muted); font-size: .85rem; margin-top: 20px; }
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      nav { position: relative; height: auto; }
+      main { padding: 20px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      nav, .actions, .copy, .tabs, .verdicts, .search { display: none !important; }
+      .app { display: block; }
+      section.block, .hero { break-inside: avoid; box-shadow: none; }
+      .test-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <nav>
+      <div class="brand">
+        <div class="mark">QA</div>
+        <div>
+          <h1>Hiring Automation</h1>
+          <p>Instructivo de control de calidad</p>
+        </div>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Buscar en el instructivo…">
+      <div class="nav-links">
+        <a href="#actualizar">1. Actualizar ambiente</a>
+        <a href="#config">2. Configuración inicial</a>
+        <a href="#especiales">3. Indicaciones especiales</a>
+        <a href="#donde">4. Dónde revisar</a>
+        <a href="#plan">5. Plan de pruebas</a>
+        <a href="#salida">6. Checklist de salida</a>
+        <a href="#incidencias">7. Incidencias frecuentes</a>
+        <a href="#params">8. Parámetros técnicos</a>
+      </div>
+      <div class="nav-progress">
+        <strong>Avance de QA</strong>
+        <div class="bar"><span id="bar"></span></div>
+        <small id="barLabel">0 de 0 marcados</small>
+      </div>
+    </nav>
+
+    <main>
+      <header class="hero" id="top">
+        <div class="pills">
+          <span class="pill">bo_hiring_automation</span>
+          <span class="pill">Odoo 17.0</span>
+          <span class="pill warn">Versión a validar 17.0.1.0.0</span>
+        </div>
+        <h2>Control de calidad de la automatización de contratación</h2>
+        <p class="lead">Cómo dejar el ambiente, qué probar y dónde mirar cada resultado. La IA solo asiste sobre reclutamiento, encuesta, Sign y novedades. No extrae el CV por su cuenta, no contrata, no firma y no consulta antecedentes en línea. Origen de la UI: inglés; <code>es</code> y <code>es_419</code> traducen menús y botones.</p>
+        <div class="actions">
+          <a class="btn" href="#plan">Ir al plan de pruebas</a>
+          <a class="btn ghost" href="#salida">Checklist de salida</a>
+          <button class="btn ghost" type="button" id="resetProgress">Reiniciar avance</button>
+        </div>
+      </header>
+
+      <section class="block" id="actualizar">
+        <div class="kicker">Paso 0</div>
+        <h2>Cómo actualizar el módulo en QA</h2>
+        <div class="cmd"><button class="copy" data-copy>Copiar</button><code>odoo-bin -d NOMBRE_BD -u bo_hiring_automation,bo_ai_base --stop-after-init</code></div>
+        <ol class="setup">
+          <li>Confirmar que están instalados <code>bo_ai_base</code>, <code>hr_recruitment</code>, <code>hr_recruitment_extended</code>, <code>hr_novelty</code>, <code>survey</code> y <code>sign</code>.</li>
+          <li>Instalar o actualizar <strong>BackOffice Hiring Automation</strong>.</li>
+          <li>Cargar el idioma español (<code>es</code> o <code>es_419</code>) y actualizar traducciones del módulo si la UI sigue en inglés.</li>
+          <li>En <strong>Ajustes → AI Base</strong> guardar la Gemini API Key. Este módulo no tiene clave propia.</li>
+          <li>En <strong>AI Base → Agents</strong> confirmar los 8 agentes con código <code>bo_hiring.*</code> (ver parámetros).</li>
+        </ol>
+        <div class="warnbox"><strong>Importante.</strong> Los agentes se cargan con <code>noupdate="1"</code>. Un update posterior no pisa la instrucción si el agente ya existe. En un ambiente nuevo deben aparecer en la primera instalación. Si faltan, revisar el log de carga, no “restaurar prompts”.</div>
+      </section>
+
+      <section class="block" id="config">
+        <div class="kicker">Ambiente</div>
+        <h2>Configuración inicial</h2>
+
+        <h3>2.1 Permisos</h3>
+        <p><strong>Ajustes → Usuarios → [usuario] → Hiring Automation</strong> (es: Automatización de contratación). Los grupos <strong>no se implican</strong>: hay que marcar cada uno. No usar Portal/Público junto con Interno.</p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>User</h3>
+            <p>Rankea, redacta convocatoria, envía encuesta, arma el informe, redacta feedback, pide la revisión ética y deja la lista de antecedentes. Lee los documentos de onboarding. No ve Ajustes de Hiring ni el menú de configuración.</p>
+          </article>
+          <article class="card">
+            <h3>Administrator</h3>
+            <p>Lo anterior más LinkedIn, plantilla de Sign, alta de documentos de onboarding, compartir en LinkedIn, enviar feedback, preparar oferta y enviar el paquete. Los botones de operación también se muestran a este grupo.</p>
+          </article>
+        </div>
+
+        <h3>2.2 Ajustes (solo Administrator)</h3>
+        <p>Ruta: <strong>Ajustes → Hiring Automation</strong>. Un User no ve la aplicación.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Campo</th><th>Valor QA</th><th>Notas</th></tr></thead>
+            <tbody>
+              <tr><td>Gemini API Key</td><td>Clave de pruebas con cuota</td><td>Vive en <strong>Ajustes → AI Base</strong>, no en este bloque.</td></tr>
+              <tr><td>LinkedIn Access Token</td><td>Token con permiso de publicar</td><td>Dejar vacío hasta el bloque I. No es la API de LinkedIn Jobs.</td></tr>
+              <tr><td>LinkedIn Author URN</td><td><code>urn:li:person:…</code> o <code>urn:li:organization:…</code></td><td>Autor del post UGC.</td></tr>
+              <tr><td>Offer Sign Template</td><td>Plantilla con al menos un rol de firmante</td><td>La IA redacta la carta. Sign recoge la firma. El primer rol se asigna al contacto del postulante; los demás, al usuario que prepara la oferta.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.3 Datos maestros</h3>
+        <ol>
+          <li><strong>Cargo</strong> en reclutamiento, con descripción y, si aplica, habilidades. El encabezado ya existe por <code>postulants</code>.</li>
+          <li><strong>Encuesta</strong> (<code>survey.survey</code>) publicada, con al menos una pregunta. Asignarla en el cargo, pestaña <strong>Hiring AI → Mandatory Survey</strong>.</li>
+          <li>Dos <strong>postulantes</strong> activos del mismo cargo, con correo o contacto, CV adjunto (Odoo indexa el texto) y motivo de descarte disponible en el extendido.</li>
+          <li><strong>Novedad de contratación</strong> (<code>is_recruitment</code>) con cargo, funciones, tipo de contratación, salario y motivo.</li>
+          <li><strong>Plantilla de Sign</strong> con ítems y rol responsable.</li>
+          <li><strong>Empleado</strong> con contacto de trabajo (<code>work_contact_id</code>) o usuario interno, para el envío de onboarding.</li>
+        </ol>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>2.4 Onboarding</h3>
+            <p><strong>Reclutamiento → Configuración → Onboarding Documents</strong>. Solo Administrator crea. User solo lee.</p>
+            <p>Documento y video exigen archivo. Enlace exige URL. Tema no exige archivo. La compañía vacía aplica a todas.</p>
+          </article>
+          <article class="card">
+            <h3>2.5 Qué no configurar</h3>
+            <p>No hay conector de LinkedIn Jobs ni API de Procuraduría. El certificado oficial es manual:</p>
+            <p><a href="https://www.procuraduria.gov.co/pages/certificado-antecedentes.aspx">procuraduria.gov.co · certificado de antecedentes</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="block" id="especiales">
+        <div class="kicker">Reglas de oro</div>
+        <h2>Indicaciones especiales para QA</h2>
+        <div class="tips" id="tips"></div>
+      </section>
+
+      <section class="block" id="donde">
+        <div class="kicker">Mapa</div>
+        <h2>Dónde revisar cada cosa</h2>
+        <div class="tree">
+          <div class="row"><b>Reclutamiento → Configuración → Onboarding Documents</b> (solo Administrator)</div>
+          <div class="row"><b>Empleados → Cargo</b> → botones del encabezado + pestaña Hiring AI</div>
+          <div class="row"><b>Postulante</b> → botones del encabezado + pestaña Hiring AI</div>
+          <div class="row"><b>Novedad</b> de contratación → Check Recruitment Profile + grupo Hiring AI</div>
+          <div class="row"><b>Empleado</b> → Send Onboarding Pack (solo Administrator)</div>
+          <div class="row"><b>Ajustes → Hiring Automation</b> · <b>Ajustes → AI Base</b> · <b>AI Base → API Logs</b></div>
+        </div>
+
+        <h3>Estados que deja la IA</h3>
+        <p>
+          <span class="badge b-queued">Pending / Draft</span> sin cerrar ·
+          <span class="badge b-ok">Approved / Selected / Clear</span> puede seguir ·
+          <span class="badge b-bad">Blocked / Records found</span> no enviar o anotar ·
+          <span class="badge b-proc">Sent</span> feedback ya encolado
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Qué validar</th><th>Dónde</th></tr></thead>
+            <tbody>
+              <tr><td>Ficha de la novedad</td><td>Profile Ready + Profile Check. El estado de la novedad no cambia.</td></tr>
+              <tr><td>Convocatoria</td><td>Cargo → Publication Draft y LinkedIn Text. Chatter: “AI drafted the job publication”.</td></tr>
+              <tr><td>Ranking</td><td>Postulante: AI Score (0–100), AI Recommendation, Ranking Reason. Cargo: Candidate Report.</td></tr>
+              <tr><td>Encuesta</td><td>Survey Completed. El enlace queda en el chatter del postulante.</td></tr>
+              <tr><td>Informe de encuesta</td><td>Survey Report + nota en el chatter.</td></tr>
+              <tr><td>Feedback</td><td>Feedback Draft, Feedback Review, Ethical Review Notes. El correo usa la plantilla <code>mail_template_applicant_feedback</code>.</td></tr>
+              <tr><td>Oferta</td><td>Offer Draft + solicitud en Sign. La carta también queda en el chatter.</td></tr>
+              <tr><td>Antecedentes</td><td>Nota con la URL oficial. El campo Background Check lo llena la persona.</td></tr>
+              <tr><td>Onboarding</td><td>Mensaje al contacto con la lista y copias de los adjuntos. El archivo maestro no debe cambiar de documento.</td></tr>
+              <tr><td>Llamadas IA</td><td>AI Base → API Logs. Call Type: <code>profile_check</code>, <code>job_publication</code>, <code>applicant_rank</code>, <code>candidate_report</code>, <code>survey_report</code>, <code>feedback_draft</code>, <code>feedback_ethics</code>, <code>offer_draft</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">Recomendación del ranking: <code>pending</code>, <code>selected</code>, <code>backup</code>, <code>discard</code>. El informe del cargo puede marcar un seleccionado y un suplente. Si la IA repite el mismo id, el suplente no pisa al seleccionado.</div>
+      </section>
+
+      <section class="block" id="plan">
+        <div class="kicker">Ejecución</div>
+        <h2>Plan de pruebas</h2>
+        <p>Orden sugerido. LinkedIn al final: publica de verdad si el token es válido.</p>
+        <div class="tabs" id="tabs"></div>
+        <div id="panels"></div>
+        <div class="note">Este módulo no trae tests automatizados. Todo el plan es manual en la interfaz. Un HTTP 200 en Gemini no sustituye revisar el chatter y los campos.</div>
+      </section>
+
+      <section class="block" id="salida">
+        <div class="kicker">Go / no-go</div>
+        <h2>Checklist de salida</h2>
+        <div id="exitList"></div>
+        <div class="stop"><strong>Fallo bloqueante:</strong> oferta sin encuesta completada, feedback enviado en estado distinto de Approved, archivo maestro de onboarding reasignado al mensaje, o ranking que contrata o archiva al postulante.</div>
+      </section>
+
+      <section class="block" id="incidencias">
+        <div class="kicker">Soporte</div>
+        <h2>Incidencias frecuentes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Síntoma</th><th>Revisar</th></tr></thead>
+            <tbody>
+              <tr><td>No aparece ningún botón</td><td>El usuario no tiene User ni Administrator de Hiring Automation.</td></tr>
+              <tr><td>User no ve Ajustes ni Onboarding Documents</td><td>Esperado. Esos recursos son de Administrator.</td></tr>
+              <tr><td>Error de API key</td><td>Ajustes → AI Base, no Hiring Automation.</td></tr>
+              <tr><td>El agente no existe</td><td>Primera instalación de los XML <code>noupdate</code>. No se crean al vuelo.</td></tr>
+              <tr><td>JSON inválido</td><td>API Logs del agente. El usuario ve “unexpected response” o JSON inválido de AI Base.</td></tr>
+              <tr><td>No hay postulantes para rankear</td><td>Deben estar activos y en ese cargo. Score 0 no entra al informe comparativo.</td></tr>
+              <tr><td>Survey Completed sigue en falso</td><td>La respuesta debe estar <code>done</code> y coincidir por contacto o, si no hay contacto, por <code>email_from</code>.</td></tr>
+              <tr><td>Prepare Offer bloqueado</td><td>Falta encuesta en el cargo, el postulante no la completó, no hay contacto, o no hay plantilla de Sign.</td></tr>
+              <tr><td>Send Feedback no aparece</td><td>Solo Administrator y solo si Feedback Review = Approved.</td></tr>
+              <tr><td>El postulante no se archivó</td><td>Esperado. El envío deja una nota para archivarlo a mano con el motivo de descarte.</td></tr>
+              <tr><td>LinkedIn rechaza el post</td><td>Token, URN y texto. Sin borrador de convocatoria no hay texto.</td></tr>
+              <tr><td>Onboarding sin correo</td><td>En empleado, falta contacto de trabajo o usuario. En postulante, el mensaje queda en el chatter si no hay contacto.</td></tr>
+              <tr><td>El adjunto maestro desaparece del documento</td><td>Fallo. El envío debe copiar el archivo, no moverlo.</td></tr>
+              <tr><td>Usuario con dos tipos</td><td>No marcar implied de Portal. User y Administrator son independientes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block" id="params">
+        <div class="kicker">Referencia</div>
+        <h2>Parámetros técnicos</h2>
+        <p>Ajustes → Técnico → Parámetros del sistema.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Clave</th><th>Uso</th></tr></thead>
+            <tbody>
+              <tr><td><code>bo_ai_base.gemini_api_key</code></td><td>Clave Gemini usada por todos los agentes.</td></tr>
+              <tr><td><code>bo_hiring_automation.linkedin_access_token</code></td><td>Token del post UGC.</td></tr>
+              <tr><td><code>bo_hiring_automation.linkedin_author_urn</code></td><td>URN del autor.</td></tr>
+              <tr><td><code>bo_hiring_automation.sign_template_id</code></td><td>Id de <code>sign.template</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Agentes</h3>
+        <p><code>bo_hiring.profile_check</code>, <code>bo_hiring.job_publication</code>, <code>bo_hiring.applicant_rank</code>, <code>bo_hiring.candidate_report</code>, <code>bo_hiring.survey_report</code>, <code>bo_hiring.feedback_draft</code>, <code>bo_hiring.feedback_ethics</code>, <code>bo_hiring.offer_draft</code>.</p>
+        <p>Plantilla de correo: <code>bo_hiring_automation.mail_template_applicant_feedback</code> sobre <code>hr.applicant</code>. El cuerpo sale de Feedback Draft. No archiva.</p>
+        <p>Modelo de configuración: <code>bo.hiring.onboarding.document</code>. User: lectura. Administrator: lectura, escritura, creación y borrado. Regla multicompañía: compañía vacía o compañías del usuario.</p>
+      </section>
+      <footer>BackOffice SAS · Hiring Automation 17.0.1.0.0 · El avance se guarda en este navegador.</footer>
+    </main>
+  </div>
+
+  <script>
+    const KEY = "bo_hiring_qa_v170100";
+    const state = JSON.parse(localStorage.getItem(KEY) || '{"exit":{},"tests":{}}');
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+    const tips = [
+      ["La IA no reemplaza el proceso", "Novedad, etapas, calendario, encuesta, Sign y archivo del postulante siguen siendo de Odoo y Destiny."],
+      ["El CV lo lee Odoo", "Ranking usa descripción, habilidades y index_content de los adjuntos. No hay un segundo extractor."],
+      ["No contrata ni archiva", "Selected y Backup son recomendación. Send Feedback no llama al archivo de reclutamiento."],
+      ["La encuesta no se salta", "Sin encuesta en el cargo, o sin respuesta done, Prepare Offer se detiene."],
+      ["Ética antes del correo", "Blocked no muestra Send Feedback. Approved solo lo envía un Administrator."],
+      ["Sign firma, la IA redacta", "Offer Draft es HTML. La solicitud usa la plantilla configurada, no un PDF generado por la IA."],
+      ["Antecedentes son manuales", "El botón publica el enlace oficial. Nadie consulta la Procuraduría por API."],
+      ["Onboarding es una lista", "El consultor carga documentos, videos, temas y enlaces. La IA no produce videos."],
+      ["El adjunto se copia", "Enviar el paquete no debe mover el archivo del documento de configuración."],
+      ["Grupos independientes", "Administrator no hereda User por implied_ids. Los botones de operación aceptan los dos grupos."],
+      ["LinkedIn es un post", "UGC api.linkedin.com/v2/ugcPosts. No publica una vacante en LinkedIn Jobs."],
+      ["Agentes noupdate", "Editar el XML después de instalar no actualiza la instrucción ya guardada."]
+    ];
+    document.getElementById("tips").innerHTML = tips.map((t, i) =>
+      `<article class="tip"><div class="num">${i + 1}</div><div><strong>${t[0]}</strong><div>${t[1]}</div></div></article>`
+    ).join("");
+
+    const blocks = [
+      { id: "A", title: "A · Arranque", pre: "Módulo instalado, API key en AI Base, dos usuarios Internos.", rows: [
+        ["A1","Instalación","-u bo_hiring_automation","Carga sin error de vista ni de agente","Log de Odoo"],
+        ["A2","Ocho agentes","AI Base → Agents, filtro bo_hiring","Códigos profile_check, job_publication, applicant_rank, candidate_report, survey_report, feedback_draft, feedback_ethics, offer_draft","Agents"],
+        ["A3","Sin grupo","Usuario de reclutamiento sin Hiring Automation","No ve botones Hiring ni el menú Onboarding Documents","Cargo y postulante"],
+        ["A4","User","Solo grupo User","Ve Rank, Draft Publication, encuesta, feedback y antecedentes. No ve Ajustes ni el menú de onboarding","Formularios"],
+        ["A5","Administrator","Solo grupo Administrator","Ve lo de User más Share on LinkedIn, Send Feedback, Prepare Offer, Send Onboarding y el menú de configuración","Ajustes + menú"],
+        ["A6","Traducción","Idioma es o es_419","Botones como Rankear, Enviar encuesta, Preparar oferta","UI"]
+      ]},
+      { id: "B", title: "B · Novedad", pre: "Novedad con is_recruitment y ficha incompleta, luego completa.", rows: [
+        ["B1","No es contratación","Novedad normal","El botón Check Recruitment Profile no se muestra","Formulario"],
+        ["B2","Ficha incompleta","Sin funciones o salario 0","Profile Ready desmarcado y notas con lo que falta. El estado de la novedad no cambia","Grupo Hiring AI + chatter"],
+        ["B3","Ficha completa","Cargo, funciones, tipo, salario y motivo","Profile Ready marcado si la IA no reporta faltantes","Profile Check"],
+        ["B4","Log","Tras B2 o B3","Call Type profile_check sobre hr.novelty","AI Base → API Logs"]
+      ]},
+      { id: "C", title: "C · Cargo y ranking", pre: "Cargo con descripción. Dos postulantes activos con CV adjunto. API key válida.", rows: [
+        ["C1","Convocatoria","Draft Publication","Publication Draft en HTML y LinkedIn Text. Texto en español, sin criterios de edad o género","Pestaña Hiring AI"],
+        ["C2","Chatter del cargo","Tras C1","Nota de borrador generado","Chatter"],
+        ["C3","Rank individual","Rank en un postulante","Score entre 0 y 100, motivo y recomendación válida","Postulante"],
+        ["C4","Sin cargo","Quitar el cargo y rankear","Error: el postulante no tiene cargo","UserError"],
+        ["C5","Rank del cargo","Rank Applicants","Ambos postulantes puntuados y Candidate Report en el cargo","Cargo + postulantes"],
+        ["C6","No contrata","Tras C5","Nadie pasa a contratado ni cambia de etapa por la IA. Como máximo un Selected y un Backup distintos","Etapa del postulante"],
+        ["C7","Sin postulantes","Cargo sin aplicaciones activas","Error: no hay postulantes activos para rankear","UserError"],
+        ["C8","Logs","Tras C1 y C5","job_publication, applicant_rank y candidate_report","API Logs"]
+      ]},
+      { id: "D", title: "D · Encuesta", pre: "Encuesta publicada en el cargo. Postulante con correo o contacto.", rows: [
+        ["D1","Sin encuesta","Vaciar Mandatory Survey y Send Survey","Error pidiendo la encuesta en el cargo","UserError"],
+        ["D2","Enviar","Send Survey","Se crea survey.user_input y el chatter muestra el enlace","Chatter + Encuestas"],
+        ["D3","Sin responder","Survey Report o Prepare Offer","Survey Completed en falso y la oferta se bloquea","Postulante"],
+        ["D4","Completar","Responder la encuesta hasta done","Survey Completed en verdadero, por contacto o por email_from","Campo calculado"],
+        ["D5","Informe","Survey Report","Survey Report en HTML y nota en el chatter. No inventa respuestas que no están","Pestaña + API log survey_report"]
+      ]},
+      { id: "E", title: "E · Feedback", pre: "Postulante rankeado. Probar con User y luego con Administrator.", rows: [
+        ["E1","Borrador","Draft Feedback","Feedback Draft en español. Feedback Review vuelve a Draft","Pestaña Hiring AI"],
+        ["E2","Sin borrador","Ethical Review con el campo vacío","Error: redactar antes de la revisión","UserError"],
+        ["E3","Revisión","Ethical Review","Approved o Blocked, con notas. Si bloquea, reescribe el HTML","Ethical Review Notes"],
+        ["E4","User no envía","Con Approved, sesión User","Send Feedback no está. Si se fuerza la acción, error de administrador","Botón"],
+        ["E5","Bloqueado","Estado Blocked, sesión Administrator","El botón sigue oculto","invisible"],
+        ["E6","Envío","Approved + Administrator","Estado Sent, correo con el HTML y nota para archivar a mano. El postulante sigue activo","Correo + chatter"],
+        ["E7","Sin correo","Quitar email_from y el correo del contacto","Error: el postulante no tiene correo","UserError"]
+      ]},
+      { id: "F", title: "F · Oferta y Sign", pre: "Administrator. Encuesta done. Plantilla de Sign configurada. Postulante con contacto.", rows: [
+        ["F1","Sin plantilla","Vaciar Offer Sign Template","Error pidiendo la plantilla en Ajustes","UserError"],
+        ["F2","Sin contacto","partner_id vacío","Error: crear el contacto antes de la oferta","UserError"],
+        ["F3","Plantilla sin rol","Plantilla sin sign items","Error: la plantilla no tiene rol de firmante","UserError"],
+        ["F4","Oferta feliz","Prepare Offer","Offer Draft, solicitud sign.request y nota con el nombre de la solicitud","Sign + chatter"],
+        ["F5","Roles extra","Plantilla con dos roles","El primero es el postulante; el segundo, el usuario que ejecuta","Signers"],
+        ["F6","Log","Tras F4","Call Type offer_draft","API Logs"]
+      ]},
+      { id: "G", title: "G · Antecedentes", pre: "Cualquier postulante. No hace falta API externa.", rows: [
+        ["G1","Lista","Background Checklist","Nota con la URL oficial de la Procuraduría. No hay llamada HTTP de consulta","Chatter"],
+        ["G2","Resultado manual","Editar Background Check","Permite Pending, Clear y Records found. La IA no lo escribe","Campo"]
+      ]},
+      { id: "H", title: "H · Onboarding", pre: "Administrator. Compañía del postulante y del empleado.", rows: [
+        ["H1","Alta","Crear documento con archivo, video con archivo, tema y enlace con URL","Los cuatro quedan activos","Onboarding Documents"],
+        ["H2","Validación","Documento sin archivo, o enlace sin URL","Error al guardar","UserError"],
+        ["H3","User no escribe","Sesión User","Puede abrir la lista si tiene acceso de lectura; no crea ni borra. El menú de configuración no se muestra","ACL + menú"],
+        ["H4","Envío postulante","Send Onboarding","Chatter con la lista y copias de adjuntos. El attachment_id del maestro no cambia de res_model","Postulante + documento"],
+        ["H5","Sin ítems","Archivar todos los documentos de la compañía","Error: configurar al menos un documento","UserError"],
+        ["H6","Empleado","Send Onboarding Pack con contacto de trabajo","Mismo paquete al contacto","Empleado"],
+        ["H7","Empleado sin contacto","Quitar work contact y usuario","Error: no tiene contacto de trabajo","UserError"],
+        ["H8","Otra compañía","Documento de la compañía B","No sale en el paquete de la compañía A. Uno sin compañía sí sale","Regla multicompañía"]
+      ]},
+      { id: "I", title: "I · LinkedIn", pre: "Opcional de release. Token y URN de un entorno de prueba. Administrator.", rows: [
+        ["I1","Sin credenciales","Vaciar token o URN","Error pidiendo token y URN","Ajustes"],
+        ["I2","Sin texto","Cargo sin LinkedIn Text ni nombre","Error: generar el borrador antes de compartir","UserError"],
+        ["I3","User","Share on LinkedIn con User","El botón no está","Encabezado del cargo"],
+        ["I4","Post","Administrator con borrador","Nota “Job shared on LinkedIn” o el estado HTTP que devolvió LinkedIn","Chatter"]
+      ]}
+    ];
+
+    const tabs = document.getElementById("tabs");
+    const panels = document.getElementById("panels");
+    blocks.forEach((b, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = b.title;
+      btn.onclick = () => show(b.id);
+      btn.dataset.id = b.id;
+      if (!i) btn.classList.add("on");
+      tabs.appendChild(btn);
+      const panel = document.createElement("div");
+      panel.className = "test-panel" + (!i ? " on" : "");
+      panel.id = "panel-" + b.id;
+      panel.innerHTML = `<p><strong>Precondición:</strong> ${b.pre}</p>` + b.rows.map(r => `
+        <div class="check">
+          <span class="idchip">${r[0]}</span>
+          <div style="flex:1">
+            <strong>${r[1]}</strong>
+            <div style="color:var(--muted)">${r[2]}</div>
+            <div><em>Esperado:</em> ${r[3]} · <em>Ver:</em> ${r[4]}</div>
+            <div class="verdicts">
+              <button type="button" data-t="${r[0]}" data-v="pass">Pass</button>
+              <button type="button" data-t="${r[0]}" data-v="fail">Fail</button>
+              <button type="button" data-t="${r[0]}" data-v="skip">Skip</button>
+            </div>
+          </div>
+        </div>`).join("");
+      panels.appendChild(panel);
+    });
+    function show(id) {
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+      document.querySelectorAll(".test-panel").forEach(p => p.classList.toggle("on", p.id === "panel-" + id));
+    }
+    panels.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-t]");
+      if (!btn) return;
+      state.tests[btn.dataset.t] = btn.dataset.v;
+      paintVerdicts(); save(); refreshBar();
+    });
+    function paintVerdicts() {
+      document.querySelectorAll("[data-t]").forEach(btn => {
+        const v = state.tests[btn.dataset.t];
+        btn.classList.toggle("sel-pass", v === "pass" && btn.dataset.v === "pass");
+        btn.classList.toggle("sel-fail", v === "fail" && btn.dataset.v === "fail");
+        btn.classList.toggle("sel-skip", v === "skip" && btn.dataset.v === "skip");
+      });
+    }
+
+    const exitItems = [
+      "Módulo 17.0.1.0.0 actualizado sin error de vistas",
+      "Ocho agentes bo_hiring.* visibles y API key en AI Base",
+      "User no configura LinkedIn, Sign ni documentos; Administrator sí",
+      "La revisión de ficha no cambia el estado de la novedad",
+      "La convocatoria queda en el cargo y el ranking no contrata",
+      "Sin encuesta completada no hay oferta",
+      "El feedback solo sale si la revisión ética está Approved y el usuario es Administrator",
+      "El envío del feedback no archiva al postulante",
+      "La oferta crea la solicitud de Sign y guarda el borrador",
+      "Antecedentes: solo el enlace oficial, sin API",
+      "El paquete de onboarding copia adjuntos y no mueve el archivo maestro",
+      "LinkedIn, si se prueba, falla con mensaje claro cuando faltan token o URN"
+    ];
+    const exitList = document.getElementById("exitList");
+    exitList.innerHTML = exitItems.map((label, i) => `
+      <label class="check"><input type="checkbox" data-exit="${i}"> <span>${label}</span></label>
+    `).join("");
+    exitList.addEventListener("change", (e) => {
+      const box = e.target.closest("[data-exit]");
+      if (!box) return;
+      state.exit[box.dataset.exit] = box.checked;
+      save(); refreshBar();
+    });
+    Object.entries(state.exit).forEach(([i, v]) => {
+      const el = exitList.querySelector(`[data-exit="${i}"]`);
+      if (el) el.checked = !!v;
+    });
+
+    function refreshBar() {
+      const testKeys = blocks.flatMap(b => b.rows.map(r => r[0]));
+      const doneTests = testKeys.filter(k => state.tests[k]).length;
+      const doneExit = Object.values(state.exit).filter(Boolean).length;
+      const total = testKeys.length + exitItems.length;
+      const done = doneTests + doneExit;
+      document.getElementById("bar").style.width = (done / total * 100) + "%";
+      document.getElementById("barLabel").textContent = `${done} de ${total} · pruebas ${doneTests}/${testKeys.length} · salida ${doneExit}/${exitItems.length}`;
+    }
+    paintVerdicts(); refreshBar();
+
+    document.getElementById("resetProgress").onclick = () => {
+      if (!confirm("¿Borrar el avance guardado en este navegador?")) return;
+      localStorage.removeItem(KEY);
+      location.reload();
+    };
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.onclick = () => {
+        const text = btn.parentElement.querySelector("code").innerText;
+        navigator.clipboard.writeText(text);
+        btn.textContent = "Copiado";
+        setTimeout(() => btn.textContent = "Copiar", 1200);
+      };
+    });
+
+    const q = document.getElementById("q");
+    q.addEventListener("input", () => {
+      const term = q.value.trim().toLowerCase();
+      document.querySelectorAll("section.block, .hero").forEach(sec => {
+        sec.style.outline = "";
+        if (!term) return;
+        if (sec.innerText.toLowerCase().includes(term)) sec.style.outline = "2px solid #c45c26";
+      });
+    });
+  </script>
+</body>
+</html>

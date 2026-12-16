@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Cron Job: Validar Licencia cada 15 días -->
+        <record id="ir_cron_validate_license" model="ir.cron">
+            <field name="name">Destiny: Validar Licencia</field>
+            <field name="model_id" ref="model_license_config"/>
+            <field name="state">code</field>
+            <field name="code">
+from odoo.addons.destiny_license_client.security import security
+security.cron_validate_license(env)
+            </field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

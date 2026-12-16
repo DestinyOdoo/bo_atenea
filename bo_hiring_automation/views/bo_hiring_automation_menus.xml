@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_bo_hiring_onboarding_document"
+              name="Onboarding Documents"
+              parent="hr_recruitment.menu_hr_recruitment_configuration"
+              action="action_bo_hiring_onboarding_document"
+              groups="bo_hiring_automation.group_bo_hiring_manager"
+              sequence="80"/>
+
+    <menuitem id="menu_bo_hiring_onboarding_package"
+              name="Onboarding Packages"
+              parent="hr_recruitment.menu_hr_recruitment_configuration"
+              action="action_bo_hiring_onboarding_package"
+              groups="bo_hiring_automation.group_bo_hiring_manager"
+              sequence="81"/>
+
+    <menuitem id="menu_bo_hiring_project_type"
+              name="Project Types"
+              parent="hr_recruitment.menu_hr_recruitment_configuration"
+              action="action_bo_hiring_project_type"
+              groups="bo_hiring_automation.group_bo_hiring_manager"
+              sequence="75"/>
+
+    <menuitem id="menu_bo_hiring_benefit_package"
+              name="Benefit Packages"
+              parent="hr_recruitment.menu_hr_recruitment_configuration"
+              action="action_bo_hiring_benefit_package"
+              groups="bo_hiring_automation.group_bo_hiring_manager"
+              sequence="76"/>
+
+</odoo>
