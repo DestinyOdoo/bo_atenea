@@ -1,0 +1,344 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_analytic_labor_cost
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-16 15:00+0000\n"
+"PO-Revision-Date: 2026-07-16 15:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_account_account__cost_expense_type
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report_line__cost_expense_type
+msgid "Cost / Expense"
+msgstr "Costo / Gasto"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__account_account__cost_expense_type__cost
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__bo_analytic_project_report_line__cost_expense_type__cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_line_search
+msgid "Cost"
+msgstr "Costo"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__account_account__cost_expense_type__expense
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__bo_analytic_project_report_line__cost_expense_type__expense
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_line_search
+msgid "Expense"
+msgstr "Gasto"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__account_account__cost_expense_type__income
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__bo_analytic_project_report_line__cost_expense_type__income
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_line_search
+msgid "Income"
+msgstr "Ingreso"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,help:bo_analytic_labor_cost.field_account_account__cost_expense_type
+msgid ""
+"Classify this financial account as Cost, Expense or Income for analytic "
+"project reports."
+msgstr ""
+"Clasifica esta cuenta contable como Costo, Gasto o Ingreso para los reportes "
+"analíticos de proyecto."
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report__state
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__bo_analytic_project_report__state__generated
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_search
+msgid "Generated"
+msgstr "Generado"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__bo_analytic_project_report__state__final
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_search
+msgid "Final"
+msgstr "Final"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_form
+msgid "Reprocess"
+msgstr "Reprocesar"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_form
+msgid "Mark as Final"
+msgstr "Marcar como Final"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_form
+msgid "Open Lines"
+msgstr "Abrir líneas"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_form
+msgid "This will delete current lines and regenerate the report. Continue?"
+msgstr "Esto eliminará las líneas actuales y regenerará el reporte. ¿Continuar?"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_form
+msgid "Final reports become read-only and cannot be reprocessed. Continue?"
+msgstr "Los reportes finales quedan solo de consulta y no se pueden reprocesar. ¿Continuar?"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report_line__general_account_id
+msgid "Financial Account"
+msgstr "Cuenta contable"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report_line__report_state
+msgid "Report Status"
+msgstr "Estado del reporte"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.actions.act_window,name:bo_analytic_labor_cost.action_bo_analytic_project_report
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_project_report
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_search
+msgid "Project Reports"
+msgstr "Reportes por proyecto"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.actions.act_window,name:bo_analytic_labor_cost.action_bo_analytic_project_report_line
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_project_report_line
+msgid "Project Report Lines"
+msgstr "Líneas de reporte"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_project_report_line
+msgid "Report Lines"
+msgstr "Líneas de reporte"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_labor_cost
+msgid "Labor Costs"
+msgstr "Costos laborales"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_labor_cost_operations
+msgid "Operations"
+msgstr "Operaciones"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_labor_sync_wizard
+msgid "Recalculate Monthly Costs"
+msgstr "Recalcular costos por mes"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.actions.act_window,name:bo_analytic_labor_cost.action_bo_analytic_project_report_wizard
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_project_report_wizard
+msgid "Generate Project Report"
+msgstr "Generar reporte por proyecto"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_labor_cost_root
+msgid "Analytic Labor Cost"
+msgstr "Costo laboral analítico"
+
+#. module: bo_analytic_labor_cost
+#. odoo-python
+#: code:addons/bo_analytic_labor_cost/models/bo_analytic_project_report.py:0
+msgid "Final reports are read-only and cannot be reprocessed."
+msgstr "Los reportes finales son solo de consulta y no se pueden reprocesar."
+
+#. module: bo_analytic_labor_cost
+#. odoo-python
+#: code:addons/bo_analytic_labor_cost/models/bo_analytic_project_report.py:0
+msgid "Final reports are read-only and cannot be modified."
+msgstr "Los reportes finales son solo de consulta y no se pueden modificar."
+
+#. module: bo_analytic_labor_cost
+#. odoo-python
+#: code:addons/bo_analytic_labor_cost/models/bo_analytic_project_report.py:0
+msgid "Final reports cannot be deleted."
+msgstr "Los reportes finales no se pueden eliminar."
+
+#. module: bo_analytic_labor_cost
+#. odoo-python
+#: code:addons/bo_analytic_labor_cost/models/bo_analytic_project_report.py:0
+msgid "Start date must be before end date."
+msgstr "La fecha inicial debe ser anterior a la fecha final."
+
+#. module: bo_analytic_labor_cost
+#. odoo-python
+#: code:addons/bo_analytic_labor_cost/wizard/bo_analytic_project_report_wizard.py:0
+msgid "No data"
+msgstr "Sin datos"
+
+#. module: bo_analytic_labor_cost
+#. odoo-python
+#: code:addons/bo_analytic_labor_cost/wizard/bo_analytic_project_report_wizard.py:0
+msgid ""
+"No analytic or labor cost lines were found for the selected criteria."
+msgstr ""
+"No se encontraron líneas analíticas ni de costo laboral para los criterios "
+"seleccionados."
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.actions.act_window,help:bo_analytic_labor_cost.action_bo_analytic_project_report
+msgid "Generate a project cost report to keep history by period."
+msgstr "Genera un reporte de costos por proyecto para conservar el histórico por periodo."
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__bo_analytic_project_report_line__line_type__analytic
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_line_search
+msgid "Analytic Line"
+msgstr "Línea analítica"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_line_search
+msgid "Analytic Lines"
+msgstr "Líneas analíticas"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields.selection,name:bo_analytic_labor_cost.selection__bo_analytic_project_report_line__line_type__labor
+msgid "Labor Cost"
+msgstr "Costo laboral"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_line_search
+msgid "Labor Costs"
+msgstr "Costos laborales"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report__date_from
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report_wizard__date_from
+msgid "Date From"
+msgstr "Fecha desde"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report__date_to
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report_wizard__date_to
+msgid "Date To"
+msgstr "Fecha hasta"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_line_search
+msgid "Financial Account"
+msgstr "Cuenta contable"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_line_search
+msgid "Cost / Expense"
+msgstr "Costo / Gasto"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_res_partner_brand__name
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_project_project__brand_id
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_partner_form_inherit_brands
+msgid "Brand"
+msgstr "Marca"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_res_partner__brand_ids
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_partner_form_inherit_brands
+msgid "Brands"
+msgstr "Marcas"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model,name:bo_analytic_labor_cost.model_res_partner_brand
+msgid "Partner Brand"
+msgstr "Marca del cliente"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_res_partner_brand__partner_id
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_project_form_inherit_customer_brand
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.constraint,message:bo_analytic_labor_cost.constraint_res_partner_brand_partner_brand_name_uniq
+msgid "The brand name must be unique per customer."
+msgstr "El nombre de la marca debe ser único por cliente."
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,help:bo_analytic_labor_cost.field_project_project__brand_id
+msgid "Brand linked to the selected customer."
+msgstr "Marca vinculada al cliente seleccionado."
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report_line__move_partner_id
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_line_search
+msgid "Third Party"
+msgstr "Tercero"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,help:bo_analytic_labor_cost.field_bo_analytic_project_report_line__move_partner_id
+msgid "Partner from the related journal item (accounting entry)."
+msgstr "Contacto del apunte contable (asiento) relacionado."
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_project_project__leader_partner_id
+#: model:ir.model.fields,field_description:bo_analytic_labor_cost.field_bo_analytic_project_report_line__leader_partner_id
+msgid "Project Leader"
+msgstr "Líder del proyecto"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.model.fields,help:bo_analytic_labor_cost.field_project_project__leader_partner_id
+msgid "Project leader contact (third party)."
+msgstr "Contacto líder del proyecto (tercero)."
+
+#. module: bo_analytic_labor_cost
+#: model:ir.actions.client,name:bo_analytic_labor_cost.action_bo_analytic_project_dashboard
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_project_dashboard
+msgid "Project Cost Control Panel"
+msgstr "Panel de control de costos"
+
+#. module: bo_analytic_labor_cost
+#: model:ir.ui.menu,name:bo_analytic_labor_cost.menu_bo_analytic_project_dashboard
+msgid "Cost Control Panel"
+msgstr "Panel de control de costos"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_form
+msgid "Open Dashboard"
+msgstr "Abrir panel"
+
+#. module: bo_analytic_labor_cost
+#: model:res.groups,name:bo_analytic_labor_cost.group_bo_analytic_labor_cost_reopen_final
+msgid "Reopen Final Reports"
+msgstr "Reabrir reportes finales"
+
+#. module: bo_analytic_labor_cost
+#: model:res.groups,comment:bo_analytic_labor_cost.group_bo_analytic_labor_cost_reopen_final
+msgid "Allows changing a Final project report back to Generated so it can be reprocessed."
+msgstr "Permite cambiar un reporte Final a Generado para poder reprocesarlo."
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_form
+msgid "Set to Generated"
+msgstr "Pasar a Generado"
+
+#. module: bo_analytic_labor_cost
+#: model_terms:ir.ui.view,arch_db:bo_analytic_labor_cost.view_bo_analytic_project_report_form
+msgid "This will reopen the Final report so it can be reprocessed. Continue?"
+msgstr "Esto reabrirá el reporte Final para poder reprocesarlo. ¿Continuar?"
+
+#. module: bo_analytic_labor_cost
+#. odoo-python
+#: code:addons/bo_analytic_labor_cost/models/bo_analytic_project_report.py:0
+msgid ""
+"You do not have permission to reopen Final reports. Ask a user with the "
+"\"Reopen Final Reports\" access right."
+msgstr ""
+"No tienes permiso para reabrir reportes Finales. Solicítalo a un usuario con "
+"el permiso \"Reabrir reportes finales\"."
+
+#. module: bo_analytic_labor_cost
+#: model:ir.actions.report,name:bo_analytic_labor_cost.action_report_bo_analytic_project_dashboard
+msgid "Project Cost Control Panel"
+msgstr "Panel de control de costos por proyecto"

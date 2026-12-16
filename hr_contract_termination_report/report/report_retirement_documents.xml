@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_retirement_documents_header">
+        <div style="margin-bottom: 18px;">
+            <img t-if="company.logo"
+                 t-att-src="image_data_uri(company.logo)"
+                 alt="Logo"
+                 style="max-height: 108px; max-width: 330px; display: block;"/>
+        </div>
+    </template>
+
+    <template id="report_retirement_documents_footer">
+        <div class="text-end" style="font-size: 9pt; line-height: 1.25; padding-bottom: 3mm;">
+            <strong>
+                <span t-out="company.name"/>
+                NIT <span t-out="company.vat or company.partner_id.vat"/>
+            </strong>
+            <br/>
+            <t t-if="company.phone">
+                Tel: <span t-out="company.phone"/>
+                <br/>
+            </t>
+            <t t-if="company.street or (company.partner_id and company.partner_id.street)">
+                <span t-out="company.street or company.partner_id.street"/>
+                <t t-if="company.city or (company.partner_id and company.partner_id.city)">
+                    , <span t-out="company.city or company.partner_id.city"/>
+                </t>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_retirement_documents_signature">
+        <br/>
+        <br/>
+        <div style="margin-bottom: 10px;">
+            <img t-if="company.certificate_signature"
+                 t-att-src="image_data_uri(company.certificate_signature)"
+                 alt="Firma"
+                 style="max-height: 65px; display: block;"/>
+        </div>
+        <div t-if="company.certificate_signer_name" style="font-weight: bold;">
+            <span t-out="company.certificate_signer_name"/>
+        </div>
+        <div t-if="company.certificate_signer_job_title">
+            <span t-out="company.certificate_signer_job_title"/>
+        </div>
+        <div style="font-weight: bold; margin-top: 6px;">
+            <span t-out="company.name"/>
+        </div>
+    </template>
+
+    <template id="report_retirement_documents">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-set="company" t-value="o.employee_id.company_id"/>
+                    <t t-set="employee_name"
+                       t-value="('{0} {1} {2} {3}'.format(o.employee_id.address_home_id.first_name or '', o.employee_id.address_home_id.second_name or '', o.employee_id.address_home_id.surname or '', o.employee_id.address_home_id.second_surname or '')).strip() or o.employee_id.name"/>
+                    <t t-set="ident_type_label"
+                       t-value="o.employee_id.partner_id.document_type_id.name if o.employee_id.partner_id and o.employee_id.partner_id.document_type_id else 'cédula de ciudadanía'"/>
+                    <t t-set="employee_document_number"
+                       t-value="o.employee_id.partner_id.number_wo_digit if o.employee_id.partner_id else ''"/>
+                    <t t-set="entry_date" t-value="o.employee_id.entry_date"/>
+                    <t t-set="end_date" t-value="o.date"/>
+                    <t t-set="contract_type_label"
+                       t-value="dict(o.contract_id._fields['contract_type'].selection).get(o.contract_id.contract_type, o.contract_id.contract_type or '') if o.contract_id else ''"/>
+                    <t t-set="ohc_partner" t-value="o.employee_id.ohc_id"/>
+                    <style type="text/css">
+                        body { font-family: 'DejaVu Sans', sans-serif; font-size: 11pt; }
+                        .text-justify { text-align: justify; }
+                        .page { padding-bottom: 0.6cm; }
+                        .company-title {
+                            text-align: center;
+                            font-size: 13pt;
+                            font-weight: bold;
+                            line-height: 1.35;
+                            margin: 0 0 4px 0;
+                        }
+                        .page-desistimiento {
+                            line-height: 1.4;
+                            padding-bottom: 0.8cm;
+                        }
+                        .page-desistimiento p,
+                        .page-desistimiento .text-justify {
+                            line-height: 1.4;
+                            margin-bottom: 0.5em;
+                        }
+                    </style>
+
+                    <div class="footer o_boxed_footer">
+                        <t t-call="hr_contract_termination_report.report_retirement_documents_footer"/>
+                    </div>
+
+                    <!-- Página 1: Certificación laboral -->
+                    <div class="page">
+                        <t t-call="hr_contract_termination_report.report_retirement_documents_header"/>
+                        <div class="company-title"><span t-out="company.name"/></div>
+                        <div class="company-title">NIT: <span t-out="company.vat or company.partner_id.vat"/></div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <h5 class="company-title"><strong>CERTIFICA QUE:</strong></h5>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="text-justify">
+                            El/la señor(a) <strong><span t-out="employee_name"/></strong>
+                            identificado(a) con <strong><span t-out="ident_type_label"/></strong>
+                            <strong><span t-out="employee_document_number or ''"/></strong>
+                            laboró en esta compañía desde el
+                            <t t-if="entry_date">
+                                <strong><span t-out="entry_date.day"/></strong> de
+                                <strong><span t-out="o.env['hr.contract.completion'].n2w(entry_date.strftime('%B'))"/></strong> del
+                                <strong><span t-out="entry_date.year"/></strong>
+                            </t>
+                            al
+                            <t t-if="end_date">
+                                <strong><span t-out="end_date.day"/></strong> de
+                                <strong><span t-out="o.env['hr.contract.completion'].n2w(end_date.strftime('%B'))"/></strong> del
+                                <strong><span t-out="end_date.year"/></strong>
+                            </t>
+                            con un contrato
+                            <strong><span t-out="contract_type_label"/></strong>
+                            desempeñándose como
+                            <strong><span t-out="o.employee_id.job_id.name"/></strong>
+                            <t t-if="o.contract_id and (o.contract_id.flex_wage_amount or 0) != 0 and o.contract_id.flex_wage_ids">
+                                , devengando un salario básico de
+                                <strong><span t-out="o.env['hr.contract.completion'].format_report_monetary(o.contract_id.fix_wage_amount, company.currency_id)"/></strong>,
+                                un beneficio no salarial de
+                                <strong><span t-out="o.env['hr.contract.completion'].format_report_monetary(o.contract_id.flex_wage_amount, company.currency_id)"/></strong>
+                                <t t-if="o.contract_id.flex_wage_ids.mapped('salary_rule_id')">
+                                    (<t t-foreach="o.contract_id.flex_wage_ids" t-as="flex_line">
+                                        <t t-out="flex_line.salary_rule_id.name"/><t t-if="not flex_line_last">, </t>
+                                    </t>)
+                                </t>
+                                para una remuneración total mensual de
+                                <strong><span t-out="o.env['hr.contract.completion'].format_report_monetary(o.contract_id.wage, company.currency_id)"/>.</strong>
+                            </t>
+                            <t t-else="">
+                                , devengando una remuneración total mensual de
+                                <strong><span t-out="o.env['hr.contract.completion'].format_report_monetary(o.contract_id.wage, company.currency_id)"/>.</strong>
+                            </t>
+                        </div>
+                        <br/>
+                        <br/>
+                        <div class="text-justify">
+                            Esta certificación se expide a solicitud del interesado(a).
+                        </div>
+                        <br/>
+                        <br/>
+                        <div class="text-justify">
+                            Dada en Bogotá D.C a los
+                            <strong><span t-out="o.env['hr.contract.completion'].n2w(int(datetime.datetime.now().strftime('%d')))"/></strong>
+                            (<strong><span t-out="datetime.datetime.now().day"/></strong>)
+                            días del mes de
+                            <strong><span t-out="o.env['hr.contract.completion'].n2w(datetime.datetime.now().strftime('%B'))"/></strong>
+                            de
+                            <strong><span t-out="o.env['hr.contract.completion'].n2w_year(datetime.datetime.now().year)"/></strong>
+                            (<strong><span t-out="datetime.datetime.now().year"/></strong>).
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <p>Atentamente;</p>
+                        <br/>
+                        <br/>
+                        <t t-call="hr_contract_termination_report.report_retirement_documents_signature"/>
+                    </div>
+
+                    <!-- Página 2: Examen médico ocupacional de retiro -->
+                    <div class="page" style="page-break-before: always;">
+                        <t t-call="hr_contract_termination_report.report_retirement_documents_header"/>
+                        <p>
+                            Bogotá D.C.
+                            <span t-out="datetime.datetime.now().day"/> de
+                            <span t-out="o.env['hr.contract.completion'].n2w(datetime.datetime.now().strftime('%B'))"/> de
+                            <span t-out="datetime.datetime.now().year"/>
+                        </p>
+                        <br/>
+                        <p>
+                            Señores:<br/>
+                            <strong><span t-out="ohc_partner.name or ''"/></strong><br/>
+                            <span t-out="ohc_partner.street or ''"/><br/>
+                            <span t-out="ohc_partner.city or 'Bogotá'"/>
+                        </p>
+                        <br/>
+                        <p>Respetados Señores:</p>
+                        <br/>
+                        <div class="text-justify">
+                            Con la presente amablemente solicitamos se sirvan practicar el examen médico ocupacional de
+                            retiro al siguiente Empleado:
+                        </div>
+                        <br/>
+                        <p>
+                            <strong>Nombre:</strong> <span t-out="employee_name"/><br/>
+                            <strong>Número de <span t-out="ident_type_label"/>:</strong>
+                            <span t-out="employee_document_number or ''"/><br/>
+                            <strong>Cargo:</strong> <span t-out="o.employee_id.job_id.name"/><br/>
+                            <strong>NIT Compañía:</strong> <span t-out="company.vat or company.partner_id.vat"/>.
+                        </p>
+                        <br/>
+                        <div class="text-justify">
+                            Queda bajo responsabilidad del trabajador si no se realiza el examen y la empresa quedará
+                            exonerada de toda responsabilidad.
+                        </div>
+                        <br/>
+                        <p>Agradecemos su atención.</p>
+                        <br/>
+                        <p>Cordialmente,</p>
+                        <t t-call="hr_contract_termination_report.report_retirement_documents_signature"/>
+                    </div>
+
+                    <!-- Página 3: Autorización retiro cesantías -->
+                    <div class="page" style="page-break-before: always;">
+                        <t t-call="hr_contract_termination_report.report_retirement_documents_header"/>
+                        <p>
+                            Bogotá D.C.
+                            <span t-out="datetime.datetime.now().day"/> de
+                            <span t-out="o.env['hr.contract.completion'].n2w(datetime.datetime.now().strftime('%B'))"/> de
+                            <span t-out="datetime.datetime.now().year"/>
+                        </p>
+                        <br/>
+                        <p>
+                            Señores<br/>
+                            FONDO DE CESANTÍAS <strong><span t-out="o.employee_id.found_layoffs_id.name or ''"/></strong><br/>
+                            Bogotá
+                        </p>
+                        <br/>
+                        <p><strong>Asunto: Autorización de retiro total de cesantías</strong></p>
+                        <br/>
+                        <div class="text-justify">
+                            Por medio de la presente, se autoriza el retiro total de cesantías del empleado
+                            <strong><span t-out="employee_name"/></strong>
+                            identificado con <strong><span t-out="ident_type_label"/></strong>
+                            <strong><span t-out="employee_document_number or ''"/></strong>,
+                            quien estuvo vinculado(a) con la compañía
+                            <strong><span t-out="company.name"/></strong>. NIT:
+                            <strong><span t-out="company.vat or company.partner_id.vat"/></strong>
+                            desde el
+                            <t t-if="entry_date">
+                                <strong><span t-out="entry_date.day"/></strong> de
+                                <strong><span t-out="o.env['hr.contract.completion'].n2w(entry_date.strftime('%B'))"/></strong> de
+                                <strong><span t-out="entry_date.year"/></strong>
+                            </t>
+                            al
+                            <t t-if="end_date">
+                                <strong><span t-out="end_date.day"/></strong> de
+                                <strong><span t-out="o.env['hr.contract.completion'].n2w(end_date.strftime('%B'))"/></strong> de
+                                <strong><span t-out="end_date.year"/></strong>
+                            </t>
+                            desempeñando el cargo de
+                            <strong><span t-out="o.employee_id.job_id.name"/></strong>.
+                        </div>
+                        <br/>
+                        <div class="text-justify">
+                            Esta solicitud es expedida en la ciudad de Bogotá, con destino a FONDO DE CESANTÍAS
+                            <strong><span t-out="o.employee_id.found_layoffs_id.name or ''"/></strong>
+                            al
+                            <strong><span t-out="o.env['hr.contract.completion'].n2w(int(datetime.datetime.now().strftime('%d')))"/></strong>
+                            (<strong><span t-out="datetime.datetime.now().day"/></strong>)
+                            día del mes de
+                            <strong><span t-out="o.env['hr.contract.completion'].n2w(datetime.datetime.now().strftime('%B'))"/></strong>
+                            del
+                            <strong><span t-out="o.env['hr.contract.completion'].n2w_year(datetime.datetime.now().year)"/></strong>
+                            (<strong><span t-out="datetime.datetime.now().year"/></strong>).
+                        </div>
+                        <br/>
+                        <p>Atentamente,</p>
+                        <t t-call="hr_contract_termination_report.report_retirement_documents_signature"/>
+                    </div>
+
+                    <!-- Página 4: Desistimiento examen médico -->
+                    <div class="page page-desistimiento" style="page-break-before: always; page-break-after: avoid;">
+                        <t t-call="hr_contract_termination_report.report_retirement_documents_header"/>
+                        <h5 class="text-center" style="margin-bottom: 0.5em; line-height: 1.35;">
+                            <strong>DESISTIMIENTO POR PARTE DEL TRABAJADOR A LA EVALUACIÓN O EXAMEN MÉDICO
+                            OCUPACIONAL DE RETIRO O EGRESO</strong>
+                        </h5>
+                        <p style="margin-bottom: 0.5em;">
+                            Bogotá,
+                            <span t-out="datetime.datetime.now().day"/> de
+                            <span t-out="o.env['hr.contract.completion'].n2w(datetime.datetime.now().strftime('%B'))"/> de
+                            <span t-out="datetime.datetime.now().year"/>
+                        </p>
+                        <div class="text-justify" style="line-height: 1.4; margin-bottom: 0.55em;">
+                            Conforme a lo dispuesto en las Resoluciones 2346 de 2007 y 1918 de 2009 del Ministerio de la
+                            Protección Social, hoy Ministerio de Salud y Protección Social, el empleador debe contemplar
+                            dentro de las actividades de Seguridad y Salud en el Trabajo, la realización de la Evaluación o
+                            Examen Médico Ocupacional de Egreso o Retiro a los trabajadores que se desvinculen de la
+                            sociedad comercial <strong><span t-out="company.name"/></strong>, identificada con el NIT
+                            <strong><span t-out="company.vat or company.partner_id.vat"/></strong>.
+                        </div>
+                        <div class="text-justify" style="line-height: 1.4; margin-bottom: 0.55em;">
+                            Por lo anterior y considerando que el trabajador firmante, considera de forma voluntaria y
+                            autónoma no practicarse la Evaluación o Examen Médico Ocupacional de Retiro o Egreso dentro
+                            de los tiempos establecidos en la Ley, se suscribe el presente desistimiento.
+                        </div>
+                        <p style="margin-bottom: 0.4em;"><strong>DESISTIMIENTO:</strong></p>
+                        <div class="text-justify" style="line-height: 1.4; margin-bottom: 0.8em;">
+                            No obstante, lo previsto en el artículo 2.2.4.6.10 de la Resolución 1072 del 26 de mayo de 2015,
+                            sobre la responsabilidad que tienen los trabajadores de suministrar información clara, veraz y
+                            completa sobre su estado de salud y de participar y contribuir al cumplimiento de los objetivos del
+                            Sistema de Gestión de la Seguridad y Salud en el Trabajo, manifiesto que desisto en forma
+                            voluntaria, autónoma y expresa a la realización de la Evaluación o Examen Médico Ocupacional de
+                            Retiro o Egreso a la cual fui convocado.
+                        </div>
+                        <p style="margin-bottom: 0.35em;">Firma: __________________________________________</p>
+                        <p style="margin-bottom: 0.35em;">Nombre y Apellido(s): __________________________________________</p>
+                        <p style="margin-bottom: 0.35em;"><span t-out="ident_type_label"/> No.: __________________________________________</p>
+                        <p style="margin-bottom: 0;">Fecha: __________________________________________</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

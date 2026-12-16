@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_supplier_document_type_manager,supplier.document.type manager,model_supplier_document_type,supplier_portal_document.group_supplier_document_manager,1,1,1,1
+access_supplier_document_type_portal,supplier.document.type portal,model_supplier_document_type,base.group_portal,1,0,0,0
+access_supplier_document_line_manager,supplier.document.line manager,model_supplier_document_line,supplier_portal_document.group_supplier_document_manager,1,1,1,1
+access_supplier_document_line_portal,supplier.document.line portal,model_supplier_document_line,base.group_portal,1,1,1,0
+access_supplier_document_reject_wizard_manager,supplier.document.reject.wizard manager,model_supplier_document_reject_wizard,supplier_portal_document.group_supplier_document_manager,1,1,1,1

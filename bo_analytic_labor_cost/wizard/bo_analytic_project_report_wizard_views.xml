@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_analytic_project_report_wizard_form" model="ir.ui.view">
+        <field name="name">bo.analytic.project.report.wizard.form</field>
+        <field name="model">bo.analytic.project.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Project Report">
+                <group>
+                    <field name="use_full_history"/>
+                    <field name="date_from" invisible="use_full_history"/>
+                    <field name="date_to" invisible="use_full_history"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_analytic_project_report_wizard" model="ir.actions.act_window">
+        <field name="name">Generate Project Report</field>
+        <field name="res_model">bo.analytic.project.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

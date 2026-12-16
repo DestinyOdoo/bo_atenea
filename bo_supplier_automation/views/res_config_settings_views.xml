@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit_supplier_automation" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.supplier.automation</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Supplier Automation" name="supplier_automation_settings">
+                    <setting string="Gemini API Key"
+                             help="API key for Google Gemini document extraction.">
+                        <field name="supplier_automation_gemini_api_key" password="True"/>
+                    </setting>
+                    <setting string="Gemini Model">
+                        <field name="supplier_automation_gemini_model"/>
+                    </setting>
+                    <setting string="Gemini System Instruction"
+                             help="Optional. System role for PDF extraction. Empty = built-in default.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="supplier_automation_gemini_system_instruction"
+                                       placeholder="Built-in default will be used if empty..."
+                                       rows="4"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Gemini Extraction Prompt"
+                             help="Optional. Main prompt sent with each PDF. Empty = built-in default.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="supplier_automation_gemini_extraction_prompt"
+                                       placeholder="Built-in default will be used if empty..."
+                                       rows="12"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_reset_gemini_prompts"
+                                        type="object"
+                                        string="Restore Default Prompts"
+                                        class="btn-link"
+                                        icon="fa-undo"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Invoice Journal"
+                             help="Journal used when the AI classifies the document as a vendor invoice (factura).">
+                        <field name="supplier_automation_invoice_journal_id"/>
+                    </setting>
+                    <setting string="Support Document Journal"
+                             help="Journal used for documento soporte and cuentas de cobro.">
+                        <field name="supplier_automation_default_journal_id"/>
+                    </setting>
+                    <setting string="Default Expense Product"
+                             help="Fallback product when no vendor product match is found on invoice lines.">
+                        <field name="supplier_automation_default_product_id"/>
+                    </setting>
+                    <setting string="Async Mail Processing"
+                             help="Queue incoming emails for batch processing via cron.">
+                        <field name="supplier_automation_async_enabled"/>
+                    </setting>
+                    <setting string="Queue Batch Size"
+                             help="Number of emails processed per cron run (1-20).">
+                        <field name="supplier_automation_queue_batch_size"/>
+                    </setting>
+                    <setting string="Automatic DIAN Acknowledgment"
+                             help="Send RADIAN event 030 via Jorels when XML invoices are processed.">
+                        <field name="supplier_automation_auto_dian_ack"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

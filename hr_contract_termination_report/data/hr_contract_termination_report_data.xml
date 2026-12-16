@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="mail_template_hr_contract_completion" model="mail.template">
+            <field name="name">Liquidación: Envío de documentos de terminación</field>
+            <field name="model_id" ref="hr_contract_completion.model_hr_contract_completion"/>
+            <field name="subject">Documentos de retiro - {{ object.employee_id.name }}</field>
+            <field name="email_from">{{ (object.employee_id.company_id.email or object.employee_id.company_id.partner_id.email or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.address_home_id.email }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0; padding: 0;">
+                    <p>Estimado(a) <strong><t t-out="object.employee_id.name"/></strong>,</p>
+                    <p>
+                        Por medio del presente, el área de <strong>Recursos Humanos</strong> de
+                        <strong><t t-out="object.employee_id.company_id.name"/></strong>
+                        le informa que adjuntamos los <strong>documentos de retiro</strong>
+                        correspondientes a la terminación de su contrato laboral y liquidación.
+                    </p>
+                    <p>
+                        <strong>Fecha de retiro:</strong>
+                        <t t-out="object.date" t-options='{"widget": "date"}'/>
+                        <t t-if="object.withdrawal_reason_id">
+                            <br/>
+                            <strong>Motivo de retiro:</strong>
+                            <t t-out="object.withdrawal_reason_id.name"/>
+                        </t>
+                    </p>
+                    <p>
+                        Le solicitamos revisar los documentos adjuntos. Si tiene alguna inquietud,
+                        puede comunicarse con el área de Recursos Humanos.
+                    </p>
+                    <p>Cordialmente,<br/>Recursos Humanos<br/><t t-out="object.employee_id.company_id.name"/></p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+
+        <record id="mail_template_hr_contract_renewal" model="mail.template">
+            <field name="name">Liquidación: Correo renovación de contrato</field>
+            <field name="model_id" ref="hr_contract_completion.model_hr_contract_completion"/>
+            <field name="subject">Documentos de renovación de contrato - {{ object.employee_id.name }}</field>
+            <field name="email_from">{{ (object.employee_id.company_id.email or object.employee_id.company_id.partner_id.email or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.address_home_id.email }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0; padding: 0;">
+                    <p>Estimado(a) <strong><t t-out="object.employee_id.name"/></strong>,</p>
+                    <p>
+                        Por medio del presente, el área de <strong>Recursos Humanos</strong> de
+                        <strong><t t-out="object.employee_id.company_id.name"/></strong>
+                        le informa que adjuntamos la <strong>certificación laboral</strong> y la
+                        <strong>liquidación de nómina</strong> correspondientes a la renovación de su contrato.
+                    </p>
+                    <p>
+                        <strong>Fecha de liquidación:</strong>
+                        <t t-out="object.date" t-options='{"widget": "date"}'/>
+                    </p>
+                    <p>
+                        Le solicitamos revisar los documentos adjuntos. Si tiene alguna inquietud,
+                        puede comunicarse con el área de Recursos Humanos.
+                    </p>
+                    <p>Cordialmente,<br/>Recursos Humanos<br/><t t-out="object.employee_id.company_id.name"/></p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+
+        <record id="mail_template_hr_contract_docs_with_sign" model="mail.template">
+            <field name="name">Liquidación: Documentos de retiro + firmas</field>
+            <field name="model_id" ref="hr_contract_completion.model_hr_contract_completion"/>
+            <field name="subject">Documentos de retiro y firmas electrónicas - {{ object.employee_id.name }}</field>
+            <field name="email_from">{{ (object.employee_id.company_id.email or object.employee_id.company_id.partner_id.email or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.address_home_id.email }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0; padding: 0;">
+                    <p>Estimado(a) <strong><t t-out="object.employee_id.name"/></strong>,</p>
+                    <p>
+                        Por medio del presente, el área de <strong>Recursos Humanos</strong> de
+                        <strong><t t-out="object.employee_id.company_id.name"/></strong>
+                        le informa que adjuntamos los <strong>documentos de retiro</strong>
+                        (certificación laboral, solicitud de examen médico y autorización de cesantías)
+                        y la <strong>liquidación de nómina</strong>.
+                    </p>
+                    <p>
+                        Adicionalmente, recibirá <strong>solicitudes de firma electrónica separadas</strong> para:
+                    </p>
+                    <ul>
+                        <li>El <strong>desistimiento del examen médico ocupacional de retiro</strong>.</li>
+                        <li>La <strong>liquidación de salarios y prestaciones</strong>.</li>
+                    </ul>
+                    <p>
+                        Por favor revise su correo y complete cada firma cuando la reciba.
+                    </p>
+                    <p>
+                        <strong>Fecha de retiro:</strong>
+                        <t t-out="object.date" t-options='{"widget": "date"}'/>
+                        <t t-if="object.withdrawal_reason_id">
+                            <br/>
+                            <strong>Motivo de retiro:</strong>
+                            <t t-out="object.withdrawal_reason_id.name"/>
+                        </t>
+                    </p>
+                    <p>
+                        Si tiene alguna inquietud, puede comunicarse con el área de Recursos Humanos.
+                    </p>
+                    <p>Cordialmente,<br/>Recursos Humanos<br/><t t-out="object.employee_id.company_id.name"/></p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+
+        <record id="mail_template_hr_contract_payslip_sign" model="mail.template">
+            <field name="name">Liquidación: Envío a firma electrónica</field>
+            <field name="model_id" ref="hr_contract_completion.model_hr_contract_completion"/>
+            <field name="subject">Liquidación para firma electrónica - {{ object.employee_id.name }}</field>
+            <field name="email_from">{{ (object.employee_id.company_id.email or object.employee_id.company_id.partner_id.email or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.address_home_id.email }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0; padding: 0;">
+                    <p>Estimado(a) <strong><t t-out="object.employee_id.name"/></strong>,</p>
+                    <p>
+                        Por medio del presente, el área de <strong>Recursos Humanos</strong> de
+                        <strong><t t-out="object.employee_id.company_id.name"/></strong>
+                        le informa que adjuntamos su <strong>liquidación de nómina</strong>.
+                    </p>
+                    <p>
+                        Recibirá además una <strong>solicitud de firma electrónica</strong> para
+                        confirmar el recibido de la liquidación. Por favor revise su correo y
+                        complete la firma cuando la reciba.
+                    </p>
+                    <p>
+                        <strong>Fecha de liquidación:</strong>
+                        <t t-out="object.date" t-options='{"widget": "date"}'/>
+                    </p>
+                    <p>Cordialmente,<br/>Recursos Humanos<br/><t t-out="object.employee_id.company_id.name"/></p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

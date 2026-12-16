@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Grupo: Usuario PILA -->
+    <record id="group_pila_user" model="res.groups">
+        <field name="name">Usuario PILA</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('hr_payroll.group_hr_payroll_user'))]"/>
+        <field name="comment">El usuario puede crear y gestionar exportaciones PILA.</field>
+    </record>
+    
+    <!-- Grupo: Administrador PILA -->
+    <record id="group_pila_manager" model="res.groups">
+        <field name="name">Administrador PILA</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('pila_export.group_pila_user')), (4, ref('hr_payroll.group_hr_payroll_manager'))]"/>
+        <field name="comment">El administrador tiene acceso total a todas las funcionalidades PILA.</field>
+    </record>
+    
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Always show Customer on project form + Brand filtered by customer -->
+    <record id="view_project_form_inherit_customer_brand" model="ir.ui.view">
+        <field name="name">project.project.form.inherit.customer.brand</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="invisible">0</attribute>
+                <attribute name="string">Customer</attribute>
+                <attribute name="widget">res_partner_many2one</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="brand_id"
+                        options="{'no_create_edit': False}"
+                        context="{'default_partner_id': partner_id}"
+                        invisible="not partner_id"/>
+                <field name="leader_partner_id"
+                        options="{'no_create_edit': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Brands on customer form -->
+    <record id="view_partner_form_inherit_brands" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.brands</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']" position="after">
+                <page string="Brands" name="brands">
+                    <field name="brand_ids" context="{'default_partner_id': id}">
+                        <tree editable="bottom">
+                            <field name="name"/>
+                            <field name="active"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

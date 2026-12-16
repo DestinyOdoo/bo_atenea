@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_supplier_automation_mail_log_tree" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.mail.log.tree</field>
+        <field name="model">bo.supplier.automation.mail.log</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state == 'processed'"
+                  decoration-danger="state == 'failed'"
+                  decoration-warning="state in ('queued', 'processing', 'draft')"
+                  decoration-muted="state == 'draft'">
+                <field name="date_received"/>
+                <field name="name"/>
+                <field name="sender"/>
+                <field name="company_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'processed'"
+                       decoration-danger="state == 'failed'"
+                       decoration-warning="state in ('queued', 'processing')"
+                       decoration-info="state == 'draft'"/>
+                <field name="dian_ack_state" optional="show"/>
+                <field name="document_kind" optional="show"/>
+                <field name="fail_reason_id"/>
+                <field name="invoice_id"/>
+                <field name="processing_started" optional="hide"/>
+                <field name="processing_finished" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_mail_log_form" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.mail.log.form</field>
+        <field name="model">bo.supplier.automation.mail.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_reprocess" type="object"
+                            string="Reprocess"
+                            class="oe_highlight"
+                            invisible="state == 'processing'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="queued,processing,processed,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_invoice" type="object"
+                                class="oe_stat_button" icon="fa-pencil-square-o"
+                                invisible="not invoice_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Vendor Bill</span>
+                            </div>
+                        </button>
+                        <button name="action_open_gemini_logs" type="object"
+                                class="oe_stat_button" icon="fa-cloud"
+                                invisible="gemini_log_count == 0">
+                            <field name="gemini_log_count" widget="statinfo"
+                                   string="Gemini Logs"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sender"/>
+                            <field name="date_received"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="invoice_id"/>
+                            <field name="document_kind"/>
+                            <field name="dian_ack_state"/>
+                            <field name="fail_reason_id" readonly="1"/>
+                            <field name="processing_started"/>
+                            <field name="processing_finished"/>
+                        </group>
+                    </group>
+                    <group string="Fail Details" invisible="state != 'failed'">
+                        <field name="fail_description" nolabel="1" colspan="2"/>
+                    </group>
+                    <notebook>
+                        <page string="Attachments">
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </page>
+                        <page string="Gemini API Logs">
+                            <field name="gemini_log_ids">
+                                <tree>
+                                    <field name="date"/>
+                                    <field name="status_code"/>
+                                    <field name="tokens_used"/>
+                                    <field name="estimated_cost"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_mail_log_search" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.mail.log.search</field>
+        <field name="model">bo.supplier.automation.mail.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sender"/>
+                <field name="company_id"/>
+                <field name="fail_reason_id"/>
+                <filter string="Queued" name="queued" domain="[('state', 'in', ('queued', 'draft'))]"/>
+                <filter string="Processing" name="processing" domain="[('state', '=', 'processing')]"/>
+                <filter string="Processed" name="processed" domain="[('state', '=', 'processed')]"/>
+                <filter string="Not Processed" name="failed" domain="[('state', '=', 'failed')]"/>
+                <filter string="DIAN Ack Failed" name="dian_ack_failed"
+                        domain="[('dian_ack_state', '=', 'failed')]"/>
+                <filter string="Invoices" name="kind_invoice"
+                        domain="[('document_kind', '=', 'invoice')]"/>
+                <filter string="Support Documents" name="kind_support"
+                        domain="[('document_kind', '=', 'support_document')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Document Kind" name="group_document_kind"
+                            context="{'group_by': 'document_kind'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Fail Reason" name="group_fail_reason" context="{'group_by': 'fail_reason_id'}"/>
+                    <filter string="DIAN Ack" name="group_dian_ack" context="{'group_by': 'dian_ack_state'}"/>
+                    <filter string="Received Date" name="group_date" context="{'group_by': 'date_received:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bo_supplier_automation_mail_log" model="ir.actions.act_window">
+        <field name="name">Mail Logs</field>
+        <field name="res_model">bo.supplier.automation.mail.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_bo_supplier_automation_mail_log_search"/>
+        <field name="context">{}</field>
+    </record>
+
+</odoo>

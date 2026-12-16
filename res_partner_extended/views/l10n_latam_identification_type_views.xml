@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--Destiny S.A.S. - Copyright (2019-2022)-->
+<!--This file is part of partner_extended.-->
+<!--email: info@destiny.ws-->
+
+<odoo>
+    <data>
+
+        <record id="l10n_latam_identification_type_tree_inherit_code_des" model="ir.ui.view">
+            <field name="name">l10n.latam.identification.type.tree.inherit.code.des</field>
+            <field name="model">l10n_latam.identification.type</field>
+            <field name="inherit_id" ref="l10n_latam_base.view_l10n_latam_identification_type_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="code_des"/>
+                </xpath>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

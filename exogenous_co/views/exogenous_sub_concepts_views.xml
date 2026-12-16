@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- Tree View -->
+    <record id="exogenous_sub_concepts_view_tree" model="ir.ui.view">
+        <field name="name">exogenous.sub.concepts.view.tree</field>
+        <field name="model">exogenous.sub.concepts</field>
+        <field name="arch" type="xml">
+            <tree string="Sub Concepts">
+                <field name="name"/>
+                <field name="sub_concept"/>
+                <field name="account_ids"/>
+                <field name="concept_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="exogenous_sub_concepts_view_form" model="ir.ui.view">
+        <field name="name">exogenous.sub.concepts.view.form</field>
+        <field name="model">exogenous.sub.concepts</field>
+        <field name="arch" type="xml">
+            <form string="Sub Concepts">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sub_concept"/>
+                            <field name="account_ids" widget="many2many_tags"/>
+<!--                            <field name="company_id" invisible="True"/>-->
+                        </group>
+                        <group>
+                            <field name="concept_id" options="{'no_create':True,'no_edit':True,'no_open':True}"/>
+                            <field name="nature_account" widget="radio" options="{'horizontal': true}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="exogenous_subconcepts_view_search" model="ir.ui.view">
+        <field name="name">Exogenous SubConcepts Search</field>
+        <field name="model">exogenous.sub.concepts</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sub_concept"/>
+                <field name="concept_id"/>
+                <separator/>
+                <filter string="Debit" name="debit"
+                        domain="[('nature_account','=','debit')]"/>
+                <filter string="Credit" name="credit"
+                        domain="[('nature_account','=','credit')]"/>
+                <filter string="Balance" name="balance"
+                        domain="[('nature_account','=','balance')]"/>
+                <group string="Group By">
+                    <filter string="Concept" name="concept_id"
+                            context="{'group_by':'concept_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record model="ir.actions.act_window" id="action_exogenous_sub_concepts">
+        <field name="name">Sub Concepts</field>
+        <field name="res_model">exogenous.sub.concepts</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

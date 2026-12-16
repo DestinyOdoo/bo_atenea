@@ -1,0 +1,31 @@
+{
+    'name': 'HR Employee Destiny',
+    'summary': 'HR Employee Customization for Destiny',
+    'version': '17.0.0.0.4',
+    'category': 'Human Resources',
+    'website': 'https://Destiny.co/',
+    'author': 'Destiny',
+    'application': False,
+    'installable': True,
+    'external_dependencies': {
+        'python': [],
+        'bin': [],
+    },
+    'depends': [
+        'base_address_extended',
+        'hr_payroll_destiny',
+        'l10n_co',
+    ],
+    'data': [
+        'views/hr_view.xml',
+        'views/hr_contract_view.xml',
+        'views/hr_contract_batch_view.xml',
+        'views/inherited_partner_view.xml',
+        'views/inherited_company_view.xml',
+        'views/res_company_view.xml',
+        'security/ir.model.access.csv',
+        'data/ir_cron_data.xml',
+        'data/mail_template_data.xml',
+    ],
+    'license': 'OPL-1',
+}

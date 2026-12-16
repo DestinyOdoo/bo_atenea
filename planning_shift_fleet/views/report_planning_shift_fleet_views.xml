@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleet_report_graph" model="ir.ui.view">
+        <field name="name">fleet.report.graph</field>
+        <field name="model">fleet.report</field>
+        <field name="arch" type="xml">
+            <graph string="Vehículos por Estado" type="pie">
+                <field name="state_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_fleet_report_tree" model="ir.ui.view">
+        <field name="name">fleet.report.tree.image</field>
+        <field name="model">fleet.report</field>
+        <field name="arch" type="xml">
+            <tree string="Fleet Report">
+                <field name="license_plate"/>
+                <field name="model_id"/>
+                <field name="driver_id"/>
+                <field name="color"/>
+                <field name="state_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_fleet_report_form" model="ir.ui.view">
+        <field name="name">fleet.report.form</field>
+        <field name="model">fleet.report</field>
+        <field name="arch" type="xml">
+            <form string="Fleet Report Dashboard" create="false" edit="false">
+                <sheet>
+                    <notebook>
+                        <page string="Vehicle General information">
+                            <group col="2">
+                                <div style="display: flex; align-items: center; gap: 8px; font-size: 20px; min-width: 350px;">
+                                    <span>✅</span>
+                                    <strong>Plate:</strong>
+                                    <field name="license_plate" readonly="1"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px; font-size: 20px; min-width: 350px;">
+                                    <span>👨🏼‍✈️</span>
+                                    <strong>Driver:</strong>
+                                    <field name="driver_id" readonly="1"/>
+                                </div>
+
+                                <!-- Fila 2: Model y Color -->
+                                <div style="display: flex; align-items: center; gap: 8px; font-size: 20px; min-width: 350px;">
+                                    <span>🚗</span>
+                                    <strong>Model:</strong>
+                                    <field name="model_id" readonly="1"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px; font-size: 20px; min-width: 350px;">
+                                    <span>🎨</span>
+                                    <strong>Color:</strong>
+                                    <field name="color" readonly="1"/>
+                                </div>
+                            </group>
+                            <separator string="Last Service Info" colspan="4"/>                           
+                            <group col="2">
+                                    <div style="display: flex; align-items: center; gap: 8px; font-size: 20px; min-width: 350px;">
+                                        <span>📅</span>
+                                        <strong>Date:</strong>
+                                        <field name="last_service_date" readonly="1"/>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; font-size: 20px; min-width: 350px;">
+                                        <span>🛠️</span>
+                                        <strong style="white-space: nowrap;">Service Type:</strong>
+                                        <field name="last_service_type"  style="white-space: nowrap;" readonly="1"/>
+                                    </div>
+                                <div style="display: flex; align-items: center; gap: 8px; font-size: 20px; min-width: 350px;;">
+                                    <span>💵</span>
+                                    <strong>Cost:</strong>
+                                    <field name="last_service_cost" readonly="1"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px; font-size: 20px; min-width: 350px;;">
+                                    <span>📌</span>
+                                    <strong>Stage:</strong>
+                                    <field name="last_service_stage" readonly="1"/>
+                                </div>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_report_planning_shift_fleet1" model="ir.actions.act_window">
+        <field name="name">Fleet Report</field>
+        <field name="res_model">fleet.report</field>
+        <field name="view_mode">graph,tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_fleet_report_graph')}),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_fleet_report_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_fleet_report_form')})
+        ]"/>
+        <field name="target">current</field>
+    </record>
+</odoo>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="consult_sql_configuration_code_form_view" model="ir.ui.view">
+        <field name="name">consult.sql.configuration.code.form</field>
+        <field name="model">consult.sql.configuration.code</field>
+        <field name="arch" type="xml">
+            <form string="Class">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Name"/>
+                        </h1>
+                    </div>
+                    <notebook>
+<!--                        upgrade v17 - colspan added to one2many fields in this version-->
+<!--                        upgrade v17 - attrs is replaced by the attribute  invisible="..-->
+                        <page string="Config" name="configuration">
+                            <field name="fields_ids" widget="one2many" colspan="2" options='{"no_open": True, "no_create": True}'>
+                                <tree editable="bottom" default_order="sequence">
+                                    <field name="sequence" widget="handle"
+                                           readonly="1"
+                                           column_invisible="1"
+                                           force_save="1"/>
+<!--                                           attrs="{'force_save': True, 'readonly': True, 'invisible':True}"/>-->
+                                    <field name="name"/>
+                                    <field name="model"/>
+                                    <field name="relation"/>
+                                    <field name="field_id" options='{"no_open": True, "no_create": True}'/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="consult_sql_configuration_code_tree_view" model="ir.ui.view">
+        <field name="name">consult.sql.configuration.code.tree</field>
+        <field name="model">consult.sql.configuration.code</field>
+        <field name="arch" type="xml">
+            <tree string="Class">
+                <field name="name"/>
+                <!--                <field name="field_id" options="{'no_open': True}"/>-->
+            </tree>
+        </field>
+    </record>
+
+    <!--    <record id="consult_sql_configuration_code_search_view" model="ir.ui.view">-->
+    <!--        <field name="name">consult.sql.configuration.code.search</field>-->
+    <!--        <field name="model">consult.sql.configuration.code</field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <search string="Class">-->
+    <!--                <field name="name" string="Name" domain="[('name', 'like', self)]"/>-->
+    <!--            </search>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record id="action_configuration_consult" model="ir.actions.act_window">
+        <field name="name">Class</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">consult.sql.configuration.code</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

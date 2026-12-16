@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_contract_completion_form_inherit" model="ir.ui.view">
+        <field name="name">view.hr.contract.completion.form.inherit</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="inherit_id" ref="hr_contract_completion.view_hr_contract_completion_form"/>
+        <field name="arch" type="xml">
+            <field name="state" position="attributes">
+                <attribute name="statusbar_visible">draft,wait,approved,approved_accounting,paid</attribute>
+            </field>
+            <button name="action_wait" position="attributes">
+                <attribute name="invisible">state in ['wait', 'approved', 'reversed', 'approved_accounting', 'paid']</attribute>
+            </button>
+            <button name="action_approve" position="attributes">
+                <attribute name="invisible">state in ['approved', 'reversed', 'draft', 'approved_accounting', 'paid']</attribute>
+            </button>
+            <button name="action_approve" position="after">
+                <button name="action_approve_accounting" type="object"
+                        string="Aprobado por contabilidad"
+                        invisible="state != 'approved'"
+                        class="oe_highlight"/>
+            </button>
+            <button name="action_approve_accounting" position="after">
+                <button name="action_send_termination_documents" type="object"
+                        string="Enviar documentos por correo"
+                        invisible="state not in ('approved_accounting', 'paid')"
+                        class="oe_highlight"
+                        icon="fa-envelope"/>
+                <button name="action_send_renewal_documents" type="object"
+                        string="Correo para enviar"
+                        invisible="state not in ('approved_accounting', 'paid') or not is_contract_renewal"
+                        class="oe_highlight"
+                        icon="fa-envelope-o"
+                        help="Envía la certificación laboral (1ª hoja) y la liquidación por correo."/>
+                <button name="action_send_docs_with_sign_desistimiento" type="object"
+                        string="Enviar docs + firma desistimiento"
+                        invisible="state not in ('approved_accounting', 'paid')"
+                        icon="fa-pencil-square-o"
+                        help="Envía documentos de retiro sin la última hoja y solicita firma electrónica del desistimiento y de la liquidación (por separado)."/>
+                <button name="action_send_payslip_for_sign" type="object"
+                        string="Firma liquidación"
+                        invisible="state not in ('approved_accounting', 'paid')"
+                        icon="fa-file-text-o"
+                        help="Envía la liquidación por correo y crea una solicitud de firma electrónica independiente."/>
+            </button>
+            <button name="action_reverse" position="after">
+                <button name="%(action_hr_contract_termination_select_report_wizard)d"
+                        type="action" string="Print"/>
+            </button>
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="is_contract_renewal"/>
+                <field name="sign_request_id" invisible="not sign_request_id"/>
+                <field name="payslip_sign_request_id" invisible="not payslip_sign_request_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_contract_completion_search_inherit" model="ir.ui.view">
+        <field name="name">view.hr.contract.completion.search.inherit</field>
+        <field name="model">hr.contract.completion</field>
+        <field name="inherit_id" ref="hr_contract_completion.hr_contract_completion_search"/>
+        <field name="arch" type="xml">
+            <filter name="approved" position="after">
+                <filter string="Aprobado por contabilidad" name="approved_accounting"
+                        domain="[('state', '=', 'approved_accounting')]"/>
+                <filter string="Renovación de contrato" name="is_contract_renewal"
+                        domain="[('is_contract_renewal', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_analytic_labor_cost_tree" model="ir.ui.view">
+        <field name="name">bo.analytic.labor.cost.tree</field>
+        <field name="model">bo.analytic.labor.cost</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="period_display"/>
+                <field name="employee_id"/>
+                <field name="worklog_user_id" optional="show"/>
+                <field name="source_project_id"/>
+                <field name="odoo_project_id" optional="show"/>
+                <field name="analytic_account_id"/>
+                <field name="hours" sum="Total Hours"/>
+                <field name="contract_wage" optional="hide"/>
+                <field name="salary_percent" optional="hide"/>
+                <field name="hourly_rate"/>
+                <field name="total_cost" sum="Total Cost"/>
+                <field name="currency_id" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_labor_cost_form" model="ir.ui.view">
+        <field name="name">bo.analytic.labor.cost.form</field>
+        <field name="model">bo.analytic.labor.cost</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Period and Employee">
+                            <field name="year"/>
+                            <field name="month"/>
+                            <field name="employee_id"/>
+                            <field name="worklog_user_id"/>
+                            <field name="worklog_line_id"/>
+                        </group>
+                        <group string="Project">
+                            <field name="source_project_id"/>
+                            <field name="odoo_project_id"/>
+                            <field name="analytic_account_id"/>
+                        </group>
+                    </group>
+                    <group string="Cost Calculation">
+                        <group>
+                            <field name="hours"/>
+                            <field name="contract_id"/>
+                            <field name="contract_wage"/>
+                            <field name="salary_percent"/>
+                            <field name="monthly_hours"/>
+                        </group>
+                        <group>
+                            <field name="hourly_rate"/>
+                            <field name="total_cost"/>
+                            <field name="currency_id"/>
+                            <field name="company_id"/>
+                            <field name="last_sync_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_labor_cost_search" model="ir.ui.view">
+        <field name="name">bo.analytic.labor.cost.search</field>
+        <field name="model">bo.analytic.labor.cost</field>
+        <field name="arch" type="xml">
+            <search string="Labor Costs">
+                <field name="employee_id"/>
+                <field name="worklog_user_id"/>
+                <field name="source_project_id"/>
+                <field name="odoo_project_id"/>
+                <field name="analytic_account_id"/>
+                <field name="year"/>
+                <separator/>
+                <filter name="filter_has_analytic" string="With Analytic Account"
+                        domain="[('analytic_account_id', '!=', False)]"/>
+                <filter name="filter_no_analytic" string="Without Analytic Account"
+                        domain="[('analytic_account_id', '=', False)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_worklog_user" string="Worklog User"
+                            context="{'group_by': 'worklog_user_id'}"/>
+                    <filter name="group_source_project" string="Source Project"
+                            context="{'group_by': 'source_project_id'}"/>
+                    <filter name="group_odoo_project" string="Odoo Project"
+                            context="{'group_by': 'odoo_project_id'}"/>
+                    <filter name="group_analytic" string="Analytic Account"
+                            context="{'group_by': 'analytic_account_id'}"/>
+                    <filter name="group_year" string="Year"
+                            context="{'group_by': 'year'}"/>
+                    <filter name="group_month" string="Month"
+                            context="{'group_by': 'month'}"/>
+                    <filter name="group_employee_month" string="Employee and Month"
+                            context="{'group_by': 'employee_id:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_labor_cost_pivot" model="ir.ui.view">
+        <field name="name">bo.analytic.labor.cost.pivot</field>
+        <field name="model">bo.analytic.labor.cost</field>
+        <field name="arch" type="xml">
+            <pivot string="Labor Cost by Analytic Account">
+                <field name="analytic_account_id" type="row"/>
+                <field name="employee_id" type="row"/>
+                <field name="source_project_id" type="col"/>
+                <field name="month" type="col"/>
+                <field name="hours" type="measure"/>
+                <field name="total_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_bo_analytic_labor_cost_graph" model="ir.ui.view">
+        <field name="name">bo.analytic.labor.cost.graph</field>
+        <field name="model">bo.analytic.labor.cost</field>
+        <field name="arch" type="xml">
+            <graph string="Labor Cost" type="bar">
+                <field name="analytic_account_id"/>
+                <field name="total_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_bo_analytic_labor_cost" model="ir.actions.act_window">
+        <field name="name">Labor Costs</field>
+        <field name="res_model">bo.analytic.labor.cost</field>
+        <field name="view_mode">tree,pivot,graph,form</field>
+    </record>
+
+</odoo>

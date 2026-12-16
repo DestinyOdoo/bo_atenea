@@ -1,0 +1,22 @@
+<odoo>
+    <menuitem id="menu_bo_api_gateway_root"
+              name="API Gateway"
+              parent="base.menu_management"
+              sequence="50"
+              groups="bo_api_gateway.group_bo_api_gateway_user"/>
+
+    <menuitem id="menu_bo_api_gateway_keys"
+              name="API Keys"
+              parent="menu_bo_api_gateway_root"
+              action="action_bo_api_keys"
+              sequence="10"
+              groups="bo_api_gateway.group_bo_api_gateway_user"/>
+
+    <menuitem id="menu_bo_api_gateway_logs"
+              name="Request Logs"
+              parent="menu_bo_api_gateway_root"
+              action="action_bo_api_request_logs"
+              sequence="20"
+              groups="bo_api_gateway.group_bo_api_gateway_user"/>
+</odoo>
+

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_bo_analytic_labor_cost_root"
+              name="Analytic Labor Cost"
+              sequence="48"
+              web_icon="bo_analytic_labor_cost,static/description/icon.png"
+              groups="group_bo_analytic_labor_cost_user"/>
+
+    <menuitem id="menu_bo_analytic_labor_cost"
+              name="Labor Costs"
+              parent="menu_bo_analytic_labor_cost_root"
+              action="action_bo_analytic_labor_cost"
+              sequence="10"
+              groups="group_bo_analytic_labor_cost_user"/>
+
+    <menuitem id="menu_bo_analytic_project_report"
+              name="Project Reports"
+              parent="menu_bo_analytic_labor_cost_root"
+              action="action_bo_analytic_project_report"
+              sequence="20"
+              groups="group_bo_analytic_labor_cost_user"/>
+
+    <menuitem id="menu_bo_analytic_project_report_line"
+              name="Report Lines"
+              parent="menu_bo_analytic_labor_cost_root"
+              action="action_bo_analytic_project_report_line"
+              sequence="30"
+              groups="group_bo_analytic_labor_cost_user"/>
+
+    <menuitem id="menu_bo_analytic_project_dashboard"
+              name="Cost Control Panel"
+              parent="menu_bo_analytic_labor_cost_root"
+              action="action_bo_analytic_project_dashboard"
+              sequence="15"
+              groups="group_bo_analytic_labor_cost_user"/>
+
+    <menuitem id="menu_bo_analytic_labor_cost_operations"
+              name="Operations"
+              parent="menu_bo_analytic_labor_cost_root"
+              sequence="80"
+              groups="group_bo_analytic_labor_cost_manager"/>
+
+    <menuitem id="menu_bo_analytic_labor_sync_wizard"
+              name="Recalculate Monthly Costs"
+              parent="menu_bo_analytic_labor_cost_operations"
+              action="action_bo_analytic_labor_sync_wizard"
+              sequence="10"
+              groups="group_bo_analytic_labor_cost_manager"/>
+
+    <menuitem id="menu_bo_analytic_project_report_wizard"
+              name="Generate Project Report"
+              parent="menu_bo_analytic_labor_cost_operations"
+              action="action_bo_analytic_project_report_wizard"
+              sequence="20"
+              groups="group_bo_analytic_labor_cost_manager"/>
+
+</odoo>

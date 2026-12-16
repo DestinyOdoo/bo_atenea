@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_inherit_supplier_documents" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.supplier.documents</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="supplier_rank" invisible="1"/>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_open_supplier_documents" type="object"
+                        class="oe_stat_button" icon="fa-folder-open"
+                        invisible="not is_supplier_vendor">
+                    <field name="supplier_document_validated_count" widget="statinfo"
+                           string="Documents"/>
+                </button>
+            </div>
+            <xpath expr="//notebook" position="inside">
+                <page string="Documentation" name="supplier_documentation">
+                    <group>
+                        <field name="is_supplier_vendor" widget="boolean_toggle"/>
+                        <field name="supplier_registration_date"
+                               invisible="not supplier_registration_date"/>
+                    </group>
+                    <div class="alert alert-info mb-3" role="alert"
+                         invisible="is_supplier_vendor">
+                        Activate <strong>Supplier (Vendor)</strong> to generate
+                        required document lines and enable portal upload.
+                    </div>
+                    <header invisible="not is_supplier_vendor">
+                        <button name="action_validate_supplier_documentation"
+                                type="object"
+                                string="Validate Supplier"
+                                class="oe_highlight"
+                                invisible="documentation_status == 'validated'"/>
+                        <button name="action_reset_documentation_to_pending"
+                                type="object"
+                                string="Set to Pending"
+                                invisible="documentation_status != 'validated'"
+                                confirm="The supplier documentation will be reopened. Status will change to Pending and the supplier can submit documents again from the portal."/>
+                        <field name="documentation_status" widget="statusbar"
+                               statusbar_visible="pending,in_review,validated"/>
+                    </header>
+                    <field name="supplier_document_ids"
+                           invisible="not is_supplier_vendor">
+                        <tree editable="bottom"
+                              decoration-success="state == 'validated'"
+                              decoration-danger="state == 'rejected'"
+                              decoration-warning="state == 'uploaded'">
+                            <field name="document_type_id" readonly="1"/>
+                            <field name="required" readonly="1"/>
+                            <field name="attachment_id"/>
+                            <field name="state"/>
+                            <field name="rejection_reason" readonly="1"/>
+                            <button name="action_validate" type="object"
+                                    string="Validate" icon="fa-check"
+                                    invisible="state == 'validated'"/>
+                            <button name="action_reject" type="object"
+                                    string="Reject" icon="fa-times"
+                                    invisible="state in ('rejected', 'draft')"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_inherit_supplier_documents_hint" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.supplier.documents.hint</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']" position="inside">
+                <div class="alert alert-info" role="alert"
+                     invisible="supplier_rank &gt; 0">
+                    <strong>Supplier documentation:</strong>
+                    you can also enable supplier in the
+                    <em>Documentation</em> tab using
+                    <strong>Supplier (Vendor)</strong>.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_inherit_supplier_documents" model="ir.ui.view">
+        <field name="name">res.partner.tree.inherit.supplier.documents</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <field name="phone" position="after">
+                <field name="documentation_status" optional="hide"
+                       widget="badge"
+                       decoration-success="documentation_status == 'validated'"
+                       decoration-warning="documentation_status == 'in_review'"
+                       decoration-muted="documentation_status == 'pending'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="action_supplier_partners_pending_review" model="ir.actions.act_window">
+        <field name="name">Suppliers Pending Review</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[
+            ('supplier_rank', '>', 0),
+            ('documentation_status', '=', 'in_review'),
+        ]</field>
+    </record>
+
+</odoo>

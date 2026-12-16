@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit_jira" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.jira</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="project.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='project']" position="inside">
+                <block title="Jira Connector" name="jira_connector_settings">
+                    <setting string="Jira URL"
+                             help="Base URL of your Jira Cloud instance.">
+                        <field name="jira_url" placeholder="https://your-company.atlassian.net"/>
+                    </setting>
+                    <setting string="Jira Account Email">
+                        <field name="jira_email"/>
+                    </setting>
+                    <setting string="Jira API Token"
+                             help="Create at id.atlassian.com → Security → API tokens.">
+                        <field name="jira_api_token" password="True"/>
+                    </setting>
+                    <setting string="API Timeout (seconds)">
+                        <field name="jira_api_timeout"/>
+                    </setting>
+                    <div class="mt-2">
+                        <button name="action_jira_test_connection" type="object"
+                                string="Test Connection" class="btn btn-primary"/>
+                        <button name="action_jira_sync_projects" type="object"
+                                string="Sync Projects" class="btn btn-secondary ms-2"/>
+                        <button name="action_jira_sync_users" type="object"
+                                string="Sync Users" class="btn btn-secondary ms-2"/>
+                        <button name="action_jira_sync_worklogs_current_month" type="object"
+                                string="Sync Worklogs (Current Month)" class="btn btn-secondary ms-2"/>
+                    </div>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

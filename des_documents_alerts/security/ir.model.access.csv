@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_contract_alert_history_user,contract.alert.history.user,model_contract_alert_history,group_contract_alerts_user,1,1,0,0
+access_contract_alert_history_manager,contract.alert.history.manager,model_contract_alert_history,group_contract_alerts_manager,1,1,1,1
+access_document_status_user,document.status.user,model_document_status,group_contract_alerts_user,1,1,0,0
+access_document_status_manager,document.status.manager,model_document_status,group_contract_alerts_manager,1,1,1,1

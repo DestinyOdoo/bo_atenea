@@ -1,0 +1,1024 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* exogenous_co
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e-20250103\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-02 12:48+0000\n"
+"PO-Revision-Date: 2025-06-02 08:07-0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es_419\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.0.1\n"
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_co_principal_view_form
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_form
+msgid "<span class=\"o_stat_text\">Prevalidator</span>"
+msgstr "<span class=\"o_stat_text\">Prevalidador</span>"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__account_id
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_co_line_search
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__account_name
+msgid "Account Name"
+msgstr "Cuenta"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__account_ids
+msgid "Accounts"
+msgstr "Cuentas"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_needaction
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_needaction
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_needaction
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_needaction
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.actions.server,name:exogenous_co.active_items_co_line
+msgid "Active Items"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_exception_decoration
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_exception_decoration
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_exception_decoration
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_exception_decoration
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_state
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_state
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_state
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_state
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_type_icon
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_type_icon
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_type_icon
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_type_icon
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields.selection,name:exogenous_co.selection__exogenous_log_attachment__state__actual
+msgid "Actual"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__analytic_account_id
+msgid "Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__attachment_id
+msgid "Attachment"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_attachment_count
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_attachment_count
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_attachment_count
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_attachment_count
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__description
+msgid "Attachment Description"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__attachment_name
+msgid "Attachment Name"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__log_attachment_ids
+msgid "Attachments"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__balance
+#: model:ir.model.fields.selection,name:exogenous_co.selection__exogenous_sub_concepts__nature_account__balance
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_subconcepts_view_search
+msgid "Balance"
+msgstr "Balance"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__cancel_item
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: exogenous_co
+#: model:ir.actions.server,name:exogenous_co.cancel_items_co_line
+msgid "Cancel Items"
+msgstr "Cancelar"
+
+#. module: exogenous_co
+#: model:ir.actions.act_window,name:exogenous_co.action_configuration_consult
+#: model_terms:ir.ui.view,arch_db:exogenous_co.consult_sql_configuration_code_form_view
+#: model_terms:ir.ui.view,arch_db:exogenous_co.consult_sql_configuration_code_tree_view
+msgid "Class"
+msgstr "Clase"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__name
+msgid "Code"
+msgstr "Código"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__code_sql
+msgid "Code SQL"
+msgstr "Código SQL"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__company_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__company_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__company_id
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_search
+msgid "Company"
+msgstr "Compañía"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__concept_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__concept_name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__concept_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__concept_id
+#: model:ir.model.fields.selection,name:exogenous_co.selection__configuration_report_generator__type_search__cpt
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_subconcepts_view_search
+msgid "Concept"
+msgstr "Concepto"
+
+#. module: exogenous_co
+#: model:ir.actions.act_window,name:exogenous_co.action_exogenous_concepts
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__concept_ids
+#: model:ir.ui.menu,name:exogenous_co.menu_concepts_exogenous
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_concepts_view_form
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_concepts_view_tree
+msgid "Concepts"
+msgstr "Conceptos"
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.consult_sql_configuration_code_form_view
+msgid "Config"
+msgstr "Configuración"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__configuration_id
+#: model:ir.ui.menu,name:exogenous_co.menu_configuration_exogenous
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: exogenous_co
+#: model:ir.ui.menu,name:exogenous_co.menu_configuration_consult_exogenous
+msgid "Configuration Consult"
+msgstr "Configuración Consulta"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_configuration_report_generator
+msgid "Configuration report generator"
+msgstr "Configuración  Generador de Reporte"
+
+#. module: exogenous_co
+#: model:ir.model.fields.selection,name:exogenous_co.selection__configuration_report_generator__type_search__clt
+msgid "Consult"
+msgstr "Consulta"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_consult_sql_configuration_code
+msgid "Consult the sql configuration code"
+msgstr "Consulta el SQL con la configuración"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_consult_sql_configuration_code__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__create_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_consult_sql_configuration_code__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__create_date
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__date_report
+msgid "Creation Date"
+msgstr "Fecha de Creación"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__credit
+#: model:ir.model.fields.selection,name:exogenous_co.selection__exogenous_sub_concepts__nature_account__credit
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_subconcepts_view_search
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__debit
+#: model:ir.model.fields.selection,name:exogenous_co.selection__exogenous_sub_concepts__nature_account__debit
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_subconcepts_view_search
+msgid "Debit"
+msgstr "Débito"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__denomination_ids
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_versions_view_form
+msgid "Denomination"
+msgstr "Denominación"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__name
+msgid "Description"
+msgstr "Descripción"
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_form
+msgid "Detail"
+msgstr "Detalle"
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_form
+msgid "Direct Generator"
+msgstr "Generador Directo"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_consult_sql_configuration_code__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__display_name
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__date_end
+msgid "End Date Consult"
+msgstr "Fecha Final Consulta"
+
+#. module: exogenous_co
+#: model:ir.ui.menu,name:exogenous_co.menu_main_exogenous
+msgid "Exogenous"
+msgstr "Exógena"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_exogenous_co_line
+msgid "Exogenous Co Line"
+msgstr "Líneas"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_exogenous_co_principal
+msgid "Exogenous Co Principal"
+msgstr "Generador"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_exogenous_concepts
+msgid "Exogenous Concepts"
+msgstr "Conceptos"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__ex_principal_id
+msgid "Exogenous Principal"
+msgstr "Generador"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_exogenous_sub_concepts
+msgid "Exogenous Sub Concepts"
+msgstr "Subconceptos"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_exogenous_principal
+msgid "Exogenous emissions report"
+msgstr "Emisión Reporte"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_exogenous_formats
+msgid "Exogenous formats"
+msgstr "Formatos"
+
+#. module: exogenous_co
+#: model:ir.actions.act_window,name:exogenous_co.action_exogenous_principal
+#: model:ir.ui.menu,name:exogenous_co.exogenous_menu_reports
+#: model:ir.ui.menu,name:exogenous_co.menu_reports_exogenous
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_co_principal_view_form
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_form
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_search
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_tree
+msgid "Exogenous information reports"
+msgstr "Reporte de Información Exógena"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_exogenous_versions
+msgid "Exogenous version control"
+msgstr "Versiones"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__field_id
+msgid "Field"
+msgstr "Campo"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_fields_sql_consult
+msgid "Fields to consult on sql"
+msgstr "Campos a Consultar en SQL"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__file
+msgid "File Content (base64)"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__file_name
+msgid "File Name"
+msgstr "Nombre Archivo"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_follower_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_follower_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_follower_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_follower_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_partner_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_partner_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_partner_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_partner_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__activity_type_icon
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__activity_type_icon
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__activity_type_icon
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__activity_type_icon
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_fields_sql_consult__relation
+msgid "For relationship fields, the technical name of the target model"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__format_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__format_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__format_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__compatible_format_id
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_concepts_view_search
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_search
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_versions_view_search
+msgid "Format"
+msgstr "Formato"
+
+#. module: exogenous_co
+#: model:ir.ui.menu,name:exogenous_co.menu_versions_exogenous
+msgid "Format Versions"
+msgstr "Versiones del Formato"
+
+#. module: exogenous_co
+#: model:ir.actions.act_window,name:exogenous_co.action_exogenous_formats
+#: model:ir.ui.menu,name:exogenous_co.menu_formats_exogenous
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_formats_view_form
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_formats_view_tree
+msgid "Formats"
+msgstr "Formatos"
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_form
+msgid "From"
+msgstr "Desde"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__user_id
+msgid "Generated By"
+msgstr "Generado Por"
+
+#. module: exogenous_co
+#: model:ir.ui.menu,name:exogenous_co.exogenous_menu_principal
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_co_principal_view_form
+msgid "Generator"
+msgstr "Generador"
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.view_exogenous_tree_attachment_log
+msgid "Generators"
+msgstr "Generadores"
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_configuration_report_generator__sequence
+#: model:ir.model.fields,help:exogenous_co.field_fields_sql_consult__sequence
+msgid "Gives the sequence order when displaying a list of Lines fields SQL."
+msgstr "Determina la secuencia en que se mostraran los campos."
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_co_line_search
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_concepts_view_search
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_search
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_subconcepts_view_search
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_versions_view_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__has_message
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__has_message
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__has_message
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__has_message
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__id
+#: model:ir.model.fields,field_description:exogenous_co.field_consult_sql_configuration_code__id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__id
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__id
+msgid "ID"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_exception_icon
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_exception_icon
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_exception_icon
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_exception_icon
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_exception_icon
+msgid "Icon"
+msgstr "Ícono"
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__activity_exception_icon
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__activity_exception_icon
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__activity_exception_icon
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__activity_exception_icon
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__message_needaction
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__message_needaction
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__message_needaction
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__message_needaction
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__message_has_error
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__message_has_sms_error
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__message_has_error
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__message_has_sms_error
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__message_has_error
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__message_has_sms_error
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__message_has_error
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__message_has_sms_error
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__message_has_error
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__date_init
+msgid "Initial Date Consult"
+msgstr "Fecha Inicial de Consulta"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_is_follower
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_is_follower
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_is_follower
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_is_follower
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: exogenous_co
+#. odoo-python
+#: code:addons/exogenous_co/models/exogenous_principal.py:0
+#, python-format
+msgid "It is not possible to delete a report already created"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__journal_id
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_co_line_search
+msgid "Journal"
+msgstr "Diario"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__move_id
+msgid "Journal Entry"
+msgstr "Entradas Contables"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_consult_sql_configuration_code__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__write_uid
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_consult_sql_configuration_code__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__write_date
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__line_co_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__line_ids
+msgid "Line's"
+msgstr "Líneas"
+
+#. module: exogenous_co
+#: model:ir.model,name:exogenous_co.model_exogenous_log_attachment
+msgid "Log attachment for exogenous user"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_has_error
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_has_error
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_has_error
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_has_error
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__model
+msgid "Model"
+msgstr "Módelo"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__my_activity_date_deadline
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__my_activity_date_deadline
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__my_activity_date_deadline
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__my_activity_date_deadline
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__partner_name
+msgid "NIT"
+msgstr "NIT"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__name
+#: model:ir.model.fields,field_description:exogenous_co.field_consult_sql_configuration_code__name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__concept
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__format
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__name
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__sub_concept
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__name
+#: model_terms:ir.ui.view,arch_db:exogenous_co.consult_sql_configuration_code_form_view
+msgid "Name"
+msgstr "Nombre"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__nature_account
+msgid "Nature"
+msgstr "Naturaleza"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_calendar_event_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_calendar_event_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_calendar_event_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_calendar_event_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_date_deadline
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_date_deadline
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_date_deadline
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_date_deadline
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_summary
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_summary
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_summary
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_summary
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_type_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_type_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_type_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_type_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: exogenous_co
+#. odoo-python
+#: code:addons/exogenous_co/models/exogenous_log_attachment.py:0
+#, python-format
+msgid "Not is possible delete attachments history"
+msgstr "No es posible eliminar adjuntos del historial"
+
+#. module: exogenous_co
+#. odoo-python
+#: code:addons/exogenous_co/models/exogenous_prevalidator.py:0
+#, python-format
+msgid "Not is possible delete prevalidator history"
+msgstr "No es posible eliminar prevalidadores del historial"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_needaction_counter
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_needaction_counter
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_needaction_counter
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_needaction_counter
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_has_error_counter
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_has_error_counter
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_has_error_counter
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_has_error_counter
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__message_needaction_counter
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__message_needaction_counter
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__message_needaction_counter
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__message_needaction_counter
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__message_has_error_counter
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__message_has_error_counter
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__message_has_error_counter
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__message_has_error_counter
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_co_principal_view_form
+msgid "Open lines prevalidator"
+msgstr "Abrir Líneas del prevalidador"
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_form
+msgid "Open prevalidator"
+msgstr "Abrir Prevalidador"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__partner_id
+msgid "Partner"
+msgstr "Asociado"
+
+#. module: exogenous_co
+#. odoo-python
+#: code:addons/exogenous_co/models/exogenous_principal.py:0
+#, python-format
+msgid ""
+"Please validate the following errors:\n"
+"%s"
+msgstr ""
+"Por favor valide los siguientes errores:\n"
+"%s"
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_form
+msgid "Prevalidator"
+msgstr "Prevalidador"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__prevalidator_line_count
+msgid "Prevalidator Line Count"
+msgstr "Cuenta Líneas Prevalidador"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__prevalidator_lines_count
+msgid "Prevalidator Lines Count"
+msgstr "Cuenta Líneas Prevalidador"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__exogenous_co_line_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__exogenous_co_principal_id
+msgid "Provision ID"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__rating_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__rating_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__rating_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__rating_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__ref
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__relation_field_id
+msgid "Related field"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__relation
+msgid "Relation"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__relation_id
+msgid "Relation id"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__activity_user_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__activity_user_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__activity_user_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__activity_user_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario Responsable"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__message_has_sms_error
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__message_has_sms_error
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__message_has_sms_error
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__message_has_sms_error
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_co_line_search
+msgid "Search"
+msgstr "Búsqueda"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__sequence
+#: model:ir.model.fields,field_description:exogenous_co.field_fields_sql_consult__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_log_attachment__state
+msgid "State"
+msgstr "Estado"
+
+#. module: exogenous_co
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_co_line_search
+msgid "State Item"
+msgstr "Estado Entrada"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_consult_sql_configuration_code__fields_ids
+msgid "States"
+msgstr "Estado"
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__activity_state
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__activity_state
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__activity_state
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__activity_state
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_line__sub_concept_name
+msgid "Sub Concept"
+msgstr "Subconcepto"
+
+#. module: exogenous_co
+#: model:ir.actions.act_window,name:exogenous_co.action_exogenous_sub_concepts
+#: model:ir.ui.menu,name:exogenous_co.menu_sub_concepts_exogenous
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_sub_concepts_view_form
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_sub_concepts_view_tree
+msgid "Sub Concepts"
+msgstr "Subconceptos"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__subconcept_ids
+msgid "Subconcept"
+msgstr "Subconcepto"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__sub_concept_ids
+msgid "Subconcepts"
+msgstr "Subconceptos"
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_fields_sql_consult__model
+msgid "The technical name of the model this field belongs to"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_configuration_report_generator__type_search
+msgid "Type of search"
+msgstr "Tipo de Búsqueda"
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__activity_exception_decoration
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__activity_exception_decoration
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__activity_exception_decoration
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__activity_exception_decoration
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_co_principal__version_id
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__version_id
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_principal_view_search
+msgid "Version"
+msgstr "Versión"
+
+#. module: exogenous_co
+#: model:ir.actions.act_window,name:exogenous_co.action_exogenous_versions
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_versions_view_form
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_versions_view_tree
+msgid "Versions"
+msgstr "Versiones"
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_concepts__website_message_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_formats__website_message_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_principal__website_message_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_sub_concepts__website_message_ids
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_concepts__website_message_ids
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_formats__website_message_ids
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_principal__website_message_ids
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_sub_concepts__website_message_ids
+#: model:ir.model.fields,help:exogenous_co.field_exogenous_versions__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: exogenous_co
+#: model:ir.model.fields,field_description:exogenous_co.field_exogenous_versions__version
+#: model_terms:ir.ui.view,arch_db:exogenous_co.exogenous_versions_view_search
+msgid "Year"
+msgstr "Año"
+
+#. module: exogenous_co
+#. odoo-python
+#: code:addons/exogenous_co/models/exogenous_concepts.py:0
+#, python-format
+msgid "You are trying to create a Concept with an existing code %s in format %s"
+msgstr "Esta tratando de crear un Concepto con un código existente %s en el formato %s"
+
+#. module: exogenous_co
+#. odoo-python
+#: code:addons/exogenous_co/models/exogenous_formats.py:0
+#, python-format
+msgid "You are trying to create a Format with an existing code %s"
+msgstr "Esta tratando de crear un Formato con un código existente %s"
+
+#. module: exogenous_co
+#. odoo-python
+#: code:addons/exogenous_co/models/exogenous_sub_concepts.py:0
+#, python-format
+msgid "You are trying to create a Subconcept with an existing code %s in concept %s"
+msgstr "Esta tratando de crear un Subconcepto con un código existente %s en el concepto %s"
+
+#. module: exogenous_co
+#. odoo-python
+#: code:addons/exogenous_co/models/exogenous_concepts.py:0
+#, python-format
+msgid "You are trying to create a concept with an existing code %s in format %s"
+msgstr "Esta tratando de crear un Concepto con un código existente %s en el formato %s"
+
+#. module: exogenous_co
+#. odoo-python
+#: code:addons/exogenous_co/models/exogenous_versions.py:0
+#, python-format
+msgid "You are trying to create an already used version in the format %s - %s"
+msgstr "Esta tratando de crear una versión previamente utilizada en el formato %s - %s"
+
+#. module: exogenous_co
+#: model:ir.model.fields.selection,name:exogenous_co.selection__exogenous_log_attachment__state__past
+msgid "pasted"
+msgstr "Pasado"

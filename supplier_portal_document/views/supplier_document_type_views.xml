@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_supplier_document_type_tree" model="ir.ui.view">
+        <field name="name">supplier.document.type.tree</field>
+        <field name="model">supplier.document.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="required"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_supplier_document_type_form" model="ir.ui.view">
+        <field name="name">supplier.document.type.form</field>
+        <field name="model">supplier.document.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                                invisible="active"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="required"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Instructions for Supplier">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_supplier_document_type" model="ir.actions.act_window">
+        <field name="name">Document Types</field>
+        <field name="res_model">supplier.document.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,299 @@
+<odoo>
+    <record id="external_team_ticket_assignment" model="mail.template">
+        <field name="name">Helpdesk: External Team Ticket Assignment</field>
+        <field name="model_id" ref="helpdesk.model_helpdesk_ticket"/>
+        <field name="subject">New Support Ticket #{{ object.id }} Assigned to Your External Team</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <p>Dear<t t-out="object.external_team_id.leader_id.name or 'External Team Leader'"/>,
+                </p>
+
+                <p>A new support ticket has been assigned to your external team that requires your immediate
+                    attention:
+                </p>
+
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Ticket Number:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            #
+                            <t t-out="object.id"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Subject:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.name or 'No Subject'"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Helpdesk Team:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.team_id.name or 'Unassigned'"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Customer:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.partner_id.name or 'Anonymous'"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Priority:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.priority or 'Normal'"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="text-align: center; margin: 20px 0;">
+                    <a t-att-href="ctx.get('ticket_link', '#')"
+                       style="background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+                        View Ticket Details
+                    </a>
+                </p>
+
+                <p>As the External Team Leader, please review this ticket and coordinate with your team to address the
+                    customer's needs.
+                </p>
+
+                <p style="color: #666; font-size: 12px; margin-top: 20px;">
+                    This is an automated notification for ticket assignment. Please do not reply to this email.
+                </p>
+            </div>
+        </field>
+    </record>
+    <record id="external_team_member_ticket_assignment" model="mail.template">
+        <field name="name">Helpdesk: External Team Member Ticket Assignment</field>
+        <field name="model_id" ref="helpdesk.model_helpdesk_ticket"/>
+        <field name="subject">New Support Ticket #{{ object.id }} Assigned to You</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <p>Dear<t t-out="object.external_team_member_id.name or 'External Team Member'"/>,
+                </p>
+
+                <p>A new support ticket has been assigned to you by your external team leader:</p>
+
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Ticket Number:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            #
+                            <t t-out="object.id"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Subject:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.name or 'No Subject'"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Helpdesk Team:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.team_id.name or 'Unassigned'"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>External Team:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.external_team_id.name or 'Unassigned'"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Customer:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.partner_id.name or 'Anonymous'"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Priority:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.priority or 'Normal'"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="text-align: center; margin: 20px 0;">
+                    <a t-att-href="ctx.get('ticket_link', '#')"
+                       style="background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+                        View Ticket Details
+                    </a>
+                </p>
+
+                <p>Please review this ticket and coordinate with your team leader to address the customer's needs.</p>
+
+                <p style="color: #666; font-size: 12px; margin-top: 20px;">
+                    This is an automated notification for ticket assignment. Please do not reply to this email.
+                </p>
+            </div>
+        </field>
+    </record>
+    <record id="customer_ticket_notification" model="mail.template">
+        <field name="name">Helpdesk: Customer Ticket Notification</field>
+        <field name="model_id" ref="helpdesk.model_helpdesk_ticket"/>
+        <field name="subject">Update on Your Support Ticket #{{ object.id }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <p>Dear<t t-out="object.partner_id.name or 'Customer'"/>,
+                </p>
+
+                <p>There has been an update to your support ticket:</p>
+
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Ticket Number:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">#
+                            <t t-out="object.id"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Status:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.stage_id.name"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Subject:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.name"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="text-align: center; margin: 20px 0;">
+                    <a t-att-href="ctx.get('ticket_link')"
+                       style="background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+                        View Ticket Details
+                    </a>
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Vendor Notification Template -->
+    <record id="vendor_ticket_notification" model="mail.template">
+        <field name="name">Helpdesk: Vendor Ticket Notification</field>
+        <field name="model_id" ref="helpdesk.model_helpdesk_ticket"/>
+        <field name="subject">New Support Ticket Assignment #{{ object.id }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <p>Dear<t t-out="object.vendor_id.name or 'Vendor'"/>,
+                </p>
+
+                <p>A support ticket has been assigned to you:</p>
+
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Ticket Number:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">#
+                            <t t-out="object.id"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Subject:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.name"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Priority:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.priority"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="text-align: center; margin: 20px 0;">
+                    <a t-att-href="ctx.get('ticket_link')"
+                       style="background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+                        View Ticket Details
+                    </a>
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Approver Notification Template -->
+    <record id="approver_ticket_notification" model="mail.template">
+        <field name="name">Helpdesk: Ticket Approval Request</field>
+        <field name="model_id" ref="helpdesk.model_helpdesk_ticket"/>
+        <field name="subject">Ticket Approval Required #{{ object.id }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <p>Dear<t t-out="object.approver_id.name or 'Approver'"/>,
+                </p>
+
+                <p>A ticket requires your approval:</p>
+
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Ticket Number:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">#
+                            <t t-out="object.id"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Subject:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.name"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <strong>Customer:</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #e0e0e0;">
+                            <t t-out="object.partner_id.name"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="text-align: center; margin: 20px 0;">
+                    <a t-att-href="ctx.get('ticket_link')"
+                       style="background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+                        Review Ticket
+                    </a>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

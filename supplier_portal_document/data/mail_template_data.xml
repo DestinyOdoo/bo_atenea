@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mail_template_supplier_document_rejected" model="mail.template">
+        <field name="name">Supplier Document: Rejected</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Documento no admitido: {{ ctx.get('document_name', '') }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+                <p>Estimado/a <t t-out="object.name or ''"/>,</p>
+                <p>
+                    Le informamos que su documento
+                    <strong><t t-out="ctx.get('document_name', '')"/></strong>
+                    <strong>no fue admitido</strong>.
+                </p>
+                <p><strong>Motivo del rechazo:</strong></p>
+                <p style="background-color: #f8f9fa; border-left: 4px solid #dc3545; padding: 12px;">
+                    <t t-out="ctx.get('rejection_reason', '')"/>
+                </p>
+                <p>
+                    Por favor ingrese al portal de proveedores y cargue nuevamente el documento
+                    corregido en la sección
+                    <strong>Documentación de Proveedor</strong>.
+                </p>
+                <p style="color: #666; font-size: 12px;">
+                    Este es un mensaje automático. Si tiene dudas, contacte a BackOffice.
+                </p>
+                <p>Saludos,<br/>
+                <t t-out="object.company_id.name or user.company_id.name or ''"/></p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_supplier_submitted_for_review" model="mail.template">
+        <field name="name">Supplier Documentation: Submitted for Review</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Tienes un proveedor por validar: {{ object.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ ctx.get('notify_user_email', '') }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+                <p>Hola <t t-out="ctx.get('notify_user_name') or ''"/>,</p>
+                <p>
+                    Tienes un proveedor por validar:
+                    <strong><t t-out="object.name or ''"/></strong>.
+                </p>
+                <p>
+                    El proveedor envió su documentación desde el portal y está
+                    pendiente de revisión por BackOffice.
+                </p>
+                <p>
+                    <a t-att-href="ctx.get('partner_review_url', '#')"
+                       style="background-color: #714B67; color: #fff; padding: 10px 16px; text-decoration: none; border-radius: 4px;">
+                        Revisar proveedor
+                    </a>
+                </p>
+                <p style="color: #666; font-size: 12px;">
+                    Este es un mensaje automático del módulo de documentación de proveedores.
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_supplier_registration_portal" model="mail.template">
+        <field name="name">Supplier Registration: Portal Access</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Bienvenido - Acceso al portal de proveedores</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+                <p>Estimado/a <t t-out="object.name or ''"/>,</p>
+                <p>
+                    Su inscripción como proveedor fue registrada correctamente.
+                    Para ingresar al portal y cargar su documentación, utilice el
+                    siguiente enlace para activar su acceso:
+                </p>
+                <p>
+                    <a t-att-href="ctx.get('portal_signup_url', '#')"
+                       style="background-color: #714B67; color: #fff; padding: 10px 16px; text-decoration: none; border-radius: 4px;">
+                        Ingresar al portal de proveedores
+                    </a>
+                </p>
+                <p>
+                    Una vez dentro del portal, diríjase a
+                    <strong>Documentación de Proveedor</strong> para subir los
+                    archivos requeridos.
+                </p>
+                <p style="color: #666; font-size: 12px;">
+                    Si no solicitó este registro, ignore este mensaje.
+                </p>
+                <p>Saludos,<br/>
+                <t t-out="object.company_id.name or user.company_id.name or ''"/></p>
+            </div>
+        </field>
+    </record>
+
+</odoo>

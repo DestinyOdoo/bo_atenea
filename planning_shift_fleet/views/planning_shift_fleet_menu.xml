@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú raíz -->
+    <menuitem id="menu_planning_shift_fleet_root" name="Planning Shift Fleet Management" sequence="10"/>
+
+    <!-- Submenús principales -->
+    <menuitem id="menu_planning_shift_fleet" name="Planning Shift Fleet" parent="menu_planning_shift_fleet_root" sequence="20"
+              action="action_planning_shift_fleet"/>
+    <menuitem id="menu_shift_type" name="Shift Type" parent="menu_planning_shift_fleet_root" sequence="30"
+              action="action_shift_type"/>
+
+    <menuitem id="menu_contracts_root" name="Contracts" parent="menu_planning_shift_fleet_root" sequence="40"/>
+
+    <menuitem id="menu_contract_section_sub" name="Contract Sections"
+              parent="menu_contracts_root" action="action_contract_section" sequence="10"/>
+
+    <record id="action_contract_payment" model="ir.actions.act_window">
+        <field name="name">Payments</field>
+        <field name="res_model">contracts.payment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_contract_payments" name="Payments"
+              parent="menu_contracts_root" action="action_contract_payment" sequence="20"/>
+
+    <menuitem id="menu_planning_shift_fleet_report" name="Reports" parent="menu_planning_shift_fleet_root" sequence="50"/>
+
+    <menuitem id="menu_fleet_detailed_report" name="Total Fleets" parent="menu_planning_shift_fleet_report" 
+        action="action_fleet_detailed_report" sequence="10"/>
+
+    <menuitem id="menu_planning_shift_fleet_report_types_by_state" name="Fleet by state" parent="menu_planning_shift_fleet_report"
+    action="action_report_planning_shift_fleet1" sequence="20"/>
+</odoo>
+

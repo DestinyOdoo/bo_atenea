@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_contract_form_inherit_labor_cost" model="ir.ui.view">
+        <field name="name">hr.contract.form.inherit.labor.cost</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Labor Cost Distribution" name="labor_cost_distribution">
+                    <group>
+                        <group string="Distribution Mode">
+                            <field name="distribute_cost_all_projects"
+                                   readonly="distribute_cost_by_project"/>
+                            <field name="distribute_cost_by_project"
+                                   readonly="distribute_cost_all_projects"/>
+                        </group>
+                        <group string="Project Shares"
+                               invisible="not distribute_cost_by_project">
+                            <field name="project_cost_share_total" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="project_cost_share_ids"
+                           invisible="not distribute_cost_by_project">
+                        <tree editable="bottom">
+                            <field name="project_id"/>
+                            <field name="percentage" sum="Total %"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_supplier_automation_gemini_api_log_tree" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.gemini.api.log.tree</field>
+        <field name="model">bo.supplier.automation.gemini.api.log</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date"/>
+                <field name="mail_log_id"/>
+                <field name="status_code"/>
+                <field name="tokens_used"/>
+                <field name="estimated_cost"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_gemini_api_log_form" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.gemini.api.log.form</field>
+        <field name="model">bo.supplier.automation.gemini.api.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="mail_log_id"/>
+                            <field name="status_code"/>
+                        </group>
+                        <group>
+                            <field name="tokens_used"/>
+                            <field name="estimated_cost"/>
+                        </group>
+                    </group>
+                    <group string="Request">
+                        <field name="request_summary" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Response">
+                        <field name="response_summary" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_supplier_automation_gemini_api_log" model="ir.actions.act_window">
+        <field name="name">Gemini API Logs</field>
+        <field name="res_model">bo.supplier.automation.gemini.api.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

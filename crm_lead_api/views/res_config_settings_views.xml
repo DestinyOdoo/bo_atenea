@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_crm_lead_api" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.crm.lead.api</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='crm']" position="inside">
+                <block title="BackOffice CRM Lead API" name="crm_lead_api_settings">
+                    <setting string="Usuario de integración API"
+                             help="Usuario interno con permisos CRM; los leads se crean con su identidad.">
+                        <field name="crm_lead_api_api_user_id" options="{'no_create': True}"/>
+                    </setting>
+                    <setting string="Token webhook WordPress"
+                             help="Token enviado en X-WP-Odoo-Token o Authorization Bearer.">
+                        <field name="crm_lead_api_wordpress_token" password="True"/>
+                    </setting>
+                    <setting string="Equipo de ventas por defecto"
+                             help="Se asigna al lead si el webhook no envía team_id.">
+                        <field name="crm_lead_api_default_team_id" options="{'no_create': True}"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

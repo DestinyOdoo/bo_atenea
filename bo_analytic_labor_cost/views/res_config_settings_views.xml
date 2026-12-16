@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit_labor_cost" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.labor.cost</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="project.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='project']" position="inside">
+                <block title="Labor Cost Calculation" name="labor_cost_settings">
+                    <setting string="Salary Percentage (%)"
+                             help="Percentage of the active contract wage used to calculate hourly labor cost.">
+                        <field name="labor_cost_salary_percent"/>
+                    </setting>
+                    <setting string="Monthly Hours Base"
+                             help="Base hours to convert monthly wage into hourly rate (default 160).">
+                        <field name="labor_cost_monthly_hours"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

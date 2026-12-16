@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_account_move_form_inherit_supplier_automation" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.supplier.automation</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="mail_log_id" readonly="1"
+                       invisible="not mail_log_id"/>
+                <field name="dian_ack_state" readonly="1"
+                       invisible="not mail_log_id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="DIAN Acknowledgment" invisible="not mail_log_id">
+                    <group>
+                        <field name="dian_ack_error" readonly="1" nolabel="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_move_tree_inherit_supplier_automation" model="ir.ui.view">
+        <field name="name">account.move.tree.inherit.supplier.automation</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="attributes">
+                <attribute name="decoration-warning">state == 'manual_review'</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_move_search_inherit_supplier_automation" model="ir.ui.view">
+        <field name="name">account.move.search.inherit.supplier.automation</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <filter name="draft" position="after">
+                <filter string="Pending Manual Review" name="manual_review"
+                        domain="[('state', '=', 'manual_review')]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="action_account_move_manual_review" model="ir.actions.act_window">
+        <field name="name">Pending Manual Review</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', '=', 'manual_review'), ('move_type', 'in', ('in_invoice', 'in_refund'))]</field>
+        <field name="context">{'default_move_type': 'in_invoice', 'search_default_manual_review': 1}</field>
+    </record>
+
+</odoo>

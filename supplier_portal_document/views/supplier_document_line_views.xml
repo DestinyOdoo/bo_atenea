@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_supplier_document_line_tree" model="ir.ui.view">
+        <field name="name">supplier.document.line.tree</field>
+        <field name="model">supplier.document.line</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state == 'validated'"
+                  decoration-danger="state == 'rejected'"
+                  decoration-warning="state == 'uploaded'">
+                <field name="partner_id"/>
+                <field name="document_type_id"/>
+                <field name="attachment_name"/>
+                <field name="required"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'validated'"
+                       decoration-danger="state == 'rejected'"
+                       decoration-warning="state == 'uploaded'"
+                       decoration-info="state == 'draft'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_supplier_document_line_form" model="ir.ui.view">
+        <field name="name">supplier.document.line.form</field>
+        <field name="model">supplier.document.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_validate" type="object" string="Validate"
+                            class="oe_highlight"
+                            invisible="state == 'validated'"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state in ('rejected', 'draft')"/>
+                    <button name="action_reset_draft" type="object" string="Reset"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,uploaded,validated,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="document_type_id"/>
+                            <field name="required"/>
+                        </group>
+                        <group>
+                            <field name="attachment_id"/>
+                            <field name="attachment_name"/>
+                        </group>
+                    </group>
+                    <group string="Rejection Reason" invisible="state != 'rejected'">
+                        <field name="rejection_reason" nolabel="1" colspan="2" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_supplier_document_line_search" model="ir.ui.view">
+        <field name="name">supplier.document.line.search</field>
+        <field name="model">supplier.document.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="document_type_id"/>
+                <filter string="Pending Upload" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Uploaded" name="uploaded" domain="[('state', '=', 'uploaded')]"/>
+                <filter string="Validated" name="validated" domain="[('state', '=', 'validated')]"/>
+                <filter string="Rejected" name="rejected" domain="[('state', '=', 'rejected')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Supplier" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Document Type" name="group_type" context="{'group_by': 'document_type_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_supplier_document_line" model="ir.actions.act_window">
+        <field name="name">Supplier Documents</field>
+        <field name="res_model">supplier.document.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_supplier_document_line_search"/>
+        <field name="context">{'search_default_uploaded': 1}</field>
+    </record>
+
+</odoo>

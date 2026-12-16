@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_bo_supplier_automation_root"
+              name="Automatización de Proveedores"
+              sequence="45"
+              web_icon="bo_supplier_automation,static/description/icon.png"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user"/>
+
+    <menuitem id="menu_bo_supplier_automation_analytics"
+              name="Analítica"
+              parent="menu_bo_supplier_automation_root"
+              action="action_bo_supplier_automation_dashboard_analytics"
+              sequence="8"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user"/>
+
+    <menuitem id="menu_bo_supplier_automation_dashboard"
+              name="Tablero"
+              parent="menu_bo_supplier_automation_root"
+              action="action_bo_supplier_automation_dashboard"
+              sequence="5"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user"/>
+
+    <menuitem id="menu_bo_supplier_automation_mail_log"
+              name="Logs de Correos"
+              parent="menu_bo_supplier_automation_root"
+              action="action_bo_supplier_automation_mail_log"
+              sequence="10"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user"/>
+
+    <menuitem id="menu_bo_supplier_automation_manual_review"
+              name="Pendientes de Revisión"
+              parent="menu_bo_supplier_automation_root"
+              action="action_account_move_manual_review"
+              sequence="20"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user"/>
+
+    <menuitem id="menu_bo_supplier_automation_config"
+              name="Configuración"
+              parent="menu_bo_supplier_automation_root"
+              sequence="90"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_fail_reason"
+              name="Motivos de Falla"
+              parent="menu_bo_supplier_automation_config"
+              action="action_bo_supplier_automation_mail_fail_reason"
+              sequence="10"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_company_synonym"
+              name="Sinónimos de Compañía (NIT)"
+              parent="menu_bo_supplier_automation_config"
+              action="action_bo_supplier_automation_company_synonym"
+              sequence="15"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_gemini_log"
+              name="Log de API Gemini"
+              parent="menu_bo_supplier_automation_config"
+              action="action_bo_supplier_automation_gemini_api_log"
+              sequence="20"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+</odoo>
