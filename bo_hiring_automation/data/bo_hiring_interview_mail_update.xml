@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kept for upgrades; Spanish body is applied in bo_hiring_mail_templates_es_update.xml. -->
+    <record id="mail_template_interview_invitation" model="mail.template">
+        <field name="subject">Entrevista para {{ object.job_id.name or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola,</p>
+                <p>
+                    Está invitado(a) a una entrevista para el cargo
+                    <strong t-out="object.job_id.name or ''"/>.
+                </p>
+                <p>
+                    Postulante:
+                    <strong t-out="object.partner_name or object.display_name"/>.
+                </p>
+                <p>
+                    Fecha y hora:
+                    <strong t-out="object.bo_hiring_interview_event_id.start or ''"/>.
+                </p>
+                <t t-if="object.bo_hiring_interview_event_id.videocall_location">
+                    <p>
+                        Enlace de la reunión:
+                        <a t-att-href="object.bo_hiring_interview_event_id.videocall_location"
+                           t-out="object.bo_hiring_interview_event_id.videocall_location"/>
+                    </p>
+                </t>
+                <p>Responda este mensaje si necesita otro horario.</p>
+            </div>
+        </field>
+    </record>
+</odoo>

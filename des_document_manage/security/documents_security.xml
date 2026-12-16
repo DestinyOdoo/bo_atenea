@@ -1,0 +1,20 @@
+<odoo>
+    <!-- Create a new category for document management -->
+    <record id="module_category_document_management" model="ir.module.category">
+        <field name="name">Document Management</field>
+        <field name="description">Helps you manage your documents.</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- Manager Group -->
+    <record id="documents_manager_group" model="res.groups">
+        <field name="name">Documents Manager</field>
+        <field name="category_id" ref="module_category_document_management"/>
+    </record>
+
+    <!-- User Group -->
+    <record id="documents_user_group" model="res.groups">
+        <field name="name">Documents User</field>
+        <field name="category_id" ref="module_category_document_management"/>
+    </record>
+</odoo>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cash Flow IA – Odoo 17</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        body { font-family: "Inter", sans-serif; background: #f4efe6; }
+        .panel-green {
+            background: linear-gradient(135deg, #e8f5f0 0%, #cde3dc 100%);
+            border: 1px solid #7fb8aa; border-radius: 12px;
+            padding: 32px; margin-bottom: 30px;
+        }
+        .panel-slate {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #cbd5e1; border-radius: 12px;
+            padding: 32px; margin-bottom: 30px;
+        }
+        .module-title { color: #0f4c45; font-size: 2.4rem; font-weight: 700; }
+        .badge-custom {
+            background: linear-gradient(135deg, #1a6b61 0%, #0f4c45 100%);
+            color: #fff; padding: 6px 18px; border-radius: 25px;
+            font-weight: 600; margin: 5px; display: inline-block;
+        }
+        .badge-amber { background: linear-gradient(135deg, #c45c26 0%, #9a4a1e 100%); }
+        .manual-link {
+            display: inline-block; margin: 8px 16px 8px 0;
+            color: #0f4c45; font-weight: 600; text-decoration: none;
+            padding: 10px 18px; border: 2px solid #0f4c45; border-radius: 10px;
+        }
+        .manual-link:hover { background: #0f4c45; color: #fff; }
+        .manual-link.secondary {
+            border-color: #1a6b61; color: #1a6b61;
+        }
+        .manual-link.secondary:hover { background: #1a6b61; color: #fff; }
+        code { background: #e8f5f0; color: #0f4c45; padding: 2px 8px; border-radius: 4px; }
+        ul.check-list li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+<div class="container my-5">
+
+    <div class="text-end mb-3">
+        <span class="badge-custom">Odoo 17</span>
+        <span class="badge-custom">OPL-1</span>
+        <span class="badge-custom badge-amber">Contabilidad · IA</span>
+        <span class="badge-custom">v17.0.1.0.1</span>
+    </div>
+
+    <div class="panel-green text-center">
+        <h1 class="module-title"><i class="fa fa-bank"></i> Cash Flow IA</h1>
+        <p class="text-muted fs-5">
+            Revisión de <strong>tesorería semanal</strong> con Google Gemini sobre
+            <strong>cf_cash_flow</strong> y <strong>bo_ai_base</strong>: saldos bancarios,
+            plan de pagos, acciones sugeridas por línea y explicación del plan.
+        </p>
+        <p class="mb-0"><strong>Destiny</strong> · <a href="https://destiny.co/">destiny.co</a></p>
+    </div>
+
+    <div class="panel-slate text-center">
+        <h4 style="color: #0f4c45;"><i class="fa fa-book"></i> Documentación</h4>
+        <p class="text-muted">Manuales de operación y control de calidad (formato Supplier Automation)</p>
+        <div class="d-flex flex-wrap justify-content-center">
+            <a class="manual-link" href="../../README.md">
+                <i class="fa fa-file-alt"></i> Manual de operación (README.md)
+            </a>
+            <a class="manual-link secondary" href="../../Manual/Control_de_calidad.html">
+                <i class="fa fa-vial"></i> Control de calidad (HTML interactivo)
+            </a>
+            <a class="manual-link secondary" href="../../Manual/Control_de_calidad.md">
+                <i class="fa fa-markdown"></i> Control de calidad (Markdown)
+            </a>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="panel-slate h-100">
+                <h4 style="color: #0f4c45;"><i class="fa fa-cogs"></i> Dependencias</h4>
+                <ul class="check-list mb-0">
+                    <li><code>cf_cash_flow</code> — plan de pagos y planeación semanal</li>
+                    <li><code>bo_ai_base</code> — conexión Gemini, agentes y logs</li>
+                    <li><code>mail</code> — chatter en semanas</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="panel-slate h-100">
+                <h4 style="color: #0f4c45;"><i class="fa fa-play-circle"></i> Flujo principal</h4>
+                <ol class="mb-0">
+                    <li>Abrir semana en Planeación semanal</li>
+                    <li>Clic en <strong>AI: Treasury review</strong></li>
+                    <li>Revisar pestaña <strong>AI Treasury</strong></li>
+                    <li>Aplicar acciones manualmente en líneas de pago</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel-slate mb-0">
+        <h4 style="color: #0f4c45;"><i class="fa fa-terminal"></i> Instalación</h4>
+        <code style="display: block; padding: 12px; background: #fff; border-radius: 8px; font-size: 0.85rem;">
+            odoo-bin -d NOMBRE_BD -u bo_ai_base,cf_cash_flow_ia
+        </code>
+    </div>
+
+</div>
+</body>
+</html>

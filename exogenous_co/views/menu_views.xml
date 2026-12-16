@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_main_exogenous" name="Exogenous" sequence="10"
+              web_icon="exogenous_co,static/description/icon.png"/>
+
+    <menuitem id="exogenous_menu_principal" name="Generator" sequence="5"
+              parent="menu_main_exogenous"/>
+
+    <menuitem id="exogenous_menu_reports" name="Exogenous information reports" sequence="5"
+              action="action_exogenous_principal" parent="exogenous_menu_principal"/>
+
+    <!-- Submenu: Exogenous information reports -->
+    <menuitem id="menu_reports_exogenous" name="Exogenous information reports" parent="menu_main_exogenous"
+              sequence="10"/>
+
+    <!-- Configuration menu -->
+    <menuitem id="menu_configuration_exogenous" name="Configuration" parent="menu_main_exogenous" sequence="20"/>
+
+    <!-- Configuration Submenus -->
+    <menuitem id="menu_formats_exogenous" name="Formats" parent="menu_configuration_exogenous"
+              action="action_exogenous_formats" sequence="10"/>
+    <menuitem id="menu_concepts_exogenous" name="Concepts" parent="menu_configuration_exogenous"
+              action="action_exogenous_concepts" sequence="20"/>
+    <menuitem id="menu_sub_concepts_exogenous" name="Sub Concepts" parent="menu_configuration_exogenous"
+              action="action_exogenous_sub_concepts" sequence="30"/>
+    <menuitem id="menu_versions_exogenous" name="Format Versions" parent="menu_configuration_exogenous"
+              action="action_exogenous_versions" sequence="40"/>
+    <menuitem id="menu_configuration_consult_exogenous" name="Configuration Consult" parent="menu_configuration_exogenous"
+              action="action_configuration_consult" sequence="50"/>
+
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cf_bridge_warning_wizard_form" model="ir.ui.view">
+        <field name="name">cf.bridge.warning.wizard.form</field>
+        <field name="model">cf.bridge.warning.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Advertencia — vínculo con facturas">
+                <div class="alert alert-warning" role="alert">
+                    <p class="mb-0">
+                        Revise estas advertencias. Puede cancelar o continuar de todos modos.
+                    </p>
+                </div>
+                <field name="warning_text" nolabel="1" readonly="1"/>
+                <field name="action_kind" invisible="1"/>
+                <field name="line_ids" invisible="1"/>
+                <field name="purchase_order_ids" invisible="1"/>
+                <field name="pending_vals_json" invisible="1"/>
+                <footer>
+                    <button name="action_continue" type="object" string="Continuar de todos modos"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

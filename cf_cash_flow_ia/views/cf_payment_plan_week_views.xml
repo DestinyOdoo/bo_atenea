@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_cf_payment_plan_week_form_ia" model="ir.ui.view">
+        <field name="name">cf.payment.plan.week.form.ia</field>
+        <field name="model">cf.payment.plan.week</field>
+        <field name="inherit_id" ref="cf_cash_flow.view_cf_payment_plan_week_form_standalone"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_set_complete']" position="before">
+                <field name="ai_treasury_last_run" invisible="1"/>
+                <button name="action_ai_treasury_review"
+                        string="AI: Treasury review"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-bank"
+                        invisible="state == 'complete'"
+                        groups="bo_ai_base.group_bo_ai_base_user"/>
+                <button name="action_ai_apply_treasury_actions"
+                        string="AI: Apply line actions"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-check-square-o"
+                        invisible="state == 'complete' or not ai_treasury_last_run"
+                        groups="bo_ai_base.group_bo_ai_base_user"
+                        confirm="Apply AI suggestions? Lines marked Execute will be pre-planned; postpone/cancel/already-paid will be applied immediately. Factoring stays advisory. Execute still needs the bank confirmation wizard per payment/collection."/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Treasury" name="ai_treasury" groups="bo_ai_base.group_bo_ai_base_user">
+                    <group>
+                        <field name="ai_treasury_last_run"/>
+                    </group>
+                    <group string="Summary">
+                        <field name="ai_treasury_summary" nolabel="1" widget="text" colspan="2"/>
+                    </group>
+                    <group string="Payment plan explanation">
+                        <field name="ai_treasury_plan" nolabel="1" widget="text" colspan="2"/>
+                    </group>
+                    <group string="Raw response" groups="bo_ai_base.group_bo_ai_base_manager">
+                        <field name="ai_treasury_response" nolabel="1" widget="text" colspan="2"/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='lines']//field[@name='payable_line_ids']/tree/field[@name='preplan']" position="after">
+                <field name="ai_suggested_action" optional="show" readonly="1"
+                         decoration-success="ai_suggested_action == 'execute'"
+                         decoration-warning="ai_suggested_action == 'postpone'"
+                         decoration-danger="ai_suggested_action == 'cancel'"
+                         decoration-info="ai_suggested_action == 'factoring'"
+                         decoration-muted="ai_suggested_action == 'keep_pending'"/>
+                <field name="ai_suggested_action_reason" optional="hide" readonly="1"/>
+            </xpath>
+            <xpath expr="//page[@name='receivables']//field[@name='receivable_line_ids']/tree/field[@name='preplan']" position="after">
+                <field name="ai_suggested_action" optional="show" readonly="1"
+                         decoration-success="ai_suggested_action == 'execute'"
+                         decoration-warning="ai_suggested_action == 'postpone'"
+                         decoration-danger="ai_suggested_action == 'cancel'"
+                         decoration-info="ai_suggested_action == 'factoring'"
+                         decoration-muted="ai_suggested_action == 'keep_pending'"/>
+                <field name="ai_suggested_action_reason" optional="hide" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

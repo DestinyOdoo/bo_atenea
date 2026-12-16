@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cf_payment_plan_line_reset_draft_wizard_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.line.reset.draft.wizard.form</field>
+        <field name="model">cf.payment.plan.line.reset.draft.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Volver a borrador">
+                <div class="alert alert-warning" role="alert">
+                    <field name="warning_text" nolabel="1" readonly="1"/>
+                </div>
+                <field name="line_ids" invisible="1"/>
+                <footer>
+                    <button name="action_confirm" type="object" string="Aceptar"
+                            class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

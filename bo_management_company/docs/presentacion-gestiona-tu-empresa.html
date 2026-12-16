@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestiona tu empresa · bo_management_company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #dfe8f4;
+      --ink: #0c1524;
+      --muted: #5a6a80;
+      --line: rgba(12, 21, 36, .1);
+      --paper: rgba(255, 255, 255, .78);
+      --brand: #071526;
+      --mid: #15406f;
+      --accent: #2a7de1;
+      --shadow: 0 22px 60px rgba(7, 21, 38, .14);
+      --a: #c4840d;
+      --b: #2a7de1;
+      --c: #6d4bb5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Sora, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 520px at 92% -12%, rgba(62, 198, 201, .22), transparent 58%),
+        radial-gradient(820px 480px at -12% 8%, rgba(42, 125, 225, .24), transparent 52%),
+        linear-gradient(180deg, #eaf1f9 0%, #d8e3f1 100%);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 88px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      padding: 36px 36px 28px;
+      color: #f5f8fc;
+      background: linear-gradient(140deg, #071526 0%, #0e2a4d 48%, #15406f 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      right: -80px; bottom: -120px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(42, 125, 225, .45), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+      font-weight: 700; color: #b9d4ff;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #7eb6ff;
+      box-shadow: 0 0 0 4px rgba(126, 182, 255, .25);
+    }
+    h1 {
+      position: relative; z-index: 1;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.02;
+      margin: 14px 0 12px;
+    }
+    .lead {
+      position: relative; z-index: 1;
+      max-width: 68ch; margin: 0;
+      color: rgba(245, 248, 252, .84);
+    }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .stat {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .stat b { display: block; font-size: 1.15rem; }
+    .stat span { font-size: .78rem; color: rgba(245,248,252,.72); }
+    nav.tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    nav.tabs a {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: .86rem;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+    }
+    nav.tabs a:hover { border-color: var(--accent); color: var(--mid); }
+    section { margin-top: 8px; }
+    .panel {
+      background: var(--paper);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      backdrop-filter: blur(16px);
+    }
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 2rem;
+      margin: 0 0 6px;
+    }
+    .section-lead { margin: 0 0 18px; color: var(--muted); max-width: 70ch; }
+    .areas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .area {
+      border-radius: 22px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .area header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      width: 36px; height: 36px; border-radius: 12px;
+      display: grid; place-items: center;
+      color: #fff; font-weight: 800; font-size: .9rem;
+    }
+    .area h3 { margin: 0; font-size: 1rem; }
+    .area p { margin: 2px 0 0; color: var(--muted); font-size: .78rem; }
+    .proc {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .proc code {
+      font-family: Sora, sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--mid);
+      background: #eef4fc;
+      border-radius: 8px;
+      padding: 3px 6px;
+      height: fit-content;
+    }
+    .proc strong { display: block; font-size: .86rem; }
+    .proc span { display: block; color: var(--muted); font-size: .78rem; }
+    .ghost, .solid {
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 12px;
+      color: var(--ink);
+    }
+    .solid {
+      background: linear-gradient(135deg, #2b7fff, #154a9e);
+      color: #fff;
+      border: 0;
+    }
+    .ghost:disabled { opacity: .45; cursor: default; }
+    .explorer-top {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      align-items: center; margin-bottom: 14px;
+    }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .crumbs button {
+      border: 0; background: transparent; font-family: inherit;
+      color: var(--mid); font-weight: 650; cursor: pointer; padding: 0;
+    }
+    .crumbs span { color: var(--muted); }
+    .actions { display: flex; gap: 8px; }
+    .split {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 14px;
+      min-height: 420px;
+    }
+    .tree, .detail {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .tree ul { list-style: none; margin: 0; padding-left: 14px; }
+    .tree > ul { padding-left: 0; }
+    .node-row { display: flex; align-items: center; gap: 4px; }
+    .twisty, .node {
+      border: 0; background: transparent; font-family: inherit; cursor: pointer;
+      color: var(--ink); text-align: left;
+    }
+    .twisty { width: 22px; color: var(--muted); }
+    .node { padding: 4px 6px; border-radius: 8px; font-size: .84rem; }
+    .node.is-current { background: #eaf3ff; color: var(--mid); font-weight: 700; }
+    .cards { display: grid; gap: 10px; }
+    .card {
+      text-align: left;
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      padding: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      color: inherit;
+      animation: rise .35s ease both;
+    }
+    .card:hover { border-color: #9ec0ef; }
+    .card b { display: block; }
+    .card span { color: var(--muted); font-size: .82rem; }
+    .leaf {
+      padding: 8px 6px 4px;
+      animation: rise .35s ease both;
+    }
+    .leaf .kicker {
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--mid); font-weight: 700;
+    }
+    .leaf h3 { margin: 6px 0; font-family: "Instrument Serif", Georgia, serif; font-size: 2rem; font-weight: 400; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    .note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .areas, .split { grid-template-columns: 1fr; }
+      .hero { padding: 26px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span> bo_management_company</div>
+      <h1>Gestiona tu empresa</h1>
+      <p class="lead">Mapa de procesos en tres niveles para Administración, Contabilidad y Nómina, y un explorador que siempre puede volver al inicio. El menú de burbujas está en su propia página.</p>
+      <div class="hero-grid">
+        <div class="stat"><b>1 raíz</b><span>Gestiona tu empresa</span></div>
+        <div class="stat"><b>3 áreas</b><span>Administración, Contabilidad y Nómina</span></div>
+        <div class="stat"><b>15 procesos</b><span>Cinco en cada área</span></div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <a href="#mapa">Mapa de procesos</a>
+      <a href="landing-burbuja.html">Menú burbuja</a>
+      <a href="#arbol">Explorador</a>
+    </nav>
+
+    <section id="mapa">
+      <div class="panel">
+        <h2>Mapa de procesos</h2>
+        <p class="section-lead">La misma estructura que va a la hoja de cálculo: nivel 1, área y proceso, con la descripción de cada uno.</p>
+        <div class="areas" id="areas"></div>
+      </div>
+    </section>
+
+    <section id="arbol" style="margin-top:18px">
+      <div class="panel">
+        <h2>Explorador</h2>
+        <p class="section-lead">El árbol se abre y se cierra. Las migas, Volver e Inicio permiten salir de cualquier nivel en un clic.</p>
+        <div class="explorer-top">
+          <div class="crumbs" id="crumbs"></div>
+          <div class="actions">
+            <button class="ghost" id="back" type="button">Volver al nivel anterior</button>
+            <button class="solid" id="home" type="button">Inicio</button>
+          </div>
+        </div>
+        <div class="split">
+          <div class="tree" id="tree"></div>
+          <div class="detail" id="detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="note">Propuesta de navegación del módulo bo_management_company. Odoo 17 · BackOffice SAS.</p>
+  </div>
+
+  <script>
+    const AREAS = [
+      {
+        id: "A",
+        code: "A",
+        name: "Administración",
+        label: "A-. Administración",
+        color: "#c4840d",
+        summary: "Proveedores, bodega, compras, servicios generales y archivo.",
+        children: [
+          ["A.1", "Gestión de Proveedores", "Registro, evaluación y mantenimiento de base de datos de proveedores."],
+          ["A.2", "Control de Inventarios y Bodega", "Monitoreo de entradas, salidas y stock mínimo de productos o insumos."],
+          ["A.3", "Compras y Órdenes de Pedido", "Generación y aprobación de solicitudes de compra para la operación."],
+          ["A.4", "Gestión de Servicios Generales", "Control de mantenimiento de instalaciones, activos fijos y suministros."],
+          ["A.5", "Archivo y Correspondencia", "Custodia de documentos oficiales, contratos e historial administrativo."]
+        ]
+      },
+      {
+        id: "B",
+        code: "B",
+        name: "Contabilidad",
+        label: "B-. Contabilidad",
+        color: "#2a7de1",
+        summary: "Causación, cartera, tesorería, bancos e impuestos.",
+        children: [
+          ["B.1", "Causación de Facturas y Gastos", "Registro contable de compras, facturas de venta y comprobantes de egreso."],
+          ["B.2", "Cuentas por Cobrar y Cobranza", "Monitoreo de cartera, cartera vencida y seguimiento a pagos de clientes."],
+          ["B.3", "Cuentas por Pagar y Tesorería", "Programación de pagos a proveedores, dispersiones bancarias y flujo de caja."],
+          ["B.4", "Conciliación Bancaria", "Cruce de información entre extractos bancarios y registros contables."],
+          ["B.5", "Cierre Contable e Impuestos", "Elaboración de balances, estados financieros y presentación de tributos."]
+        ]
+      },
+      {
+        id: "C",
+        code: "C",
+        name: "Nómina",
+        label: "C-. Nómina",
+        color: "#6d4bb5",
+        summary: "Novedades, liquidación, prenómina, aprobación y DIAN.",
+        children: [
+          ["C.1", "Procesamiento de novedades", "Reporte de incapacidades, horas extras, bonificaciones y ausencias."],
+          ["C.2", "Liquidación de contratos", "Cálculo de prestaciones sociales, indemnizaciones y finiquitos."],
+          ["C.3", "Generación de prenómina", "Pre-cálculo y revisión de valores antes del cierre definitivo de nómina."],
+          ["C.4", "Aprobación de nómina", "Visto bueno por parte de gerencia o dirección financiera para dispersión."],
+          ["C.5", "Envío y transmisión a la DIAN", "Emisión de nómina electrónica hacia la entidad tributaria oficial."]
+        ]
+      }
+    ];
+
+    const ROOT = {
+      id: "root",
+      name: "Gestiona tu empresa",
+      summary: "Selector de procesos de la operación.",
+      children: AREAS.map(function (area) {
+        return {
+          id: area.id,
+          code: area.code,
+          name: area.name,
+          label: area.label,
+          color: area.color,
+          summary: area.summary,
+          children: area.children.map(function (row) {
+            return { id: row[0], code: row[0], name: row[1], summary: row[2], children: [] };
+          })
+        };
+      })
+    };
+
+    function byId(id, node) {
+      node = node || ROOT;
+      if (node.id === id) return node;
+      const kids = node.children || [];
+      for (let i = 0; i < kids.length; i++) {
+        const found = byId(id, kids[i]);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function renderMap() {
+      const host = document.getElementById("areas");
+      host.innerHTML = AREAS.map(function (area) {
+        const rows = area.children.map(function (row) {
+          return '<article class="proc"><code>' + row[0] + '</code><div><strong>' + row[1] + '</strong><span>' + row[2] + '</span></div></article>';
+        }).join("");
+        return '<article class="area"><header><div class="badge" style="background:' + area.color + '">' + area.code + '</div><div><h3>' + area.label + '</h3><p>' + area.summary + '</p></div></header>' + rows + '</article>';
+      }).join("");
+    }
+
+    let path = ["root"];
+    const expanded = { root: true, A: false, B: false, C: false };
+
+    function renderCrumbs() {
+      const host = document.getElementById("crumbs");
+      host.innerHTML = path.map(function (id, index) {
+        const node = byId(id);
+        const label = node.label || node.name;
+        const sep = index ? '<span>/</span>' : "";
+        return sep + '<button type="button" data-crumb="' + id + '">' + label + '</button>';
+      }).join("");
+      document.getElementById("back").disabled = path.length < 2;
+    }
+
+    function treeHtml(node) {
+      const kids = node.children || [];
+      if (!kids.length) return "";
+      const open = expanded[node.id];
+      const items = open ? kids.map(function (kid) {
+        const hasKids = kid.children && kid.children.length;
+        const twist = hasKids ? '<button class="twisty" type="button" data-twist="' + kid.id + '">' + (expanded[kid.id] ? "–" : "+") + '</button>' : '<span class="twisty"></span>';
+        const current = path[path.length - 1] === kid.id ? " is-current" : "";
+        return '<li><div class="node-row">' + twist + '<button class="node' + current + '" type="button" data-node="' + kid.id + '">' + (kid.code ? kid.code + " · " : "") + kid.name + '</button></div>' + treeHtml(kid) + '</li>';
+      }).join("") : "";
+      return "<ul>" + items + "</ul>";
+    }
+
+    function renderTree() {
+      const currentId = path[path.length - 1];
+      document.getElementById("tree").innerHTML = '<div class="node-row"><button class="twisty" type="button" data-twist="root">' + (expanded.root ? "–" : "+") + '</button><button class="node' + (currentId === "root" ? " is-current" : "") + '" type="button" data-node="root">Gestiona tu empresa</button></div>' + treeHtml(ROOT);
+    }
+
+    function renderDetail() {
+      const node = byId(path[path.length - 1]);
+      const host = document.getElementById("detail");
+      const kids = node.children || [];
+      if (!kids.length) {
+        host.innerHTML = '<div class="leaf"><div class="kicker">' + node.code + '</div><h3>' + node.name + '</h3><p>' + node.summary + '</p></div>';
+        return;
+      }
+      host.innerHTML = '<div class="cards">' + kids.map(function (kid, index) {
+        return '<button class="card" type="button" data-open="' + kid.id + '" style="animation-delay:' + (index * 40) + 'ms"><b>' + (kid.label || ((kid.code ? kid.code + " · " : "") + kid.name)) + '</b><span>' + kid.summary + '</span></button>';
+      }).join("") + '</div>';
+    }
+
+    function goTo(id) {
+      const trail = [];
+      function walk(node, stack) {
+        const next = stack.concat(node.id);
+        if (node.id === id) {
+          trail.push.apply(trail, next);
+          return true;
+        }
+        const kids = node.children || [];
+        for (let i = 0; i < kids.length; i++) {
+          if (walk(kids[i], next)) return true;
+        }
+        return false;
+      }
+      walk(ROOT, []);
+      path = trail.length ? trail : ["root"];
+      path.forEach(function (step) { expanded[step] = true; });
+      renderExplorer();
+    }
+
+    function renderExplorer() {
+      renderCrumbs();
+      renderTree();
+      renderDetail();
+    }
+
+    document.getElementById("crumbs").addEventListener("click", function (event) {
+      const crumb = event.target.closest("[data-crumb]");
+      if (crumb) goTo(crumb.dataset.crumb);
+    });
+    document.getElementById("back").addEventListener("click", function () {
+      if (path.length > 1) goTo(path[path.length - 2]);
+    });
+    document.getElementById("home").addEventListener("click", function () { goTo("root"); });
+    document.getElementById("tree").addEventListener("click", function (event) {
+      const twist = event.target.closest("[data-twist]");
+      const node = event.target.closest("[data-node]");
+      if (twist) {
+        expanded[twist.dataset.twist] = !expanded[twist.dataset.twist];
+        renderTree();
+      } else if (node) {
+        goTo(node.dataset.node);
+      }
+    });
+    document.getElementById("detail").addEventListener("click", function (event) {
+      const card = event.target.closest("[data-open]");
+      if (card) goTo(card.dataset.open);
+    });
+
+    renderMap();
+    renderExplorer();
+  </script>
+</body>
+</html>

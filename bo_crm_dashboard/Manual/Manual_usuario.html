@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual — BackOffice CRM Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#142033; --muted:#5c6b80; --line:rgba(20,32,51,.1); --paper:#f7f9fc; --brand:#1d4e89; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:Outfit,system-ui,sans-serif; color:var(--ink); background:radial-gradient(900px 320px at 100% -40px, rgba(61,139,253,.18), transparent 55%), #e8eef6; line-height:1.55; }
+    .wrap { max-width:920px; margin:0 auto; padding:28px 18px 64px; }
+    header { background:linear-gradient(145deg,#0d1f3d,#1d4e89); color:#f4f7fb; border-radius:24px; padding:32px; }
+    .eyebrow { letter-spacing:.14em; text-transform:uppercase; font-size:.75rem; opacity:.75; }
+    h1 { font-family:Fraunces,Georgia,serif; font-weight:560; font-size:clamp(2rem,4vw,3rem); line-height:1; margin:10px 0; }
+    header p { margin:0; max-width:62ch; opacity:.9; }
+    .pills { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+    .pills span { border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:5px 10px; font-size:.82rem; }
+    section { background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px; margin-top:14px; }
+    h2 { font-family:Fraunces,Georgia,serif; font-weight:560; margin:0 0 8px; color:var(--brand); }
+    h3 { margin:16px 0 6px; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .card { background:#f3f7fd; border-radius:14px; padding:12px 14px; }
+    .card b { display:block; margin-bottom:4px; }
+    .card span, .muted { color:var(--muted); }
+    ul { margin:8px 0 0; padding-left:1.1rem; }
+    code { background:#e7eef8; padding:.1em .35em; border-radius:5px; font-size:.86em; }
+    @media (max-width:720px) { .grid { grid-template-columns:1fr; } header, section { padding:18px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">BackOffice SAS · Manual de uso</div>
+      <h1>CRM Dashboard</h1>
+      <p>El tablero está en Ventas. Cada cifra sale de la cotización y de la etapa de la oportunidad. El enlace de la propuesta es el que ya genera el ZIP.</p>
+      <div class="pills">
+        <span>bo_crm_dashboard 17.0.1.0.0</span>
+        <span>Odoo 17</span>
+        <span>Ventas → Dashboard</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Dónde entrar</h2>
+      <table>
+        <thead><tr><th>Qué</th><th>Ruta</th></tr></thead>
+        <tbody>
+          <tr><td>Tablero</td><td><strong>Ventas → Dashboard</strong></td></tr>
+          <tr><td>Datos de la propuesta</td><td>Cotización → pestaña <strong>Pipeline comercial</strong></td></tr>
+          <tr><td>Tipos de proyecto</td><td><strong>Ventas → Configuración → Tipos de proyecto</strong></td></tr>
+          <tr><td>Caliente y Activo</td><td><strong>CRM → Configuración → Etapas → Grupo del dashboard</strong></td></tr>
+          <tr><td>Enlace de la propuesta</td><td>Pestaña <strong>HTML Proposal</strong>. En Pipeline comercial solo se muestra.</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">El vendedor ve el dashboard. El responsable de ventas crea tipos de proyecto.</p>
+    </section>
+
+    <section>
+      <h2>Antes de cargar el pipeline</h2>
+      <div class="grid">
+        <div class="card"><b>1. Tipos</b><span>Vienen Desarrollo, Consultoría, Formación y Operación / Fee. Se pueden crear más.</span></div>
+        <div class="card"><b>2. Etapas</b><span>Caliente es negociación. Activo es lo ganado que sigue en ejecución.</span></div>
+        <div class="card"><b>3. Aprobado</b><span>Etapa ganada o pedido confirmado, si la etapa no está marcada como Activo.</span></div>
+        <div class="card"><b>4. Perdido</b><span>Oportunidad perdida o cotización cancelada.</span></div>
+      </div>
+      <p>Una cotización en borrador, sin etapa caliente, no entra al tablero. Una cotización enviada entra como Caliente aunque la etapa no tenga grupo.</p>
+    </section>
+
+    <section>
+      <h2>Pestaña Pipeline comercial</h2>
+      <h3>Propuesta</h3>
+      <p>Fecha de primer envío, tipo de proyecto y el enlace público del ZIP, en solo lectura.</p>
+      <h3>Inversión</h3>
+      <table>
+        <tbody>
+          <tr><td>Capex, Opex mensual, Meses</td><td>Los escribe el comercial.</td></tr>
+          <tr><td>Total Opex</td><td>Opex mensual × meses.</td></tr>
+          <tr><td>Gran total</td><td>Capex + total Opex.</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Si Capex y Opex mensual están en cero, el tablero usa el monto sin impuestos de la cotización.</p>
+      <h3>Comisión</h3>
+      <p>El porcentaje se aplica sobre el gran total. Otras comisiones y el broker se capturan aparte.</p>
+      <h3>Resultado</h3>
+      <p>Utilidad = gran total − costo − comisión − otras comisiones. El ciclo son los días entre la fecha de primer envío y la fecha de cierre de la oportunidad. Si la oportunidad no se ha cerrado, el ciclo queda en cero.</p>
+    </section>
+
+    <section>
+      <h2>Cómo leer el tablero</h2>
+      <p>La franja superior es el gran total. La barra reparte Aprobado, Caliente y Activo. Perdido entra al total y a la dona, no a esa barra.</p>
+      <table>
+        <thead><tr><th>Tarjeta</th><th>Qué mide</th></tr></thead>
+        <tbody>
+          <tr><td>Ventas aprobadas</td><td>Solo el grupo Aprobado.</td></tr>
+          <tr><td>Ciclo promedio</td><td>Promedio de los aprobados que ya tienen ciclo. Muestra el mínimo, el máximo y cuántos cierres entraron.</td></tr>
+          <tr><td>Tasa de cierre</td><td>Cantidad de aprobadas ÷ todas las del tablero. Activo no cuenta como cierre.</td></tr>
+          <tr><td>Tasa por valor</td><td>Valor aprobado ÷ gran total.</td></tr>
+          <tr><td>Pipeline caliente y activo</td><td>Valor y cantidad de cada grupo.</td></tr>
+          <tr><td>Ticket promedio</td><td>Ventas aprobadas ÷ cantidad de aprobadas.</td></tr>
+          <tr><td>Comisiones totales</td><td>Suma de la comisión de todo el pipeline.</td></tr>
+        </tbody>
+      </table>
+      <p>El top 5 agrupa clientes con ventas aprobadas. País sale del cliente. Tipo sale del catálogo. Cada fila de la tabla abre la cotización. <strong>Actualizar</strong> vuelve a leer los datos.</p>
+    </section>
+
+    <section>
+      <h2>Esta versión no incluye</h2>
+      <ul>
+        <li>Importar el Excel histórico.</li>
+        <li>Sincronizar Google Sheets.</li>
+        <li>La hoja de casos de negocio.</li>
+        <li>Filtros por vendedor o por año.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_hiring_interview_wizard_form" model="ir.ui.view">
+        <field name="name">bo.hiring.interview.wizard.form</field>
+        <field name="model">bo.hiring.interview.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Schedule Interview">
+                <group>
+                    <field name="applicant_id" invisible="1"/>
+                    <field name="start"/>
+                    <field name="duration" widget="float_time"/>
+                    <field name="user_ids" widget="many2many_tags"
+                             options="{'no_create': True}"
+                             placeholder="Add interviewers or observers..."/>
+                </group>
+                <footer>
+                    <button name="action_schedule" type="object" string="Schedule" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

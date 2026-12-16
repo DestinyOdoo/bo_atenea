@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_jira_sync_worklog_wizard_form" model="ir.ui.view">
+        <field name="name">bo.jira.sync.worklog.wizard.form</field>
+        <field name="model">bo.jira.sync.worklog.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sync Jira Worklogs">
+                <field name="state" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="state != 'draft'">
+                    <strong>Ready to sync.</strong>
+                    Click <em>Sync</em> and wait until the process finishes.
+                    The button will show a loading indicator while Jira is being queried.
+                </div>
+                <div class="alert alert-success" role="alert" invisible="state != 'done'">
+                    <strong>Sync completed.</strong>
+                    The worklog import for the selected period has finished successfully.
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="state != 'error'">
+                    <strong>Sync failed.</strong>
+                    Review the result below and try again.
+                </div>
+                <group>
+                    <group>
+                        <field name="year" readonly="state != 'draft'"/>
+                        <field name="month" readonly="state != 'draft'"/>
+                    </group>
+                    <group invisible="state == 'draft'">
+                        <field name="users_count"/>
+                        <field name="lines_created"/>
+                        <field name="lines_updated"/>
+                    </group>
+                </group>
+                <group invisible="state == 'draft'">
+                    <field name="result_message" nolabel="1" colspan="2"/>
+                </group>
+                <footer>
+                    <button name="action_sync" type="object" string="Sync"
+                            class="btn-primary"
+                            invisible="state != 'draft'"
+                            data-hotkey="q"/>
+                    <button name="action_sync_again" type="object" string="Sync Again"
+                            class="btn-primary"
+                            invisible="state == 'draft'"/>
+                    <button name="action_view_worklogs" type="object"
+                            string="View Worklogs"
+                            class="btn-secondary"
+                            invisible="state != 'done'"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_jira_sync_worklog_wizard" model="ir.actions.act_window">
+        <field name="name">Sync Worklogs by Period</field>
+        <field name="res_model">bo.jira.sync.worklog.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

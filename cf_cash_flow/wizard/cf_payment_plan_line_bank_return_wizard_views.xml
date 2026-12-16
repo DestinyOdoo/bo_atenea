@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cf_payment_plan_line_bank_return_wizard_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.line.bank.return.wizard.form</field>
+        <field name="model">cf.payment.plan.line.bank.return.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Devuelto por el banco">
+                <group>
+                    <field name="allocation_id" invisible="1"/>
+                    <field name="reason" placeholder="¿Por qué devolvió el banco este pago?"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Confirmar" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

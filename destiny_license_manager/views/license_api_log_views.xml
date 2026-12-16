@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_license_api_log_tree" model="ir.ui.view">
+            <field name="name">license.api.log.tree</field>
+            <field name="model">license.api.log</field>
+            <field name="arch" type="xml">
+                <tree string="Logs API" create="false" edit="false" delete="false"
+                      decoration-success="status=='success'"
+                      decoration-danger="status in ('failed','error')">
+                    <field name="create_date"/>
+                    <field name="request_id"/>
+                    <field name="endpoint"/>
+                    <field name="status" widget="badge"
+                           decoration-success="status=='success'"
+                           decoration-danger="status in ('failed','error')"/>
+                    <field name="client_id"/>
+                    <field name="database_uuid"/>
+                    <field name="domain"/>
+                    <field name="response_time_ms"/>
+                    <field name="ip_address"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_license_api_log_form" model="ir.ui.view">
+            <field name="name">license.api.log.form</field>
+            <field name="model">license.api.log</field>
+            <field name="arch" type="xml">
+                <form string="Log API" create="false" edit="false" delete="false">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="request_id"/>
+                                <field name="endpoint"/>
+                                <field name="method"/>
+                                <field name="status"/>
+                                <field name="response_time_ms"/>
+                            </group>
+                            <group>
+                                <field name="client_id"/>
+                                <field name="token_id"/>
+                                <field name="database_uuid"/>
+                                <field name="domain"/>
+                                <field name="ip_address"/>
+                                <field name="user_agent"/>
+                            </group>
+                        </group>
+                        <group string="Mensaje">
+                            <field name="message" nolabel="1"/>
+                        </group>
+                        <group string="Detalle error" invisible="not error_details">
+                            <field name="error_details" nolabel="1"/>
+                        </group>
+                        <group string="Resumen solicitud (sanitizado)">
+                            <field name="request_summary" nolabel="1" widget="text"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_license_api_log_search" model="ir.ui.view">
+            <field name="name">license.api.log.search</field>
+            <field name="model">license.api.log</field>
+            <field name="arch" type="xml">
+                <search string="Buscar logs API">
+                    <field name="request_id"/>
+                    <field name="endpoint"/>
+                    <field name="client_id"/>
+                    <field name="database_uuid"/>
+                    <field name="domain"/>
+                    <filter string="Éxito" name="success" domain="[('status', '=', 'success')]"/>
+                    <filter string="Fallido" name="failed" domain="[('status', '=', 'failed')]"/>
+                    <filter string="Error" name="error" domain="[('status', '=', 'error')]"/>
+                    <group expand="0" string="Agrupar por">
+                        <filter string="Endpoint" name="group_endpoint" context="{'group_by': 'endpoint'}"/>
+                        <filter string="Estado" name="group_status" context="{'group_by': 'status'}"/>
+                        <filter string="Cliente" name="group_client" context="{'group_by': 'client_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_license_api_log" model="ir.actions.act_window">
+            <field name="name">Logs API</field>
+            <field name="res_model">license.api.log</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_empty_folder">
+                    Aún no hay registros de llamadas API.
+                </p>
+                <p>
+                    Cada llamada a /api/license/validate, /verify e /info genera una línea aquí (sin guardar secretos en claro).
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

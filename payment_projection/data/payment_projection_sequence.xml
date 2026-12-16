@@ -1,0 +1,19 @@
+<odoo>
+  <data noupdate="1">
+    <record id="seq_payment_projection" model="ir.sequence">
+      <field name="name">Payment Projection</field>
+      <field name="code">payment.projection</field>
+      <field name="prefix">PPJ/</field>
+      <field name="padding">5</field>
+      <field name="number_next">1</field>
+    </record>
+
+    <record id="seq_payroll_payment" model="ir.sequence">
+      <field name="name">Payroll Payment</field>
+      <field name="code">payroll.payment</field>
+      <field name="prefix">PRP/</field>
+      <field name="padding">5</field>
+      <field name="number_next">1</field>
+    </record>
+  </data>
+</odoo>

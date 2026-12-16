@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_employee_workspace_form_extended" model="ir.ui.view">
+        <field name="name">hr.employee.workspace.form.extended</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="bo_ws_google.view_employee_workspace_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_inactivate_gmail_user']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_reactivate_gmail_user']" position="before">
+                <button name="action_request_gmail_deactivation"
+                        string="Solicitar baja Gmail"
+                        type="object"
+                        class="btn-danger"
+                        groups="bo_ws_google.group_bo_ws_google_user"
+                        invisible="gmail_status != 'active'"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_gmail_deactivation_requests"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-archive"
+                            invisible="gmail_deactivation_request_count == 0">
+                        <field name="gmail_deactivation_request_count" widget="statinfo"
+                               string="Solicitudes baja"/>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='employee_workspace_data_group']" position="inside">
+                <field name="private_email" string="Correo personal"/>
+                <field name="ws_google_personal_email" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='gmail_group_ids']" position="after">
+                <field name="gmail_notified_group_ids" readonly="1" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

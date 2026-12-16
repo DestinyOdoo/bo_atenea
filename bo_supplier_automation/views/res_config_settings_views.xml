@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit_supplier_automation" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.supplier.automation</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Supplier Automation" name="supplier_automation_settings">
+                    <setting string="Gemini API Key"
+                             help="API key for Google Gemini document extraction.">
+                        <field name="supplier_automation_gemini_api_key" password="True"/>
+                    </setting>
+                    <setting string="Gemini Model"
+                             help="Model used for PDF extraction and auditor calls. Refresh the catalog with Update Gemini Models when Google retires or adds models.">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="supplier_automation_gemini_model" class="col-lg-3 o_light_label" string="Model"/>
+                                <field name="supplier_automation_gemini_model"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_sync_gemini_models"
+                                        type="object"
+                                        string="Update Gemini Models"
+                                        class="btn-primary"
+                                        icon="fa-refresh"/>
+                                <button name="action_open_gemini_models"
+                                        type="object"
+                                        string="View model catalog"
+                                        class="btn-link"
+                                        icon="fa-list"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Gemini timeout (seconds)"
+                             help="HTTP timeout for Gemini API calls. Increase for large PDFs or heavy tax catalogs.">
+                        <field name="supplier_automation_gemini_timeout"/>
+                    </setting>
+                    <setting string="Gemini System Instruction"
+                             help="Optional. System role for PDF extraction. Empty = built-in default.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="supplier_automation_gemini_system_instruction"
+                                       placeholder="Built-in default will be used if empty..."
+                                       rows="4"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Gemini Extraction Prompt"
+                             help="Optional. Main prompt sent with each PDF. Empty = built-in default.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="supplier_automation_gemini_extraction_prompt"
+                                       placeholder="Built-in default will be used if empty..."
+                                       rows="12"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_reset_gemini_prompts"
+                                        type="object"
+                                        string="Restore Default Prompts"
+                                        class="btn-link"
+                                        icon="fa-undo"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Invoice Journal"
+                             help="Per company. Journal used when the document is a vendor invoice (factura). Switch company to configure another one.">
+                        <field name="supplier_automation_invoice_journal_id"
+                               domain="[('type', '=', 'purchase'), ('company_id', '=', company_id)]"/>
+                    </setting>
+                    <setting string="Support Document Journal"
+                             help="Per company. Journal used for documento soporte and cuentas de cobro. Switch company to configure another one.">
+                        <field name="supplier_automation_default_journal_id"
+                               domain="[('type', '=', 'purchase'), ('company_id', '=', company_id)]"/>
+                    </setting>
+                    <setting string="Default Expense Product"
+                             help="Fallback product when no vendor product match is found on invoice lines.">
+                        <field name="supplier_automation_default_product_id"/>
+                    </setting>
+                    <setting string="Document Filename Priorities"
+                             help="Keywords used to pick the best PDF/image when an email has several attachments (factura, invoice, cuenta de cobro, etc.). Higher priority wins.">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <button name="action_open_document_name_priorities"
+                                        type="object"
+                                        string="Configure priority names"
+                                        class="btn-link"
+                                        icon="fa-list"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Async Mail Processing"
+                             help="Queue incoming emails for batch processing via cron.">
+                        <field name="supplier_automation_async_enabled"/>
+                    </setting>
+                    <setting string="Require Purchase Order for Email"
+                             help="When enabled, emails are processed only if a confirmed purchase order is found in the XML OrderReference or the email subject. Portal uploads always require a purchase order.">
+                        <field name="supplier_automation_require_purchase_order"/>
+                    </setting>
+                    <setting string="Notify supplier on PO validation rejection"
+                             help="Email the supplier when a document linked to a purchase order fails company, vendor, amount or product checks. Gemini/API errors are never notified. A note is posted on the purchase order chatter.">
+                        <div class="content-group">
+                            <field name="supplier_automation_rejection_notify_enabled"/>
+                            <div class="row mt16" invisible="not supplier_automation_rejection_notify_enabled">
+                                <label for="supplier_automation_rejection_mail_template_id"
+                                       class="col-lg-3 o_light_label"
+                                       string="Email template"/>
+                                <field name="supplier_automation_rejection_mail_template_id"
+                                       domain="[('model', '=', 'purchase.order')]"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Queue Batch Size"
+                             help="Number of emails processed per cron run (1-20).">
+                        <field name="supplier_automation_queue_batch_size"/>
+                    </setting>
+                    <setting string="UVT Amount (COP)"
+                             help="Unidad de Valor Tributario of the current year. Used so Gemini applies withholdings only above the UVT minimum (e.g. 40 UVT for fees, 10 UVT for 3.5% lease withholdings).">
+                        <field name="supplier_automation_uvt_amount"/>
+                    </setting>
+                    <setting string="SMMLV Amount (COP)"
+                             help="Minimum monthly legal wage. On the supplier portal, social security support becomes mandatory when the purchase order amount exceeds this value.">
+                        <field name="supplier_automation_smmlv_amount"/>
+                    </setting>
+                    <setting string="Create DIAN Acknowledgment"
+                             help="Create RADIAN event 030 in draft when a Colombian electronic invoice with CUFE is processed. Does not send it to DIAN by itself.">
+                        <field name="supplier_automation_auto_dian_ack"/>
+                    </setting>
+                    <setting string="Validate DIAN Acknowledgment automatically"
+                             help="If enabled, post and send RADIAN 030 to DIAN after creating it. If disabled, leave the acknowledgment in draft for manual validation."
+                             invisible="not supplier_automation_auto_dian_ack">
+                        <field name="supplier_automation_auto_dian_ack_validate"/>
+                    </setting>
+                    <setting string="Auditor AI Review"
+                             help="Disabled by default. Second Gemini call after the vendor bill is created. Independent notes from the accounting agent.">
+                        <field name="supplier_automation_auditor_enabled"/>
+                    </setting>
+                    <setting string="Require matched purchase taxes"
+                             help="If enabled, missing or unmatched purchase taxes for the receiver company block invoice creation. If disabled, the bill is created in manual review with the missing taxes noted in fiscal analysis.">
+                        <field name="supplier_automation_require_matched_taxes"/>
+                    </setting>
+                    <setting string="Auditor System Instruction"
+                             help="Optional. Auditor role. Empty = built-in default.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="supplier_automation_auditor_system_instruction"
+                                       placeholder="Built-in auditor default will be used if empty..."
+                                       rows="4"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Auditor Prompt"
+                             help="Optional. Independent auditor prompt. Empty = built-in default.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="supplier_automation_auditor_prompt"
+                                       placeholder="Built-in auditor default will be used if empty..."
+                                       rows="10"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_reset_auditor_prompts"
+                                        type="object"
+                                        string="Restore Auditor Prompts"
+                                        class="btn-link"
+                                        icon="fa-undo"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

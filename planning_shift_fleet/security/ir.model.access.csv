@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_planning_shift_fleet_manager,planning.shift.fleet manager,model_planning_shift_fleet,base.group_user,1,1,1,1
+access_planning_shift_fleet_user,planning.shift.fleet user,model_planning_shift_fleet,hr.group_hr_manager,1,1,1,1
+access_planning_shift_fleet_hr,planning.shift.fleet hr,model_planning_shift_fleet,hr.group_hr_manager,1,1,1,1
+access_shift_type,shift.type,model_shift_type,hr.group_hr_manager,1,1,1,1
+access_contracts_section_user,contracts.section user,model_contracts_section,base.group_user,1,1,1,1
+access_contracts_payment,contracts.payment user,model_contracts_payment,base.group_user,1,1,1,1
+access_fleet_report_user,fleet.report user,model_fleet_report,base.group_user,1,1,1,1
+access_fleet_detailed_report_user,fleet.detailed.report user,model_fleet_detailed_report,base.group_user,1,0,0,0

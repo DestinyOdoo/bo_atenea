@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_contract_type_view_form_hiring_document" model="ir.ui.view">
+        <field name="name">hr.contract.type.form.hiring.document</field>
+        <field name="model">hr.contract.type</field>
+        <field name="inherit_id" ref="hr_destiny.hr_contract_type_view_form_inherit"/>
+        <field name="arch" type="xml">
+            <field name="date_end_required" position="after">
+                <field name="active"/>
+                <field name="bo_hiring_available_document_ids" invisible="1"/>
+                <field name="bo_hiring_document_id"
+                       domain="[('id', 'in', bo_hiring_available_document_ids)]"
+                       options="{'no_create': True, 'no_create_edit': True}"/>
+                <field name="bo_hiring_allowed_document_ids"
+                       widget="many2many_tags"
+                       options="{'no_create': True, 'no_create_edit': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_contract_type_view_tree_hiring_active" model="ir.ui.view">
+        <field name="name">hr.contract.type.tree.hiring.active</field>
+        <field name="model">hr.contract.type</field>
+        <field name="inherit_id" ref="hr.hr_contract_type_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="country_id" position="after">
+                <field name="active" widget="boolean_toggle"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_contract_type_view_search_hiring_active" model="ir.ui.view">
+        <field name="name">hr.contract.type.search.hiring.active</field>
+        <field name="model">hr.contract.type</field>
+        <field name="arch" type="xml">
+            <search string="Contract Types">
+                <field name="name"/>
+                <field name="code"/>
+                <filter string="Archivados" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

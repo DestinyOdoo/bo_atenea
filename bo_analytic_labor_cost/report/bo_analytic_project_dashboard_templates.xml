@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_bo_analytic_project_dashboard" model="ir.actions.report">
+        <field name="name">Project Cost Control Panel</field>
+        <field name="model">bo.analytic.project.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bo_analytic_labor_cost.project_cost_dashboard</field>
+        <field name="report_file">bo_analytic_labor_cost.project_cost_dashboard</field>
+        <field name="print_report_name">'Project_Cost_Dashboard_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_bo_analytic_project_report"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="project_cost_dashboard">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Project Cost Control Panel</h2>
+                        <p>
+                            <strong>Report:</strong>
+                            <span t-esc="dashboard.get('report', {}).get('name')"/>
+                        </p>
+                        <table class="table table-sm table-bordered mt16">
+                            <thead>
+                                <tr>
+                                    <th>KPI</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Income</td>
+                                    <td class="text-end" t-esc="dashboard.get('kpis', {}).get('income_display')"/>
+                                </tr>
+                                <tr>
+                                    <td>Total Costs</td>
+                                    <td class="text-end" t-esc="dashboard.get('kpis', {}).get('cost_display')"/>
+                                </tr>
+                                <tr>
+                                    <td>Total Expenses</td>
+                                    <td class="text-end" t-esc="dashboard.get('kpis', {}).get('expense_display')"/>
+                                </tr>
+                                <tr>
+                                    <td>Total EBITDA</td>
+                                    <td class="text-end" t-esc="dashboard.get('kpis', {}).get('ebitda_display')"/>
+                                </tr>
+                                <tr>
+                                    <td>EBITDA Margin</td>
+                                    <td class="text-end" t-esc="dashboard.get('kpis', {}).get('margin_display')"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3 class="mt32">Detail by Cost Center and Project</h3>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Brand</th>
+                                    <th>Project</th>
+                                    <th>Leader</th>
+                                    <th class="text-end">Income</th>
+                                    <th class="text-end">Costs</th>
+                                    <th class="text-end">Expenses</th>
+                                    <th class="text-end">EBITDA</th>
+                                    <th class="text-end">Margin %</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="dashboard.get('detail_rows', [])" t-as="row">
+                                    <td t-esc="row.get('partner')"/>
+                                    <td t-esc="row.get('brand')"/>
+                                    <td t-esc="row.get('project')"/>
+                                    <td t-esc="row.get('leader')"/>
+                                    <td class="text-end" t-esc="'{:,.2f}'.format(row.get('income') or 0.0)"/>
+                                    <td class="text-end" t-esc="'{:,.2f}'.format(row.get('cost') or 0.0)"/>
+                                    <td class="text-end" t-esc="'{:,.2f}'.format(row.get('expense') or 0.0)"/>
+                                    <td class="text-end" t-esc="'{:,.2f}'.format(row.get('ebitda') or 0.0)"/>
+                                    <td class="text-end" t-esc="'{:+.1f}%'.format(row.get('margin') or 0.0)"/>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="4">Total</th>
+                                    <th class="text-end" t-esc="dashboard.get('totals', {}).get('income_display')"/>
+                                    <th class="text-end" t-esc="dashboard.get('totals', {}).get('cost_display')"/>
+                                    <th class="text-end" t-esc="dashboard.get('totals', {}).get('expense_display')"/>
+                                    <th class="text-end" t-esc="dashboard.get('totals', {}).get('ebitda_display')"/>
+                                    <th class="text-end" t-esc="dashboard.get('totals', {}).get('margin_display')"/>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

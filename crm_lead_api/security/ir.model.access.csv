@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_lead_api_log_manager,crm.lead.api.log.manager,model_crm_lead_api_log,crm_lead_api.group_crm_lead_api_manager,1,1,1,1
+access_crm_lead_api_log_user,crm.lead.api.log.user,model_crm_lead_api_log,crm_lead_api.group_crm_lead_api_user,1,0,0,0
+access_crm_lead_api_process_manager,crm.lead.api.process.manager,model_crm_lead_api_process,crm_lead_api.group_crm_lead_api_manager,1,1,1,1
+access_crm_lead_api_process_user,crm.lead.api.process.user,model_crm_lead_api_process,crm_lead_api.group_crm_lead_api_user,1,0,0,0
+access_crm_lead_api_process_token_wizard_manager,crm.lead.api.process.token.wizard.manager,model_crm_lead_api_process_token_wizard,crm_lead_api.group_crm_lead_api_manager,1,1,1,1

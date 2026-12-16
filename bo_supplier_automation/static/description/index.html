@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BackOffice Supplier Automation – Odoo 17</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        body { font-family: "Inter", sans-serif; background: #f8fafc; }
+        .panel-indigo {
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            border: 1px solid #a5b4fc; border-radius: 12px;
+            padding: 32px; margin-bottom: 30px;
+        }
+        .panel-slate {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #cbd5e1; border-radius: 12px;
+            padding: 32px; margin-bottom: 30px;
+        }
+        .highlight-box {
+            background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;
+            padding: 24px; height: 100%;
+        }
+        .module-title { color: #3730a3; font-size: 2.4rem; font-weight: 700; }
+        .badge-custom {
+            background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+            color: #fff; padding: 6px 18px; border-radius: 25px;
+            font-weight: 600; margin: 5px; display: inline-block;
+        }
+        .badge-amber { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .key-icon {
+            background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+            border-radius: 12px; height: 50px; width: 50px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .key-icon i { color: #fff; font-size: 22px; }
+        .step-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; background: #4338ca; color: #fff;
+            border-radius: 50%; font-weight: 700; font-size: 0.85rem; margin-right: 8px;
+        }
+        .flow-step {
+            background: #fff; border-left: 4px solid #6366f1;
+            padding: 12px 18px; margin-bottom: 10px; border-radius: 0 8px 8px 0;
+            color: #475569; font-size: 0.98rem;
+        }
+        code { background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 4px; }
+        ul.check-list li { margin-bottom: 8px; }
+        .menu-tree {
+            background: #fff; border-radius: 8px; padding: 16px 24px;
+            font-family: monospace; font-size: 0.9rem; border: 1px solid #e2e8f0;
+        }
+        .manual-link { display: inline-block; margin-top: 12px; color: #4338ca; font-weight: 600; text-decoration: none; }
+        .manual-link:hover { color: #3730a3; text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container my-5">
+
+    <div class="text-end mb-3">
+        <span class="badge-custom">Odoo 17</span>
+        <span class="badge-custom">OPL-1</span>
+        <span class="badge-custom badge-amber">Contabilidad · DIAN</span>
+        <span class="badge-custom">v17.0.1.1.1</span>
+        <span class="badge-custom">Aplicación</span>
+    </div>
+
+    <div class="panel-indigo text-center">
+        <h1 class="module-title"><i class="fa fa-envelope-open-text"></i> BackOffice Supplier Automation</h1>
+        <p class="text-muted fs-5">
+            Recibe correos con facturas de proveedores, procesa <strong>XML DIAN (UBL 2.1)</strong>,
+            extrae datos de <strong>PDFs con Google Gemini</strong>, crea facturas de proveedor y envía el
+            <strong>acuse DIAN (RADIAN 030)</strong> vía Jorels — con auditoría completa y tablero de KPIs.
+        </p>
+        <p class="mb-0"><strong>BackOffice SAS</strong> · <a href="https://boffice.cloud">boffice.cloud</a></p>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-lg-4 mb-3">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-file-code"></i></div>
+                <h5 style="color: #3730a3; font-weight: 700;">XML DIAN / UBL 2.1</h5>
+                <p class="mb-0 text-muted">Parseo de facturas electrónicas en <code>.xml</code> y <code>.zip</code>.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-3">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-robot"></i></div>
+                <h5 style="color: #3730a3; font-weight: 700;">Extracción IA (Gemini)</h5>
+                <p class="mb-0 text-muted">Gemini 1.5 Flash para PDFs sin XML (internacionales, cuentas de cobro).</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-3">
+            <div class="highlight-box text-center">
+                <div class="key-icon mx-auto mb-3"><i class="fa fa-stamp"></i></div>
+                <h5 style="color: #3730a3; font-weight: 700;">Acuse DIAN (Jorels)</h5>
+                <p class="mb-0 text-muted">Evento RADIAN <strong>030</strong> automático; revisión manual si falla.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel-indigo">
+        <h4 style="color: #3730a3;"><i class="fa fa-download"></i> Instalación</h4>
+        <h6 class="mt-3">Dependencias requeridas</h6>
+        <ul class="check-list">
+            <li><code>account</code>, <code>mail</code>, <code>purchase</code></li>
+            <li><code>l10n_co_edi_jorels</code> — facturación DIAN y eventos RADIAN</li>
+            <li>Python: <code>requests</code>, <code>lxml</code></li>
+            <li>Cron de Odoo activo</li>
+        </ul>
+
+        <h6 class="mt-3">Comando de instalación</h6>
+        <p><code>odoo-bin -d NOMBRE_BD -i l10n_co_edi_jorels,bo_supplier_automation</code></p>
+
+        <h6 class="mt-3">Actualización</h6>
+        <p class="mb-0"><code>odoo-bin -d NOMBRE_BD -u bo_supplier_automation</code></p>
+    </div>
+
+    <div class="panel-slate">
+        <h4 style="color: #3730a3;"><i class="fa fa-list-check"></i> Prerrequisitos en Odoo</h4>
+        <div class="row">
+            <div class="col-md-6">
+                <ul class="check-list">
+                    <li>Compañías con NIT (<code>vat</code>) configurado</li>
+                    <li>Diario de compras activo por compañía</li>
+                    <li>Servidor de correo entrante (Fetchmail / OAuth)</li>
+                    <li>Alias apuntando a <code>bo.supplier.automation.mail.log</code></li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul class="check-list">
+                    <li>Jorels: <code>ei_enable</code>, API Key y token Nimbus</li>
+                    <li>Secuencias RADIAN <code>radian_030_supplier</code></li>
+                    <li>Usuario técnico con datos DIAN completos</li>
+                    <li>API Key Gemini (obligatoria si recibirán PDFs)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel-indigo">
+        <h4 style="color: #3730a3;"><i class="fa fa-cog"></i> Configuración</h4>
+
+        <h6 class="mt-3"><span class="step-num">1</span> Ajustes del módulo</h6>
+        <p>Ruta: <strong>Ajustes → Contabilidad → Supplier Automation</strong></p>
+        <table class="table table-sm table-bordered bg-white">
+            <thead class="table-light">
+                <tr><th>Parámetro</th><th>Descripción</th><th>Recomendado</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Gemini API Key</strong></td>
+                    <td>Clave para extracción de PDFs</td>
+                    <td>Obligatorio si hay PDFs</td>
+                </tr>
+                <tr>
+                    <td><strong>Gemini Model</strong></td>
+                    <td>Modelo de IA</td>
+                    <td><code>gemini-1.5-flash</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Default Support Document Journal</strong></td>
+                    <td>Diario de compras por defecto</td>
+                    <td>Diario principal de compras</td>
+                </tr>
+                <tr>
+                    <td><strong>Default Expense Product</strong></td>
+                    <td>Producto genérico para líneas extraídas</td>
+                    <td>Producto de gasto/servicio</td>
+                </tr>
+                <tr>
+                    <td><strong>Async Mail Processing</strong></td>
+                    <td>Encolar correos vs. procesar al instante</td>
+                    <td><code>True</code> en producción</td>
+                </tr>
+                <tr>
+                    <td><strong>Queue Batch Size</strong></td>
+                    <td>Correos por ejecución del cron (1–20)</td>
+                    <td>5 (subir a 10–15 si hay alto volumen)</td>
+                </tr>
+                <tr>
+                    <td><strong>Automatic DIAN Acknowledgment</strong></td>
+                    <td>Acuse RADIAN 030 vía Jorels</td>
+                    <td><code>True</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h6 class="mt-4"><span class="step-num">2</span> Alias de correo entrante</h6>
+        <p>El módulo <strong>no crea</strong> el alias automáticamente. Configurar en:</p>
+        <p><strong>Ajustes → Técnico → Correo electrónico → Alias</strong></p>
+        <table class="table table-sm table-bordered bg-white">
+            <thead class="table-light">
+                <tr><th>Campo</th><th>Valor</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Nombre del alias</strong></td><td>ej. <code>facturas-proveedores</code></td></tr>
+                <tr><td><strong>Modelo</strong></td><td><code>bo.supplier.automation.mail.log</code></td></tr>
+                <tr><td><strong>Dirección</strong></td><td>ej. <code>facturas-proveedores@tudominio.com</code></td></tr>
+            </tbody>
+        </table>
+
+        <h6 class="mt-4"><span class="step-num">3</span> Sinónimos de compañía (NIT)</h6>
+        <p>Ruta: <strong>Automatización de Proveedores → Configuración → Sinónimos de Compañía (NIT)</strong></p>
+        <p class="mb-0">Útil cuando el XML trae un NIT receptor distinto al registrado en Odoo (filiales, formatos alternos).</p>
+
+        <h6 class="mt-4"><span class="step-num">4</span> Permisos de usuario</h6>
+        <p>Categoría: <strong>Supplier Automation</strong></p>
+        <table class="table table-sm table-bordered bg-white mb-0">
+            <thead class="table-light">
+                <tr><th>Grupo</th><th>Acceso</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>User</strong></td>
+                    <td>Lectura de logs, tablero y pendientes de revisión</td>
+                </tr>
+                <tr>
+                    <td><strong>Manager</strong></td>
+                    <td>CRUD completo + menú Configuración</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel-slate">
+        <h4 style="color: #3730a3;"><i class="fa fa-sitemap"></i> Menús de la aplicación</h4>
+        <div class="menu-tree">
+            Automatización de Proveedores<br/>
+            ├── Tablero<br/>
+            ├── Analítica<br/>
+            ├── Logs de Correos<br/>
+            ├── Pendientes de Revisión<br/>
+            └── Configuración <em>(solo Manager)</em><br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;├── Motivos de Falla<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;├── Sinónimos de Compañía (NIT)<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;└── Log de API Gemini
+        </div>
+    </div>
+
+    <div class="panel-indigo">
+        <h4 style="color: #3730a3;"><i class="fa fa-play-circle"></i> Flujo de procesamiento</h4>
+        <div class="flow-step"><strong>1.</strong> Correo entrante → alias crea registro en <code>bo.supplier.automation.mail.log</code></div>
+        <div class="flow-step"><strong>2.</strong> Estado <em>Queued</em> → cron procesa lote cada minuto</div>
+        <div class="flow-step"><strong>3.</strong> XML prioritario; si no hay XML → extracción Gemini sobre PDF</div>
+        <div class="flow-step"><strong>4.</strong> Validación NIT receptor, duplicados y fecha del documento</div>
+        <div class="flow-step"><strong>5.</strong> Creación de <code>account.move</code> (factura proveedor en borrador)</div>
+        <div class="flow-step"><strong>6.</strong> Acuse DIAN 030 vía Jorels · revisión manual si falla o fecha anterior al mes</div>
+        <div class="flow-step mb-4"><strong>7.</strong> Log marcado como <em>Processed</em> con enlace a la factura</div>
+
+        <h6>Estados del log de correo</h6>
+        <table class="table table-sm table-bordered bg-white mb-4">
+            <thead class="table-light">
+                <tr><th>Estado</th><th>Significado</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>Queued</code></td><td>En cola, esperando cron</td></tr>
+                <tr><td><code>Processing</code></td><td>Procesándose en este momento</td></tr>
+                <tr><td><code>Processed</code></td><td>Factura creada (acuse DIAN puede estar pendiente)</td></tr>
+                <tr><td><code>Not Processed</code></td><td>Error; ver motivo de falla</td></tr>
+            </tbody>
+        </table>
+
+        <h6>Estados de la factura</h6>
+        <table class="table table-sm table-bordered bg-white mb-0">
+            <thead class="table-light">
+                <tr><th>Estado</th><th>Cuándo ocurre</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>draft</code></td><td>Factura creada correctamente, mes actual</td></tr>
+                <tr><td><code>manual_review</code></td><td>Fecha anterior al mes actual o fallo en acuse DIAN</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel-slate">
+        <h4 style="color: #3730a3;"><i class="fa fa-exclamation-circle"></i> Motivos de falla precargados</h4>
+        <ul class="check-list mb-0">
+            <li>Sin adjuntos válidos (.zip, .xml, .pdf)</li>
+            <li>NIT receptor no pertenece al grupo de compañías</li>
+            <li>XML inválido (UBL 2.1)</li>
+            <li>Documento duplicado (NIT + número de factura)</li>
+            <li>Gemini HTTP 402 (pago requerido) o 429 (cuota excedida)</li>
+            <li>Error Gemini / procesamiento</li>
+            <li>Fallo acuse DIAN (Jorels)</li>
+        </ul>
+    </div>
+
+    <div class="panel-indigo">
+        <h4 style="color: #3730a3;"><i class="fa fa-calendar-alt"></i> Cron de cola</h4>
+        <table class="table table-sm table-bordered bg-white mb-0">
+            <thead class="table-light">
+                <tr><th>Campo</th><th>Valor</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Nombre</strong></td><td>Supplier Automation: Process Mail Queue</td></tr>
+                <tr><td><strong>Intervalo</strong></td><td>1 minuto</td></tr>
+                <tr><td><strong>Modelo</strong></td><td><code>bo.supplier.automation.mail.log</code></td></tr>
+                <tr><td><strong>Estado</strong></td><td>Activo por defecto</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel-slate">
+        <h4 style="color: #3730a3;"><i class="fa fa-vial"></i> Pruebas y validación</h4>
+        <p>Escenarios de prueba manual incluidos en el README:</p>
+        <ul class="check-list">
+            <li>XML DIAN válido + acuse Jorels</li>
+            <li>PDF con extracción Gemini</li>
+            <li>NIT inválido, duplicados, fecha de mes anterior</li>
+            <li>Cola con múltiples correos simultáneos</li>
+            <li>Reprocesamiento desde el log de correo</li>
+        </ul>
+        <p class="mb-2"><strong>Tests automatizados:</strong></p>
+        <code style="display: block; padding: 12px; background: #fff; border-radius: 8px; font-size: 0.85rem;">
+            odoo-bin -d NOMBRE_BD --test-enable --test-tags bo_supplier_automation --stop-after-init -u bo_supplier_automation
+        </code>
+        <a class="manual-link" href="../../README.md">
+            <i class="fa fa-book"></i> Manual completo de operación (README.md)
+        </a>
+    </div>
+
+    <div class="panel-slate mb-0">
+        <h4 style="color: #3730a3;"><i class="fa fa-wrench"></i> Solución de problemas</h4>
+        <table class="table table-sm table-bordered bg-white mb-0">
+            <thead class="table-light">
+                <tr><th>Síntoma</th><th>Causa probable</th><th>Acción</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Correos no llegan</td><td>Alias / Fetchmail mal configurado</td><td>Revisar servidor entrante y modelo del alias</td></tr>
+                <tr><td>NIT no reconocido</td><td>Formato distinto en XML</td><td>Crear sinónimo de compañía</td></tr>
+                <tr><td>PDF no procesa</td><td>Sin API Key Gemini</td><td>Configurar en Ajustes → Contabilidad</td></tr>
+                <tr><td>Acuse DIAN falla</td><td>Jorels o datos del usuario técnico</td><td>Revisar configuración Jorels y RADIAN 030</td></tr>
+                <tr><td>Cola lenta</td><td>Lote pequeño o cron inactivo</td><td>Subir Queue Batch Size y verificar cron</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

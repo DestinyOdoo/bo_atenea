@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard comercial · Alcance para aprobación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef1ea;
+      --ink: #14221c;
+      --muted: #5d6b64;
+      --line: rgba(20, 34, 28, .1);
+      --paper: #fffcf7;
+      --brand: #10233f;
+      --lime: #7eb6ff;
+      --orange: #f0a04b;
+      --blue: #3d8bfd;
+      --purple: #8b7cf6;
+      --green: #1d4e89;
+      --shadow: 0 18px 50px rgba(16, 38, 31, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Outfit, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 100% -10%, rgba(61, 139, 253, .28), transparent 55%),
+        radial-gradient(700px 380px at -10% 20%, rgba(61, 139, 253, .12), transparent 50%),
+        var(--bg);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #d6e6ff;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #7eb6ff; box-shadow: 0 0 0 4px rgba(126,182,255,.28); }
+    header.hero {
+      background: linear-gradient(145deg, #0c1830 0%, #16325c 55%, #1d4e89 100%);
+      color: #f4f7f2;
+      border-radius: 28px;
+      padding: 36px 36px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero:after {
+      content: "";
+      position: absolute;
+      width: 280px; height: 280px;
+      right: -60px; top: -80px;
+      background: radial-gradient(circle, rgba(126,182,255,.4), transparent 68%);
+      pointer-events: none;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      line-height: .95;
+      margin: 12px 0 14px;
+      max-width: 16ch;
+      font-weight: 560;
+    }
+    .lead { max-width: 62ch; margin: 0; color: rgba(244,247,242,.82); font-size: 1.05rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .pill {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: .82rem;
+    }
+    nav.jump {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin: 18px 0;
+    }
+    nav.jump a {
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(255,252,247,.8);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: .84rem;
+      font-weight: 600;
+    }
+    nav.jump a:hover { border-color: #1d4e89; }
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 0 rgba(255,255,255,.7) inset;
+    }
+    h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 560;
+      font-size: 1.7rem;
+      margin: 0 0 8px;
+      letter-spacing: -.02em;
+    }
+    h3 { margin: 18px 0 6px; font-size: 1.02rem; }
+    p { margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+    .frame {
+      background: #0e1a2e;
+      border-radius: 18px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+    .frame img { width: 100%; border-radius: 12px; display: block; }
+    .grid { display: grid; gap: 12px; }
+    .grid.kpis { grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
+    .grid.two { grid-template-columns: 1.15fr .85fr; }
+    .card {
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      background: #f7f4ee;
+      border: 1px solid var(--line);
+    }
+    .card b { display: block; font-size: .95rem; margin-bottom: 4px; }
+    .card span { color: var(--muted); font-size: .86rem; }
+    .card.lime { background: #e8f1ff; }
+    .card.amber { background: #fff4e6; }
+    .card.blue { background: #eef4ff; }
+    .card.violet { background: #f3f0ff; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    code { font-size: .84em; background: #f1eee7; padding: .1em .35em; border-radius: 5px; }
+    .tag {
+      display: inline-block;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+    .ok { background: #e7f0ff; color: #1d4e89; }
+    .cfg { background: #e7f0ff; color: #1d4e89; }
+    .new { background: #fff0df; color: #9a4d12; }
+    .callout {
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #10233f;
+      color: #f4f7f2;
+      margin-top: 12px;
+    }
+    .callout strong { color: #9cc4ff; }
+    .decide { background: #fff7ec; color: var(--ink); border: 1px solid #f0d7b4; }
+    .decide strong { color: #9a4d12; }
+    ol.clean { margin: 8px 0 0; padding-left: 1.1rem; }
+    ol.clean li { margin: 6px 0; }
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .check {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .check input { width: 18px; height: 18px; margin-top: 3px; accent-color: #1d4e89; }
+    .check small { color: var(--muted); display: block; }
+    .check.on { background: #e8f1ff; border-color: #b7d0f5; }
+    .progress {
+      margin-top: 16px;
+      background: #efeae2;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #1d4e89, #7eb6ff); }
+    .sign {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .sign label { display: block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .sign input {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #cfc6b8;
+      background: transparent;
+      font: inherit;
+      padding: 8px 0;
+    }
+    .verdict { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .verdict label {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    footer { color: var(--muted); font-size: .82rem; margin-top: 8px; }
+    @media (max-width: 860px) {
+      .grid.kpis, .grid.two, .sign { grid-template-columns: 1fr 1fr; }
+      header.hero, section { padding: 20px; }
+      .check { grid-template-columns: 24px 1fr; }
+      .check .tag { grid-column: 2; }
+    }
+    @media (max-width: 560px) {
+      .grid.kpis, .grid.two, .sign { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      nav.jump { display: none; }
+      section, header.hero { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span> Alcance para aprobación del cliente</div>
+      <h1>Dashboard comercial en Ventas.</h1>
+      <p class="lead">Una sola pantalla, dentro de Odoo, con el pipeline que hoy está en el Excel. Cada número sale de la oportunidad de CRM y de su cotización. Este documento es el contrato visual: si el checklist final está correcto, el alcance queda aprobado.</p>
+      <div class="pills">
+        <span class="pill">Menú Ventas → Dashboard</span>
+        <span class="pill">Odoo 17</span>
+        <span class="pill">Módulo bo_crm_dashboard</span>
+        <span class="pill">Sin Google Sheets</span>
+      </div>
+    </header>
+
+    <nav class="jump">
+      <a href="#mockup">Mockup</a>
+      <a href="#estados">Estados</a>
+      <a href="#secciones">Qué incluye la pantalla</a>
+      <a href="#campos">Campos</a>
+      <a href="#checklist">Checklist de aprobación</a>
+    </nav>
+
+    <section id="mockup">
+      <h2>La pantalla que vamos a construir</h2>
+      <p class="muted">Misma jerarquía del mockup: primero el dinero, después la salud del cierre, luego quién y dónde, y al final el detalle de cada oportunidad.</p>
+      <div class="frame">
+        <img src="mockup-dashboard-comercial.png" alt="Mockup del dashboard comercial Geekboss">
+      </div>
+      <div class="grid kpis">
+        <div class="card lime"><b>1. Total</b><span>Cuánto hay en juego y cómo se parte.</span></div>
+        <div class="card amber"><b>2. Cierre</b><span>Ventas, ciclo, tasas y ticket.</span></div>
+        <div class="card blue"><b>3. Composición</b><span>Clientes, estado, país y tipo.</span></div>
+        <div class="card violet"><b>4. Detalle</b><span>Tabla viva de oportunidades.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>De dónde sale cada cifra</h2>
+      <div class="grid two">
+        <div>
+          <p>La ficha del dashboard es la <strong>oportunidad</strong>. Si ya tiene cotización, el valor es el monto sin impuestos del pedido. Si todavía no, se usa el ingreso esperado.</p>
+          <p>En el Excel hay <strong>52 oportunidades</strong> con cliente. Esas son las que forman los $6,81 mM. Las filas vacías no entran.</p>
+        </div>
+        <div class="callout">
+          <strong>Regla de lectura.</strong> Arriba se decide en 5 segundos si el mes va bien. Abajo se entiende por qué. Nada de esta pantalla se calcula en una hoja externa.
+        </div>
+      </div>
+    </section>
+
+    <section id="estados">
+      <h2>Estados, con lo que Odoo ya sabe hacer</h2>
+      <p class="muted">La cotización solo conoce borrador, enviada, pedido confirmado y cancelada. El semáforo del mockup se arma con eso y con las etapas del CRM. No creamos un estado paralelo.</p>
+      <table>
+        <thead>
+          <tr><th>En el dashboard</th><th>Cómo se reconoce</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Aprobado</strong></td>
+            <td>Etapa ganada o cotización confirmada. Es la venta cerrada.</td>
+            <td><span class="tag ok">Ya existe</span></td>
+          </tr>
+          <tr>
+            <td><strong>Caliente</strong></td>
+            <td>Oportunidad abierta en las etapas que ustedes marquen como calientes, en general con cotización enviada.</td>
+            <td><span class="tag cfg">Configurar etapas</span></td>
+          </tr>
+          <tr>
+            <td><strong>Activo</strong></td>
+            <td>Ya se ganó y sigue en ejecución. Una etapa del pipeline, distinta de Aprobado.</td>
+            <td><span class="tag cfg">Configurar etapas</span></td>
+          </tr>
+          <tr>
+            <td><strong>Perdido</strong></td>
+            <td>Oportunidad marcada como perdida. En el mockup el donut dice “Otro”; proponemos mostrarlo como Perdido.</td>
+            <td><span class="tag ok">Ya existe</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout decide"><strong>A confirmar.</strong> Caliente y Activo serán etapas del pipeline, no un campo nuevo. El donut dirá Perdido, no Otro.</div>
+    </section>
+
+    <section id="secciones">
+      <h2>Pieza por pieza</h2>
+
+      <h3>Franja principal</h3>
+      <p>Gran total del pipeline, cantidad de oportunidades y barra Aprobado / Caliente / Activo. Perdido no pinta la barra; sí entra al donut y al total. Referencia del mockup: $6,81 mM, 52 oportunidades, 18% / 72% / 8%.</p>
+
+      <h3>Ocho indicadores</h3>
+      <div class="grid kpis">
+        <div class="card"><b>Ventas aprobadas</b><span>$1,20 mM · 15 cierres. Solo estado Aprobado.</span></div>
+        <div class="card"><b>Ciclo promedio</b><span>64 días. Cierre menos primer envío. En el Excel, 7 cierres, entre 7 y 150 días.</span></div>
+        <div class="card"><b>Tasa de cierre</b><span>29%. Aprobadas ÷ las 52 con estado. Activo no cuenta como cierre.</span></div>
+        <div class="card"><b>Cierre por valor</b><span>18%. Valor aprobado ÷ gran total.</span></div>
+        <div class="card"><b>Pipeline caliente</b><span>$4,89 mM · 27 oportunidades.</span></div>
+        <div class="card"><b>Pipeline activo</b><span>$524 M · 3 oportunidades.</span></div>
+        <div class="card"><b>Ticket promedio</b><span>Ventas aprobadas ÷ 15. El Excel da $80 M, no los $131 M del mockup.</span></div>
+        <div class="card"><b>Comisiones</b><span>Falta definir si es todo el pipeline o solo lo aprobado.</span></div>
+      </div>
+
+      <h3>Lectura del negocio</h3>
+      <div class="grid two">
+        <div class="card lime"><b>Top 5 clientes</b><span>Mayor valor aprobado, agrupado por cliente. Haceb, Alcaldía de Medellín, ITM, Tarpai y Chamela en el mockup.</span></div>
+        <div class="card amber"><b>Pipeline por estado</b><span>Dona con cantidad, porcentaje y valor. El centro muestra cuántas oportunidades hay.</span></div>
+        <div class="card blue"><b>Valor por país</b><span>Colombia, El Salvador y Guatemala, según el país de la oportunidad o del contacto.</span></div>
+        <div class="card violet"><b>Valor por tipo</b><span>Desarrollo, Consultoría, Formación y Operación / Fee. Este tipo hoy no existe y hay que crearlo.</span></div>
+      </div>
+
+      <h3>Tabla</h3>
+      <p>Cliente y proyecto, país, tipo, estado, gran total, comisión y ciclo. Ordenada de mayor a menor valor. El ciclo solo se muestra cuando ya hay fecha de cierre.</p>
+
+      <div class="callout decide">
+        <strong>Valor.</strong> Cuando existan Capex y Opex, el gran total es Capex + Opex mensual × meses, como en el Excel. Hasta entonces, manda el monto sin impuestos de la cotización.
+      </div>
+    </section>
+
+    <section id="campos">
+      <h2>Qué ya está en Odoo y qué hay que crear</h2>
+      <table>
+        <thead>
+          <tr><th>Dato</th><th>Dónde vive</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cliente, proyecto, país, vendedor</td><td>Oportunidad y contacto</td><td><span class="tag ok">Existe</span></td></tr>
+          <tr><td>Cotización, monto y estado del pedido</td><td>Pedido de venta ligado a la oportunidad</td><td><span class="tag ok">Existe</span></td></tr>
+          <tr><td>Ingreso esperado, fecha de cierre, perdida</td><td>Oportunidad</td><td><span class="tag ok">Existe</span></td></tr>
+          <tr><td>Caliente y Activo</td><td>Etapas del equipo de ventas</td><td><span class="tag cfg">Configurar</span></td></tr>
+          <tr><td>Fecha del primer envío y link de la propuesta</td><td>Campos nuevos en la oportunidad</td><td><span class="tag new">Crear</span></td></tr>
+          <tr><td>Tipo de proyecto</td><td>Desarrollo, Consultoría, Formación, Operación / Fee</td><td><span class="tag new">Crear</span></td></tr>
+          <tr><td>Capex, Opex, meses, gran total</td><td>Opex × meses; gran total = Capex + ese resultado</td><td><span class="tag new">Crear</span></td></tr>
+          <tr><td>Comisión, otras comisiones y broker</td><td>Porcentaje sobre el gran total y un contacto broker</td><td><span class="tag new">Crear</span></td></tr>
+          <tr><td>Costo, utilidad y ciclo en días</td><td>Utilidad y ciclo se calculan solos</td><td><span class="tag new">Crear</span></td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:12px">Fuera de esta versión: la hoja de casos de negocio, la sincronización con Google Sheets, la carga histórica del Excel y los filtros por vendedor o por año.</p>
+    </section>
+
+    <section id="checklist">
+      <h2>Checklist final</h2>
+      <p class="muted">Si cada punto describe el dashboard que quieren ver, márquenlo. Con todos aprobados, el alcance queda cerrado y se puede construir.</p>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <p class="muted" id="count" style="margin-top:8px">0 de 16 aprobados</p>
+      <div class="check-list" id="list">
+        <label class="check"><input type="checkbox"><div><b>El menú vive en Ventas → Dashboard</b><small>No es un módulo suelto ni una hoja de cálculo.</small></div><span class="tag ok">Menú</span></label>
+        <label class="check"><input type="checkbox"><div><b>La ficha es la oportunidad de CRM, con su cotización</b><small>El valor preferente es el monto sin impuestos de la cotización.</small></div><span class="tag ok">Fuente</span></label>
+        <label class="check"><input type="checkbox"><div><b>Aprobado = etapa ganada o pedido confirmado</b><small>Perdido = oportunidad marcada como perdida. El donut dice Perdido.</small></div><span class="tag ok">Estado</span></label>
+        <label class="check"><input type="checkbox"><div><b>Caliente y Activo son etapas del pipeline</b><small>Se configuran en CRM. No se crea otro campo de estado.</small></div><span class="tag cfg">Estado</span></label>
+        <label class="check"><input type="checkbox"><div><b>La franja muestra el gran total, la cantidad y la barra de tres colores</b><small>Aprobado, Caliente y Activo. Perdido no entra en la barra.</small></div><span class="tag ok">Pantalla</span></label>
+        <label class="check"><input type="checkbox"><div><b>Ventas aprobadas suma solo lo ganado</b><small>Muestra valor y número de negocios, como los $1,20 mM y 15 cierres.</small></div><span class="tag ok">KPI</span></label>
+        <label class="check"><input type="checkbox"><div><b>El ciclo es el promedio de días entre el primer envío y el cierre</b><small>Solo aprobadas con ambas fechas. Se enseña el rango y cuántos cierres entraron.</small></div><span class="tag new">KPI</span></label>
+        <label class="check"><input type="checkbox"><div><b>La tasa de cierre es cantidad, no plata</b><small>Aprobadas dividido entre todas las que tienen estado. Activo no suma como cierre.</small></div><span class="tag ok">KPI</span></label>
+        <label class="check"><input type="checkbox"><div><b>La tasa por valor es plata aprobada sobre el gran total</b><small>En el ejemplo, 18%.</small></div><span class="tag ok">KPI</span></label>
+        <label class="check"><input type="checkbox"><div><b>Hay tarjetas separadas de pipeline caliente y pipeline activo</b><small>Cada una con valor y cantidad.</small></div><span class="tag ok">KPI</span></label>
+        <label class="check"><input type="checkbox"><div><b>El ticket promedio es ventas aprobadas ÷ cantidad de aprobadas</b><small>Se usa la fórmula del Excel. No la cifra de $131 M del mockup.</small></div><span class="tag cfg">KPI</span></label>
+        <label class="check"><input type="checkbox"><div><b>La comisión de la tarjeta queda definida antes de construir</b><small>Falta elegir: todo el pipeline, solo aprobadas, y si suma otras comisiones.</small></div><span class="tag new">KPI</span></label>
+        <label class="check"><input type="checkbox"><div><b>Top 5 de clientes solo con ventas aprobadas</b><small>Barras por valor ganado.</small></div><span class="tag ok">Gráfico</span></label>
+        <label class="check"><input type="checkbox"><div><b>Dona de estado, barras de país y barras de tipo de proyecto</b><small>El tipo de proyecto es un campo nuevo con las cuatro categorías del Excel.</small></div><span class="tag new">Gráfico</span></label>
+        <label class="check"><input type="checkbox"><div><b>La tabla lista cliente, proyecto, país, tipo, estado, total, comisión y ciclo</b><small>Ordenada por valor. El ciclo se ve solo si ya cerró.</small></div><span class="tag ok">Tabla</span></label>
+        <label class="check"><input type="checkbox"><div><b>Capex, Opex, meses, comisión, broker, costo y link viven en la oportunidad</b><small>El dashboard lee esos campos. No depende del Excel.</small></div><span class="tag new">Datos</span></label>
+      </div>
+    </section>
+
+    <footer>Geekboss · Dashboard comercial · Documento de alcance. Mockup de referencia y archivo Pipeline Comercial 2026.</footer>
+  </div>
+  <script>
+    const boxes = [...document.querySelectorAll(".check input")];
+    const bar = document.getElementById("bar");
+    const count = document.getElementById("count");
+    function paint() {
+      const n = boxes.filter(b => b.checked).length;
+      boxes.forEach(b => b.closest(".check").classList.toggle("on", b.checked));
+      bar.style.width = (n / boxes.length * 100) + "%";
+      count.textContent = n + " de " + boxes.length + " aprobados";
+    }
+    boxes.forEach(b => b.addEventListener("change", paint));
+    paint();
+  </script>
+</body>
+</html>

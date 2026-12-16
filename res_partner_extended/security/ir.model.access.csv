@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_partner_supplier_type_user,res.partner.supplier.type.user,model_res_partner_supplier_type,,1,1,1,1
+access_res_partner_supplier_evaluation_user,res.partner.supplier.evaluation.user,model_res_partner_supplier_evaluation,,1,1,1,1
+access_res_partner_contract_service_type_user,res.partner.contract.service.type.user,model_res_partner_contract_service_type,,1,1,1,1
+access_latam_identification_type_manage_document_types,latam id type manage document types,l10n_latam_base.model_l10n_latam_identification_type,group_manage_document_types,1,1,1,1

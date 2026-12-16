@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View for Budget Lines -->
+        <record id="view_budget_lines_tree_inherit" model="ir.ui.view">
+            <field name="name">crossovered.budget.tree.inherit</field>
+            <field name="model">crossovered.budget</field>
+            <field name="inherit_id" ref="account_budget.crossovered_budget_view_form"/>
+            <field name="arch" type="xml">
+                <button name="action_open_budget_entries" position="after">
+                    <button name="%(budget_extended_comparison.action_budget_comparative_wizard)d" 
+                            string="Comparative" 
+                            type="action"
+                            context="{
+                            'default_budget_line_id': id,
+                            'default_date_from': date_from,
+                            'default_date_to': date_to
+                            }" 
+                            icon="fa-balance-scale" 
+                            class="oe_highlight"/>
+                </button>
+            </field>
+        </record>
+    </data>
+</odoo>

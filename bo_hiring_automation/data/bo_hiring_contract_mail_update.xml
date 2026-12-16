@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mail_template_applicant_contract_invite" model="mail.template">
+        <field name="name">Applicant: contract data invitation</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Complete sus datos y firme el contrato — {{ object.job_id.name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola <t t-out="object.bo_hiring_contract_full_name or object.partner_name or ''"/>,</p>
+                <p>
+                    Para continuar con su contratación en
+                    <strong t-out="object.job_id.name or ''"/>,
+                    complete sus datos y firme el contrato en el siguiente enlace:
+                </p>
+                <p>
+                    <a t-att-href="object._bo_hiring_contract_form_url()"
+                       t-out="object._bo_hiring_contract_form_url()"/>
+                </p>
+                <p>Primero diligencie el formulario y luego use Guardar y firmar contrato.</p>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+</odoo>

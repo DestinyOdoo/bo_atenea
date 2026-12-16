@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_planning_shift_fleet_form" model="ir.ui.view">
+        <field name="name">planning.shift.fleet.form</field>
+        <field name="model">planning.shift.fleet</field>
+        <field name="arch" type="xml">
+            <form string="Planning Shift Fleet">
+                <header>
+                    <button string="Calculate All" type="object" name="action_calculate_all" class="oe_highlight"/>
+                    <button string="Reset To Draft" type="object" name="action_draft" invisible="status in ['draft','under_review', 'approved']" class="oe_highlight"/>
+                    <button string="Submit" type="object" name="action_submit" invisible="status in ['under_review','approved','rejected']" class="oe_highlight"/>
+                    <button string="Approve" type="object" name="action_approve" invisible="status in ['draft','approved','rejected']" class="oe_highlight"/>
+                    <button string="Reject" type="object" name="action_reject" invisible="status in ['draft','approved','rejected']" class="oe_highlight"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,under_review,approved,rejected"/>
+                </header>
+                <sheet invisible="status not in ['draft']">
+                    <group>
+                        <group>
+                            <field name="name" readonly="status in ['under_review', 'approved', 'rejected']"/>
+                            <field name="employee_id" readonly="status in ['under_review', 'approved', 'rejected']"/>
+                            <field name="fleet_vehicle_id" readonly="status in ['under_review', 'approved', 'rejected']"/>
+                            <field name="shift_type_id" readonly="status in ['under_review', 'approved', 'rejected']"/>
+                            <field name="odometer" readonly="status in ['approved','rejected']" />
+                        </group>
+                        <group>
+                            <field name="start_date" readonly="status in ['under_review' ,'approved', 'rejected']"/>
+                            <field name="end_date" readonly="status in ['under_review' ,'approved', 'rejected']"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Calculos">
+                            <group>
+                                <group name="Review Cost" string="Cruce turno">
+                                    <field name="petty_cash" readonly="status in ['approved','rejected']"/>
+                                    <field name="others" readonly="status in ['approved','rejected']"/>
+                                    <field name="des_others" readonly="status in ['approved','rejected']"/>
+                                    <field name="uber_cash" readonly="status in ['approved','rejected']"/>
+                                    <field name="qr" readonly="status in ['approved','rejected']"/>
+                                    <field name="total" readonly="status in ['approved','rejected']"/>
+                                    <field name="money_delivered" readonly="status in ['approved','rejected']"/>
+                                    <field name="value_difference_cash" readonly="status in ['approved','rejected']"/>
+                                    <field name="scheduled_services" readonly="status in ['approved','rejected']"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group name="Uber Balance" string="Balance Uber">
+                                    <field name="uber_balance" readonly="status in ['approved','rejected']"/>
+                                </group>            
+                           </group>
+                        </page>
+                        <page name="Check List">
+                            <group>
+                                <group name="Technicals" string="Tecnico">
+                                    <field name="vehicle_turns_on" readonly="status in ['approved','rejected']"/>
+                                    <field name="Lights_turn_on" readonly="status in ['approved','rejected']"/>
+                                    <field name="board_status" readonly="status in ['approved','rejected']"/>
+                                    <field name="car_body_condition" readonly="status in ['approved','rejected']"/>
+                                    <field name="correct_upholstery" readonly="status in ['approved','rejected']"/>
+                                    <field name="no_leaks" readonly="status in ['approved','rejected']"/>
+                                </group>
+                                <group name="Levels" string="Niveles">
+                                    <field name="hydraulic_level" readonly="status in ['approved','rejected']"/>
+                                    <field name="water_level" readonly="status in ['approved','rejected']"/>
+                                    <field name="gas_level" readonly="status in ['approved','rejected']"/>
+                                    <field name="gasoline_level" readonly="status in ['approved','rejected']"/>
+                                    <field name="pressure_tire" readonly="status in ['approved','rejected']"/>
+                                    <field name="state_wheels" readonly="status in ['approved','rejected']"/>
+                                    <field name="treading_tire" readonly="status in ['approved','rejected']"/>
+                                    <field name="road_kit" readonly="status in ['approved','rejected']"/>
+                                </group>
+                                <group name="Documents" string="Documentos">
+                                    <field name="property_card" readonly="status in ['approved','rejected']"/>
+                                    <field name="soat" readonly="status in ['approved','rejected']" />
+                                    <field name="technomechanics" readonly="status in ['approved','rejected']"/>
+                                </group>
+                                <group name="Otros desactivados" string="Data">
+                                    <field name="gas_tanking" readonly="status in ['approved','rejected']"/>
+                                    <field name="gasoline_tanking" readonly="status in ['approved','rejected']"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <notebook>
+                        <page name="Description">
+                            <field name="description" readonly="status in ['approved','rejected']" />
+                            <field name="evidence" type="binary" widget="binary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <sheet invisible="status in ['draft']">
+                    <h1><field name="sequence"/></h1>
+                    <group>
+                        <group>
+                            <field name="name" readonly="status in ['under_review', 'approved', 'rejected']"/>
+                            <field name="employee_id" readonly="status in ['under_review', 'approved', 'rejected']"/>
+                            <field name="fleet_vehicle_id" readonly="status in ['under_review', 'approved', 'rejected']"/>
+                            <field name="shift_type_id" readonly="status in ['under_review', 'approved', 'rejected']"/>
+                            <field name="odometer" readonly="status in ['approved','rejected']" />
+                        </group>
+                        <group>
+                            <field name="start_date" readonly="status in ['under_review' ,'approved', 'rejected']"/>
+                            <field name="end_date" readonly="status in ['under_review' ,'approved', 'rejected']"/>
+                            <field name="approver_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Calculos">
+                            <group>
+                                <group name="Review Cost" string="Cruce turno">
+                                    <field name="petty_cash" readonly="status in ['approved','rejected']"/>
+                                    <field name="others" readonly="status in ['approved','rejected']"/>
+                                    <field name="des_others" readonly="status in ['approved','rejected']"/>
+                                    <field name="uber_cash" readonly="status in ['approved','rejected']"/>
+                                    <field name="uber_cash_before" readonly="status in ['approved','rejected']"/>
+                                    <field name="total" readonly="status in ['approved','rejected']"/>
+                                    <field name="money_delivered" readonly="status in ['approved','rejected']"/>
+                                    <field name="value_difference_cash" readonly="status in ['approved','rejected']"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group name="Uber Balance" string="Balance Uber">
+                                    <field name="uber_balance" readonly="status in ['approved','rejected']"/>
+                                    <field name="uber_balance_before" readonly="status in ['approved','rejected']"/>
+                                </group>            
+                           </group>
+                            <group>
+                                <group name="Uber Balance" string="Balance Uber">
+                                    <field name="value_difference_balance" readonly="status in ['approved','rejected']"/>
+                                    <field name="uber_cash_shift" readonly="status in ['approved','rejected']"/>
+                                    <field name="qr" readonly="status in ['approved','rejected']"/>
+                                    <field name="scheduled_services" readonly="status in ['approved','rejected']"/>
+                                    <field name="total_produced" readonly="status in ['approved','rejected']"/>
+                                </group>            
+                           </group>
+                        </page>
+                        <page name="Check List">
+                            <group>
+                                <group name="Technicals" string="Tecnico">
+                                    <field name="vehicle_turns_on" readonly="status in ['approved','rejected']"/>
+                                    <field name="Lights_turn_on" readonly="status in ['approved','rejected']"/>
+                                    <field name="board_status" readonly="status in ['approved','rejected']"/>
+                                    <field name="car_body_condition" readonly="status in ['approved','rejected']"/>
+                                    <field name="correct_upholstery" readonly="status in ['approved','rejected']"/>
+                                    <field name="no_leaks" readonly="status in ['approved','rejected']"/>
+                                </group>
+                                <group name="Levels" string="Niveles">
+                                    <field name="hydraulic_level" readonly="status in ['approved','rejected']"/>
+                                    <field name="water_level" readonly="status in ['approved','rejected']"/>
+                                    <field name="gas_level" readonly="status in ['approved','rejected']"/>
+                                    <field name="gasoline_level" readonly="status in ['approved','rejected']"/>
+                                    <field name="pressure_tire" readonly="status in ['approved','rejected']"/>
+                                    <field name="state_wheels" readonly="status in ['approved','rejected']"/>
+                                    <field name="treading_tire" readonly="status in ['approved','rejected']"/>
+                                    <field name="road_kit" readonly="status in ['approved','rejected']"/>
+                                </group>
+                                <group name="Documents" string="Documentos">
+                                    <field name="property_card" readonly="status in ['approved','rejected']"/>
+                                    <field name="soat" readonly="status in ['approved','rejected']" />
+                                    <field name="technomechanics" readonly="status in ['approved','rejected']"/>
+                                </group>
+                                <group name="Otros desactivados" string="Data">
+                                    <field name="gas_tanking" readonly="status in ['approved','rejected']"/>
+                                    <field name="gasoline_tanking" readonly="status in ['approved','rejected']"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <notebook>
+                        <page name="Description">
+                            <field name="description" readonly="status in ['approved','rejected']" />
+                            <field name="evidence" type="binary" widget="binary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <!-- Followers view -->
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <!-- Chatter view -->
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_planning_shift_fleet_tree" model="ir.ui.view">
+        <field name="name">planning.shift.fleet.tree</field>
+        <field name="model">planning.shift.fleet</field>
+        <field name="arch" type="xml">
+            <tree string="Planning Shift Fleet">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="fleet_vehicle_id"/>
+                <field name="employee_id"/>
+                <field name="status"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_planning_shift_fleet_pivot" model="ir.ui.view">
+        <field name="name">planning.shift.fleet.pivot</field>
+        <field name="model">planning.shift.fleet</field>
+        <field name="arch" type="xml">
+            <pivot string="Planning Shift Fleet Analysis">
+                <field name="fleet_vehicle_id" type="row"/>
+                <field name="employee_id" type="row"/>
+                <field name="status" type="row"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_planning_shift_fleet_search" model="ir.ui.view">
+        <field name="name">planning.shift.fleet.search</field>
+        <field name="model">planning.shift.fleet</field>
+        <field name="arch" type="xml">
+            <search string="Planning Shift Fleet">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="fleet_vehicle_id"/>
+                <field name="status"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_planning_shift_fleet" model="ir.actions.act_window">
+        <field name="name">Planning Shift Fleets</field>
+        <field name="res_model">planning.shift.fleet</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_id" ref="view_planning_shift_fleet_tree"/>
+        <field name="search_view_id" ref="view_planning_shift_fleet_search"/>
+    </record>
+
+</odoo>

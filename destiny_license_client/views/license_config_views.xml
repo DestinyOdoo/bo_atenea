@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista de Formulario (Solo Lectura) -->
+        <record id="view_license_config_form" model="ir.ui.view">
+            <field name="name">license.config.form</field>
+            <field name="model">license.config</field>
+            <field name="arch" type="xml">
+                <form string="Estado de Licencia" create="false" edit="false">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>Estado de la Licencia</h1>
+                        </div>
+                        <group>
+                            <field name="license_status" readonly="1"/>
+                            <field name="client_name" readonly="1"/>
+                            <field name="license_type" readonly="1"/>
+                            <field name="expiration_date" readonly="1"/>
+                            <field name="last_validation" readonly="1"/>
+                        </group>
+                        <footer>
+                            <button name="action_validate_license" string="Validar Licencia Ahora" type="object" class="btn-primary"/>
+                            <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Acción de Ventana -->
+        <record id="action_license_config" model="ir.actions.act_window">
+            <field name="name">Estado de Licencia</field>
+            <field name="res_model">license.config</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Menú -->
+        <menuitem id="menu_license_config"
+                  name="Licencia"
+                  parent="base.menu_administration"
+                  action="action_license_config"
+                  sequence="100"
+                  groups="base.group_system"/>
+
+    </data>
+</odoo>

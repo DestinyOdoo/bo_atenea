@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleet_detailed_report_graph" model="ir.ui.view">
+        <field name="name">fleet.detailed.report.graph</field>
+        <field name="model">fleet.detailed.report</field>
+        <field name="arch" type="xml">
+            <graph string="Services per Fleet" type="bar">
+                <field name="service_count" type="measure"/>
+                <field name="license_plate" type="row"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_fleet_detailed_report_tree" model="ir.ui.view">
+        <field name="name">fleet.detailed.report.tree</field>
+        <field name="model">fleet.detailed.report</field>
+        <field name="arch" type="xml">
+            <tree string="Detailed Fleet Services Report">
+                <field name="license_plate"/>
+                <field name="model_id"/>
+                <field name="color"/>
+                <field name="driver_id"/>
+                <field name="state_id"/>
+                <field name="upcoming_contract_expiration" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_fleet_detailed_report_form" model="ir.ui.view">
+        <field name="name">fleet.detailed.report.form</field>
+        <field name="model">fleet.detailed.report</field>
+        <field name="arch" type="xml">
+            <form string="Detailed Fleet Report" create="false" edit="false">
+                <sheet>
+                    <group col="1">
+                        <div style="display: flex; align-items: center; flex-wrap: nowrap; gap: 12px; font-size: 16px; color: #d9534f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            <span style="font-size: 20px;">⚠️ Contract Expiration:</span>
+                            <field name="upcoming_contract_expiration" readonly="1" class="oe_inline"/>
+                        </div>
+                        <div style="display: flex; align-items: center; flex-wrap: nowrap; gap: 12px; font-size: 16px; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            <field name="upcoming_contract_status_icon" readonly="1" class="oe_inline"/>
+                            <field name="upcoming_contract_type" readonly="1" class="oe_inline"/>
+                            <field name="upcoming_contract_delta" readonly="1" class="oe_inline"/>
+                        </div>
+                    </group>
+                    <notebook>
+                        <page string="Contract Details">
+                            <field name="contract_ids">
+                                <tree string="Contracts" editable="bottom">
+                                    <field name="name"/>
+                                    <field name="expiration_date"/>
+                                    <field name="amount" widget="monetary"/>
+                                    <field name="cost_subtype_id"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Service History">
+                            <field name="service_ids">
+                                <tree string="Services" editable="bottom">
+                                    <field name="date"/>
+                                    <field name="service_type_id"/>
+                                    <field name="amount" widget="monetary"/>
+                                    <field name="state"/>
+                                    <field name="odometer"/>
+                                    <field name="notes"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleet_detailed_report" model="ir.actions.act_window">
+        <field name="name">Detailed Fleet Report</field>
+        <field name="res_model">fleet.detailed.report</field>
+        <field name="view_mode">graph,tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_fleet_detailed_report_graph')}),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_fleet_detailed_report_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_fleet_detailed_report_form')})
+        ]"/>
+        <field name="target">current</field>
+    </record>
+</odoo>

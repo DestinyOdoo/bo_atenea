@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_company_form_quotation_html_cta" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.quotation.html.cta</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Quotation HTML" name="quotation_html_cta">
+                    <group string="Public proposal CTA buttons">
+                        <group>
+                            <field name="quotation_html_cta_primary_color" widget="color"/>
+                            <field name="quotation_html_cta_primary_text_color" widget="color"/>
+                            <field name="quotation_html_cta_bar_bg_color" widget="color"/>
+                        </group>
+                        <group>
+                            <div class="text-muted" colspan="2">
+                                These colors apply to the action bar on the public HTML
+                                quotation (<code>/quotation/…</code>) for sales orders of
+                                this company (View / Accept in Odoo).
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

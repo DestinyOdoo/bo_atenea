@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Upsert by technical_name. Do not use <record>: a synced catalog
+             row for gemini-2.5-flash already exists on databases that installed
+             the module before these XML ids. -->
+        <function model="bo.ai.gemini.model" name="_load_xml_seeds"/>
+    </data>
+</odoo>

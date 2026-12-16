@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cf_cash_flow.CfStateBadgeField">
+        <t t-if="props.readonly">
+            <span t-if="value" class="badge rounded-pill o_cf_state_badge" t-att-class="badgeClass" t-esc="string"/>
+        </t>
+        <t t-else="">
+            <select
+                class="o_input badge rounded-pill o_cf_state_badge"
+                t-att-class="badgeClass"
+                t-on-change="onChange"
+                t-on-click.stop="() => {}"
+                t-att-id="props.id">
+                <option
+                    t-att-selected="false === value"
+                    t-att-value="stringify(false)"
+                    t-esc="this.props.placeholder || ''"
+                    t-attf-style="{{ props.required ? 'display:none' : '' }}"
+                />
+                <t t-foreach="options" t-as="option" t-key="option[0]">
+                    <option
+                        t-att-selected="option[0] === value"
+                        t-att-value="stringify(option[0])"
+                        t-esc="option[1]"
+                    />
+                </t>
+            </select>
+        </t>
+    </t>
+
+</templates>

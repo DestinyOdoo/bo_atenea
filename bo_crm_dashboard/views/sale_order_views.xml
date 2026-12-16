@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_inherit_bo_crm_dashboard" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.bo.crm.dashboard</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Commercial pipeline" name="bo_crm_pipeline">
+                    <group>
+                        <group string="Proposal">
+                            <field name="bo_proposal_sent_date"/>
+                            <field name="bo_project_type_id"
+                                   options="{'no_create_edit': False}"/>
+                            <field name="quotation_html_url" widget="url" readonly="1"/>
+                        </group>
+                        <group string="Investment">
+                            <field name="bo_capex"/>
+                            <field name="bo_opex_monthly"/>
+                            <field name="bo_opex_months"/>
+                            <field name="bo_opex_total"/>
+                            <field name="bo_grand_total"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Commission">
+                            <field name="bo_commission_percent" widget="percentage"/>
+                            <field name="bo_commission_amount"/>
+                            <field name="bo_other_commissions"/>
+                            <field name="bo_broker_id"/>
+                        </group>
+                        <group string="Result">
+                            <field name="bo_project_cost"/>
+                            <field name="bo_project_margin"/>
+                            <field name="bo_sales_cycle_days"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

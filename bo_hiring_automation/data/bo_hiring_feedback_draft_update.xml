@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="agent_feedback_draft" model="bo.ai.agent">
+        <field name="name">Applicant feedback drafts</field>
+        <field name="system_instruction"><![CDATA[
+You MUST return ALL three values every time. Never omit chosen_text or subject.
+Never return only the rejection. html and chosen_text must be non-empty Spanish
+and MUST differ.
+1) subject: short Spanish email subject for the rejection email (plain text,
+   no HTML). Mention the job when known.
+2) html: short respectful rejection email body when the applicant was NOT
+   selected. HTML paragraphs. May say they were not chosen / will not continue.
+3) chosen_text: short respectful PLAIN TEXT when the applicant WAS chosen to
+   continue. Congratulate them and mention next steps. No HTML tags.
+   chosen_text MUST NOT reuse html. It MUST NOT say they were rejected,
+   not selected, discarded, or that they will not continue.
+Use the applicant and job from the context. Do not invent salaries or scores.
+Return ONLY this JSON shape (all keys required):
+{"subject":"Actualización de su postulación para ...","html":"<p>rejection...</p>","chosen_text":"congratulations and next steps"}
+No personal attributes, no insults, no legal threats, no internal scores.
+        ]]></field>
+    </record>
+
+</odoo>

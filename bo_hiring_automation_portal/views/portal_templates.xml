@@ -1,0 +1,1401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="portal_my_home_hiring_request" name="Portal Home: hiring request" inherit_id="portal.portal_my_home" priority="45">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-if="request.env.user.has_group('bo_hiring_automation_portal.group_bo_hiring_portal') and request.env['hr.novelty.event'].sudo().search_count([('is_recruitment', '=', True), ('portal_allowed_user_ids', 'in', request.env.user.id)])">
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="title">Request a hire</t>
+                    <t t-set="url" t-value="'/my/hiring-requests'"/>
+                    <t t-set="placeholder_count" t-value="'hiring_request_count'"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_hiring_requests" name="My hiring requests">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4 mb-5">
+                <div t-if="message == 'created'" class="alert alert-success" role="alert">
+                    Hiring request created. Access reference:
+                    <strong t-esc="reference"/>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="mb-1">Request a hire</h2>
+                        <p class="text-muted mb-0">Hiring requests sent from the employee portal.</p>
+                    </div>
+                    <a href="/my/hiring-requests/new" class="btn btn-primary">New request</a>
+                </div>
+                <t t-if="not hiring_requests">
+                    <div class="alert alert-info">You have no hiring requests yet.</div>
+                </t>
+                <t t-else="">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Access reference</th>
+                                    <th>Job position</th>
+                                    <th>Start of work</th>
+                                    <th>Status</th>
+                                    <th/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="hiring_requests" t-as="hiring_request">
+                                    <td t-esc="hiring_request.name"/>
+                                    <td t-esc="hiring_request.hr_job_id.name"/>
+                                    <td t-esc="hiring_request.bo_hiring_portal_date(hiring_request.start_of_work)"/>
+                                    <td><t t-call="bo_hiring_automation_portal.portal_hiring_state_badge"/></td>
+                                    <td>
+                                        <a t-attf-href="/my/hiring-requests/#{hiring_request.id}" class="btn btn-sm btn-outline-primary">View</a>
+                                        <a t-attf-href="/my/hiring-requests/#{hiring_request.id}/applications" class="btn btn-sm btn-outline-secondary ms-1">Application feedback</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+                <t t-call="bo_hiring_automation_portal.portal_hiring_sheet_style"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_hiring_request_new" name="New hiring request">
+        <t t-call="portal.portal_layout">
+            <div class="o_bo_hiring_form">
+                <t t-set="form_back" t-value="'/my/hiring-requests/%s' % hiring_request.id if hiring_request else '/my/hiring-requests'"/>
+                <t t-set="form_action" t-value="'/my/hiring-requests/%s/edit' % hiring_request.id if hiring_request else '/my/hiring-requests/create'"/>
+                <a t-att-href="form_back" class="o_bo_hiring_backlink">
+                    <i class="fa fa-arrow-left" aria-hidden="true" t-translation="off"/>
+                    <div class="d-inline">Back</div>
+                </a>
+                <header class="o_bo_hiring_hero">
+                    <div class="o_bo_hiring_orb" aria-hidden="true"/>
+                    <div class="o_bo_hiring_hero_copy">
+                        <span class="o_bo_hiring_eyebrow">
+                            <t t-if="hiring_request">Edit request</t>
+                            <t t-else="">New request</t>
+                        </span>
+                        <h1 t-if="hiring_request">Update the hiring request</h1>
+                        <h1 t-else="">Request a hire</h1>
+                        <p t-if="hiring_request">Saving sends the request through the profile review again.</p>
+                        <p t-else="">The request is registered as a recruitment novelty. The bill-to contact is optional.</p>
+                    </div>
+                    <ol class="o_bo_hiring_steps">
+                        <li data-step="role"><span t-translation="off">1</span><div class="d-inline">The role</div></li>
+                        <li data-step="pay"><span t-translation="off">2</span><div class="d-inline">Compensation</div></li>
+                        <li data-step="profile"><span t-translation="off">3</span><div class="d-inline">The profile</div></li>
+                    </ol>
+                    <div class="o_bo_hiring_meter" aria-hidden="true">
+                        <span id="o_bo_hiring_progress_bar"/>
+                    </div>
+                </header>
+                <div t-if="error" class="o_bo_hiring_error" role="alert" t-esc="error"/>
+                <form t-att-action="form_action" method="post" id="o_bo_hiring_create_form">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div t-if="len(events) == 1">
+                        <input type="hidden" name="event_id" t-att-value="events.id"/>
+                    </div>
+                    <section class="o_bo_hiring_card" data-hiring-section="role">
+                        <header class="o_bo_hiring_card_head">
+                            <span class="o_bo_hiring_index">01</span>
+                            <div>
+                                <h2>The role</h2>
+                                <p>Who should we hire?</p>
+                            </div>
+                        </header>
+                        <div class="o_bo_hiring_grid">
+                            <div class="o_bo_hiring_field" t-if="len(events) != 1">
+                                <label for="event_id">Recruitment event</label>
+                                <select class="form-select" name="event_id" id="event_id" required="required">
+                                    <option value=""/>
+                                    <t t-foreach="events" t-as="event">
+                                        <option t-att-value="event.id" t-att-selected="str(post.get('event_id') or '') == str(event.id)" t-esc="event.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="o_bo_hiring_field">
+                                <label for="hr_job_id">Job position</label>
+                                <select class="form-select" name="hr_job_id" id="hr_job_id" required="required">
+                                    <option value=""/>
+                                    <t t-foreach="jobs" t-as="job">
+                                        <option t-att-value="job.id"
+                                                t-att-data-profile="job.bo_hiring_profile_filename and '1' or None"
+                                                t-att-selected="str(post.get('hr_job_id') or '') == str(job.id)"
+                                                t-esc="job.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="o_bo_hiring_field" id="o_bo_hiring_profile_wrap" hidden="hidden">
+                                <label>Profile sheet</label>
+                                <button type="button" class="o_bo_hiring_submit" id="o_bo_hiring_profile_open">Review profile sheet</button>
+                            </div>
+                            <div class="o_bo_hiring_field">
+                                <label for="experience_id">Experience</label>
+                                <select class="form-select" name="experience_id" id="experience_id" required="required">
+                                    <option value=""/>
+                                    <t t-foreach="experiences" t-as="experience">
+                                        <option t-att-value="experience.id" t-att-selected="str(post.get('experience_id') or '') == str(experience.id)" t-esc="experience.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="o_bo_hiring_field">
+                                <label for="hiring_type">Hiring type</label>
+                                <select class="form-select" name="hiring_type" id="hiring_type" required="required">
+                                    <option value=""/>
+                                    <option value="direct" t-att-selected="post.get('hiring_type') == 'direct'">Direct</option>
+                                    <option value="temporary" t-att-selected="post.get('hiring_type') == 'temporary'">Temporary</option>
+                                </select>
+                            </div>
+                            <div class="o_bo_hiring_field">
+                                <label for="recruitment_reason_id">Recruitment reason</label>
+                                <select class="form-select" name="recruitment_reason_id" id="recruitment_reason_id" required="required">
+                                    <option value=""/>
+                                    <t t-foreach="reasons" t-as="reason">
+                                        <option t-att-value="reason.id" t-att-selected="str(post.get('recruitment_reason_id') or '') == str(reason.id)" t-esc="reason.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="o_bo_hiring_field o_bo_hiring_field_wide">
+                                <label for="bo_hiring_project_type_id">Project type</label>
+                                <select class="form-select" name="bo_hiring_project_type_id" id="bo_hiring_project_type_id" required="required">
+                                    <option value=""/>
+                                    <t t-foreach="project_types" t-as="project_type">
+                                        <option t-att-value="project_type.id"
+                                                t-att-selected="str(post.get('bo_hiring_project_type_id') or '') == str(project_type.id)"
+                                                t-esc="project_type.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="o_bo_hiring_card" data-hiring-section="pay">
+                        <header class="o_bo_hiring_card_head">
+                            <span class="o_bo_hiring_index">02</span>
+                            <div>
+                                <h2>Compensation</h2>
+                                <p>Pay and start date</p>
+                            </div>
+                        </header>
+                        <div class="o_bo_hiring_grid">
+                            <div class="o_bo_hiring_field">
+                                <label for="currency_id">Currency</label>
+                                <select class="form-select" name="currency_id" id="currency_id" required="required">
+                                    <option value=""/>
+                                    <t t-foreach="currencies" t-as="currency_option">
+                                        <option t-att-value="currency_option.id"
+                                                t-att-data-symbol="currency_option.symbol"
+                                                t-att-data-name="currency_option.name"
+                                                t-att-selected="selected_currency and currency_option.id == selected_currency.id"
+                                                t-esc="currency_option.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="o_bo_hiring_field">
+                                <label for="start_of_work">Start of work</label>
+                                <input class="form-control" type="date" name="start_of_work" id="start_of_work" required="required" t-att-value="(post.get('start_of_work') or '')[:10]"/>
+                            </div>
+                            <label class="o_bo_hiring_toggle o_bo_hiring_field_wide" for="bo_hiring_wage_negotiable">
+                                <input type="checkbox" name="bo_hiring_wage_negotiable" id="bo_hiring_wage_negotiable" value="1" t-att-checked="post.get('bo_hiring_wage_negotiable') and 'checked' or None"/>
+                                <span class="o_bo_hiring_switch" aria-hidden="true" t-translation="off"/>
+                                <div>Salary to be agreed</div>
+                            </label>
+                            <div class="o_bo_hiring_field" data-wage-required="1">
+                                <label for="bo_hiring_wage_min">Minimum wage</label>
+                                <div class="o_bo_hiring_money">
+                                    <span class="o_bo_hiring_currency_symbol" t-esc="selected_currency.symbol"/>
+                                    <input class="form-control" type="number" step="1" min="0" name="bo_hiring_wage_min" id="bo_hiring_wage_min" required="required" t-att-value="post.get('bo_hiring_wage_min')"/>
+                                    <span class="o_bo_hiring_currency_name" t-esc="selected_currency.name"/>
+                                </div>
+                            </div>
+                            <div class="o_bo_hiring_field" data-wage-required="1">
+                                <label for="wage_assign">Maximum wage</label>
+                                <div class="o_bo_hiring_money">
+                                    <span class="o_bo_hiring_currency_symbol" t-esc="selected_currency.symbol"/>
+                                    <input class="form-control" type="number" step="1" min="0" name="wage_assign" id="wage_assign" required="required" t-att-value="post.get('wage_assign')"/>
+                                    <span class="o_bo_hiring_currency_name" t-esc="selected_currency.name"/>
+                                </div>
+                            </div>
+                            <div class="o_bo_hiring_field o_bo_hiring_field_wide">
+                                <label for="bill_id"><div class="d-inline">Bill to</div><div class="d-inline fst-italic fw-normal text-muted ms-1">Optional</div></label>
+                                <select class="form-select" name="bill_id" id="bill_id">
+                                    <option value=""/>
+                                    <t t-foreach="partners" t-as="partner">
+                                        <option t-att-value="partner.id" t-att-selected="str(post.get('bill_id') or '') == str(partner.id)" t-esc="partner.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="o_bo_hiring_card" data-hiring-section="profile">
+                        <header class="o_bo_hiring_card_head">
+                            <span class="o_bo_hiring_index">03</span>
+                            <div>
+                                <h2>The profile</h2>
+                                <p>What will this person do?</p>
+                            </div>
+                        </header>
+                        <div class="o_bo_hiring_grid">
+                            <div class="o_bo_hiring_field o_bo_hiring_field_wide">
+                                <label for="observation_recruitment">Recruitment observation</label>
+                                <textarea class="form-control" name="observation_recruitment" id="observation_recruitment" required="required" rows="3"><t t-esc="post.get('observation_recruitment') or ''"/></textarea>
+                            </div>
+                            <div class="o_bo_hiring_field o_bo_hiring_field_wide">
+                                <label for="specific_knowledge">Required knowledge</label>
+                                <textarea class="form-control" name="specific_knowledge" id="specific_knowledge" required="required" rows="3"><t t-esc="post.get('specific_knowledge') or ''"/></textarea>
+                            </div>
+                            <div class="o_bo_hiring_field o_bo_hiring_field_wide">
+                                <label for="functions_job">Job functions</label>
+                                <textarea class="form-control" name="functions_job" id="functions_job" required="required" rows="4"><t t-esc="post.get('functions_job') or ''"/></textarea>
+                            </div>
+                            <label class="o_bo_hiring_toggle" for="requires_knowledge_tests">
+                                <input type="checkbox" name="requires_knowledge_tests" id="requires_knowledge_tests" value="1" t-att-checked="post.get('requires_knowledge_tests') and 'checked' or None"/>
+                                <span class="o_bo_hiring_switch" aria-hidden="true" t-translation="off"/>
+                                <div>Requires knowledge tests</div>
+                            </label>
+                        </div>
+                    </section>
+                    <div class="o_bo_hiring_footer">
+                        <a t-att-href="form_back" class="o_bo_hiring_ghost">Back</a>
+                        <button type="submit" class="o_bo_hiring_submit">
+                            <t t-if="hiring_request">Send for review</t>
+                            <t t-else="">Submit request</t>
+                            <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </button>
+                    </div>
+                </form>
+                <t t-call="bo_hiring_automation_portal.portal_hiring_profile_viewer"/>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        var form = document.getElementById('o_bo_hiring_create_form');
+                        var select = document.getElementById('currency_id');
+                        function syncCurrency() {
+                            if (!select) {
+                                return;
+                            }
+                            var option = select.options[select.selectedIndex];
+                            var symbol = option ? (option.getAttribute('data-symbol') || '') : '';
+                            var name = option ? (option.getAttribute('data-name') || '') : '';
+                            document.querySelectorAll('.o_bo_hiring_currency_symbol').forEach(function (node) {
+                                node.textContent = symbol;
+                            });
+                            document.querySelectorAll('.o_bo_hiring_currency_name').forEach(function (node) {
+                                node.textContent = name;
+                            });
+                        }
+                        function refreshProgress() {
+                            if (!form) {
+                                return;
+                            }
+                            var sections = form.querySelectorAll('[data-hiring-section]');
+                            var done = 0;
+                            sections.forEach(function (section) {
+                                var fields = section.querySelectorAll('[required]');
+                                var complete = true;
+                                fields.forEach(function (field) {
+                                    if (!String(field.value || '').trim()) {
+                                        complete = false;
+                                    }
+                                });
+                                section.classList.toggle('is-complete', complete);
+                                var step = document.querySelector('[data-step="' + section.getAttribute('data-hiring-section') + '"]');
+                                if (step) {
+                                    step.classList.toggle('is-complete', complete);
+                                }
+                                if (complete) {
+                                    done += 1;
+                                }
+                            });
+                            var bar = document.getElementById('o_bo_hiring_progress_bar');
+                            if (bar &amp;&amp; sections.length) {
+                                bar.style.width = ((done / sections.length) * 100) + '%';
+                            }
+                        }
+                        function syncWageNegotiable() {
+                            var negotiable = document.getElementById('bo_hiring_wage_negotiable');
+                            var enabled = !!(negotiable &amp;&amp; negotiable.checked);
+                            document.querySelectorAll('[data-wage-required="1"]').forEach(function (wrap) {
+                                wrap.hidden = enabled;
+                                wrap.querySelectorAll('input').forEach(function (input) {
+                                    if (enabled) {
+                                        input.removeAttribute('required');
+                                        input.value = '';
+                                    } else {
+                                        input.setAttribute('required', 'required');
+                                    }
+                                });
+                            });
+                            refreshProgress();
+                        }
+                        if (select) {
+                            select.addEventListener('change', syncCurrency);
+                            syncCurrency();
+                        }
+                        var wageNegotiable = document.getElementById('bo_hiring_wage_negotiable');
+                        if (wageNegotiable) {
+                            wageNegotiable.addEventListener('change', syncWageNegotiable);
+                            syncWageNegotiable();
+                        }
+                        if (form) {
+                            form.addEventListener('input', refreshProgress);
+                            form.addEventListener('change', refreshProgress);
+                            refreshProgress();
+                        }
+                        var jobSelect = document.getElementById('hr_job_id');
+                        var profileWrap = document.getElementById('o_bo_hiring_profile_wrap');
+                        var profileOpen = document.getElementById('o_bo_hiring_profile_open');
+                        function selectedProfileUrl() {
+                            if (!jobSelect) {
+                                return '';
+                            }
+                            var option = jobSelect.options[jobSelect.selectedIndex];
+                            if (!option || option.getAttribute('data-profile') !== '1' || !option.value) {
+                                return '';
+                            }
+                            return '/my/hiring-requests/jobs/' + option.value + '/profile';
+                        }
+                        function syncProfile() {
+                            if (!profileWrap) {
+                                return;
+                            }
+                            profileWrap.hidden = !selectedProfileUrl();
+                        }
+                        if (jobSelect) {
+                            jobSelect.addEventListener('change', syncProfile);
+                            syncProfile();
+                        }
+                        if (profileOpen) {
+                            profileOpen.addEventListener('click', function () {
+                                var url = selectedProfileUrl();
+                                if (url &amp;&amp; window.boHiringOpenProfile) {
+                                    window.boHiringOpenProfile(url);
+                                }
+                            });
+                        }
+                    });
+                </script>
+                <t t-call="bo_hiring_automation_portal.portal_hiring_form_style"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_hiring_request_detail" name="Hiring request">
+        <t t-call="portal.portal_layout">
+            <div class="o_bo_hiring_form">
+                <a href="/my/hiring-requests" class="o_bo_hiring_backlink">
+                    <i class="fa fa-arrow-left" aria-hidden="true" t-translation="off"/>
+                    <div class="d-inline">Back to requests</div>
+                </a>
+                <header class="o_bo_hiring_hero">
+                    <div class="o_bo_hiring_orb" aria-hidden="true"/>
+                    <div class="o_bo_hiring_hero_copy">
+                        <div class="o_bo_hiring_eyebrow">Access reference</div>
+                        <h1 t-esc="hiring_request.name"/>
+                        <p t-esc="hiring_request.hr_job_id.name"/>
+                    </div>
+                    <div class="o_bo_hiring_hero_status">
+                        <t t-call="bo_hiring_automation_portal.portal_hiring_state_badge"/>
+                    </div>
+                </header>
+                <div t-if="message == 'reviewed'" class="alert alert-success" role="alert">The request was sent for review again.</div>
+                <div t-if="hiring_request.bo_hiring_profile_notes and not hiring_request.bo_hiring_profile_ready" class="alert alert-warning" role="alert">
+                    <div class="fw-bold">Profile check</div>
+                    <div style="white-space: pre-line;" t-esc="hiring_request.bo_hiring_profile_notes"/>
+                </div>
+                <section class="o_bo_hiring_card">
+                    <header class="o_bo_hiring_card_head">
+                        <span class="o_bo_hiring_index">01</span>
+                        <div>
+                            <h2>The role</h2>
+                            <p>Who should we hire?</p>
+                        </div>
+                    </header>
+                    <div class="o_bo_hiring_grid">
+                        <div class="o_bo_hiring_field">
+                            <label>Job position</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.hr_job_id.name"/>
+                        </div>
+                        <div class="o_bo_hiring_field" t-if="hiring_request.hr_job_id.bo_hiring_profile_filename">
+                            <label>Profile sheet</label>
+                            <button type="button" class="o_bo_hiring_submit" id="o_bo_hiring_profile_open_detail"
+                                    t-attf-data-url="/my/hiring-requests/jobs/#{hiring_request.hr_job_id.id}/profile">Review profile sheet</button>
+                        </div>
+                        <div class="o_bo_hiring_field">
+                            <label>Experience</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.experience_id.name"/>
+                        </div>
+                        <div class="o_bo_hiring_field">
+                            <label>Hiring type</label>
+                            <div class="o_bo_hiring_readonly_value">
+                                <t t-if="hiring_request.hiring_type == 'direct'">Direct</t>
+                                <t t-elif="hiring_request.hiring_type == 'temporary'">Temporary</t>
+                            </div>
+                        </div>
+                        <div class="o_bo_hiring_field">
+                            <label>Recruitment reason</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.recruitment_reason_id.name"/>
+                        </div>
+                        <div class="o_bo_hiring_field o_bo_hiring_field_wide">
+                            <label>Project type</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.bo_hiring_project_type_id.name"/>
+                        </div>
+                    </div>
+                </section>
+                <section class="o_bo_hiring_card">
+                    <header class="o_bo_hiring_card_head">
+                        <span class="o_bo_hiring_index">02</span>
+                        <div>
+                            <h2>Compensation</h2>
+                            <p>Pay and start date</p>
+                        </div>
+                    </header>
+                    <div class="o_bo_hiring_grid">
+                        <div class="o_bo_hiring_field">
+                            <label>Currency</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.currency_id.name"/>
+                        </div>
+                        <div class="o_bo_hiring_field">
+                            <label>Start of work</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.bo_hiring_portal_date(hiring_request.start_of_work)"/>
+                        </div>
+                        <div class="o_bo_hiring_field">
+                            <label>Salary to be agreed</label>
+                            <div class="o_bo_hiring_readonly_value">
+                                <t t-if="hiring_request.bo_hiring_wage_negotiable">Yes</t>
+                                <t t-else="">No</t>
+                            </div>
+                        </div>
+                        <t t-if="not hiring_request.bo_hiring_wage_negotiable">
+                            <div class="o_bo_hiring_field">
+                                <label>Minimum wage</label>
+                                <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.bo_hiring_portal_money(hiring_request.bo_hiring_wage_min)"/>
+                            </div>
+                            <div class="o_bo_hiring_field">
+                                <label>Maximum wage</label>
+                                <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.bo_hiring_portal_money(hiring_request.wage_assign)"/>
+                            </div>
+                        </t>
+                        <div class="o_bo_hiring_field">
+                            <label>Bill to</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.bill_id.name"/>
+                        </div>
+                    </div>
+                </section>
+                <section class="o_bo_hiring_card">
+                    <header class="o_bo_hiring_card_head">
+                        <span class="o_bo_hiring_index">03</span>
+                        <div>
+                            <h2>The profile</h2>
+                            <p>What will this person do?</p>
+                        </div>
+                    </header>
+                    <div class="o_bo_hiring_grid">
+                        <div class="o_bo_hiring_field o_bo_hiring_field_wide">
+                            <label>Recruitment observation</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.observation_recruitment"/>
+                        </div>
+                        <div class="o_bo_hiring_field o_bo_hiring_field_wide">
+                            <label>Required knowledge</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.specific_knowledge"/>
+                        </div>
+                        <div class="o_bo_hiring_field o_bo_hiring_field_wide">
+                            <label>Job functions</label>
+                            <div class="o_bo_hiring_readonly_value" t-esc="hiring_request.functions_job"/>
+                        </div>
+                        <div class="o_bo_hiring_field">
+                            <label>Requires knowledge tests</label>
+                            <div class="o_bo_hiring_readonly_value">
+                                <t t-if="hiring_request.requires_knowledge_tests">Yes</t>
+                                <t t-else="">No</t>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="o_bo_hiring_footer">
+                    <a t-if="hiring_request.hr_job_id" t-attf-href="/my/hiring-requests/#{hiring_request.id}/applications" class="o_bo_hiring_ghost">Application feedback</a>
+                    <a t-if="can_edit" t-attf-href="/my/hiring-requests/#{hiring_request.id}/edit" class="o_bo_hiring_submit">
+                        <div class="d-inline">Edit</div>
+                        <i class="fa fa-pencil" aria-hidden="true" t-translation="off"/>
+                    </a>
+                </div>
+                <t t-call="bo_hiring_automation_portal.portal_hiring_profile_viewer"/>
+                <t t-call="bo_hiring_automation_portal.portal_hiring_form_style"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_hiring_profile_viewer" name="Hiring profile sheet viewer">
+        <div class="o_bo_hiring_viewer" id="o_bo_hiring_profile_viewer" hidden="hidden">
+            <div class="o_bo_hiring_viewer_sheet">
+                <div class="o_bo_hiring_viewer_bar">
+                    <div class="fw-bold">Profile sheet</div>
+                    <button type="button" class="o_bo_hiring_ghost" id="o_bo_hiring_profile_close">Close</button>
+                </div>
+                <iframe id="o_bo_hiring_profile_frame" title="Profile sheet"/>
+            </div>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var viewer = document.getElementById('o_bo_hiring_profile_viewer');
+                var frame = document.getElementById('o_bo_hiring_profile_frame');
+                var closeButton = document.getElementById('o_bo_hiring_profile_close');
+                if (!viewer || !frame) {
+                    return;
+                }
+                window.boHiringOpenProfile = function (url) {
+                    frame.setAttribute('src', url);
+                    viewer.hidden = false;
+                };
+                function closeViewer() {
+                    viewer.hidden = true;
+                    frame.setAttribute('src', '');
+                }
+                if (closeButton) {
+                    closeButton.addEventListener('click', closeViewer);
+                }
+                viewer.addEventListener('click', function (event) {
+                    if (event.target === viewer) {
+                        closeViewer();
+                    }
+                });
+                var detailButton = document.getElementById('o_bo_hiring_profile_open_detail');
+                if (detailButton) {
+                    detailButton.addEventListener('click', function () {
+                        var url = detailButton.getAttribute('data-url');
+                        if (url) {
+                            window.boHiringOpenProfile(url);
+                        }
+                    });
+                }
+            });
+        </script>
+    </template>
+
+    <template id="portal_hiring_state_badge" name="Hiring request state">
+        <t t-if="hiring_request.state == 'draft'">
+            <div class="badge rounded-pill o_bo_hiring_state o_bo_hiring_state_draft">
+                <i class="fa fa-pencil me-1" t-translation="off"/>
+                <div class="d-inline">Draft</div>
+            </div>
+        </t>
+        <t t-elif="hiring_request.state == 'wait'">
+            <div class="badge rounded-pill o_bo_hiring_state o_bo_hiring_state_wait">
+                <i class="fa fa-clock-o me-1" t-translation="off"/>
+                <div class="d-inline">Waiting</div>
+            </div>
+        </t>
+        <t t-elif="hiring_request.state == 'wait_comments'">
+            <div class="badge rounded-pill o_bo_hiring_state o_bo_hiring_state_wait">
+                <i class="fa fa-clock-o me-1" t-translation="off"/>
+                <div class="d-inline">Waiting for comments</div>
+            </div>
+        </t>
+        <t t-elif="hiring_request.state == 'wait_second_approval'">
+            <div class="badge rounded-pill o_bo_hiring_state o_bo_hiring_state_wait">
+                <i class="fa fa-clock-o me-1" t-translation="off"/>
+                <div class="d-inline">Waiting for the second approval</div>
+            </div>
+        </t>
+        <t t-elif="hiring_request.state == 'approved'">
+            <div class="badge rounded-pill o_bo_hiring_state o_bo_hiring_state_approved">
+                <i class="fa fa-check me-1" t-translation="off"/>
+                <div class="d-inline">Approved</div>
+            </div>
+        </t>
+        <t t-elif="hiring_request.state == 'processed'">
+            <div class="badge rounded-pill o_bo_hiring_state o_bo_hiring_state_approved">
+                <i class="fa fa-check me-1" t-translation="off"/>
+                <div class="d-inline">Processed</div>
+            </div>
+        </t>
+        <t t-elif="hiring_request.state in ('rejected', 'cancel')">
+            <div class="badge rounded-pill o_bo_hiring_state o_bo_hiring_state_rejected">
+                <i class="fa fa-times me-1" t-translation="off"/>
+                <div class="d-inline" t-if="hiring_request.state == 'cancel'">Cancelled</div>
+                <div class="d-inline" t-else="">Rejected</div>
+            </div>
+        </t>
+        <t t-else="">
+            <span class="badge rounded-pill o_bo_hiring_state o_bo_hiring_state_draft" t-esc="hiring_request.state"/>
+        </t>
+    </template>
+
+    <template id="portal_hiring_sheet_style" name="Hiring sheet style">
+        <style>
+            .o_bo_hiring_sheet {
+                border: 1px solid #d9dee3;
+                border-radius: 8px;
+                overflow: hidden;
+                background: #fff;
+            }
+            .o_bo_hiring_sheet .form-control,
+            .o_bo_hiring_sheet .form-select,
+            .o_bo_hiring_sheet .input-group-text {
+                border: 2px solid #e9ecef;
+                background: #fff;
+                box-shadow: none;
+            }
+            .o_bo_hiring_sheet .form-control,
+            .o_bo_hiring_sheet .form-select {
+                border-radius: 10px;
+            }
+            .o_bo_hiring_sheet .input-group > .input-group-text:first-child {
+                border-radius: 10px 0 0 10px;
+            }
+            .o_bo_hiring_sheet .input-group > .form-control {
+                border-radius: 0;
+            }
+            .o_bo_hiring_sheet .input-group > .input-group-text:last-child {
+                border-radius: 0 10px 10px 0;
+            }
+            .o_bo_hiring_sheet .form-control:focus,
+            .o_bo_hiring_sheet .form-select:focus {
+                border-color: #4db6ac;
+                box-shadow: 0 0 0 0.15rem rgba(77, 182, 172, 0.2);
+            }
+            .o_bo_hiring_check {
+                display: inline-flex;
+                align-items: center;
+                min-height: 42px;
+                padding: 0.35rem 0.85rem;
+                background: #f8f9fa;
+                border: 2px solid #e9ecef;
+                border-radius: 10px;
+            }
+            .o_bo_hiring_state {
+                padding: 8px 16px;
+                font-weight: 600;
+            }
+            .o_bo_hiring_state_draft {
+                background: #e3f2fd;
+                color: #1565c0;
+            }
+            .o_bo_hiring_state_wait {
+                background: #fff3e0;
+                color: #e65100;
+            }
+            .o_bo_hiring_state_approved {
+                background: #e8f5e9;
+                color: #2e7d32;
+            }
+            .o_bo_hiring_state_rejected {
+                background: #ffebee;
+                color: #c62828;
+            }
+            .o_bo_hiring_line {
+                display: flex;
+                align-items: stretch;
+                border-bottom: 1px solid #e6eaee;
+            }
+            .o_bo_hiring_line:last-child {
+                border-bottom: 0;
+            }
+            .o_bo_hiring_label {
+                flex: 0 0 34%;
+                max-width: 34%;
+                margin: 0;
+                padding: 0.75rem 1rem;
+                background: #f4f7f8;
+                color: #3d4d55;
+                font-weight: 600;
+                border-right: 1px solid #e6eaee;
+            }
+            .o_bo_hiring_value {
+                flex: 1 1 auto;
+                min-width: 0;
+                padding: 0.55rem 1rem;
+                color: #1f2a30;
+                white-space: pre-wrap;
+            }
+            .o_bo_hiring_actions .o_bo_hiring_label {
+                background: #fff;
+            }
+            @media (max-width: 575.98px) {
+                .o_bo_hiring_line {
+                    flex-direction: column;
+                }
+                .o_bo_hiring_label {
+                    flex-basis: auto;
+                    max-width: none;
+                    border-right: 0;
+                    border-bottom: 1px solid #e6eaee;
+                }
+            }
+        </style>
+    </template>
+
+    <template id="portal_hiring_applications" name="Hiring applications">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4 mb-5">
+                <a t-attf-href="/my/hiring-requests" class="btn btn-link ps-0">Back to requests</a>
+                <h2 class="mb-1">Application feedback</h2>
+                <p class="text-muted">
+                    <t t-esc="hiring_request.name"/>
+                    <t t-if="hiring_request.hr_job_id"> · <t t-esc="hiring_request.hr_job_id.name"/></t>
+                </p>
+                <t t-if="not applicants">
+                    <div class="alert alert-info">There are no applications for this request yet.</div>
+                </t>
+                <t t-else="">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Applicant</th>
+                                    <th>Email</th>
+                                    <th>AI Score</th>
+                                    <th>Stage</th>
+                                    <th>Selection</th>
+                                    <th/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="applicants" t-as="applicant">
+                                    <td t-esc="applicant.partner_name or applicant.display_name"/>
+                                    <td t-esc="applicant.email_from"/>
+                                    <td t-esc="applicant.bo_hiring_score"/>
+                                    <td>
+                                        <t t-esc="applicant.stage_id.name"/>
+                                        <t t-if="not applicant.active"> · <div class="d-inline">Refused</div></t>
+                                    </td>
+                                    <td>
+                                        <t t-if="applicant.bo_hiring_selection_outcome == 'selected'">Selected</t>
+                                        <t t-elif="applicant.bo_hiring_selection_outcome == 'chosen'">Chosen</t>
+                                        <t t-elif="applicant.bo_hiring_selection_outcome == 'discarded'">Discarded</t>
+                                        <t t-elif="applicant.bo_hiring_selection_outcome == 'other'">Other</t>
+                                        <t t-else="">Pending</t>
+                                    </td>
+                                    <td>
+                                        <a t-attf-href="/my/hiring-requests/#{hiring_request.id}/applications/#{applicant.id}" class="btn btn-sm btn-outline-primary">View</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_hiring_application" name="Hiring application">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4 mb-5">
+                <a t-attf-href="/my/hiring-requests/#{hiring_request.id}/applications" class="btn btn-link ps-0">Back to applications</a>
+                <h2 class="mb-3" t-esc="applicant.partner_name or applicant.display_name"/>
+                <div class="o_bo_hiring_sheet mb-4">
+                    <div class="o_bo_hiring_line">
+                        <div class="o_bo_hiring_label">Email</div>
+                        <div class="o_bo_hiring_value" t-esc="applicant.email_from"/>
+                    </div>
+                    <div class="o_bo_hiring_line">
+                        <div class="o_bo_hiring_label">Job position</div>
+                        <div class="o_bo_hiring_value" t-esc="applicant.job_id.name"/>
+                    </div>
+                    <div class="o_bo_hiring_line">
+                        <div class="o_bo_hiring_label">AI Score</div>
+                        <div class="o_bo_hiring_value" t-esc="applicant.bo_hiring_score"/>
+                    </div>
+                    <div class="o_bo_hiring_line">
+                        <div class="o_bo_hiring_label">Stage</div>
+                        <div class="o_bo_hiring_value">
+                            <t t-esc="applicant.stage_id.name"/>
+                            <t t-if="not applicant.active"> · <div class="d-inline">Refused</div></t>
+                        </div>
+                    </div>
+                    <div class="o_bo_hiring_line">
+                        <div class="o_bo_hiring_label">Selection</div>
+                        <div class="o_bo_hiring_value">
+                            <t t-if="applicant.bo_hiring_selection_outcome == 'selected'">Selected</t>
+                            <t t-elif="applicant.bo_hiring_selection_outcome == 'chosen'">Chosen</t>
+                            <t t-elif="applicant.bo_hiring_selection_outcome == 'discarded'">Discarded</t>
+                            <t t-elif="applicant.bo_hiring_selection_outcome == 'other'">Other</t>
+                            <t t-else="">Pending</t>
+                        </div>
+                    </div>
+                    <t t-if="applicant.bo_hiring_benefit_package_id">
+                        <div class="o_bo_hiring_line">
+                            <div class="o_bo_hiring_label">Benefit package</div>
+                            <div class="o_bo_hiring_value" t-esc="applicant.bo_hiring_benefit_package_id.name"/>
+                        </div>
+                        <div class="o_bo_hiring_line" t-if="applicant.bo_hiring_benefit_package_id.item_ids">
+                            <div class="o_bo_hiring_label">Benefits</div>
+                            <div class="o_bo_hiring_value">
+                                <ul class="mb-0 ps-3">
+                                    <t t-foreach="applicant.bo_hiring_benefit_package_id.item_ids" t-as="benefit_item">
+                                        <li>
+                                            <strong t-esc="benefit_item.name"/>
+                                            <t t-if="benefit_item.description">
+                                                — <span t-esc="benefit_item.description"/>
+                                            </t>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                <a t-attf-href="/my/hiring-requests/#{hiring_request.id}/applications/#{applicant.id}/feedback" class="btn btn-primary">Generate Feedback</a>
+                <t t-call="bo_hiring_automation_portal.portal_hiring_sheet_style"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_hiring_application_feedback" name="Hiring application feedback">
+        <t t-call="portal.portal_layout">
+            <div class="o_bo_hiring_form">
+                <a t-attf-href="/my/hiring-requests/#{hiring_request.id}/applications/#{applicant.id}" class="o_bo_hiring_backlink">
+                    <i class="fa fa-arrow-left" aria-hidden="true" t-translation="off"/>
+                    <div class="d-inline">Back to applications</div>
+                </a>
+                <header class="o_bo_hiring_hero">
+                    <div class="o_bo_hiring_hero_copy">
+                        <div class="o_bo_hiring_eyebrow">Generate Feedback</div>
+                        <h1 t-esc="applicant.partner_name or applicant.display_name"/>
+                        <p t-esc="applicant.job_id.name"/>
+                    </div>
+                </header>
+                <div t-if="saved" class="alert alert-success" role="alert">The selection was saved.</div>
+                <div t-if="notice" class="alert alert-info" role="alert" t-esc="notice"/>
+                <div t-if="error" class="o_bo_hiring_error" role="alert" t-esc="error"/>
+                <form t-attf-action="/my/hiring-requests/#{hiring_request.id}/applications/#{applicant.id}/feedback" method="post" class="o_bo_hiring_card">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="o_bo_hiring_field o_bo_hiring_field_wide mb-3" id="o_bo_hiring_rejection_draft_wrap">
+                        <label>Rejection draft</label>
+                        <div class="form-control o_bo_hiring_readonly" t-out="applicant.bo_hiring_feedback_draft or ''"/>
+                        <p class="text-muted mt-2 mb-0">Used only when the application is discarded or not approved.</p>
+                    </div>
+                    <div class="o_bo_hiring_field o_bo_hiring_field_wide mb-3">
+                        <label for="stage_id">Stage</label>
+                        <select class="form-select" name="stage_id" id="stage_id">
+                            <option value=""/>
+                            <t t-foreach="stages" t-as="stage">
+                                <option t-att-value="stage.id" t-att-selected="str(selected_stage_id or '') == str(stage.id)" t-esc="stage.name"/>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="o_bo_hiring_field o_bo_hiring_field_wide mb-3">
+                        <label>Selection</label>
+                        <div class="d-flex flex-wrap gap-3" id="o_bo_hiring_selection_outcomes">
+                            <label class="o_bo_hiring_choice">
+                                <input type="radio" name="bo_hiring_selection_outcome" value="selected" t-att-checked="selected_outcome == 'selected' and 'checked' or None"/>
+                                Selected
+                            </label>
+                            <label class="o_bo_hiring_choice">
+                                <input type="radio" name="bo_hiring_selection_outcome" value="chosen" t-att-checked="selected_outcome == 'chosen' and 'checked' or None"/>
+                                Chosen
+                            </label>
+                            <label class="o_bo_hiring_choice">
+                                <input type="radio" name="bo_hiring_selection_outcome" value="discarded" t-att-checked="selected_outcome == 'discarded' and 'checked' or None"/>
+                                Discarded
+                            </label>
+                            <label class="o_bo_hiring_choice">
+                                <input type="radio" name="bo_hiring_selection_outcome" value="other" t-att-checked="selected_outcome == 'other' and 'checked' or None"/>
+                                Other
+                            </label>
+                        </div>
+                    </div>
+                    <div class="o_bo_hiring_field o_bo_hiring_field_wide mb-3"
+                         id="o_bo_hiring_chosen_feedback_wrap"
+                         hidden="hidden"
+                         t-attf-data-generate-url="/my/hiring-requests/#{hiring_request.id}/applications/#{applicant.id}/feedback/generate-chosen">
+                        <label for="bo_hiring_chosen_feedback">Chosen feedback</label>
+                        <div id="o_bo_hiring_chosen_loading" class="alert alert-info py-2" hidden="hidden" role="status">
+                            Generating chosen feedback with AI…
+                        </div>
+                        <div id="o_bo_hiring_chosen_error" class="alert alert-warning py-2" hidden="hidden" role="alert"/>
+                        <textarea class="form-control" name="bo_hiring_chosen_feedback" id="bo_hiring_chosen_feedback" rows="6"><t t-esc="chosen_feedback or ''"/></textarea>
+                        <p class="text-muted mt-2 mb-0">When you select Chosen, AI fills this congratulations message. You can edit it before saving.</p>
+                        <button type="button" class="btn btn-link px-0 mt-1" id="o_bo_hiring_regenerate_chosen">
+                            Regenerate with AI
+                        </button>
+                    </div>
+                    <div class="o_bo_hiring_field o_bo_hiring_field_wide mb-3" id="o_bo_hiring_discarded_feedback_wrap">
+                        <label for="bo_hiring_rejection_reason">Discarded feedback</label>
+                        <textarea class="form-control" name="bo_hiring_rejection_reason" id="bo_hiring_rejection_reason" rows="6"><t t-esc="applicant_message or ''"/></textarea>
+                        <p class="text-muted mt-2 mb-0">This text is sent to the applicant when the application is discarded or not approved.</p>
+                    </div>
+                    <div class="o_bo_hiring_field o_bo_hiring_field_wide mb-3">
+                        <label>Previous interviewer comments</label>
+                        <t t-if="interview_comments">
+                            <ul class="list-group o_bo_hiring_interview_comments mb-0">
+                                <t t-foreach="interview_comments" t-as="comment_line">
+                                    <li class="list-group-item">
+                                        <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+                                            <strong t-esc="comment_line.interviewer_id.name"/>
+                                            <span class="text-muted small"
+                                                  t-esc="comment_line.date"
+                                                  t-options="{'widget': 'datetime'}"/>
+                                        </div>
+                                        <div class="mb-0" style="white-space: pre-wrap;" t-esc="comment_line.comment"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </t>
+                        <p t-else="" class="text-muted mb-0">No interviewer comments yet.</p>
+                    </div>
+                    <div class="o_bo_hiring_field o_bo_hiring_field_wide mb-3">
+                        <label for="bo_hiring_interview_comment">Interviewer comment</label>
+                        <textarea class="form-control" name="bo_hiring_interview_comment" id="bo_hiring_interview_comment" rows="4"><t t-esc="interview_comment or ''"/></textarea>
+                        <p class="text-muted mt-2 mb-0">Saved with the other interviewer comments on the application.</p>
+                    </div>
+                    <div class="o_bo_hiring_footer">
+                        <button type="submit" class="o_bo_hiring_submit">Save feedback</button>
+                    </div>
+                </form>
+                <t t-call="bo_hiring_automation_portal.portal_hiring_form_style"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_hiring_form_style" name="Hiring form style">
+        <style>
+            .o_bo_hiring_form {
+                --ink: #10242c;
+                --muted: #5d727b;
+                --line: #d7e2e6;
+                --card: #ffffff;
+                --accent: #1d6fe8;
+                --accent-deep: #154a9e;
+                --sand: #f3efe7;
+                max-width: 980px;
+                margin: 1.5rem auto 4rem;
+                padding: 0 1rem;
+                color: var(--ink);
+            }
+            .o_bo_hiring_backlink {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                margin-bottom: 0.9rem;
+                color: var(--muted);
+                font-weight: 600;
+                text-decoration: none;
+                transition: color 0.2s ease, transform 0.2s ease;
+            }
+            .o_bo_hiring_backlink:hover {
+                color: var(--ink);
+                transform: translateX(-3px);
+            }
+            .o_bo_hiring_hero {
+                position: relative;
+                overflow: hidden;
+                margin-bottom: 1.25rem;
+                padding: 1.7rem 1.6rem 1.35rem;
+                border-radius: 28px;
+                background:
+                    radial-gradient(1200px 220px at 100% 0%, rgba(243, 181, 98, 0.28), transparent 55%),
+                    linear-gradient(145deg, #16325c 0%, #0e2244 58%, #1a4b8c 100%);
+                color: #f7f4ee;
+                box-shadow: 0 24px 50px rgba(16, 36, 44, 0.18);
+                animation: o_bo_hiring_rise 0.6s ease both;
+            }
+            .o_bo_hiring_orb {
+                position: absolute;
+                width: 220px;
+                height: 220px;
+                right: -40px;
+                top: -70px;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(37, 99, 235, 0.75), transparent 68%);
+                filter: blur(2px);
+                animation: o_bo_hiring_float 9s ease-in-out infinite;
+            }
+            .o_bo_hiring_hero_copy,
+            .o_bo_hiring_hero_status,
+            .o_bo_hiring_steps,
+            .o_bo_hiring_meter {
+                position: relative;
+                z-index: 1;
+            }
+            .o_bo_hiring_hero_status {
+                margin-top: 1rem;
+            }
+            .o_bo_hiring_readonly_value {
+                min-height: 2.75rem;
+                padding: 0.75rem 0.95rem;
+                border-radius: 14px;
+                background: var(--sand);
+                color: var(--ink);
+                white-space: pre-wrap;
+            }
+            .o_bo_hiring_eyebrow {
+                display: inline-block;
+                margin-bottom: 0.45rem;
+                padding: 0.2rem 0.65rem;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.12);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                font-size: 0.72rem;
+                font-weight: 700;
+            }
+            .o_bo_hiring_hero h1 {
+                margin: 0 0 0.35rem;
+                font-size: clamp(1.8rem, 3vw, 2.5rem);
+                font-weight: 720;
+                letter-spacing: -0.03em;
+            }
+            .o_bo_hiring_hero p {
+                max-width: 38rem;
+                margin: 0;
+                color: rgba(247, 244, 238, 0.78);
+            }
+            .o_bo_hiring_steps {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.55rem;
+                margin: 1.15rem 0 0.85rem;
+                padding: 0;
+                list-style: none;
+            }
+            .o_bo_hiring_steps li {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.08);
+                color: rgba(247, 244, 238, 0.82);
+                font-size: 0.88rem;
+                font-weight: 600;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .o_bo_hiring_steps li span {
+                display: grid;
+                place-items: center;
+                width: 1.55rem;
+                height: 1.55rem;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.14);
+                font-size: 0.75rem;
+            }
+            .o_bo_hiring_steps li.is-complete {
+                background: #f3b562;
+                color: #1d2a22;
+                transform: translateY(-1px);
+            }
+            .o_bo_hiring_steps li.is-complete span {
+                background: #10242c;
+                color: #f7f4ee;
+            }
+            .o_bo_hiring_meter {
+                height: 4px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.14);
+                overflow: hidden;
+            }
+            .o_bo_hiring_meter span {
+                display: block;
+                width: 0;
+                height: 100%;
+                border-radius: inherit;
+                background: linear-gradient(90deg, #f3b562, #7eb6ff);
+                transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .o_bo_hiring_error {
+                margin-bottom: 1rem;
+                padding: 0.85rem 1rem;
+                border-radius: 16px;
+                background: #fff1f0;
+                color: #8d2b24;
+                border: 1px solid #f3c7c2;
+                animation: o_bo_hiring_rise 0.4s ease both;
+            }
+            .o_bo_hiring_card {
+                margin-bottom: 1rem;
+                padding: 1.25rem 1.25rem 1.35rem;
+                border: 1px solid rgba(16, 36, 44, 0.06);
+                border-radius: 24px;
+                background: var(--card);
+                box-shadow: 0 16px 40px rgba(16, 36, 44, 0.06);
+                animation: o_bo_hiring_rise 0.7s ease both;
+            }
+            .o_bo_hiring_card:nth-of-type(2) { animation-delay: 0.08s; }
+            .o_bo_hiring_card:nth-of-type(3) { animation-delay: 0.16s; }
+            .o_bo_hiring_card.is-complete {
+                box-shadow: 0 16px 40px rgba(29, 111, 232, 0.1);
+            }
+            .o_bo_hiring_card_head {
+                display: flex;
+                align-items: center;
+                gap: 0.85rem;
+                margin-bottom: 1.1rem;
+            }
+            .o_bo_hiring_card_head h2 {
+                margin: 0;
+                font-size: 1.25rem;
+                letter-spacing: -0.02em;
+            }
+            .o_bo_hiring_card_head p {
+                margin: 0.1rem 0 0;
+                color: var(--muted);
+            }
+            .o_bo_hiring_index {
+                display: grid;
+                place-items: center;
+                width: 2.6rem;
+                height: 2.6rem;
+                border-radius: 16px;
+                background: var(--sand);
+                color: var(--accent-deep);
+                font-weight: 750;
+                letter-spacing: 0.04em;
+            }
+            .o_bo_hiring_grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.95rem 1rem;
+            }
+            .o_bo_hiring_field_wide,
+            .o_bo_hiring_toggle {
+                grid-column: 1 / -1;
+            }
+            .o_bo_hiring_field label {
+                display: block;
+                margin-bottom: 0.4rem;
+                font-size: 0.86rem;
+                font-weight: 700;
+            }
+            .o_bo_hiring_field label em {
+                margin-left: 0.35rem;
+                padding: 0.05rem 0.4rem;
+                border-radius: 999px;
+                background: var(--sand);
+                color: #8a6230;
+                font-style: normal;
+                font-size: 0.72rem;
+                font-weight: 700;
+            }
+            .o_bo_hiring_readonly {
+                min-height: 8rem;
+                height: auto;
+                background: #f4f7f8;
+            }
+            .o_bo_hiring_form .form-control,
+            .o_bo_hiring_form .form-select {
+                min-height: 3.15rem;
+                border: 1.5px solid var(--line);
+                border-radius: 14px;
+                background: #fbfcfc;
+                color: var(--ink);
+                box-shadow: none;
+                transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.2s ease;
+            }
+            .o_bo_hiring_form textarea.form-control {
+                min-height: 7rem;
+                padding-top: 0.8rem;
+            }
+            .o_bo_hiring_form .form-control:hover,
+            .o_bo_hiring_form .form-select:hover {
+                border-color: #b7c9cf;
+            }
+            .o_bo_hiring_form .form-control:focus,
+            .o_bo_hiring_form .form-select:focus {
+                border-color: var(--accent);
+                background: #fff;
+                box-shadow: 0 0 0 4px rgba(29, 111, 232, 0.16);
+                transform: translateY(-1px);
+            }
+            .o_bo_hiring_money {
+                display: flex;
+                align-items: center;
+                min-height: 3.15rem;
+                padding: 0 0.35rem 0 0.85rem;
+                border: 1.5px solid var(--line);
+                border-radius: 14px;
+                background: #fbfcfc;
+                transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            }
+            .o_bo_hiring_money:focus-within {
+                border-color: var(--accent);
+                background: #fff;
+                box-shadow: 0 0 0 4px rgba(29, 111, 232, 0.16);
+                transform: translateY(-1px);
+            }
+            .o_bo_hiring_money .form-control {
+                min-height: 2.6rem;
+                border: 0;
+                background: transparent;
+                box-shadow: none;
+                transform: none;
+            }
+            .o_bo_hiring_money .form-control:focus {
+                box-shadow: none;
+                transform: none;
+            }
+            .o_bo_hiring_currency_symbol,
+            .o_bo_hiring_currency_name {
+                color: var(--accent-deep);
+                font-weight: 750;
+            }
+            .o_bo_hiring_currency_name {
+                margin-right: 0.55rem;
+                font-size: 0.78rem;
+                letter-spacing: 0.06em;
+            }
+            .o_bo_hiring_choice {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin: 0;
+                padding: 0.75rem 1rem;
+                border-radius: 16px;
+                background: var(--sand);
+                font-weight: 700;
+                cursor: pointer;
+            }
+            .o_bo_hiring_toggle {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                margin: 0.2rem 0 0;
+                padding: 0.85rem 1rem;
+                border-radius: 16px;
+                background: var(--sand);
+                cursor: pointer;
+                font-weight: 700;
+            }
+            .o_bo_hiring_toggle input {
+                position: absolute;
+                opacity: 0;
+                pointer-events: none;
+            }
+            .o_bo_hiring_switch {
+                position: relative;
+                width: 2.7rem;
+                height: 1.55rem;
+                border-radius: 999px;
+                background: #c9d5d3;
+                transition: background 0.25s ease;
+                flex: 0 0 auto;
+            }
+            .o_bo_hiring_switch::after {
+                content: "";
+                position: absolute;
+                top: 0.18rem;
+                left: 0.18rem;
+                width: 1.18rem;
+                height: 1.18rem;
+                border-radius: 50%;
+                background: #fff;
+                box-shadow: 0 2px 6px rgba(16, 36, 44, 0.18);
+                transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .o_bo_hiring_toggle input:checked + .o_bo_hiring_switch {
+                background: var(--accent);
+            }
+            .o_bo_hiring_toggle input:checked + .o_bo_hiring_switch::after {
+                transform: translateX(1.12rem);
+            }
+            .o_bo_hiring_toggle input:focus-visible + .o_bo_hiring_switch {
+                box-shadow: 0 0 0 4px rgba(29, 111, 232, 0.18);
+            }
+            .o_bo_hiring_footer {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 0.75rem;
+                margin-top: 0.4rem;
+                animation: o_bo_hiring_rise 0.8s ease both;
+            }
+            .o_bo_hiring_ghost,
+            .o_bo_hiring_submit {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                min-height: 3.15rem;
+                padding: 0 1.3rem;
+                border-radius: 16px;
+                font-weight: 750;
+                text-decoration: none;
+            }
+            .o_bo_hiring_ghost {
+                color: var(--muted);
+                background: transparent;
+            }
+            .o_bo_hiring_ghost:hover {
+                color: var(--ink);
+                background: rgba(16, 36, 44, 0.05);
+            }
+            .o_bo_hiring_submit {
+                border: 0;
+                color: #f7f4ee;
+                background: linear-gradient(135deg, #2b7fff, #154a9e);
+                box-shadow: 0 12px 24px rgba(21, 74, 158, 0.28);
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .o_bo_hiring_submit i {
+                transition: transform 0.2s ease;
+            }
+            .o_bo_hiring_submit:hover {
+                color: #fff;
+                transform: translateY(-2px);
+                box-shadow: 0 16px 28px rgba(21, 74, 158, 0.34);
+            }
+            .o_bo_hiring_submit:hover i {
+                transform: translateX(4px);
+            }
+            .o_bo_hiring_viewer[hidden] {
+                display: none !important;
+            }
+            .o_bo_hiring_viewer {
+                position: fixed;
+                inset: 0;
+                z-index: 2000;
+                display: flex;
+                padding: 1.25rem;
+                background: rgba(14, 34, 68, 0.72);
+            }
+            .o_bo_hiring_viewer_sheet {
+                display: flex;
+                flex-direction: column;
+                width: min(960px, 100%);
+                height: 100%;
+                margin: 0 auto;
+                overflow: hidden;
+                border-radius: 24px;
+                background: #fff;
+                box-shadow: 0 24px 50px rgba(16, 36, 44, 0.28);
+            }
+            .o_bo_hiring_viewer_bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 0.85rem 1rem;
+                border-bottom: 1px solid var(--line);
+            }
+            .o_bo_hiring_viewer iframe {
+                flex: 1;
+                width: 100%;
+                border: 0;
+                background: #f3efe7;
+            }
+            @keyframes o_bo_hiring_rise {
+                from { opacity: 0; transform: translateY(14px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes o_bo_hiring_float {
+                0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+                50% { transform: translate3d(-12px, 16px, 0) scale(1.08); }
+            }
+            @media (max-width: 767.98px) {
+                .o_bo_hiring_grid { grid-template-columns: 1fr; }
+                .o_bo_hiring_footer { flex-direction: column-reverse; align-items: stretch; }
+                .o_bo_hiring_hero { padding: 1.3rem 1.1rem; border-radius: 22px; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .o_bo_hiring_form *,
+                .o_bo_hiring_form *::before,
+                .o_bo_hiring_form *::after {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            }
+        </style>
+    </template>
+
+</odoo>

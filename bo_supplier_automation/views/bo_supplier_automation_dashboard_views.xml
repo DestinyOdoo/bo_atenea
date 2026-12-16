@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_supplier_automation_dashboard_form" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.dashboard.form</field>
+        <field name="model">bo.supplier.automation.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Supplier Automation Dashboard" create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_queued" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="count_queued" widget="statinfo" string="Queued"/>
+                        </button>
+                        <button name="action_open_processed" type="object"
+                                class="oe_stat_button" icon="fa-check">
+                            <field name="count_processed" widget="statinfo" string="Processed"/>
+                        </button>
+                        <button name="action_open_failed" type="object"
+                                class="oe_stat_button" icon="fa-times">
+                            <field name="count_failed" widget="statinfo" string="Failed"/>
+                        </button>
+                        <button name="action_open_manual_review" type="object"
+                                class="oe_stat_button" icon="fa-eye">
+                            <field name="count_manual_review" widget="statinfo" string="Manual Review"/>
+                        </button>
+                    </div>
+                    <group string="KPIs">
+                        <group>
+                            <field name="count_total"/>
+                            <field name="count_processing"/>
+                            <field name="success_rate"/>
+                            <field name="avg_processing_seconds"/>
+                        </group>
+                        <group>
+                            <field name="total_gemini_tokens"/>
+                            <field name="total_gemini_cost"/>
+                            <field name="count_dian_ack_failed"/>
+                            <field name="top_fail_reason_id"/>
+                            <field name="top_fail_reason_count"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_mail_log_pivot" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.mail.log.pivot</field>
+        <field name="model">bo.supplier.automation.mail.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Mail Processing Metrics">
+                <field name="state" type="row"/>
+                <field name="company_id" type="col"/>
+                <field name="fail_reason_id" type="col"/>
+                <field name="id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_mail_log_graph_state" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.mail.log.graph.state</field>
+        <field name="model">bo.supplier.automation.mail.log</field>
+        <field name="arch" type="xml">
+            <graph string="Processing by Status" type="bar" stacked="True">
+                <field name="state"/>
+                <field name="company_id"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_mail_log_graph_date" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.mail.log.graph.date</field>
+        <field name="model">bo.supplier.automation.mail.log</field>
+        <field name="arch" type="xml">
+            <graph string="Processing by Date" type="line">
+                <field name="date_received" interval="day"/>
+                <field name="state"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_gemini_graph_cost" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.gemini.api.log.graph.cost</field>
+        <field name="model">bo.supplier.automation.gemini.api.log</field>
+        <field name="arch" type="xml">
+            <graph string="Gemini Cost by Day" type="bar">
+                <field name="date" interval="day"/>
+                <field name="estimated_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_bo_supplier_automation_dashboard_kpi" model="ir.actions.act_window">
+        <field name="name">KPI Dashboard</field>
+        <field name="res_model">bo.supplier.automation.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="action_bo_supplier_automation_dashboard_analytics" model="ir.actions.act_window">
+        <field name="name">Analytics</field>
+        <field name="res_model">bo.supplier.automation.mail.log</field>
+        <field name="view_mode">graph,pivot,tree</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_bo_supplier_automation_dashboard" model="ir.actions.server">
+        <field name="name">Dashboard</field>
+        <field name="model_id" ref="model_bo_supplier_automation_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_dashboard()</field>
+    </record>
+
+</odoo>

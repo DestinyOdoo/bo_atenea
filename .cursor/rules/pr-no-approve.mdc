@@ -1,0 +1,14 @@
+---
+description: Never approve or merge pull requests; only open them
+alwaysApply: true
+---
+
+# Pull requests are not approved here
+
+We open pull requests and wait for someone else to approve them. Approval and merge are never done from this workspace.
+
+- Create or update the PR, push the branch, and return the URL.
+- Stop there. Do not approve, merge, enable auto-merge, dismiss reviews, or mark the PR ready in order to land it.
+- Do not call `gh pr review --approve`, `gh pr merge`, or the GitHub API endpoints that submit an approving review or merge.
+- If the user asks to "subir", "mandar" or "abrir" a PR, that means open it and wait. It does not mean approve it.
+- Only approve or merge when the user explicitly says to approve or merge that pull request.

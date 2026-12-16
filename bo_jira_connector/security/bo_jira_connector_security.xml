@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="module_category_jira_connector" model="ir.module.category">
+        <field name="name">Jira Connector</field>
+        <field name="sequence">38</field>
+    </record>
+
+    <record id="group_bo_jira_connector_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_category_jira_connector"/>
+    </record>
+
+    <record id="group_bo_jira_connector_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_jira_connector"/>
+        <field name="implied_ids" eval="[(4, ref('group_bo_jira_connector_user'))]"/>
+    </record>
+
+</odoo>

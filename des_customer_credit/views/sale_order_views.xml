@@ -1,0 +1,50 @@
+<odoo>
+    <record id="view_order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="use_credit_amount_available" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//button[@id='create_invoice']" position="attributes">
+                <attribute name="invisible">(invoice_status != 'to invoice') or (use_credit_amount_available)</attribute>
+            </xpath>
+
+            <xpath expr="//button[@id='create_invoice_percentage']" position="attributes">
+                <attribute name="invisible">(invoice_status != 'no' or state != 'sale') or (use_credit_amount_available)</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">use_debit_amount_available
+                <field name="use_debit_amount_available" force_save="1"
+                    readonly="state == 'sale'"
+                    invisible="use_credit_amount_available" groups="des_customer_credit.credit_manager_group"/>
+                <field name="use_credit_amount_available" force_save="1"
+                    readonly="state == 'sale'"
+                    invisible="use_debit_amount_available" groups="des_customer_credit.credit_manager_group"/>
+                <field name="total_debit_amount" readonly="1" />
+                <field name="is_debit_amount_available" invisible="1" widget="monetary" />
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Customer Credit" groups="des_customer_credit.credit_manager_group">
+                    <field name="debit_ids" readonly="1" force_save='1'>
+                        <tree>
+                            <field name="name" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="create_date" />
+                            <field name="debit_amount" readonly="1" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" sum="Total" />
+                            <field name="credit_amount" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" sum="Total" />
+                        </tree>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="total_debit_amount" class="oe_subtotal_footer_separator" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

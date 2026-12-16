@@ -1,0 +1,66 @@
+<odoo>
+    <record id="view_documents_document_form_inherit" model="ir.ui.view">
+        <field name="name">documents.document.form.inherit</field>
+        <field name="model">documents.document</field>
+        <field name="inherit_id" ref="documents.document_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="status_id" widget="statusbar" options="{'clickable': '1'}"/>
+            </xpath>
+            <xpath expr="//field[@name='owner_id']" position="after">
+                <field name="is_reminder"/>
+                <field name="expiration_date"/>
+                <field name="reminder_frequency_type"/>
+                <field name="days_until_expiry"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_documents_document_tree_inherit" model="ir.ui.view">
+        <field name="name">documents.document.tree.inherit</field>
+        <field name="model">documents.document</field>
+        <field name="inherit_id" ref="documents.documents_view_list"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="expiration_date"/>
+                <field name="days_until_expiry"/>
+                <field name="status_id"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="documents_tree_view" model="ir.ui.view">
+        <field name="name">documents.document.tree.view</field>
+        <field name="model">documents.document</field>
+        <field name="arch" type="xml">
+            <tree string="Documents Tree View">
+                <field name="name"/>
+                <field name="is_reminder"/>
+                <field name="owner_id"/>
+                <field name="folder_id"/>
+                <field name="status_id"/>
+                <field name="tag_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action for the Menu -->
+    <record id="action_documents_tree_form" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">documents.document</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="des_documents_alerts.documents_tree_view" />
+    </record>
+
+    <menuitem id="menu_document_alerts_root"
+            name="Document Alerts"
+            parent="documents.menu_root"
+            sequence="50"/>
+
+    <menuitem id="menu_documents_list"
+            name="Documents"
+            parent="menu_document_alerts_root"
+            action="action_documents_tree_form"
+            sequence="2"/>
+</odoo>

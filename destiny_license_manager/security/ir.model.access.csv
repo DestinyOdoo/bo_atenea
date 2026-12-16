@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_license_client_manager,access.license.client.manager,model_license_client,group_license_manager,1,1,1,0
+access_license_client_admin,access.license.client.admin,model_license_client,group_license_admin,1,1,1,1
+access_license_token_manager,access.license.token.manager,model_license_token,group_license_manager,1,1,1,0
+access_license_token_admin,access.license.token.admin,model_license_token,group_license_admin,1,1,1,1
+access_license_validation_manager,access.license.validation.manager,model_license_validation,group_license_manager,1,0,1,0
+access_license_validation_admin,access.license.validation.admin,model_license_validation,group_license_admin,1,1,1,1
+access_license_api_log_manager,access.license.api.log.manager,model_license_api_log,group_license_manager,1,0,1,0
+access_license_api_log_admin,access.license.api.log.admin,model_license_api_log,group_license_admin,1,1,1,1

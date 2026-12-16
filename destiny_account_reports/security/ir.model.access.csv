@@ -1,0 +1,5 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+"access_destiny_balance_by_partner_wizard","access.destiny.balance.by.partner.wizard","model_destiny_balance_by_partner_wizard","account.group_account_user",1,1,1,1
+"access_destiny_balance_by_account_wizard","access.destiny.balance.by.account.wizard","model_destiny_balance_by_account_wizard","account.group_account_user",1,1,1,1
+"access_movement_by_partner_wizard","access.movement.by.partner.wizard","model_movement_by_partner_wizard","account.group_account_user",1,1,1,1
+

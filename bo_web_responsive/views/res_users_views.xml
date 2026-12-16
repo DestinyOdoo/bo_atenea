@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_users_form_simple_modif_chatter_position" model="ir.ui.view">
+        <field name="name">res.users.form.simple.modif.chatter.position</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <field name="email" position="after">
+                <field name="chatter_position" widget="radio"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_users_form_chatter_position" model="ir.ui.view">
+        <field name="name">res.users.form.chatter.position</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <field name="notification_type" position="after">
+                <field name="chatter_position" widget="radio"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

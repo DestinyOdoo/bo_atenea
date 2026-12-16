@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit_ws_google" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ws.google</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Google Workspace"
+                     string="Google Workspace"
+                     name="bo_ws_google"
+                     logo="/bo_ws_google/static/description/icon.png">
+                    <block title="Conexión Google Admin SDK" name="ws_google_settings">
+                        <setting string="JSON Cuenta de Servicio"
+                                 help="Pegue el contenido del JSON de la cuenta de servicio con delegación de dominio habilitada.">
+                            <field name="ws_google_service_account_json" widget="text"/>
+                        </setting>
+                        <setting string="Correo Administrador Delegado"
+                                 help="Cuenta de administrador de Workspace (subject) para la delegación.">
+                            <field name="ws_google_delegated_admin_email"/>
+                        </setting>
+                        <setting string="Dominio Workspace"
+                                 help="Opcional. Ejemplo: empresa.com">
+                            <field name="ws_google_default_domain"/>
+                        </setting>
+                        <div class="mt-2 content-group">
+                            <button name="action_ws_google_test_connection" type="object"
+                                    string="Probar conexión" class="btn btn-primary"/>
+                            <button name="action_ws_google_sync_groups" type="object"
+                                    string="Sincronizar catálogo de grupos" class="btn btn-secondary ms-2"/>
+                        </div>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_bo_ws_google_config_settings" model="ir.actions.act_window">
+        <field name="name">Ajustes Google Workspace</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'bo_ws_google'}</field>
+    </record>
+
+</odoo>

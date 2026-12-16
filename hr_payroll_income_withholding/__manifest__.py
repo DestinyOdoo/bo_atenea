@@ -1,0 +1,26 @@
+
+{
+    'name': 'Payroll Income Withholding',
+    'version': '17.0',
+    'author': 'Destiny',
+    'website': '',
+    'category': 'Human Resources',
+    'summary': "Module to manage income withholding in payroll of employee",
+    'depends': ['base',
+                'mail',
+                'hr',
+                'hr_payroll',
+                'base_destiny',
+                'hr_novelty',
+                'hr_contract_completion',
+                ],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/ir_cron_data.xml',
+        'views/hr_payroll_income_withholding_view.xml',
+        'views/hr_novelty_view.xml',
+    ],
+    'installable': True,
+    'application': False,
+    'license': 'OPL-1',
+}

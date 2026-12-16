@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_exogenous_principal,access.exogenous.principal,model_exogenous_principal,base.group_user,1,1,1,1
+access_exogenous_formats,access.exogenous.formats,model_exogenous_formats,base.group_user,1,1,1,1
+access_exogenous_versions,access.exogenous.versions,model_exogenous_versions,base.group_user,1,1,1,1
+access_exogenous_concepts,access.exogenous.concepts,model_exogenous_concepts,base.group_user,1,1,1,1
+access_exogenous_sub_concepts,access.exogenous.sub.concepts,model_exogenous_sub_concepts,base.group_user,1,1,1,1
+access_configuration_report_generator,access.configuration.report.generator,model_configuration_report_generator,base.group_user,1,1,1,1
+access_consult_sql_configuration_code,access.consult.sql.configuration.code,model_consult_sql_configuration_code,base.group_user,1,1,1,1
+access_fields_sql_consult,access.fields.sql.consult,model_fields_sql_consult,base.group_user,1,1,1,1
+access_exogenous_co_line,access.exogenous.co.line,model_exogenous_co_line,base.group_user,1,1,1,1
+access_exogenous_co_principal,access.exogenous.co.principal,model_exogenous_co_principal,base.group_user,1,1,1,1
+access_exogenous_log_attachment,access.exogenous.log.attachment,model_exogenous_log_attachment,base.group_user,1,1,1,1
