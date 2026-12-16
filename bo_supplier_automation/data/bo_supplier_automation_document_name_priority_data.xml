@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="document_name_priority_cuenta_de_cobro" model="bo.supplier.automation.document.name.priority">
+        <field name="name">cuenta de cobro</field>
+        <field name="priority">100</field>
+        <field name="match_mode">contains</field>
+    </record>
+    <record id="document_name_priority_cc" model="bo.supplier.automation.document.name.priority">
+        <field name="name">cc</field>
+        <field name="priority">95</field>
+        <field name="match_mode">starts_with</field>
+        <field name="note">Abreviatura de cuenta de cobro (CC-001, CC123…)</field>
+    </record>
+    <record id="document_name_priority_documento_soporte" model="bo.supplier.automation.document.name.priority">
+        <field name="name">documento soporte</field>
+        <field name="priority">90</field>
+        <field name="match_mode">contains</field>
+    </record>
+    <record id="document_name_priority_factura" model="bo.supplier.automation.document.name.priority">
+        <field name="name">factura</field>
+        <field name="priority">80</field>
+        <field name="match_mode">contains</field>
+    </record>
+    <record id="document_name_priority_invoice" model="bo.supplier.automation.document.name.priority">
+        <field name="name">invoice</field>
+        <field name="priority">80</field>
+        <field name="match_mode">contains</field>
+    </record>
+    <record id="document_name_priority_recibo" model="bo.supplier.automation.document.name.priority">
+        <field name="name">recibo</field>
+        <field name="priority">70</field>
+        <field name="match_mode">contains</field>
+    </record>
+    <record id="document_name_priority_receipt" model="bo.supplier.automation.document.name.priority">
+        <field name="name">receipt</field>
+        <field name="priority">70</field>
+        <field name="match_mode">contains</field>
+    </record>
+    <record id="document_name_priority_billing" model="bo.supplier.automation.document.name.priority">
+        <field name="name">billing</field>
+        <field name="priority">60</field>
+        <field name="match_mode">contains</field>
+    </record>
+    <record id="document_name_priority_bill" model="bo.supplier.automation.document.name.priority">
+        <field name="name">bill</field>
+        <field name="priority">50</field>
+        <field name="match_mode">whole_word</field>
+        <field name="note">Whole word to avoid matching unrelated words.</field>
+    </record>
+
+</odoo>

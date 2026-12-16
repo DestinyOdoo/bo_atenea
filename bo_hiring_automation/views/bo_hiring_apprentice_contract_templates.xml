@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+      Contrato de aprendizaje. Suggested when hr.contract.type name/code
+      contains "aprendiz" (Aprendiz Etapa Productiva). The type form can
+      still point at another template. Signature page uses the same geometry
+      as the other letters so the Sign coordinates stay valid.
+    -->
+    <template id="bo_hiring_apprentice_contract" name="Hiring apprentice contract">
+        <div class="o_bo_hiring_contract_letter" style="font-family: DejaVu Sans, Arial, Helvetica, sans-serif; color: #222; font-size: 13px; line-height: 1.4;">
+            <h4 style="text-align: center; margin: 0 0 4px 0;">
+                <strong>CONTRATO LABORAL ESPECIAL A TÉRMINO FIJO</strong>
+            </h4>
+            <h4 style="text-align: center; margin: 0 0 14px 0;">
+                <strong>APRENDICES SENA</strong>
+            </h4>
+            <p style="text-align: center; font-size: 13px; margin: 0 0 12px 0;">
+                <strong>CONTRATO DE APRENDIZAJE</strong>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>EMPRESA PATROCINADORA:</strong> <t t-out="company_name"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>NIT:</strong> <t t-out="company_vat"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>DOMICILIO:</strong> <t t-out="company_address"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>REPRESENTANTE LEGAL:</strong> <t t-out="legal_rep_name"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 12px 0;">
+                <strong>IDENTIFICACIÓN:</strong> <t t-out="legal_rep_vat"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>APRENDIZ:</strong> <t t-out="worker_name"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>TIPO Y NÚMERO DE IDENTIFICACIÓN:</strong> <t t-out="identification_label"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>LUGAR Y FECHA DE NACIMIENTO:</strong> <t t-out="birth_label"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>DOMICILIO:</strong> <t t-out="worker_address"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>TELÉFONO:</strong> <t t-out="phone_label"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>PROGRAMA DE FORMACIÓN:</strong> <t t-out="program_name"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>FICHA/GRUPO:</strong>
+                <span style="display: inline-block; width: 55mm; border-bottom: 1px solid #444;">&#160;</span>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 4px 0;">
+                <strong>DURACIÓN TOTAL DEL PROGRAMA:</strong> <t t-out="program_duration"/>
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin: 0 0 14px 0;">
+                <strong>DURACIÓN ETAPA PRODUCTIVA:</strong>
+                <t t-out="program_duration"/>,
+                del <t t-out="start_day"/> de <t t-out="start_month"/> de <t t-out="start_year"/>
+                al <t t-out="end_day"/> de <t t-out="end_month"/> de <t t-out="end_year"/>.
+            </p>
+            <p style="text-align: center; font-size: 13px; margin: 8px 0;">
+                <strong>CLÁUSULAS</strong>
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>CLÁUSULA PRIMERA: OBJETO.</b> El presente contrato de aprendizaje tiene como objeto
+                principal facilitar al aprendiz una formación profesional metódica y completa en el área de
+                <strong t-out="program_name"/>, permitiéndole adquirir los
+                conocimientos, habilidades y destrezas prácticas necesarias para su desarrollo profesional.
+                La subordinación del aprendiz se entiende referida exclusivamente a las actividades propias
+                del aprendizaje.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>CLÁUSULA SEGUNDA: VINCULACIÓN LABORAL ESPECIAL.</b> Las partes acuerdan que
+                el presente contrato constituye una relación laboral especial a término fijo, conforme a la
+                Ley 2466 de 2025. El término de duración del presente contrato es por el período de la
+                etapa productiva, es decir, de <t t-out="program_duration"/>, contados a partir del
+                <t t-out="start_day"/> de <t t-out="start_month"/> de <t t-out="start_year"/>
+                hasta el <t t-out="end_day"/> de <t t-out="end_month"/> de <t t-out="end_year"/>.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>CLÁUSULA TERCERA: DERECHOS Y OBLIGACIONES DEL APRENDIZ.</b> El aprendiz
+                tiene derecho a:
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin-left: 8mm;">
+                1. Recibir un salario equivalente al 100% de un Salario Mínimo Legal Mensual
+                Vigente (SMLMV) durante la etapa productiva.<br/>
+                2. Afiliación y cotización completa al Sistema Integral de Seguridad Social (Salud,
+                Pensión y Riesgos Laborales) a cargo de la empresa.<br/>
+                3. El pago de las siguientes prestaciones sociales: cesantías, intereses a las cesantías,
+                prima de servicios y vacaciones, según lo establecido en el Código Sustantivo del
+                Trabajo.<br/>
+                4. Dotación de acuerdo con la ley.<br/>
+                5. Los demás derechos y garantías establecidos en el Código Sustantivo del Trabajo y
+                demás normas concordantes.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                El aprendiz se obliga a:
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin-left: 8mm;">
+                1. Cumplir con las actividades y el plan de aprendizaje establecido por la empresa y el SENA.<br/>
+                2. Acatar las normas y reglamentos internos de la empresa.<br/>
+                3. Mantener un comportamiento adecuado y respetuoso.<br/>
+                4. Informar de inmediato a la empresa cualquier novedad que afecte su proceso de
+                aprendizaje (incapacidades, suspensiones, etc.).<br/>
+                5. Presentar los informes y evaluaciones requeridas por la empresa y el SENA.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>CLÁUSULA CUARTA: DERECHOS Y OBLIGACIONES DE LA EMPRESA.</b> La empresa
+                tiene derecho a:
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin-left: 8mm;">
+                1. Dirigir, supervisar y evaluar el proceso de aprendizaje del aprendiz.<br/>
+                2. Terminar el contrato de aprendizaje por las causales establecidas en la ley.<br/>
+                3. Solicitar al aprendiz el cumplimiento de sus deberes contractuales.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                La empresa se obliga a:
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin-left: 8mm;">
+                1. Pagar al aprendiz el salario establecido en la Cláusula Tercera.<br/>
+                2. Afiliar y cotizar al Sistema Integral de Seguridad Social (Salud, Pensión y ARL) por el aprendiz.<br/>
+                3. Pagar las prestaciones sociales mencionadas en la Cláusula Tercera.<br/>
+                4. Suministrar los equipos, materiales y el entorno de trabajo necesarios para el
+                desarrollo del aprendizaje.<br/>
+                5. Asignar un tutor o supervisor encargado de orientar y acompañar al aprendiz.<br/>
+                6. Reportar el contrato y las novedades al SENA a través del Sistema de Gestión
+                Virtual de Aprendices (SGVA).
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>CLÁUSULA QUINTA: JORNADA Y HORARIO DE APRENDIZAJE.</b> La jornada de
+                aprendizaje se regirá por la jornada máxima legal vigente. El horario de aprendizaje será de
+                Lunes a Viernes de 8:00 a.m. a 6:00 p.m. En caso de que se laboren horas extra,
+                dominicales o nocturnas, se pagarán los recargos correspondientes.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>CLÁUSULA SEXTA: TERMINACIÓN DEL CONTRATO.</b> El presente contrato de
+                aprendizaje terminará por las siguientes causales:
+            </p>
+            <p class="text-justify" style="font-size: 13px; margin-left: 8mm;">
+                1. El vencimiento del término de duración acordado.<br/>
+                2. El incumplimiento grave de las obligaciones por cualquiera de las partes.<br/>
+                3. La cancelación de la matrícula del aprendiz por parte del SENA.<br/>
+                4. El mutuo acuerdo de las partes.<br/>
+                5. El despido justificado o sin justa causa, con el pago de la indemnización correspondiente.
+            </p>
+            <p class="text-justify" style="font-size: 13px;">
+                <b>CLÁUSULA SÉPTIMA: APLICACIÓN DE LA NORMATIVA.</b> Para todos los aspectos no
+                contemplados en el presente contrato, se aplicará lo dispuesto en la Ley 2466 de 2025, el
+                Código Sustantivo del Trabajo, el reglamento del SENA y demás normas concordantes.
+            </p>
+
+            <div class="o_bo_hiring_contract_sign_block"
+                 style="page-break-before: always; page-break-inside: avoid; break-inside: avoid;">
+                <p class="text-justify" style="font-size: 13px; line-height: 1.4; height: 14.4mm; margin: 0 0 6mm 0; overflow: hidden;">
+                    En constancia, se firma el presente contrato en dos (02) ejemplares de igual valor,
+                    en la ciudad de <t t-out="city"/>, el día <t t-out="sign_day"/> de <t t-out="sign_month"/> de <t t-out="sign_year"/>.
+                </p>
+                <table class="o_bo_hiring_contract_signatures"
+                       style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 2mm;">
+                    <tr>
+                        <td style="width: 50%; vertical-align: top; padding-right: 12px;">
+                            <strong>EMPRESA PATROCINADORA</strong>
+                            <div class="o_bo_hiring_contract_signature_employer"
+                                 style="height: 20mm; margin-top: 3mm; border-bottom: 1px solid #999; width: 90%;"/>
+                            <div style="margin-top: 3px;"><strong t-out="legal_rep_name"/></div>
+                            <div>Representante legal</div>
+                            <div><t t-out="company_name"/></div>
+                        </td>
+                        <td style="width: 50%; vertical-align: top; padding-left: 12px;">
+                            <strong>APRENDIZ</strong>
+                            <div class="o_bo_hiring_contract_signature_worker"
+                                 style="height: 20mm; margin-top: 3mm; border-bottom: 1px solid #999; width: 90%;"/>
+                            <div style="margin-top: 3px;"><strong t-out="worker_name"/></div>
+                            <div><strong>C.C.</strong> <t t-out="worker_identification"/></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_bo_hiring_apprentice_contract">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="company" t-value="doc._bo_hiring_contract_company()"/>
+                <div class="article"
+                     t-att-data-oe-model="doc._name"
+                     t-att-data-oe-id="doc.id">
+                    <div class="page" style="padding: 0 10mm;">
+                        <t t-set="vals" t-value="doc._bo_hiring_contract_letter_values()"/>
+                        <t t-set="extra" t-value="doc._bo_hiring_apprentice_contract_placeholders()"/>
+                        <t t-call="bo_hiring_automation.bo_hiring_apprentice_contract">
+                            <t t-set="company_name" t-value="vals['company_name']"/>
+                            <t t-set="company_vat" t-value="vals['company_vat']"/>
+                            <t t-set="company_address" t-value="vals['company_address']"/>
+                            <t t-set="legal_rep_name" t-value="vals['legal_rep_name']"/>
+                            <t t-set="legal_rep_vat" t-value="vals['legal_rep_vat']"/>
+                            <t t-set="worker_name" t-value="vals['worker_name']"/>
+                            <t t-set="worker_identification" t-value="vals['worker_identification']"/>
+                            <t t-set="worker_address" t-value="vals['worker_address']"/>
+                            <t t-set="job_name" t-value="vals['job_name']"/>
+                            <t t-set="city" t-value="vals['city']"/>
+                            <t t-set="start_day" t-value="extra['start_day']"/>
+                            <t t-set="start_month" t-value="extra['start_month']"/>
+                            <t t-set="start_year" t-value="extra['start_year']"/>
+                            <t t-set="end_day" t-value="extra['end_day']"/>
+                            <t t-set="end_month" t-value="extra['end_month']"/>
+                            <t t-set="end_year" t-value="extra['end_year']"/>
+                            <t t-set="sign_day" t-value="extra['sign_day']"/>
+                            <t t-set="sign_month" t-value="extra['sign_month']"/>
+                            <t t-set="sign_year" t-value="extra['sign_year']"/>
+                            <t t-set="program_name" t-value="extra['program_name']"/>
+                            <t t-set="program_duration" t-value="extra['program_duration']"/>
+                            <t t-set="identification_label" t-value="extra['identification_label']"/>
+                            <t t-set="birth_label" t-value="extra['birth_label']"/>
+                            <t t-set="phone_label" t-value="extra['phone_label']"/>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_bo_hiring_apprentice_contract" model="ir.actions.report">
+        <field name="name">Hiring apprentice contract</field>
+        <field name="model">hr.applicant</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bo_hiring_automation.report_bo_hiring_apprentice_contract</field>
+        <field name="report_file">bo_hiring_automation.report_bo_hiring_apprentice_contract</field>
+        <field name="print_report_name">'Contrato de aprendizaje - %s' % (object.bo_hiring_contract_full_name or object.partner_name or object.display_name)</field>
+        <field name="paperformat_id" ref="paperformat_bo_hiring_contract_letter"/>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+</odoo>

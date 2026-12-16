@@ -1,0 +1,41 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_document_status_tree" model="ir.ui.view">
+        <field name="name">document.status.tree</field>
+        <field name="model">document.status</field>
+        <field name="arch" type="xml">
+            <tree string="Document Status">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_document_status_form" model="ir.ui.view">
+        <field name="name">document.status.form</field>
+        <field name="model">document.status</field>
+        <field name="arch" type="xml">
+            <form string="Document Status">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_document_status" model="ir.actions.act_window">
+        <field name="name">Document Status</field>
+        <field name="res_model">document.status</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_document_status"
+              name="Document Status"
+              parent="menu_document_alerts_root"
+              action="action_document_status"
+              sequence="1"/>
+</odoo>

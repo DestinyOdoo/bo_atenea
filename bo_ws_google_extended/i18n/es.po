@@ -1,0 +1,84 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_ws_google_extended
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bo_ws_google_extended
+msgid "BackOffice Google Workspace Extended"
+msgstr "BackOffice Google Workspace Extended"
+
+#. module: bo_ws_google_extended
+msgid "Solicitud de baja Gmail"
+msgstr "Solicitud de baja Gmail"
+
+#. module: bo_ws_google_extended
+msgid "Solicitudes de baja Gmail"
+msgstr "Solicitudes de baja Gmail"
+
+#. module: bo_ws_google_extended
+msgid "Solicitar baja Gmail"
+msgstr "Solicitar baja Gmail"
+
+#. module: bo_ws_google_extended
+msgid "Correo personal (notificaciones)"
+msgstr "Correo personal (notificaciones)"
+
+#. module: bo_ws_google_extended
+msgid "Plantilla: cuenta Gmail creada"
+msgstr "Plantilla: cuenta Gmail creada"
+
+#. module: bo_ws_google_extended
+msgid "Plantilla: asociación a grupo"
+msgstr "Plantilla: asociación a grupo"
+
+#. module: bo_ws_google_extended
+msgid "Suspender cuenta"
+msgstr "Suspender cuenta"
+
+#. module: bo_ws_google_extended
+msgid "Suspender y respaldar datos"
+msgstr "Suspender y respaldar datos"
+
+#. module: bo_ws_google_extended
+msgid "Respaldar y eliminar cuenta"
+msgstr "Respaldar y eliminar cuenta"
+
+#. module: bo_ws_google_extended
+msgid "Bloquear contraseña al enviar"
+msgstr "Bloquear contraseña al enviar"
+
+#. module: bo_ws_google_extended
+msgid "Aprobador predeterminado"
+msgstr "Aprobador predeterminado"
+
+#. module: bo_ws_google_extended
+msgid "Administrar plantillas de correo"
+msgstr "Administrar plantillas de correo"
+
+#. module: bo_ws_google_extended
+msgid "Rechazar solicitud de baja"
+msgstr "Rechazar solicitud de baja"
+
+#. module: bo_ws_google_extended
+msgid "Motivo del rechazo"
+msgstr "Motivo del rechazo"
+
+#. module: bo_ws_google_extended
+msgid "Confirmar rechazo"
+msgstr "Confirmar rechazo"
+
+#. module: bo_ws_google_extended
+msgid "Debe indicar el motivo del rechazo."
+msgstr "Debe indicar el motivo del rechazo."
+
+#. module: bo_ws_google_extended
+msgid "Correos y baja de cuentas"
+msgstr "Correos y baja de cuentas"

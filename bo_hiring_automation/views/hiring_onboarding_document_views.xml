@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_hiring_onboarding_document_tree" model="ir.ui.view">
+        <field name="name">bo.hiring.onboarding.document.tree</field>
+        <field name="model">bo.hiring.onboarding.document</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="document_type"/>
+                <field name="requires_signature"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_hiring_onboarding_document_form" model="ir.ui.view">
+        <field name="name">bo.hiring.onboarding.document.form</field>
+        <field name="model">bo.hiring.onboarding.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="document_type"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="attachment_id" invisible="document_type not in ('document', 'video')"/>
+                            <field name="url" invisible="document_type != 'link'"/>
+                            <field name="requires_signature"/>
+                            <field name="sign_template_id"
+                                     invisible="not requires_signature"
+                                     options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_hiring_onboarding_document" model="ir.actions.act_window">
+        <field name="name">Onboarding Documents</field>
+        <field name="res_model">bo.hiring.onboarding.document</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

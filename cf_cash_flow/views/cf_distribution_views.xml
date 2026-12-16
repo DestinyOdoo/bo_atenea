@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista árbol: Líneas pagadas por cuenta -->
+    <record id="view_cf_bank_allocation_paid_tree" model="ir.ui.view">
+        <field name="name">cf.payment.plan.line.bank.allocation.paid.tree</field>
+        <field name="model">cf.payment.plan.line.bank.allocation</field>
+        <field name="arch" type="xml">
+            <tree string="Paid lines by account" create="0" delete="0">
+                <field name="payment_line_id"/>
+                <field name="week_id"/>
+                <field name="bank_account_id"/>
+                <field name="amount"/>
+                <field name="currency_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista formulario para allocations (compartida) -->
+    <record id="view_cf_bank_allocation_form" model="ir.ui.view">
+        <field name="name">cf.payment.plan.line.bank.allocation.form</field>
+        <field name="model">cf.payment.plan.line.bank.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Bank allocation" create="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="payment_line_id"/>
+                        <field name="week_id"/>
+                        <field name="bank_account_id"/>
+                        <field name="amount"/>
+                        <field name="currency_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista árbol: Cobros asignados a cuentas -->
+    <record id="view_cf_bank_allocation_collected_tree" model="ir.ui.view">
+        <field name="name">cf.payment.plan.line.bank.allocation.collected.tree</field>
+        <field name="model">cf.payment.plan.line.bank.allocation</field>
+        <field name="arch" type="xml">
+            <tree string="Collections allocated to accounts" create="0" delete="0">
+                <field name="payment_line_id"/>
+                <field name="week_id"/>
+                <field name="bank_account_id"/>
+                <field name="amount"/>
+                <field name="currency_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Acción: Líneas pagadas por cuenta -->
+    <record id="action_cf_bank_allocation_paid" model="ir.actions.act_window">
+        <field name="name">Paid lines by account</field>
+        <field name="res_model">cf.payment.plan.line.bank.allocation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_cf_bank_allocation_paid_tree"/>
+        <field name="domain">[('payment_line_id.line_type', 'in', ['fixed', 'invoice'])]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No paid lines by account</p>
+            <p>These are payment line allocations to bank accounts for executed payables (fixed and vendor bills).</p>
+        </field>
+    </record>
+
+    <!-- Acción: Cobros asignados a cuentas -->
+    <record id="action_cf_bank_allocation_collected" model="ir.actions.act_window">
+        <field name="name">Collections allocated to accounts</field>
+        <field name="res_model">cf.payment.plan.line.bank.allocation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_cf_bank_allocation_collected_tree"/>
+        <field name="domain">[('payment_line_id.line_type', '=', 'receivable')]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No collections allocated to accounts</p>
+            <p>These are receivable line allocations to bank accounts for collected customer invoices.</p>
+        </field>
+    </record>
+
+</odoo>

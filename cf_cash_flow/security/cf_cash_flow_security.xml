@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Grupo usuario de flujo de caja -->
+    <record id="group_cf_cash_flow_user" model="res.groups">
+        <field name="name">Usuario Flujo de Caja</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+    </record>
+
+    <!-- Permiso especial: revertir semana a borrador -->
+    <record id="group_cf_cash_flow_week_revert" model="res.groups">
+        <field name="name">Revertir semana a borrador</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="comment">Permite pasar semanas en estado Completado de vuelta a Borrador.</field>
+    </record>
+
+    <!-- Permiso especial: revertir líneas del plan a borrador (debe definirse antes del manager que lo implica) -->
+    <record id="group_cf_cash_flow_line_revert" model="res.groups">
+        <field name="name">Revertir líneas de plan a borrador</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="comment">Permite pasar líneas en estado Pendiente, Ejecutado, Aplazado o Cancelado de vuelta a Borrador.</field>
+    </record>
+
+    <!-- Grupo manager de flujo de caja (incluye permiso para revertir líneas a borrador) -->
+    <record id="group_cf_cash_flow_manager" model="res.groups">
+        <field name="name">Manager Flujo de Caja</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('group_cf_cash_flow_user')), (4, ref('group_cf_cash_flow_line_revert')), (4, ref('group_cf_cash_flow_week_revert'))]"/>
+    </record>
+
+    <!-- Reglas de registro por empresa: solo ver planes/líneas/semanas de empresas activas del usuario -->
+    <record id="rule_cf_payment_plan_company" model="ir.rule">
+        <field name="name">Cash Flow: Plan por empresa</field>
+        <field name="model_id" ref="model_cf_payment_plan"/>
+        <field name="groups" eval="[(4, ref('cf_cash_flow.group_cf_cash_flow_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cf_payment_plan_week_company" model="ir.rule">
+        <field name="name">Cash Flow: Semanas por empresa</field>
+        <field name="model_id" ref="model_cf_payment_plan_week"/>
+        <field name="groups" eval="[(4, ref('cf_cash_flow.group_cf_cash_flow_user'))]"/>
+        <field name="domain_force">[('plan_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cf_payment_plan_line_company" model="ir.rule">
+        <field name="name">Cash Flow: Líneas de pagos y cartera por empresa</field>
+        <field name="model_id" ref="model_cf_payment_plan_line"/>
+        <field name="groups" eval="[(4, ref('cf_cash_flow.group_cf_cash_flow_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cf_payment_plan_week_bank_balance_company" model="ir.rule">
+        <field name="name">Cash Flow: Líneas de bancos por empresa</field>
+        <field name="model_id" ref="model_cf_payment_plan_week_bank_balance"/>
+        <field name="groups" eval="[(4, ref('cf_cash_flow.group_cf_cash_flow_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

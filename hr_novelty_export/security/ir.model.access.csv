@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_novelty_export_config_user,hr.novelty.export.config.user,model_hr_novelty_export_config,hr.group_hr_user,1,1,1,0
+access_hr_novelty_export_config_manager,hr.novelty.export.config.manager,model_hr_novelty_export_config,hr.group_hr_manager,1,1,1,1
+access_hr_novelty_export_line_user,hr.novelty.export.line.user,model_hr_novelty_export_line,hr.group_hr_user,1,0,0,0
+access_hr_novelty_export_line_manager,hr.novelty.export.line.manager,model_hr_novelty_export_line,hr.group_hr_manager,1,1,1,1
+access_hr_novelty_export_record_user,hr.novelty.export.record.user,model_hr_novelty_export_record,hr.group_hr_user,1,0,0,0
+access_hr_novelty_export_record_manager,hr.novelty.export.record.manager,model_hr_novelty_export_record,hr.group_hr_manager,1,1,1,1

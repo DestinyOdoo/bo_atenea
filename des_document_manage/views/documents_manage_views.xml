@@ -1,0 +1,113 @@
+<odoo>
+    <!-- Tree view definition for the 'documents.manage' model -->
+    <record id="view_documents_manage_tree" model="ir.ui.view">
+        <field name="name">documents.manage.tree</field>
+        <field name="model">documents.manage</field>
+        <field name="arch" type="xml">
+            <!-- Tree view structure to display documents in a list -->
+            <tree string="Document Management">
+                <field name="name"/>
+                <field name="document_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view definition for the 'documents.manage' model -->
+    <record id="view_documents_manage_form" model="ir.ui.view">
+        <field name="name">documents.manage.form</field>
+        <field name="model">documents.manage</field>
+        <field name="arch" type="xml">
+            <form string="Document Management">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="document_id" readonly="1"/>
+                        <field name="procedure_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Procedures">
+                            <group>
+                                <group>
+                                        <field name="procedure_id" />
+                                </group>
+                                <group>
+                                    <button name="action_add_procedure"
+                                        type="object"
+                                        string="Add"
+                                        class="oe_highlight"
+                                        invisible='not procedure_id' />
+                                </group>
+                            </group>
+                            <field name="procedure_ids" context="{'default_document_id': document_id}">
+                                <tree string="Procedures">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="sequence"/>
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                    <field name="is_completed"/>
+                                </tree>
+                                <form string="Procedure">
+                                    <group>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="sequence"/>
+                                            <field name="description"/>
+                                            <field name="is_completed"/>
+                                        </group>
+                                    </group>
+                                    <notebook>
+                                        <page string="Steps">
+                                            <group>
+                                                <group>
+                                                    <field name="step_id" />
+                                                </group>
+                                                <group>
+                                                    <button name="action_add_step"
+                                                        type="object"
+                                                        string="Add"
+                                                        class="oe_highlight"
+                                                        invisible='not step_id'/>
+                                                </group>
+                                            </group>
+                                            <field name="step_ids">
+                                                <tree string="Steps">
+                                                    <field name="sequence" widget="handle"/>
+                                                    <field name="sequence"/>
+                                                    <field name="name"/>
+                                                    <field name="description"/>
+                                                    <field name="is_completed"/>
+                                                </tree>
+                                                <form string="Steps">
+                                                    <group>
+                                                        <field name="name"/>
+                                                        <field name="sequence"/>
+                                                        <field name="description"/>
+                                                        <field name="is_completed"/>
+                                                    </group>
+                                                </form>
+                                            </field>
+                                        </page>
+                                    </notebook>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action to open Document Management in the window -->
+    <record id="action_documents_manage" model="ir.actions.act_window">
+        <field name="name">Document Management</field>
+        <field name="res_model">documents.manage</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu item for accessing Document Management -->
+    <menuitem id="menu_documents_manage"
+            name="Document Management"
+            action="action_documents_manage"
+            parent="documents.menu_root"
+            sequence="0"/>
+</odoo>

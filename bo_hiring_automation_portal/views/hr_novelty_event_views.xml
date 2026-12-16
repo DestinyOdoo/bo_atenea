@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_novelty_event_form_hiring_portal" model="ir.ui.view">
+        <field name="name">hr.novelty.event.form.hiring.portal</field>
+        <field name="model">hr.novelty.event</field>
+        <field name="inherit_id" ref="hr_novelty.view_hr_novelty_event_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_recruitment']" position="after">
+                <field name="portal_allowed_user_ids"
+                       widget="many2many_tags"
+                       invisible="not is_recruitment"
+                       options="{'no_create': True}"
+                       placeholder="Portal users with the Hiring Request Portal group"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

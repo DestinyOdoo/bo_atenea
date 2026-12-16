@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="bo_hiring_document_indefinite" model="bo.hiring.contract.document">
+            <field name="name">Contrato a término indefinido</field>
+            <field name="code">indefinite</field>
+            <field name="report_xmlid">bo_hiring_automation.action_report_bo_hiring_contract_letter</field>
+            <field name="requires_end_date" eval="False"/>
+        </record>
+        <record id="bo_hiring_document_service" model="bo.hiring.contract.document">
+            <field name="name">Contrato de prestación de servicios</field>
+            <field name="code">service</field>
+            <field name="report_xmlid">bo_hiring_automation.action_report_bo_hiring_service_contract</field>
+            <field name="requires_end_date" eval="True"/>
+        </record>
+        <record id="bo_hiring_document_work_labor" model="bo.hiring.contract.document">
+            <field name="name">Contrato por obra o labor</field>
+            <field name="code">work_labor</field>
+            <field name="report_xmlid">bo_hiring_automation.action_report_bo_hiring_work_labor_contract</field>
+            <field name="requires_end_date" eval="True"/>
+        </record>
+        <record id="bo_hiring_document_apprentice" model="bo.hiring.contract.document">
+            <field name="name">Contrato de aprendizaje</field>
+            <field name="code">apprenticeship</field>
+            <field name="report_xmlid">bo_hiring_automation.action_report_bo_hiring_apprentice_contract</field>
+            <field name="requires_end_date" eval="False"/>
+        </record>
+    </data>
+</odoo>

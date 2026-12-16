@@ -1,0 +1,76 @@
+.o_bo_cost_dashboard {
+    background: #f5f7fb;
+
+    .o_bo_kpi_card {
+        border: 0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .o_bo_chart_box {
+        height: 280px;
+    }
+
+    .o_bo_chart_box_third_party {
+        height: auto;
+        min-height: 280px;
+        max-height: 560px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+
+        canvas {
+            flex: 1 1 auto;
+            min-height: 180px;
+            width: 100% !important;
+        }
+    }
+
+    .o_bo_detail_table {
+        .o_bo_positive {
+            background: #e8f8ef;
+            color: #1e7e34;
+            font-weight: 600;
+        }
+
+        .o_bo_negative {
+            background: #fdecea;
+            color: #c0392b;
+            font-weight: 600;
+        }
+
+        tfoot td {
+            background: #eef2f7;
+        }
+    }
+
+    .o_bo_cost_filters {
+        border: 0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+        .o_bo_filter_row {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .o_bo_filter_item {
+            flex: 1 1 0;
+            min-width: 110px;
+
+            .form-label {
+                font-size: 0.75rem;
+                white-space: nowrap;
+            }
+        }
+
+        .o_bo_filter_date {
+            flex: 0 0 118px;
+            min-width: 108px;
+            max-width: 130px;
+
+            .form-label {
+                font-size: 0.75rem;
+                white-space: nowrap;
+            }
+        }
+    }
+}

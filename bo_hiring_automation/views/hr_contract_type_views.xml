@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_contract_type_view_form_hiring_document" model="ir.ui.view">
+        <field name="name">hr.contract.type.form.hiring.document</field>
+        <field name="model">hr.contract.type</field>
+        <field name="inherit_id" ref="hr_destiny.hr_contract_type_view_form_inherit"/>
+        <field name="arch" type="xml">
+            <field name="date_end_required" position="after">
+                <field name="bo_hiring_document_id"
+                       options="{'no_create': True, 'no_create_edit': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

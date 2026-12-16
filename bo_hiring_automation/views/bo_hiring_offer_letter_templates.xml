@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+      Signature slot stays on page 1 near the bottom (not page 2).
+      Section: .o_bo_hiring_offer_signature
+      Keep in sync with Sign item coords in
+      hr.applicant._bo_hiring_create_offer_sign_template_from_letter
+      (page=1, posX≈0.08, posY≈0.78, width≈0.38, height≈0.07).
+    -->
+    <template id="bo_hiring_offer_letter" name="Hiring offer letter">
+        <div class="o_bo_hiring_offer_letter"
+             style="font-family: DejaVu Sans, Arial, Helvetica, sans-serif; color: #222; font-size: 14px; line-height: 1.45;">
+            <table class="o_bo_hiring_offer_layout" style="width: 100%; height: 230mm; border-collapse: collapse;">
+                <tr>
+                    <td class="o_bo_hiring_offer_body" style="vertical-align: top; padding: 0;">
+            <div>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 28px;">
+                    <tr>
+                        <td style="vertical-align: middle;">
+                            <t t-if="logo_data_uri">
+                                <img t-att-src="logo_data_uri" alt="Logo" style="max-height: 72px; max-width: 220px;"/>
+                            </t>
+                            <t t-else="">
+                                <strong t-out="company_name"/>
+                            </t>
+                        </td>
+                        <td style="text-align: right; vertical-align: middle;">
+                            <div style="font-size: 20px; font-weight: 700; letter-spacing: 0.04em;">Oferta laboral</div>
+                            <div style="font-size: 12px; color: #666; text-transform: uppercase;">Talento humano</div>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="margin: 0 0 4px 0;">
+                    <t t-out="city"/>,
+                    <t t-out="letter_date"/>
+                </p>
+                <p style="margin: 16px 0;">
+                    ¡Hola <strong t-out="applicant_first_name"/>!
+                    A continuación te presentamos nuestra propuesta económica diseñada especialmente para ti:
+                </p>
+
+                <p style="margin: 16px 0 8px 0;"><strong>Distribución Salarial:</strong></p>
+                <ul style="margin: 0 0 16px 0; padding-left: 20px;">
+                    <li>
+                        Salario Total:
+                        <strong t-out="wage_total"/>
+                    </li>
+                    <t t-if="show_wage_fixed">
+                        <li>
+                            Salario Fijo:
+                            <t t-out="wage_fixed"/>
+                        </li>
+                    </t>
+                    <t t-foreach="wage_flex_lines" t-as="flex_line">
+                        <li>
+                            <t t-out="flex_line['name']"/>:
+                            <t t-out="flex_line['amount']"/>
+                        </li>
+                    </t>
+                </ul>
+
+                <p style="margin: 16px 0;">
+                    <strong>Tipo de Contrato:</strong>
+                    Contrato
+                    <t t-out="contract_type"/>
+                    a partir del
+                    <t t-out="start_date"/>
+                    <t t-if="end_date">
+                        hasta el
+                        <t t-out="end_date"/>
+                    </t>
+                    ; los pagos son realizados mensualmente los días
+                    <t t-out="payment_day or '25'"/>
+                    de cada mes.
+                </p>
+
+                <p style="margin: 16px 0;">
+                    <strong>Cargo:</strong>
+                    <t t-out="job_name"/>
+                </p>
+
+                <t t-if="benefit_items">
+                    <p style="margin: 16px 0 8px 0;">
+                        <strong>Beneficios adicionales:</strong>
+                        (Otorgados por mera liberalidad por empleador)
+                    </p>
+                    <ul style="margin: 0 0 16px 0; padding-left: 20px;">
+                        <t t-foreach="benefit_items" t-as="benefit">
+                            <li>
+                                <t t-out="benefit['name']"/>
+                                <t t-if="benefit['description']">
+                                    —
+                                    <t t-out="benefit['description']"/>
+                                </t>
+                            </li>
+                        </t>
+                    </ul>
+                </t>
+
+                <p style="margin: 20px 0;">
+                    La presente oferta laboral sólo se hace efectiva en el momento en que se firme el contrato
+                    laboral, donde quedarán estipuladas las condiciones definitivamente pactadas entre las partes.
+                </p>
+                <p style="margin: 16px 0 0 0;">
+                    Es una gran satisfacción para nuestra empresa contar contigo como parte de nuestro equipo.
+                    Si aceptas nuestra propuesta por favor firma este documento y envíalo como parte de tu
+                    confirmación en un plazo no mayor a un (1) día.
+                </p>
+            </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="o_bo_hiring_offer_signature"
+                        style="vertical-align: bottom; height: 32mm; padding: 0;">
+                        <p style="margin: 0 0 4px 0;"><strong>Firma candidato:</strong></p>
+                        <!-- Reserved area for the Odoo Sign field (page 1, bottom). -->
+                        <div style="width: 70mm; height: 18mm; border-bottom: 1px solid #999;"/>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_bo_hiring_offer_letter">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="padding: 0 8mm; position: relative;">
+                        <t t-set="vals" t-value="doc._bo_hiring_offer_letter_values()"/>
+                        <t t-call="bo_hiring_automation.bo_hiring_offer_letter">
+                            <t t-set="logo_data_uri" t-value="vals['logo_data_uri']"/>
+                            <t t-set="company_name" t-value="vals['company_name']"/>
+                            <t t-set="city" t-value="vals['city']"/>
+                            <t t-set="letter_date" t-value="vals['letter_date']"/>
+                            <t t-set="applicant_first_name" t-value="vals['applicant_first_name']"/>
+                            <t t-set="wage_total" t-value="vals['wage_total']"/>
+                            <t t-set="wage_fixed" t-value="vals['wage_fixed']"/>
+                            <t t-set="show_wage_fixed" t-value="vals['show_wage_fixed']"/>
+                            <t t-set="wage_flex_lines" t-value="vals['wage_flex_lines']"/>
+                            <t t-set="contract_type" t-value="vals['contract_type']"/>
+                            <t t-set="start_date" t-value="vals['start_date']"/>
+                            <t t-set="end_date" t-value="vals['end_date']"/>
+                            <t t-set="payment_day" t-value="vals['payment_day']"/>
+                            <t t-set="job_name" t-value="vals['job_name']"/>
+                            <t t-set="benefit_items" t-value="vals['benefit_items']"/>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_bo_hiring_offer_letter" model="ir.actions.report">
+        <field name="name">Hiring offer letter</field>
+        <field name="model">hr.applicant</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bo_hiring_automation.report_bo_hiring_offer_letter</field>
+        <field name="report_file">bo_hiring_automation.report_bo_hiring_offer_letter</field>
+        <field name="print_report_name">'Oferta laboral - %s' % (object.partner_name or object.display_name)</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+</odoo>

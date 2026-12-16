@@ -1,0 +1,14 @@
+<odoo>
+
+    <record id="module_customer_credit" model="ir.module.category">
+        <field name="name">Customer Credit</field>
+        <field name="description">Helps you manage your credit.</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="credit_manager_group" model="res.groups">
+        <field name="name">Credit Manager</field>
+        <field name="category_id" ref="module_customer_credit"/>
+    </record>
+
+</odoo>

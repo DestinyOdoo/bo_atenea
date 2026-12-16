@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <template id="portal_my_home_menu_supplier_documents" name="Portal layout : supplier documents menu"
+            inherit_id="portal.portal_my_home" priority="5">
+    <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+      <t t-set="portal_vendor_category_enable" t-value="True"/>
+    </xpath>
+    <div id="portal_vendor_category" position="inside">
+      <t t-call="portal.portal_docs_entry">
+        <t t-set="icon" t-value="'/supplier_portal_document/static/src/img/supplier_documents.svg'"/>
+        <t t-set="title">Documentación de Proveedor</t>
+        <t t-set="text">Suba y gestione los documentos requeridos</t>
+        <t t-set="url" t-value="'/my/supplier/documents'"/>
+        <t t-set="placeholder_count" t-value="'supplier_document_count'"/>
+        <t t-set="config_card" t-value="True"/>
+      </t>
+    </div>
+  </template>
+
+  <template id="portal_supplier_documents" name="Supplier Documents Portal">
+    <t t-call="portal.portal_layout">
+      <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+      <t t-call="portal.portal_searchbar">
+        <t t-set="title">Documentación de Proveedor</t>
+      </t>
+
+      <div class="container mt-3">
+        <t t-if="error_message">
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fa fa-exclamation-triangle me-2"/>
+            <t t-esc="error_message"/>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"/>
+          </div>
+        </t>
+        <t t-if="success_message">
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fa fa-check-circle me-2"/>
+            <t t-esc="success_message"/>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"/>
+          </div>
+        </t>
+
+        <t t-if="rejected_lines">
+          <div class="alert alert-danger" role="alert">
+            <h5 class="alert-heading">
+              <i class="fa fa-times-circle me-2"/>Documentos no admitidos
+            </h5>
+            <p class="mb-2">
+              Los siguientes documentos fueron rechazados. Revise el motivo,
+              corrija el archivo y cárguelo nuevamente.
+            </p>
+            <ul class="mb-0">
+              <t t-foreach="rejected_lines" t-as="rejected">
+                <li>
+                  <strong t-esc="rejected.document_type_id.name"/>:
+                  <span t-esc="rejected.rejection_reason or 'Sin motivo indicado.'"/>
+                </li>
+              </t>
+            </ul>
+          </div>
+        </t>
+
+        <div class="card mb-4 border-0 o_supplier_doc_header_card shadow-sm">
+          <div class="card-body">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-3">
+              <div>
+                <h5 class="card-title text-primary mb-2">
+                  <i class="fa fa-upload me-2"/>Carga de documentos
+                </h5>
+                <span class="text-muted small text-uppercase d-block mb-1">Proveedor</span>
+                <span class="fw-semibold fs-5" t-esc="partner.name"/>
+              </div>
+              <div class="o_supplier_doc_status_wrap w-100 w-md-auto text-end">
+                <span class="text-muted small d-block mb-2">Estado del proveedor</span>
+                <span t-attf-class="o_supplier_doc_status_pill o_supplier_doc_status_#{partner.documentation_status}">
+                  <span class="o_supplier_doc_status_dot"/>
+                  <t t-if="partner.documentation_status == 'pending'">Pendiente</t>
+                  <t t-elif="partner.documentation_status == 'in_review'">En revisión</t>
+                  <t t-else="">Validado</t>
+                </span>
+              </div>
+            </div>
+            <p class="text-muted mb-0" t-if="can_upload">
+              Seleccione el archivo en cada fila y pulse <strong>Subir</strong>.
+              Si un documento requiere firma electrónica, fírmelo con el botón
+              <strong>Firmar</strong>. Cuando complete los obligatorios y las firmas,
+              use <strong>Enviar para Validación</strong>.
+            </p>
+            <p class="text-muted mb-0" t-else="">
+              Su documentación ya fue validada. Si necesita actualizar archivos,
+              contacte a BackOffice.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-responsive o_supplier_doc_table">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Documento</th>
+                <th>Obligatorio</th>
+                <th>Instrucciones</th>
+                <th>Estado</th>
+                <th>Archivo / Firma</th>
+                <th t-if="can_upload">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="document_lines" t-as="line">
+                <tr t-attf-class="#{line.state == 'rejected' and 'table-danger' or ''}">
+                  <td>
+                    <strong t-esc="line.document_type_id.name"/>
+                    <span t-if="line.requires_signature"
+                          class="badge text-bg-info ms-1">Firma</span>
+                  </td>
+                  <td>
+                    <span t-if="line.required" class="badge text-bg-danger">Sí</span>
+                    <span t-else="" class="badge text-bg-secondary">No</span>
+                  </td>
+                  <td class="text-muted small">
+                    <t t-esc="line.document_type_id.description or '-'"/>
+                  </td>
+                  <td>
+                    <t t-if="line.requires_signature">
+                      <span t-if="line.state == 'validated'"
+                            class="o_supplier_doc_line_badge o_supplier_doc_line_validated">
+                        Validado
+                      </span>
+                      <span t-elif="line.is_signed"
+                            class="o_supplier_doc_line_badge o_supplier_doc_line_signed">
+                        Firmado
+                      </span>
+                      <span t-elif="line.has_sign_request"
+                            class="o_supplier_doc_line_badge o_supplier_doc_line_sign_pending">
+                        Pendiente de firma
+                      </span>
+                      <span t-else=""
+                            class="o_supplier_doc_line_badge o_supplier_doc_line_draft">
+                        Sin solicitud de firma
+                      </span>
+                    </t>
+                    <t t-else="">
+                      <span t-if="line.state == 'draft' and line.attachment_id"
+                            class="o_supplier_doc_line_badge o_supplier_doc_line_ready">
+                        Listo para enviar
+                      </span>
+                      <span t-elif="line.state == 'draft'"
+                            class="o_supplier_doc_line_badge o_supplier_doc_line_draft">
+                        Pendiente
+                      </span>
+                      <span t-elif="line.state == 'uploaded'"
+                            class="o_supplier_doc_line_badge o_supplier_doc_line_uploaded">
+                        Cargado
+                      </span>
+                      <span t-elif="line.state == 'validated'"
+                            class="o_supplier_doc_line_badge o_supplier_doc_line_validated">
+                        Validado
+                      </span>
+                      <span t-else=""
+                            class="o_supplier_doc_line_badge o_supplier_doc_line_rejected">
+                        Rechazado
+                      </span>
+                    </t>
+                  </td>
+                  <td>
+                    <t t-if="line.attachment_id">
+                      <a t-attf-href="/my/supplier/documents/download/#{line.id}"
+                         class="btn btn-sm btn-outline-primary">
+                        <i class="fa fa-download"/> <t t-esc="line.attachment_name"/>
+                      </a>
+                    </t>
+                    <t t-elif="line.requires_signature and not line.is_signed">
+                      <span class="text-muted">Documento por firmar</span>
+                    </t>
+                    <t t-else="">
+                      <span class="text-muted">Sin archivo</span>
+                    </t>
+                  </td>
+                  <td t-if="can_upload">
+                    <t t-if="line.requires_signature">
+                      <t t-if="line.is_signed">
+                        <span class="text-success small">
+                          <i class="fa fa-check-circle"/> Firmado correctamente
+                        </span>
+                      </t>
+                      <t t-elif="sign_urls.get(line.id)">
+                        <a t-att-href="sign_urls.get(line.id)"
+                           class="btn btn-sm btn-warning"
+                           target="_blank">
+                          <i class="fa fa-pencil-square-o"/> Firmar documento
+                        </a>
+                      </t>
+                      <t t-else="">
+                        <span class="text-muted small">
+                          La solicitud de firma se enviará por correo.
+                        </span>
+                      </t>
+                    </t>
+                    <t t-else="">
+                      <form t-attf-action="/my/supplier/documents/upload?line_id=#{line.id}"
+                            method="post" enctype="multipart/form-data"
+                            class="d-flex flex-column flex-md-row gap-2">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="file" name="document_file"
+                               class="form-control form-control-sm"
+                               accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.zip"
+                               required="required"/>
+                        <button type="submit" class="btn btn-sm btn-primary">
+                          <i class="fa fa-upload"/> Subir
+                        </button>
+                      </form>
+                    </t>
+                  </td>
+                </tr>
+                <tr t-if="line.state == 'rejected'" class="o_supplier_doc_reject_row">
+                  <td t-att-colspan="can_upload and 6 or 5">
+                    <div class="alert alert-danger py-2 px-3 mb-0 small">
+                      <i class="fa fa-exclamation-circle me-1"/>
+                      <strong>Documento no admitido.</strong>
+                      <span t-if="line.rejection_reason">
+                        Motivo: <t t-esc="line.rejection_reason"/>
+                      </span>
+                      <span t-else="">Contacte a BackOffice para más información.</span>
+                    </div>
+                  </td>
+                </tr>
+              </t>
+              <tr t-if="not document_lines">
+                <td colspan="6" class="text-center text-muted py-4">
+                  No hay tipos de documento configurados. Contacte al administrador.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <t t-if="missing_required and can_upload">
+          <div class="alert alert-warning" role="alert">
+            <i class="fa fa-exclamation-triangle me-2"/>
+            <strong>Faltan documentos o firmas obligatorias:</strong>
+            <t t-foreach="missing_required" t-as="missing">
+              <span class="badge text-bg-warning ms-1" t-esc="missing.document_type_id.name"/>
+            </t>
+          </div>
+        </t>
+
+        <div class="d-flex justify-content-end mt-3">
+          <t t-if="can_submit">
+            <form action="/my/supplier/documents/submit" method="post">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <button type="submit" class="btn btn-success btn-lg">
+                <i class="fa fa-paper-plane"/> Enviar para Validación
+              </button>
+            </form>
+          </t>
+          <t t-elif="partner.documentation_status == 'validated'">
+            <div class="alert alert-success mb-0">
+              <i class="fa fa-check-circle"/> Su documentación ha sido validada.
+            </div>
+          </t>
+          <t t-elif="partner.documentation_status == 'in_review'">
+            <div class="alert alert-info mb-0">
+              <i class="fa fa-clock-o"/> Su documentación está en revisión por BackOffice.
+            </div>
+          </t>
+          <t t-elif="can_upload">
+            <button type="button" class="btn btn-secondary btn-lg" disabled="disabled">
+              <i class="fa fa-lock"/> Complete documentos y firmas obligatorias
+            </button>
+          </t>
+        </div>
+      </div>
+    </t>
+  </template>
+
+</odoo>

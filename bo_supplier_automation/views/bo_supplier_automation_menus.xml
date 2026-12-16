@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_bo_supplier_automation_root"
+              name="Supplier Automation"
+              sequence="45"
+              web_icon="bo_supplier_automation,static/description/icon.png"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user,bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_analytics"
+              name="Analytics"
+              parent="menu_bo_supplier_automation_root"
+              action="action_bo_supplier_automation_dashboard_analytics"
+              sequence="8"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user,bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_dashboard"
+              name="Dashboard"
+              parent="menu_bo_supplier_automation_root"
+              action="action_bo_supplier_automation_dashboard"
+              sequence="5"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user,bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_mail_log"
+              name="Mail Logs"
+              parent="menu_bo_supplier_automation_root"
+              action="action_bo_supplier_automation_mail_log"
+              sequence="10"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user,bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_manual_review"
+              name="Pending Review"
+              parent="menu_bo_supplier_automation_root"
+              action="action_account_move_manual_review"
+              sequence="20"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user,bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_move_change"
+              name="Accountant Changes"
+              parent="menu_bo_supplier_automation_root"
+              action="action_bo_supplier_automation_move_change"
+              sequence="25"
+              groups="bo_supplier_automation.group_bo_supplier_automation_user,bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_config"
+              name="Configuration"
+              parent="menu_bo_supplier_automation_root"
+              sequence="90"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_fail_reason"
+              name="Fail Reasons"
+              parent="menu_bo_supplier_automation_config"
+              action="action_bo_supplier_automation_mail_fail_reason"
+              sequence="10"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_company_synonym"
+              name="Company NIT Synonyms"
+              parent="menu_bo_supplier_automation_config"
+              action="action_bo_supplier_automation_company_synonym"
+              sequence="15"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_document_name_priority"
+              name="Document Filename Priorities"
+              parent="menu_bo_supplier_automation_config"
+              action="action_bo_supplier_automation_document_name_priority"
+              sequence="16"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_gemini_model"
+              name="Gemini Models"
+              parent="menu_bo_supplier_automation_config"
+              action="action_bo_supplier_automation_gemini_model"
+              sequence="18"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+    <menuitem id="menu_bo_supplier_automation_gemini_log"
+              name="Gemini API Logs"
+              parent="menu_bo_supplier_automation_config"
+              action="action_bo_supplier_automation_gemini_api_log"
+              sequence="20"
+              groups="bo_supplier_automation.group_bo_supplier_automation_manager"/>
+
+</odoo>

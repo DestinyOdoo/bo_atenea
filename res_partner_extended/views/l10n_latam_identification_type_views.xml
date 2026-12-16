@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--Destiny S.A.S. - Copyright (2019-2022)-->
+<!--This file is part of partner_extended.-->
+<!--email: info@destiny.ws-->
+
+<odoo>
+    <data>
+
+        <!-- Odoo base locks create/edit on this tree (create="0" edit="0"). Re-enable for Destiny. -->
+        <record id="l10n_latam_identification_type_tree_inherit_code_des" model="ir.ui.view">
+            <field name="name">l10n.latam.identification.type.tree.inherit.code.des</field>
+            <field name="model">l10n_latam.identification.type</field>
+            <field name="inherit_id" ref="l10n_latam_base.view_l10n_latam_identification_type_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="create">1</attribute>
+                    <attribute name="edit">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="code_des"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_l10n_latam_identification_type_form_destiny" model="ir.ui.view">
+            <field name="name">l10n.latam.identification.type.form.destiny</field>
+            <field name="model">l10n_latam.identification.type</field>
+            <field name="arch" type="xml">
+                <form string="Identification Type">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="description"/>
+                                <field name="code_des"/>
+                            </group>
+                            <group>
+                                <field name="country_id"/>
+                                <field name="sequence"/>
+                                <field name="is_vat"/>
+                                <field name="l10n_co_document_code"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="l10n_latam_base.action_l10n_latam_identification_type" model="ir.actions.act_window">
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

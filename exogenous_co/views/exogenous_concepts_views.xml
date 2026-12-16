@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <!-- Tree View -->
+    <record id="exogenous_concepts_view_tree" model="ir.ui.view">
+        <field name="name">exogenous.concepts.view.tree</field>
+        <field name="model">exogenous.concepts</field>
+        <field name="arch" type="xml">
+            <tree string="Concepts">
+                <field name="name"/>
+<!--                <field name="item" widget="integer"/>-->
+                <field name="concept"/>
+                <field name="sub_concept_ids" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="exogenous_concepts_view_form" model="ir.ui.view">
+        <field name="name">exogenous.concepts.view.form</field>
+        <field name="model">exogenous.concepts</field>
+        <field name="arch" type="xml">
+            <form string="Concepts">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="concept"/>
+                        </group>
+                        <group>
+                            <field name="format_id" options="{'no_create':True,'no_edit':True,'no_open':True}"/>
+                            <field name="sub_concept_ids" widget="many2many_tags" options="{'no_create':True,'no_edit':True,'no_open':True}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="exogenous_concepts_view_search" model="ir.ui.view">
+        <field name="name">Exogenous Concepts Search</field>
+        <field name="model">exogenous.concepts</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="concept"/>
+                <field name="format_id"/>
+                <group string="Group By">
+                    <filter string="Format" name="format_id"
+                            context="{'group_by':'format_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record model="ir.actions.act_window" id="action_exogenous_concepts">
+        <field name="name">Concepts</field>
+        <field name="res_model">exogenous.concepts</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

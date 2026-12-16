@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_cf_cash_flow_ia_agents" model="ir.actions.act_window">
+        <field name="name">Cash Flow AI Agents</field>
+        <field name="res_model">bo.ai.agent</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('module_name', '=', 'cf_cash_flow_ia')]</field>
+        <field name="context">{'default_module_name': 'cf_cash_flow_ia', 'search_default_active': 1}</field>
+    </record>
+
+    <menuitem id="menu_cf_cash_flow_ia_agents"
+              name="AI Agents"
+              parent="cf_cash_flow.menu_cf_cash_flow_root"
+              action="action_cf_cash_flow_ia_agents"
+              sequence="90"
+              groups="bo_ai_base.group_bo_ai_base_user"/>
+
+</odoo>

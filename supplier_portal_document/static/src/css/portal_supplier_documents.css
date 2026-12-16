@@ -1,0 +1,179 @@
+/* Supplier portal documents — status & badges */
+
+.o_supplier_doc_header_card {
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(16, 185, 129, 0.15) !important;
+    overflow: hidden;
+}
+
+.o_supplier_doc_header_card .card-body {
+    position: relative;
+}
+
+.o_supplier_doc_header_card .card-body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.o_supplier_doc_status_wrap {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.o_supplier_doc_status_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.o_supplier_doc_status_pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+}
+
+.o_supplier_doc_status_dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
+}
+
+.o_supplier_doc_status_pending {
+    color: #334155;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border: 1px solid #cbd5e1;
+}
+
+.o_supplier_doc_status_pending .o_supplier_doc_status_dot {
+    background: #64748b;
+}
+
+.o_supplier_doc_status_in_review {
+    color: #92400e;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1px solid #fbbf24;
+    animation: o_supplier_doc_status_glow 2.5s ease-in-out infinite;
+}
+
+.o_supplier_doc_status_in_review .o_supplier_doc_status_dot {
+    background: #f59e0b;
+    animation: o_supplier_doc_pulse 1.6s ease-in-out infinite;
+}
+
+.o_supplier_doc_status_validated {
+    color: #065f46;
+    background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%);
+    border: 1px solid #34d399;
+}
+
+.o_supplier_doc_status_validated .o_supplier_doc_status_dot {
+    background: #10b981;
+}
+
+@keyframes o_supplier_doc_pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.75; }
+}
+
+@keyframes o_supplier_doc_status_glow {
+    0%, 100% { box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2); }
+    50% { box-shadow: 0 6px 20px rgba(245, 158, 11, 0.38); }
+}
+
+/* Document line status badges — fully rounded pills */
+.o_supplier_doc_line_badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 7.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.o_supplier_doc_line_draft {
+    color: #475569;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-color: #cbd5e1;
+}
+
+.o_supplier_doc_line_ready {
+    color: #1d4ed8;
+    background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%);
+    border-color: #60a5fa;
+}
+
+.o_supplier_doc_line_uploaded {
+    color: #b45309;
+    background: linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%);
+    border-color: #fbbf24;
+}
+
+.o_supplier_doc_line_validated {
+    color: #047857;
+    background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%);
+    border-color: #34d399;
+}
+
+.o_supplier_doc_line_rejected {
+    color: #b91c1c;
+    background: linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%);
+    border-color: #f87171;
+}
+
+.o_supplier_doc_line_signed {
+    color: #047857;
+    background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%);
+    border-color: #34d399;
+}
+
+.o_supplier_doc_line_sign_pending {
+    color: #9a3412;
+    background: linear-gradient(135deg, #ffedd5 0%, #fdba74 100%);
+    border-color: #fb923c;
+}
+
+.o_supplier_doc_table .table {
+    border-collapse: separate;
+    border-spacing: 0 0.35rem;
+}
+
+.o_supplier_doc_table tbody tr:not(.o_supplier_doc_reject_row) td {
+    background: #fff;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.o_supplier_doc_table tbody tr:not(.o_supplier_doc_reject_row) td:first-child {
+    border-left: 1px solid #f1f5f9;
+    border-radius: 0.75rem 0 0 0.75rem;
+}
+
+.o_supplier_doc_table tbody tr:not(.o_supplier_doc_reject_row) td:last-child {
+    border-right: 1px solid #f1f5f9;
+    border-radius: 0 0.75rem 0.75rem 0;
+}
+
+.o_supplier_doc_table tbody tr.table-danger td {
+    background: #fff5f5;
+}

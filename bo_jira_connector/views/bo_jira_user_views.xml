@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_jira_user_tree" model="ir.ui.view">
+        <field name="name">bo.jira.user.tree</field>
+        <field name="model">bo.jira.user</field>
+        <field name="arch" type="xml">
+            <tree>
+                <header>
+                    <button name="action_auto_link_employees" type="object"
+                            string="Auto-link Employees"/>
+                </header>
+                <field name="display_name"/>
+                <field name="email"/>
+                <field name="employee_id"/>
+                <field name="last_sync_date"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_jira_user_form" model="ir.ui.view">
+        <field name="name">bo.jira.user.form</field>
+        <field name="model">bo.jira.user</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_auto_link_employees" type="object"
+                            string="Auto-link Employee"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="display_name"/>
+                            <field name="account_id"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="active"/>
+                            <field name="last_sync_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_jira_user" model="ir.actions.act_window">
+        <field name="name">Jira Users</field>
+        <field name="res_model">bo.jira.user</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

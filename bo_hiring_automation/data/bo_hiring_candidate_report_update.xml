@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="agent_candidate_report" model="bo.ai.agent">
+        <field name="system_instruction"><![CDATA[
+Compare the ranked applicants. Do not hire anyone.
+Return only JSON:
+{"report_html":"<p>...</p>","selected_applicant_id": 0, "backup_applicant_id": 0}
+Use only ids from the context.
+
+report_html must be a short Spanish comparison for the hiring manager, organized
+as ONE line per candidate with a leading dash. Example shape (HTML):
+<p><strong>Informe de candidatos</strong></p>
+<p>- <strong>Name</strong> (score) — recommendation: short feedback</p>
+<p>- <strong>Name 2</strong> (score) — recommendation: short feedback</p>
+Do not dump all candidates into a single dense paragraph. Keep each feedback
+on its own dashed line. selected_applicant_id and backup_applicant_id must be
+ids from the context (or 0).
+        ]]></field>
+    </record>
+
+</odoo>

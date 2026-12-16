@@ -1,0 +1,1713 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_supplier_automation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-20 00:00+0000\n"
+"PO-Revision-Date: 2026-08-20 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: es\n"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_root
+#: model:ir.module.category,name:bo_supplier_automation.module_category_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_company_form_inherit_supplier_automation
+msgid "Supplier Automation"
+msgstr "Automatización de Proveedores"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_dashboard
+#: model:ir.actions.server,name:bo_supplier_automation.action_bo_supplier_automation_dashboard
+msgid "Dashboard"
+msgstr "Tablero"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_analytics
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_bo_supplier_automation_dashboard_analytics
+msgid "Analytics"
+msgstr "Analítica"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_mail_log
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_bo_supplier_automation_mail_log
+msgid "Mail Logs"
+msgstr "Logs de Correos"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_manual_review
+msgid "Pending Review"
+msgstr "Pendientes de Revisión"
+
+#. module: bo_supplier_automation
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_account_move_manual_review
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__account_move__state__manual_review
+msgid "Pending Manual Review"
+msgstr "Pendiente de revisión manual"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_move_change
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_bo_supplier_automation_move_change
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_account_move__accountant_change_count
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_account_move_form_inherit_supplier_automation
+msgid "Accountant Changes"
+msgstr "Cambios del Contable"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_config
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_fail_reason
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_bo_supplier_automation_mail_fail_reason
+msgid "Fail Reasons"
+msgstr "Motivos de Falla"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_company_synonym
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_bo_supplier_automation_company_synonym
+msgid "Company NIT Synonyms"
+msgstr "Sinónimos de Compañía (NIT)"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_gemini_log
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_bo_supplier_automation_gemini_api_log
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__gemini_log_ids
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_bo_supplier_automation_mail_log_form
+msgid "Gemini API Logs"
+msgstr "Logs de API Gemini"
+
+#. module: bo_supplier_automation
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_bo_supplier_automation_dashboard_kpi
+msgid "KPI Dashboard"
+msgstr "Tablero de KPIs"
+
+#. module: bo_supplier_automation
+#: model:res.groups,name:bo_supplier_automation.group_bo_supplier_automation_user
+msgid "User"
+msgstr "Usuario"
+
+#. module: bo_supplier_automation
+#: model:res.groups,name:bo_supplier_automation.group_bo_supplier_automation_manager
+msgid "Manager"
+msgstr "Administrador"
+
+#. module: bo_supplier_automation
+#: model:ir.model,name:bo_supplier_automation.model_bo_supplier_automation_mail_log
+msgid "Supplier Mail Audit Log"
+msgstr "Bitácora de correos de proveedor"
+
+#. module: bo_supplier_automation
+#: model:ir.model,name:bo_supplier_automation.model_bo_supplier_automation_gemini_api_log
+msgid "Gemini API Audit Log"
+msgstr "Bitácora de API Gemini"
+
+#. module: bo_supplier_automation
+#: model:ir.model,name:bo_supplier_automation.model_bo_supplier_automation_move_change
+msgid "Supplier Bill Accountant Change Log"
+msgstr "Bitácora de cambios del contable"
+
+#. module: bo_supplier_automation
+#: model:ir.model,name:bo_supplier_automation.model_bo_supplier_automation_mail_fail_reason
+msgid "Supplier Mail Fail Reason"
+msgstr "Motivo de falla de correo"
+
+#. module: bo_supplier_automation
+#: model:ir.model,name:bo_supplier_automation.model_bo_supplier_automation_dashboard
+msgid "Supplier Automation KPI Dashboard"
+msgstr "Tablero KPI de automatización de proveedores"
+
+#. module: bo_supplier_automation
+#: model:ir.model,name:bo_supplier_automation.model_bo_supplier_automation_company_synonym
+msgid "Company NIT Synonym"
+msgstr "Sinónimo de NIT de compañía"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__name
+msgid "Subject"
+msgstr "Asunto"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__sender
+msgid "Sender"
+msgstr "Remitente"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__date_received
+msgid "Date Received"
+msgstr "Fecha de recepción"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__fail_reason_id
+msgid "Fail Reason"
+msgstr "Motivo de falla"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__fail_description
+msgid "Fail Description"
+msgstr "Detalle de la falla"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__invoice_id
+msgid "Vendor Bill"
+msgstr "Factura de proveedor"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__document_kind
+msgid "Document Kind"
+msgstr "Tipo de documento"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__attachment_ids
+msgid "Attachments"
+msgstr "Adjuntos"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__processing_started
+msgid "Processing Started"
+msgstr "Inicio de procesamiento"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__processing_finished
+msgid "Processing Finished"
+msgstr "Fin de procesamiento"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__dian_ack_state
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_account_move__dian_ack_state
+msgid "DIAN Acknowledgment"
+msgstr "Acuse DIAN"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_account_move__dian_ack_error
+msgid "DIAN Acknowledgment Error"
+msgstr "Error de acuse DIAN"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__fiscal_analysis
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_account_move__fiscal_analysis
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_account_move_form_inherit_supplier_automation
+msgid "Tax Expert Analysis"
+msgstr "Análisis fiscal experto"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__auditor_review_state
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_account_move__auditor_review_state
+msgid "Auditor Review"
+msgstr "Revisión del auditor"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__auditor_notes
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_account_move__auditor_notes
+msgid "Auditor Verification Notes"
+msgstr "Notas de verificación del auditor"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_account_move__auditor_reviewed_at
+msgid "Auditor Reviewed At"
+msgstr "Fecha de revisión del auditor"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__source
+msgid "Source"
+msgstr "Origen"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__purchase_order_id
+msgid "Purchase Order"
+msgstr "Orden de compra"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_mail_log__portal_partner_id
+msgid "Portal Supplier"
+msgstr "Proveedor del portal"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_account_move__mail_log_id
+msgid "Supplier Mail Log"
+msgstr "Log de correo de proveedor"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__state__draft
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__dian_ack_state__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__state__queued
+msgid "Queued"
+msgstr "En cola"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__state__processing
+msgid "Processing"
+msgstr "Procesando"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__state__processed
+msgid "Processed"
+msgstr "Procesado"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__state__failed
+msgid "Not Processed"
+msgstr "No procesado"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__document_kind__invoice
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__document_kind__support_document
+msgid "Support Document"
+msgstr "Documento soporte"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__dian_ack_state__not_applicable
+msgid "Not Applicable"
+msgstr "No aplica"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__dian_ack_state__success
+msgid "Success"
+msgstr "Exitoso"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__dian_ack_state__failed
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__dian_ack_state__skipped
+msgid "Skipped"
+msgstr "Omitido"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__auditor_review_state__not_run
+msgid "Not Run"
+msgstr "No ejecutado"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__auditor_review_state__ok
+msgid "OK"
+msgstr "OK"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__auditor_review_state__observaciones
+msgid "Observations"
+msgstr "Observaciones"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__auditor_review_state__error
+msgid "Error"
+msgstr "Error"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__source__email
+msgid "Email"
+msgstr "Correo"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_mail_log__source__portal
+msgid "Supplier Portal"
+msgstr "Portal de proveedor"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_gemini_api_log__call_type__extraction
+msgid "Extraction"
+msgstr "Extracción"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_gemini_api_log__call_type__tax_review
+msgid "Tax Review"
+msgstr "Revisión fiscal"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_gemini_api_log__call_type__auditor
+msgid "Auditor"
+msgstr "Auditor"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_move_change__section__header
+msgid "Header"
+msgstr "Encabezado"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_move_change__section__line
+msgid "Line"
+msgstr "Línea"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_gemini_api_key
+msgid "Gemini API Key"
+msgstr "Clave API de Gemini"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_gemini_model
+msgid "Gemini Model"
+msgstr "Modelo Gemini"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_gemini_system_instruction
+msgid "Gemini System Instruction"
+msgstr "Instrucción de sistema Gemini"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_gemini_extraction_prompt
+msgid "Gemini Extraction Prompt"
+msgstr "Prompt de extracción Gemini"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_invoice_journal_id
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_company__supplier_automation_invoice_journal_id
+msgid "Invoice Journal"
+msgstr "Diario de factura"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_default_journal_id
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_company__supplier_automation_support_journal_id
+msgid "Support Document Journal"
+msgstr "Diario de documento soporte"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_default_product_id
+msgid "Default Expense Product"
+msgstr "Producto de gasto predeterminado"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_async_enabled
+msgid "Async Mail Processing"
+msgstr "Procesamiento asíncrono de correos"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_queue_batch_size
+msgid "Queue Batch Size"
+msgstr "Tamaño de lote de la cola"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_auto_dian_ack
+msgid "Create DIAN Acknowledgment (Jorels)"
+msgstr "Crear acuse DIAN (Jorels)"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_auditor_enabled
+msgid "Enable Auditor AI Review"
+msgstr "Activar revisión IA del auditor"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_auditor_system_instruction
+msgid "Auditor System Instruction"
+msgstr "Instrucción de sistema del auditor"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_auditor_prompt
+msgid "Auditor Prompt"
+msgstr "Prompt del auditor"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_bo_supplier_automation_mail_log_form
+msgid "Reprocess"
+msgstr "Reprocesar"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_bo_supplier_automation_mail_log_form
+msgid "Fail Details"
+msgstr "Detalle de la falla"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Restore Default Prompts"
+msgstr "Restaurar prompts predeterminados"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Restore Auditor Prompts"
+msgstr "Restaurar prompts del auditor"
+
+#. module: bo_supplier_automation
+#: model:ir.cron,cron_name:bo_supplier_automation.ir_cron_bo_supplier_automation_mail_queue
+msgid "Supplier Automation: Process Mail Queue"
+msgstr "Automatización de proveedores: procesar cola de correos"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_no_attachments
+msgid "No valid attachments (.zip, .xml, .pdf, image)"
+msgstr "Sin adjuntos válidos (.zip, .xml, .pdf, imagen)"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_invalid_receiver_nit
+msgid "Receiver NIT does not belong to any company in the group"
+msgstr "El NIT receptor no pertenece a ninguna compañía del grupo"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_invalid_xml
+msgid "Invalid XML structure (UBL 2.1)"
+msgstr "Estructura XML inválida (UBL 2.1)"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_duplicate
+msgid "Duplicate document (NIT + invoice number already exists)"
+msgstr "Documento duplicado (ya existe NIT + número de factura)"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_gemini_payment
+msgid "Gemini API payment required (HTTP 402)"
+msgstr "Gemini requiere pago (HTTP 402)"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_gemini_quota
+msgid "Gemini API quota exceeded (HTTP 429)"
+msgstr "Cuota de Gemini excedida (HTTP 429)"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_gemini_error
+msgid "Gemini API or processing error"
+msgstr "Error de Gemini o de procesamiento"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_dian_ack
+msgid "DIAN acknowledgment failed (Jorels)"
+msgstr "Falló el acuse DIAN (Jorels)"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_missing_taxes
+msgid "Missing purchase taxes in Odoo (create them and reprocess)"
+msgstr "Faltan impuestos de compra en Odoo (créelos y reprocese)"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_po_vat_mismatch
+msgid "Document supplier NIT does not match the purchase order vendor"
+msgstr "El NIT del emisor no coincide con el proveedor de la orden de compra"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_po_company_mismatch
+msgid "Document receiver company does not match the purchase order company"
+msgstr "La compañía receptora del documento no coincide con la de la orden de compra"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_po_already_processed
+msgid "This purchase order already has a processed vendor bill from the portal"
+msgstr "Esta orden de compra ya tiene una factura procesada desde el portal"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_mail_log.py:0
+msgid "Only confirmed purchase orders accept a vendor bill or support document."
+msgstr "Solo las órdenes de compra confirmadas aceptan una factura o documento soporte."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_mail_log.py:0
+msgid "Purchase order %s already has a processed vendor bill or support document."
+msgstr "La orden de compra %s ya tiene una factura o documento soporte procesado."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_mail_log.py:0
+msgid "A document for purchase order %s is already being processed."
+msgstr "Ya hay un documento en proceso para la orden de compra %s."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_mail_log.py:0
+msgid "Please attach an XML, PDF, ZIP, image, TXT or Word file."
+msgstr "Adjunte un archivo XML, PDF, ZIP, imagen, TXT o Word."
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_smmlv_amount
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "SMMLV Amount (COP)"
+msgstr "Valor SMMLV (COP)"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_config_settings__supplier_automation_smmlv_amount
+msgid "Salario mínimo mensual legal vigente. On the supplier portal, social security support is mandatory when the purchase order amount exceeds this value."
+msgstr "Salario mínimo mensual legal vigente. En el portal del proveedor, el soporte de seguridad social es obligatorio cuando el monto de la OC supera este valor."
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_gemini_api_log__call_type__supplier_match
+msgid "Supplier Match"
+msgstr "Asignación de proveedor"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+#, python-format
+msgid "Supplier not found (document number=%(vat)s, name=%(name)s). Matching uses document number first, then name (email is ignored). Create the vendor in Contacts and reprocess."
+msgstr "Proveedor no encontrado (documento=%(vat)s, nombre=%(name)s). La coincidencia usa primero el número de documento y luego el nombre (el correo se ignora). Cree el proveedor en Contactos y reprocese."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_mail_log.py:0
+msgid "Portal bill for %s"
+msgstr "Factura de portal para %s"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_require_purchase_order
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Require Purchase Order for Email"
+msgstr "Exigir orden de compra en el correo"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_config_settings__supplier_automation_require_purchase_order
+msgid "When enabled, incoming emails are processed only if a confirmed purchase order is identified (XML OrderReference or email subject). Portal uploads always require a purchase order."
+msgstr "Si está activo, los correos solo se procesan si se identifica una orden de compra confirmada (OrderReference del XML o asunto del correo). Las cargas del portal siempre exigen una orden de compra."
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_po_required
+msgid "A confirmed purchase order is required for email intake"
+msgstr "Se exige una orden de compra confirmada para el ingreso por correo"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "A confirmed purchase order is required for email intake. Include the order number in the XML OrderReference or in the email subject."
+msgstr "Se exige una orden de compra confirmada para el ingreso por correo. Incluya el número de la orden en el OrderReference del XML o en el asunto del correo."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "ZIP contains PDF(s). Evaluating <b>%s</b> with Gemini. XML inside the ZIP was ignored."
+msgstr "El ZIP contiene PDF. Se evalúa <b>%s</b> con Gemini. Se ignoró el XML dentro del ZIP."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "ZIP has no PDF. Invoice data was taken from the XML inside the ZIP."
+msgstr "El ZIP no tiene PDF. Los datos de la factura se tomaron del XML dentro del ZIP."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Gemini did not identify the receiver company. NIT and name were completed from the UBL Invoice embedded in the ZIP XML."
+msgstr "Gemini no identificó la compañía receptora. El NIT y el nombre se completaron con la factura UBL embebida en el XML del ZIP."
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_uvt_amount
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "UVT Amount (COP)"
+msgstr "Valor UVT (COP)"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_unsupported_currency
+msgid "Currency is not active in the system"
+msgstr "La moneda no está activa en el sistema"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "No valid PDF or image attachment to send to Gemini."
+msgstr "No hay un PDF o imagen válido para enviar a Gemini."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "DIAN acknowledgment skipped: only Colombian electronic invoices with CUFE registered in the DIAN receive event 030. Support documents, fee invoices (cuentas de cobro) and foreign invoices are excluded."
+msgstr "Acuse DIAN omitido: el evento 030 solo aplica a facturas electrónicas colombianas con CUFE registradas en la DIAN. Documento soporte, cuentas de cobro y facturas del exterior quedan excluidos."
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_account_move_form_inherit_supplier_automation
+msgid "The accounting agent's fiscal analysis will appear here."
+msgstr "El análisis fiscal del agente contable aparecerá aquí."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Evaluating image with Gemini: <b>%s</b>"
+msgstr "Evaluando imagen con Gemini: <b>%s</b>"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "ZIP contains image(s). Evaluating <b>%s</b> with Gemini. XML inside the ZIP was ignored."
+msgstr "El ZIP contiene imagen(es). Se evalúa <b>%s</b> con Gemini. Se ignoró el XML dentro del ZIP."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "No XML, PDF or image attachment found (including files inside ZIP)."
+msgstr "No se encontró XML, PDF ni imagen (incluyendo archivos dentro del ZIP)."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "No valid attachments (.pdf, .xml, .zip, image) were found."
+msgstr "No se encontraron adjuntos válidos (.pdf, .xml, .zip, imagen)."
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_company__supplier_automation_invoice_journal_id
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_config_settings__supplier_automation_invoice_journal_id
+msgid "Per company. Purchase journal used when the document is an invoice (factura)."
+msgstr "Por empresa. Diario de compra cuando el documento es una factura."
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_company__supplier_automation_support_journal_id
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_config_settings__supplier_automation_default_journal_id
+msgid "Per company. Purchase journal used for documento soporte and cuentas de cobro."
+msgstr "Por empresa. Diario de compra para documento soporte y cuentas de cobro."
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_require_matched_taxes
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Require matched purchase taxes"
+msgstr "Exigir impuestos de compra coincidentes"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_config_settings__supplier_automation_require_matched_taxes
+msgid "When enabled, the process fails if a required purchase tax is missing or cannot be matched for the receiver company (no vendor bill is created). When disabled, the bill is created in manual review and missing taxes are recorded in fiscal analysis."
+msgstr "Si está activo, el proceso falla cuando falta un impuesto de compra o no se puede emparejar para la compañía receptora (no se crea la factura). Si está desactivado, se crea la factura en revisión manual y los impuestos faltantes quedan en el análisis fiscal."
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "If enabled, missing or unmatched purchase taxes for the receiver company block invoice creation. If disabled, the bill is created in manual review with the missing taxes noted in fiscal analysis."
+msgstr "Si está activo, los impuestos de compra faltantes o no emparejados para la compañía receptora bloquean la creación de la factura. Si está desactivado, se crea la factura en revisión manual y los impuestos faltantes quedan anotados en el análisis fiscal."
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_rejection_notify_enabled
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Notify supplier on PO validation rejection"
+msgstr "Notificar al proveedor al rechazar por validación de OC"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_config_settings__supplier_automation_rejection_notify_enabled
+msgid "When a document linked to a purchase order fails company, vendor, amount or product validations, email the supplier. Gemini/API connection errors never trigger this notification."
+msgstr "Cuando un documento ligado a una orden de compra falla por validaciones de compañía, proveedor, monto o producto, se envía correo al proveedor. Los errores de Gemini/API nunca disparan este aviso."
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Email the supplier when a document linked to a purchase order fails company, vendor, amount or product checks. Gemini/API errors are never notified. A note is posted on the purchase order chatter."
+msgstr "Envía correo al proveedor cuando un documento ligado a una OC falla por compañía, proveedor, monto o producto. Los errores de Gemini/API no se notifican. Se deja una nota en el chatter de la orden de compra."
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_rejection_mail_template_id
+msgid "PO rejection email template"
+msgstr "Plantilla de correo de rechazo de OC"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_config_settings__supplier_automation_rejection_mail_template_id
+msgid "Configurable template sent to the supplier. Leave empty to use the built-in Supplier Automation rejection template."
+msgstr "Plantilla configurable enviada al proveedor. Déjela vacía para usar la plantilla integrada de rechazo de Supplier Automation."
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Email template"
+msgstr "Plantilla de correo"
+
+#. module: bo_supplier_automation
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_gemini_model
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_bo_supplier_automation_gemini_model
+#: model:ir.model,name:bo_supplier_automation.model_bo_supplier_automation_gemini_model
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_gemini_model.py:0
+msgid "Gemini Models"
+msgstr "Modelos Gemini"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_bo_supplier_automation_gemini_model_tree
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_bo_supplier_automation_gemini_model_form
+msgid "Update Gemini Models"
+msgstr "Actualizar modelos Gemini"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "View model catalog"
+msgstr "Ver catálogo de modelos"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_gemini_model__name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_gemini_model__technical_name
+msgid "Technical Name"
+msgstr "Nombre técnico"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_gemini_model__supports_generate_content
+msgid "Supports generateContent"
+msgstr "Soporta generateContent"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_gemini_model__last_sync
+msgid "Last Sync"
+msgstr "Última sincronización"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_gemini_model__synced_from_api
+msgid "Synced from API"
+msgstr "Sincronizado desde la API"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_bo_supplier_automation_gemini_model_search
+msgid "From API"
+msgstr "Desde la API"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_bo_supplier_automation_gemini_model_search
+msgid "Active"
+msgstr "Activo"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_bo_supplier_automation_gemini_model_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_gemini_timeout
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Gemini timeout (seconds)"
+msgstr "Timeout de Gemini (segundos)"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "HTTP timeout for Gemini API calls. Increase for large PDFs or heavy tax catalogs."
+msgstr "Timeout HTTP de las llamadas a Gemini. Auméntelo para PDF grandes o catálogos de impuestos pesados."
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Model"
+msgstr "Modelo"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Model used for PDF extraction and auditor calls. Refresh the catalog with Update Gemini Models when Google retires or adds models."
+msgstr "Modelo usado para extracción de PDF y llamadas del auditor. Actualice el catálogo con Actualizar modelos Gemini cuando Google retire o agregue modelos."
+
+#. module: bo_supplier_automation
+#: model:mail.template,name:bo_supplier_automation.mail_template_po_document_rejected
+msgid "Supplier Automation: Document rejected (Purchase Order)"
+msgstr "Automatización de Proveedores: Documento rechazado (Orden de compra)"
+
+#. module: bo_supplier_automation
+#: model:mail.template,subject:bo_supplier_automation.mail_template_po_document_rejected
+msgid "Document rejected — Order {{ object.name }}"
+msgstr "Documento rechazado — Orden {{ object.name }}"
+
+#. module: bo_supplier_automation
+#: model:mail.template,body_html:bo_supplier_automation.mail_template_po_document_rejected
+msgid ""
+"<div style=\"font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #333; line-height: 1.5;\">\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        The document uploaded for purchase order\n"
+"        <strong><t t-out=\"object.name or ''\"/></strong>\n"
+"        <strong>was rejected</strong> and no vendor bill was created.\n"
+"    </p>\n"
+"    <p><strong>Rejection reason:</strong></p>\n"
+"    <p style=\"background-color: #f8f9fa; border-left: 4px solid #dc3545; padding: 12px; margin: 12px 0;\">\n"
+"        <t t-out=\"ctx.get('rejection_reason_name') or ''\"/>\n"
+"        <t t-if=\"ctx.get('rejection_description')\">\n"
+"            <br/><br/>\n"
+"            <t t-out=\"ctx.get('rejection_description') or ''\"/>\n"
+"        </t>\n"
+"    </p>\n"
+"    <p>\n"
+"        Please review the document (company, vendor, amount/subtotal and concept/product)\n"
+"        and upload it again from the portal under\n"
+"        <strong>Your Invoices</strong> / <strong>Tus facturas</strong>.\n"
+"    </p>\n"
+"    <p style=\"color: #666; font-size: 12px;\">\n"
+"        This is an automatic message from Supplier Automation. Connection or\n"
+"        AI reading errors do not trigger this notice.\n"
+"    </p>\n"
+"    <p>\n"
+"        Regards,<br/>\n"
+"        <t t-out=\"object.company_id.name or ''\"/>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #333; line-height: 1.5;\">\n"
+"    <p>Estimado/a <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        Le informamos que el documento cargado para la orden de compra\n"
+"        <strong><t t-out=\"object.name or ''\"/></strong>\n"
+"        <strong>fue rechazado</strong> y no se generó la factura de proveedor.\n"
+"    </p>\n"
+"    <p><strong>Motivo del rechazo:</strong></p>\n"
+"    <p style=\"background-color: #f8f9fa; border-left: 4px solid #dc3545; padding: 12px; margin: 12px 0;\">\n"
+"        <t t-out=\"ctx.get('rejection_reason_name') or ''\"/>\n"
+"        <t t-if=\"ctx.get('rejection_description')\">\n"
+"            <br/><br/>\n"
+"            <t t-out=\"ctx.get('rejection_description') or ''\"/>\n"
+"        </t>\n"
+"    </p>\n"
+"    <p>\n"
+"        Por favor revise el documento (compañía, proveedor, valor/subtotal y concepto/producto)\n"
+"        y cárguelo nuevamente desde el portal en\n"
+"        <strong>Tus facturas</strong> / <strong>Your Invoices</strong>.\n"
+"    </p>\n"
+"    <p style=\"color: #666; font-size: 12px;\">\n"
+"        Este es un mensaje automático de Automatización de Proveedores. Los errores de conexión\n"
+"        o de lectura con inteligencia artificial no generan este aviso.\n"
+"    </p>\n"
+"    <p>\n"
+"        Saludos,<br/>\n"
+"        <t t-out=\"object.company_id.name or ''\"/>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Invoice (factura)"
+msgstr "Factura"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Support document (documento soporte / cuenta de cobro)"
+msgstr "Documento soporte / cuenta de cobro"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Document classified as <b>%(kind)s</b>. Journal applied: <b>%(journal)s</b>."
+msgstr "Documento clasificado como <b>%(kind)s</b>. Diario aplicado: <b>%(journal)s</b>."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Foreign supplier invoice: marked as <b>out of the country</b> (DIAN / Jorels)."
+msgstr "Factura de proveedor del exterior: marcada como <b>fuera del país</b> (DIAN / Jorels)."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Matched Odoo product(s): %s"
+msgstr "Producto(s) de Odoo coincidente(s): %s"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Supplier document"
+msgstr "Documento de proveedor"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Unmatched tax"
+msgstr "Impuesto no emparejado"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Requested on line \"%s\" but not found in company purchase taxes."
+msgstr "Solicitado en la línea \"%s\" pero no se encontró en los impuestos de compra de la compañía."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Gemini indicated purchase taxes not found in Odoo. The bill was created without those taxes; review and assign them manually. See Fiscal analysis."
+msgstr "Gemini indicó impuestos de compra no encontrados en Odoo. La factura se creó sin esos impuestos; revísela y asígnelos manualmente. Ver Análisis fiscal."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Gemini indicó impuestos de compra no encontrados en Odoo. La factura se creó sin esos impuestos; revísela y asígnelos manualmente. Detalle en Análisis fiscal."
+msgstr "Gemini indicó impuestos de compra no encontrados en Odoo. La factura se creó sin esos impuestos; revísela y asígnelos manualmente. Detalle en Análisis fiscal."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Document with a date prior to the current month. Pending manual review."
+msgstr "Documento con fecha anterior al mes en curso. Pendiente de revisión manual."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "DIAN acknowledgment skipped: only Colombian electronic invoices with CUFE receive the first RADIAN event (030 receipt acknowledgment). Support documents, fee invoices (cuentas de cobro) and foreign invoices are excluded. Events 032/033 are never created automatically."
+msgstr "Acuse DIAN omitido: solo las facturas electrónicas colombianas con CUFE reciben el primer evento RADIAN (030 acuse de recibo). Se excluyen documentos soporte, cuentas de cobro y facturas del exterior. Los eventos 032/033 nunca se crean automáticamente."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_jorels.py:0
+msgid "DIAN receipt acknowledgment (event 030) sent successfully. No further RADIAN events (032/033) were created automatically."
+msgstr "Acuse de recibo DIAN (evento 030) enviado correctamente. No se crearon automáticamente más eventos RADIAN (032/033)."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_jorels.py:0
+msgid "Could not create RADIAN event 030 (receipt acknowledgment)."
+msgstr "No se pudo crear el evento RADIAN 030 (acuse de recibo)."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_jorels.py:0
+msgid "CUFE/UUID not available for DIAN acknowledgment."
+msgstr "CUFE/UUID no disponible para el acuse DIAN."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_jorels.py:0
+msgid "DIAN acknowledgment was rejected."
+msgstr "El acuse DIAN fue rechazado."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Rejection email sent to supplier <b>%(partner)s</b> (%(email)s).<br/><b>Template:</b> %(template)s<br/><b>Reason:</b> %(reason)s<br/>%(details)s"
+msgstr "Correo de rechazo enviado al proveedor <b>%(partner)s</b> (%(email)s).<br/><b>Plantilla:</b> %(template)s<br/><b>Motivo:</b> %(reason)s<br/>%(details)s"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Rejection notification was not sent: supplier has no email address.<br/><b>Reason:</b> %(reason)s<br/>%(details)s"
+msgstr "No se envió la notificación de rechazo: el proveedor no tiene correo.<br/><b>Motivo:</b> %(reason)s<br/>%(details)s"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Rejection notification was not sent: mail template is missing.<br/><b>Reason:</b> %(reason)s<br/>%(details)s"
+msgstr "No se envió la notificación de rechazo: falta la plantilla de correo.<br/><b>Motivo:</b> %(reason)s<br/>%(details)s"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Rejection email to %(email)s failed: %(error)s<br/><b>Reason:</b> %(reason)s<br/>%(details)s"
+msgstr "Falló el correo de rechazo a %(email)s: %(error)s<br/><b>Motivo:</b> %(reason)s<br/>%(details)s"
+
+
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_gemini_model.py:0
+msgid "Configure the Gemini API Key in Settings → Accounting → Supplier Automation before updating models."
+msgstr "Configure la clave API de Gemini en Ajustes → Contabilidad → Automatización de Proveedores antes de actualizar los modelos."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_gemini_model.py:0
+msgid "Gemini returned no generateContent models. Check the API key and Google AI availability for this project."
+msgstr "Gemini no devolvió modelos generateContent. Revise la clave API y la disponibilidad de Google AI para este proyecto."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_gemini_model.py:0
+msgid "Could not reach Gemini listModels: %s"
+msgstr "No se pudo contactar listModels de Gemini: %s"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_gemini_model.py:0
+msgid "Gemini listModels failed (%(code)s): %(body)s"
+msgstr "Falló listModels de Gemini (%(code)s): %(body)s"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_gemini_model.py:0
+msgid "Deprecated for new Google AI projects. Prefer a Gemini 3.5 model."
+msgstr "Obsoleto para proyectos nuevos de Google AI. Prefiera un modelo Gemini 3.5."
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.gemini.model,name:bo_supplier_automation.gemini_model_25_flash
+msgid "Google Gemini 2.5 Flash"
+msgstr "Google Gemini 2.5 Flash"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.gemini.model,name:bo_supplier_automation.gemini_model_35_flash_lite
+msgid "Google Gemini 3.5 Flash Lite"
+msgstr "Google Gemini 3.5 Flash Lite"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.gemini.model,name:bo_supplier_automation.gemini_model_35_flash
+msgid "Google Gemini 3.5 Flash"
+msgstr "Google Gemini 3.5 Flash"
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.gemini.model,name:bo_supplier_automation.gemini_model_25_flash_lite
+msgid "Google Gemini 2.5 Flash Lite (deprecated)"
+msgstr "Google Gemini 2.5 Flash Lite (obsoleto)"
+
+
+#. module: bo_supplier_automation
+msgid "API key for Google Gemini document extraction."
+msgstr "Clave API para la extracción de documentos con Google Gemini."
+
+#. module: bo_supplier_automation
+msgid "API model id without the models/ prefix, e.g. gemini-3.5-flash-lite."
+msgstr "Id del modelo API sin el prefijo models/, p. ej. gemini-3.5-flash-lite."
+
+#. module: bo_supplier_automation
+msgid ""
+"Alternative company name as it may appear on supplier documents."
+msgstr ""
+"Nombre alternativo de la compañía como puede aparecer en documentos de"
+"l proveedor."
+
+#. module: bo_supplier_automation
+msgid "Auditor AI Review"
+msgstr "Revisión IA del auditor"
+
+#. module: bo_supplier_automation
+msgid "Auditor Comment"
+msgstr "Comentario del auditor"
+
+#. module: bo_supplier_automation
+msgid "Auditor Flagged"
+msgstr "Marcado por el auditor"
+
+#. module: bo_supplier_automation
+msgid "Auditor Verification"
+msgstr "Verificación del auditor"
+
+#. module: bo_supplier_automation
+msgid "Auditor referenced unknown change id %s: %s"
+msgstr "El auditor referenció un id de cambio desconocido %s: %s"
+
+#. module: bo_supplier_automation
+msgid "Auditor review (%s):<br/>%s"
+msgstr "Revisión del auditor (%s):<br/>%s"
+
+#. module: bo_supplier_automation
+msgid "Auditor review for bill %s"
+msgstr "Revisión del auditor para la factura %s"
+
+#. module: bo_supplier_automation
+msgid "Create DIAN Acknowledgment"
+msgstr "Crear acuse DIAN"
+
+#. module: bo_supplier_automation
+msgid "Avg. Processing Time (s)"
+msgstr "Tiempo promedio de procesamiento (s)"
+
+#. module: bo_supplier_automation
+msgid "Call Type"
+msgstr "Tipo de llamada"
+
+#. module: bo_supplier_automation
+msgid "Change Hash"
+msgstr "Hash del cambio"
+
+#. module: bo_supplier_automation
+msgid "Classification returned by AI/XML used to select the purchase journal."
+msgstr "Clasificación devuelta por IA/XML usada para elegir el diario de compra."
+
+#. module: bo_supplier_automation
+msgid ""
+"Currency %s exists but is not active. Activate it before processing th"
+"is document."
+msgstr ""
+"La moneda %s existe pero no está activa. Actívela antes de procesar es"
+"te documento."
+
+#. module: bo_supplier_automation
+msgid ""
+"Currency %s is not available in the system. Activate it in Accounting "
+"or correct the document."
+msgstr ""
+"La moneda %s no está disponible en el sistema. Actívela en Contabilida"
+"d o corrija el documento."
+
+#. module: bo_supplier_automation
+msgid "DIAN Ack"
+msgstr "Acuse DIAN"
+
+#. module: bo_supplier_automation
+msgid "DIAN Ack Failed"
+msgstr "Acuse DIAN fallido"
+
+#. module: bo_supplier_automation
+msgid "DIAN acknowledgment failed. Document pending manual review."
+msgstr "Falló el acuse DIAN. Documento pendiente de revisión manual."
+
+#. module: bo_supplier_automation
+msgid "DIAN acknowledgment failed. Document pending manual review.<br/>%s"
+msgstr "Falló el acuse DIAN. Documento pendiente de revisión manual.<br/>%s"
+
+#. module: bo_supplier_automation
+msgid ""
+"Disabled by default. After creating the vendor bill, call Gemini again"
+" as an independent auditor. Notes are stored separately from the accou"
+"nting agent analysis."
+msgstr ""
+"Desactivado por defecto. Tras crear la factura de proveedor, vuelve a "
+"llamar a Gemini como auditor independiente. Las notas se guardan apart"
+"e del análisis del agente contable."
+
+#. module: bo_supplier_automation
+msgid ""
+"Disabled by default. Second Gemini call after the vendor bill is creat"
+"ed. Independent notes from the accounting agent."
+msgstr ""
+"Desactivado por defecto. Segunda llamada a Gemini tras crear la factur"
+"a. Notas independientes del agente contable."
+
+#. module: bo_supplier_automation
+msgid "Document extraction + tax expert for %s"
+msgstr "Extracción de documento + experto fiscal para %s"
+
+#. module: bo_supplier_automation
+msgid "Duplicate document for company %s."
+msgstr "Documento duplicado para la compañía %s."
+
+#. module: bo_supplier_automation
+msgid "Estimated Cost (USD)"
+msgstr "Costo estimado (USD)"
+
+#. module: bo_supplier_automation
+msgid "Evaluating PDF with Gemini: <b>%s</b>"
+msgstr "Evaluando PDF con Gemini: <b>%s</b>"
+
+#. module: bo_supplier_automation
+msgid "Extracted from ZIP: %s"
+msgstr "Extraído del ZIP: %s"
+
+#. module: bo_supplier_automation
+msgid ""
+"Fallback product when no match is found in the vendor product name/cod"
+"e (Purchase tab → Vendor pricelist)."
+msgstr ""
+"Producto de respaldo cuando no hay coincidencia en nombre/código del p"
+"roducto del proveedor (pestaña Compra → Lista de precios del proveedor"
+")."
+
+#. module: bo_supplier_automation
+msgid ""
+"Fallback product when no vendor product match is found on invoice line"
+"s."
+msgstr ""
+"Producto de respaldo cuando no hay coincidencia de producto del provee"
+"dor en las líneas de factura."
+
+#. module: bo_supplier_automation
+msgid "Field Label"
+msgstr "Etiqueta del campo"
+
+#. module: bo_supplier_automation
+msgid "Flagged by auditor"
+msgstr "Marcado por el auditor"
+
+#. module: bo_supplier_automation
+msgid "Flagged by auditor."
+msgstr "Marcado por el auditor."
+
+#. module: bo_supplier_automation
+msgid "Gemini API Key is not configured."
+msgstr "La clave API de Gemini no está configurada."
+
+#. module: bo_supplier_automation
+msgid "Gemini API error (%s): %s"
+msgstr "Error de la API de Gemini (%s): %s"
+
+#. module: bo_supplier_automation
+msgid "Gemini Cost by Day"
+msgstr "Costo Gemini por día"
+
+#. module: bo_supplier_automation
+msgid "Gemini Estimated Cost"
+msgstr "Costo estimado de Gemini"
+
+#. module: bo_supplier_automation
+msgid "Gemini Logs"
+msgstr "Registros de Gemini"
+
+#. module: bo_supplier_automation
+msgid ""
+"Gemini models updated.\n"
+"Created: %(created)s\n"
+"Updated: %(updated)s (reactivated: %(reactivated)s)\n"
+"Deactivated (no longer returned by API): %(deactivated)s\n"
+"Active model in settings: %(model)s"
+msgstr ""
+"Modelos Gemini actualizados.\n"
+"Creados: %(created)s\n"
+"Actualizados: %(updated)s (reactivados: %(reactivated)s)\n"
+"Desactivados (ya no los devuelve la API): %(deactivated)s\n"
+"Modelo activo en ajustes: %(model)s"
+
+#. module: bo_supplier_automation
+msgid ""
+"Gemini no respondió en %(timeout)s segundos tras 3 intentos. Suba el t"
+"imeout en Ajustes → Contabilidad → Supplier Automation → Gemini timeou"
+"t, o reprocese más tarde."
+msgstr ""
+"Gemini no respondió en %(timeout)s segundos tras 3 intentos. Suba el t"
+"imeout en Ajustes → Contabilidad → Supplier Automation → Gemini timeou"
+"t, o reprocese más tarde."
+
+#. module: bo_supplier_automation
+msgid "Gemini returned invalid JSON: %s"
+msgstr "Gemini devolvió JSON inválido: %s"
+
+#. module: bo_supplier_automation
+msgid "HTTP Status Code"
+msgstr "Código de estado HTTP"
+
+#. module: bo_supplier_automation
+msgid ""
+"HTTP timeout for Gemini API calls. Increase for large PDFs or heavy ta"
+"x catalogs (default 240)."
+msgstr ""
+"Timeout HTTP de las llamadas a Gemini. Auméntelo para PDF grandes o ca"
+"tálogos de impuestos pesados (por defecto 240)."
+
+#. module: bo_supplier_automation
+msgid ""
+"Independent analysis from the accounting agent that created the bill. "
+"The auditor writes in Auditor Verification Notes, not here."
+msgstr ""
+"Análisis independiente del agente contable que creó la factura. El aud"
+"itor escribe en Notas de verificación del auditor, no aquí."
+
+#. module: bo_supplier_automation
+msgid ""
+"Independent prompt for auditor verification. Empty = built-in default."
+msgstr ""
+"Prompt independiente para la verificación del auditor. Vacío = valor p"
+"redeterminado integrado."
+
+#. module: bo_supplier_automation
+msgid "Invalid XML structure: %s"
+msgstr "Estructura XML inválida: %s"
+
+#. module: bo_supplier_automation
+msgid "Invoice Line"
+msgstr "Línea de factura"
+
+#. module: bo_supplier_automation
+msgid "Mail Processing Metrics"
+msgstr "Métricas de procesamiento de correo"
+
+#. module: bo_supplier_automation
+msgid ""
+"Main prompt sent with each PDF. Leave empty to use the built-in defaul"
+"t."
+msgstr ""
+"Prompt principal enviado con cada PDF. Déjelo vacío para usar el prede"
+"terminado integrado."
+
+#. module: bo_supplier_automation
+msgid "NIT / Tax ID"
+msgstr "NIT / Identificación fiscal"
+
+#. module: bo_supplier_automation
+msgid "New Value"
+msgstr "Valor nuevo"
+
+#. module: bo_supplier_automation
+msgid "No observations."
+msgstr "Sin observaciones."
+
+#. module: bo_supplier_automation
+msgid "Number of emails processed per cron run (1-20)."
+msgstr "Cantidad de correos procesados por ejecución del cron (1-20)."
+
+#. module: bo_supplier_automation
+msgid "Optional. Auditor role. Empty = built-in default."
+msgstr "Opcional. Rol del auditor. Vacío = predeterminado integrado."
+
+#. module: bo_supplier_automation
+msgid "Optional. Independent auditor prompt. Empty = built-in default."
+msgstr "Opcional. Prompt independiente del auditor. Vacío = predeterminado integrado."
+
+#. module: bo_supplier_automation
+msgid ""
+"Optional. Main prompt sent with each PDF. Empty = built-in default."
+msgstr ""
+"Opcional. Prompt principal enviado con cada PDF. Vacío = predeterminad"
+"o integrado."
+
+#. module: bo_supplier_automation
+msgid ""
+"Optional. System role for PDF extraction. Empty = built-in default."
+msgstr ""
+"Opcional. Rol de sistema para extracción de PDF. Vacío = predeterminad"
+"o integrado."
+
+#. module: bo_supplier_automation
+msgid ""
+"Per company. Journal used for documento soporte and cuentas de cobro. "
+"Switch company to configure another one."
+msgstr ""
+"Por empresa. Diario usado para documento soporte y cuentas de cobro. C"
+"ambie de compañía para configurar otra."
+
+#. module: bo_supplier_automation
+msgid ""
+"Per company. Journal used when the document is a vendor invoice (factu"
+"ra). Switch company to configure another one."
+msgstr ""
+"Por empresa. Diario usado cuando el documento es una factura de provee"
+"dor. Cambie de compañía para configurar otra."
+
+#. module: bo_supplier_automation
+msgid "Previous Value"
+msgstr "Valor anterior"
+
+#. module: bo_supplier_automation
+msgid "Processing by Date"
+msgstr "Procesamiento por fecha"
+
+#. module: bo_supplier_automation
+msgid "Processing by Status"
+msgstr "Procesamiento por estado"
+
+#. module: bo_supplier_automation
+msgid "Purchase journal used for documento soporte and cuentas de cobro."
+msgstr "Diario de compra usado para documento soporte y cuentas de cobro."
+
+#. module: bo_supplier_automation
+msgid "Purchase journal used when the document is classified as an invoice (factura)."
+msgstr "Diario de compra usado cuando el documento se clasifica como factura."
+
+#. module: bo_supplier_automation
+msgid "Purchase order %s already has a processed vendor bill."
+msgstr "La orden de compra %s ya tiene una factura de proveedor procesada."
+
+#. module: bo_supplier_automation
+msgid "Purchase order %s is not confirmed."
+msgstr "La orden de compra %s no está confirmada."
+
+#. module: bo_supplier_automation
+msgid "Queue incoming emails for batch processing via cron."
+msgstr "Encolar correos entrantes para procesamiento por lotes vía cron."
+
+#. module: bo_supplier_automation
+msgid "Received Date"
+msgstr "Fecha de recepción"
+
+#. module: bo_supplier_automation
+msgid "Receiver company was not found by NIT (%(vat)s) nor by name (%(name)s)."
+msgstr "No se encontró la compañía receptora por NIT (%(vat)s) ni por nombre (%(name)s)."
+
+#. module: bo_supplier_automation
+msgid "Request Summary"
+msgstr "Resumen de la solicitud"
+
+#. module: bo_supplier_automation
+msgid "Response Summary"
+msgstr "Resumen de la respuesta"
+
+#. module: bo_supplier_automation
+msgid "Review change log #%s (%s): %s"
+msgstr "Revisar bitácora de cambios #%s (%s): %s"
+
+#. module: bo_supplier_automation
+msgid "Send RADIAN event 030 via Jorels when XML invoices are processed."
+msgstr "Enviar evento RADIAN 030 vía Jorels cuando se procesen facturas XML."
+
+#. module: bo_supplier_automation
+msgid "Set when the auditor AI marks this change as potentially wrong."
+msgstr "Se marca cuando la IA auditora indica que este cambio puede ser incorrecto."
+
+#. module: bo_supplier_automation
+msgid "Source document(s) from the supplier email were attached (priority selection): %(names)s."
+msgstr "Se adjuntó(aron) el/los documento(s) origen del correo del proveedor (selección por prioridad): %(names)s."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+#, python-format
+msgid "Several documents found. Preferring <b>%(chosen)s</b> by configured filename priorities%(labels)s. Other file(s): %(others)s"
+msgstr "Se encontraron varios documentos. Se prefiere <b>%(chosen)s</b> según las prioridades de nombre configuradas%(labels)s. Otro(s) archivo(s): %(others)s"
+
+#. module: bo_supplier_automation
+msgid "Success Rate (%)"
+msgstr "Tasa de éxito (%)"
+
+#. module: bo_supplier_automation
+msgid "Suggested adjustments:"
+msgstr "Ajustes sugeridos:"
+
+#. module: bo_supplier_automation
+msgid "Supplier %s"
+msgstr "Proveedor %s"
+
+#. module: bo_supplier_automation
+msgid "Supplier Automation Dashboard"
+msgstr "Tablero de Automatización de Proveedores"
+
+#. module: bo_supplier_automation
+msgid ""
+"Supplier NIT on the document (%(doc)s) does not match the purchase ord"
+"er vendor (%(po)s)."
+msgstr ""
+"El NIT del proveedor en el documento (%(doc)s) no coincide con el prov"
+"eedor de la orden de compra (%(po)s)."
+
+#. module: bo_supplier_automation
+msgid "Synonym Name"
+msgstr "Nombre sinónimo"
+
+#. module: bo_supplier_automation
+msgid ""
+"System role for PDF extraction. Leave empty to use the built-in defaul"
+"t."
+msgstr ""
+"Rol de sistema para extracción de PDF. Déjelo vacío para usar el prede"
+"terminado integrado."
+
+#. module: bo_supplier_automation
+msgid ""
+"System role for the second (auditor) Gemini call. Empty = built-in def"
+"ault."
+msgstr ""
+"Rol de sistema para la segunda llamada (auditor) a Gemini. Vacío = pre"
+"determinado integrado."
+
+#. module: bo_supplier_automation
+msgid "Tax expert review for %s"
+msgstr "Revisión del experto fiscal para %s"
+
+#. module: bo_supplier_automation
+msgid "Tax identification number used for routing incoming documents."
+msgstr "Número de identificación fiscal usado para enrutar documentos entrantes."
+
+#. module: bo_supplier_automation
+msgid ""
+"The document belongs to company %(doc)s but purchase order %(po)s is f"
+"or %(company)s."
+msgstr ""
+"El documento pertenece a la compañía %(doc)s pero la orden de compra %"
+"(po)s es de %(company)s."
+
+#. module: bo_supplier_automation
+msgid "Tokens Used"
+msgstr "Tokens usados"
+
+#. module: bo_supplier_automation
+msgid "True when this row was created or refreshed by Update Gemini Models."
+msgstr "Verdadero cuando esta fila se creó o actualizó con Actualizar modelos Gemini."
+
+#. module: bo_supplier_automation
+msgid ""
+"Unidad de Valor Tributario for the current year (e.g. 49799 for 2026)."
+" Used in Gemini tax prompts so withholdings apply only above the UVT t"
+"hreshold."
+msgstr ""
+"Unidad de Valor Tributario del año en curso (p. ej. 49799 para 2026). "
+"Se usa en los prompts fiscales de Gemini para que las retenciones apli"
+"quen solo por encima del umbral UVT."
+
+#. module: bo_supplier_automation
+msgid ""
+"Unidad de Valor Tributario of the current year. Used so Gemini applies"
+" withholdings only above the UVT minimum (e.g. 40 UVT for fees)."
+msgstr ""
+"Unidad de Valor Tributario del año en curso. Sirve para que Gemini apl"
+"ique retenciones solo por encima del mínimo UVT (p. ej. 40 UVT en hono"
+"rarios)."
+
+#. module: bo_supplier_automation
+msgid ""
+"Vendor bill <a href=\"#\" data-oe-model=\"account.move\" data-oe-id=\""
+"%s\">%s</a> created from the supplier portal for this purchase order."
+msgstr ""
+"Factura de proveedor <a href=\"#\" data-oe-model=\"account.move\" data"
+"-oe-id=\"%s\">%s</a> creada desde el portal del proveedor para esta or"
+"den de compra."
+
+#. module: bo_supplier_automation
+msgid ""
+"Vendor bill <a href=\"#\" data-oe-model=\"account.move\" data-oe-id=\""
+"%s\">%s</a> created successfully."
+msgstr ""
+"Factura de proveedor <a href=\"#\" data-oe-model=\"account.move\" data"
+"-oe-id=\"%s\">%s</a> creada correctamente."
+
+#. module: bo_supplier_automation
+msgid ""
+"When enabled, emails are processed only if a confirmed purchase order "
+"is found in the XML OrderReference or the email subject. Portal upload"
+"s always require a purchase order."
+msgstr ""
+"Si está activo, los correos solo se procesan si hay una orden de compr"
+"a confirmada en el OrderReference del XML o en el asunto. Las cargas d"
+"el portal siempre requieren una orden de compra."
+
+#. module: bo_supplier_automation
+msgid ""
+"ZIP inspected but <b>no PDF or image</b> was found to extract.<br/>ZIP"
+" contents:<ul>%(contents)s</ul>"
+msgstr ""
+"ZIP inspeccionado pero <b>no se encontró PDF ni imagen</b> para extrae"
+"r.<br/>Contenido del ZIP:<ul>%(contents)s</ul>"
+
+#. module: bo_supplier_automation
+msgid ""
+"ZIP processed: extracted <b>%(count)s</b> document(s) for audit/evalua"
+"tion: %(files)s.<br/>Source ZIP contents:<ul>%(contents)s</ul>"
+msgstr ""
+"ZIP procesado: se extrajeron <b>%(count)s</b> documento(s) para audito"
+"ría/evaluación: %(files)s.<br/>Contenido del ZIP origen:<ul>%(contents"
+")s</ul>"
+
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_auto_dian_ack
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Create DIAN Acknowledgment (Jorels)"
+msgstr "Crear acuse DIAN (Jorels)"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_config_settings__supplier_automation_auto_dian_ack
+msgid "When processing a Colombian electronic invoice with CUFE, create RADIAN event 030 (receipt acknowledgment) in draft. Does not send it to DIAN unless automatic validation is also enabled."
+msgstr "Al procesar una factura electrónica colombiana con CUFE, crea el evento RADIAN 030 (acuse de recibo) en borrador. No lo envía a la DIAN salvo que también esté activa la validación automática."
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Create DIAN Acknowledgment"
+msgstr "Crear acuse DIAN"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_res_config_settings__supplier_automation_auto_dian_ack_validate
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Validate DIAN Acknowledgment automatically"
+msgstr "Validar acuse DIAN automáticamente"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,help:bo_supplier_automation.field_res_config_settings__supplier_automation_auto_dian_ack_validate
+msgid "If enabled together with Create DIAN Acknowledgment, post the RADIAN 030 and send it to DIAN automatically. If disabled, the event stays in draft for manual validation."
+msgstr "Si está activo junto con Crear acuse DIAN, publica el RADIAN 030 y lo envía a la DIAN automáticamente. Si está desactivado, el evento queda en borrador para validación manual."
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "If enabled, post and send RADIAN 030 to DIAN after creating it. If disabled, leave the acknowledgment in draft for manual validation."
+msgstr "Si está activo, publica y envía el RADIAN 030 a la DIAN después de crearlo. Si está desactivado, deja el acuse en borrador para validación manual."
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Create RADIAN event 030 in draft when a Colombian electronic invoice with CUFE is processed. Does not send it to DIAN by itself."
+msgstr "Crea el evento RADIAN 030 en borrador al procesar una factura electrónica colombiana con CUFE. Por sí solo no lo envía a la DIAN."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_jorels.py:0
+msgid "DIAN receipt acknowledgment (event 030) created in <b>draft</b>. Automatic validation is disabled; post and validate it manually in Jorels / RADIAN."
+msgstr "Acuse de recibo DIAN (evento 030) creado en <b>borrador</b>. La validación automática está desactivada; publíquelo y valídelo manualmente en Jorels / RADIAN."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Document uploaded from the supplier portal. Pending manual review."
+msgstr "Documento cargado desde el portal del proveedor. Pendiente de revisión manual."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Support document / fee account (cuenta de cobro) received. Pending manual review."
+msgstr "Documento soporte / cuenta de cobro recibido. Pendiente de revisión manual."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Document received via Supplier Automation. Pending manual review."
+msgstr "Documento recibido por Automatización de Proveedores. Pendiente de revisión manual."
+
+
+#. module: bo_supplier_automation
+#: model:res.groups,name:bo_supplier_automation.group_bo_supplier_automation_send_manual_review
+msgid "Send bill to Manual Review"
+msgstr "Enviar factura a Revisión manual"
+
+#. module: bo_supplier_automation
+#: model:res.groups,comment:bo_supplier_automation.group_bo_supplier_automation_send_manual_review
+msgid "Allows moving vendor bills from Draft to Pending Manual Review."
+msgstr "Permite pasar facturas de proveedor de Borrador a Pendiente revisión manual."
+
+#. module: bo_supplier_automation
+#: model:res.groups,name:bo_supplier_automation.group_bo_supplier_automation_reset_draft
+msgid "Reset invoice to Draft"
+msgstr "Restablecer factura a Borrador"
+
+#. module: bo_supplier_automation
+#: model:res.groups,comment:bo_supplier_automation.group_bo_supplier_automation_reset_draft
+msgid "Allows resetting a customer or vendor invoice back to Draft from any state. Without this group, posted invoices and invoices in other states cannot be reset to Draft. Cancelled invoices keep the standard reset."
+msgstr "Permite restablecer una factura de cliente o proveedor a Borrador desde cualquier estado. Sin este grupo no se puede devolver a Borrador una factura publicada ni una factura en otro estado. Las facturas canceladas conservan el restablecimiento estándar."
+
+#. module: bo_supplier_automation
+#: model:ir.actions.server,name:bo_supplier_automation.action_server_bo_sa_set_manual_review
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_account_move_form_inherit_supplier_automation
+msgid "Send to Manual Review"
+msgstr "Enviar a revisión manual"
+
+#. module: bo_supplier_automation
+#: model:ir.actions.server,name:bo_supplier_automation.action_server_bo_sa_reset_to_draft
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_account_move_form_inherit_supplier_automation
+msgid "Reset to Draft"
+msgstr "Restablecer a borrador"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.view_account_move_form_inherit_supplier_automation
+msgid "Reset this posted invoice to Draft?"
+msgstr "¿Restablecer esta factura publicada a borrador?"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/account_move.py:0
+msgid "You do not have permission to send bills to Manual Review. Ask an administrator to grant the group \"Supplier Automation / Send bill to Manual Review\"."
+msgstr "No tiene permiso para enviar facturas a Revisión manual. Pida a un administrador el grupo \"Automatización de Proveedores / Enviar factura a Revisión manual\"."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/account_move.py:0
+msgid "You do not have permission to reset invoices to Draft. Ask an administrator to grant the group \"Supplier Automation / Reset invoice to Draft\"."
+msgstr "No tiene permiso para restablecer facturas a Borrador. Pida a un administrador el grupo \"Automatización de Proveedores / Restablecer factura a Borrador\"."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/account_move.py:0
+msgid "Only draft vendor bills linked to Supplier Automation can be sent to Manual Review."
+msgstr "Solo facturas de proveedor en borrador vinculadas a Automatización de Proveedores pueden enviarse a Revisión manual."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/account_move.py:0
+msgid "Only invoices that are not already in Draft can be reset to Draft."
+msgstr "Solo se pueden restablecer a Borrador las facturas que todavía no están en Borrador."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/account_move.py:0
+msgid "Moved to <b>Pending Manual Review</b> by %(user)s."
+msgstr "Pasada a <b>Pendiente revisión manual</b> por %(user)s."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/account_move.py:0
+msgid "Reset to <b>Draft</b> by %(user)s."
+msgstr "Restablecida a <b>Borrador</b> por %(user)s."
+
+#. module: bo_supplier_automation
+#: model:ir.actions.act_window,name:bo_supplier_automation.action_bo_supplier_automation_document_name_priority
+#: model:ir.ui.menu,name:bo_supplier_automation.menu_bo_supplier_automation_document_name_priority
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Document Filename Priorities"
+msgstr "Prioridades de nombre de documento"
+
+#. module: bo_supplier_automation
+#: model_terms:ir.ui.view,arch_db:bo_supplier_automation.res_config_settings_view_form_inherit_supplier_automation
+msgid "Configure priority names"
+msgstr "Configurar nombres prioritarios"
+
+#. module: bo_supplier_automation
+#: model:ir.model,name:bo_supplier_automation.model_bo_supplier_automation_document_name_priority
+msgid "Document Filename Priority"
+msgstr "Prioridad de nombre de documento"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_document_name_priority__name
+msgid "Keyword"
+msgstr "Palabra clave"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_document_name_priority__priority
+msgid "Priority"
+msgstr "Prioridad"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields,field_description:bo_supplier_automation.field_bo_supplier_automation_document_name_priority__match_mode
+msgid "Match mode"
+msgstr "Modo de coincidencia"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_document_name_priority__match_mode__contains
+msgid "Contains"
+msgstr "Contiene"
+
+#. module: bo_supplier_automation
+#: model:ir.model.fields.selection,name:bo_supplier_automation.selection__bo_supplier_automation_document_name_priority__match_mode__whole_word
+msgid "Whole word"
+msgstr "Palabra completa"
+
+#. module: bo_supplier_automation
+#: model:ir.model.constraint,message:bo_supplier_automation.constraint_bo_supplier_automation_document_name_priority_name_uniq
+msgid "This priority keyword already exists."
+msgstr "Esta palabra clave de prioridad ya existe."
+
+#. module: bo_supplier_automation
+#: model:bo.supplier.automation.mail.fail.reason,name:bo_supplier_automation.fail_reason_supplier_not_found
+msgid "Supplier not found (vendor is not created automatically)"
+msgstr "Proveedor no encontrado (no se crea el proveedor automáticamente)"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Matching trace:<br/>%s"
+msgstr "Traza de coincidencia:<br/>%s"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+#, python-format
+msgid "Assigned by document number match (document=%(doc)s → Odoo VAT=%(vat)s)."
+msgstr "Asignado por coincidencia de número de documento (documento=%(doc)s → NIT/VAT Odoo=%(vat)s)."
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "Document number / NIT"
+msgstr "Número de documento / NIT"
+
+#. module: bo_supplier_automation
+#: code:addons/bo_supplier_automation/models/bo_supplier_automation_processor.py:0
+msgid "<b>Supplier assignment</b>: %s"
+msgstr "<b>Asignación de proveedor</b>: %s"

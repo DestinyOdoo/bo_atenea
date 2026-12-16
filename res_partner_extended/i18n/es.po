@@ -1,0 +1,310 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* res_partner_extended
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-27 12:00+0000\n"
+"PO-Revision-Date: 2026-01-27 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: es\n"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__contact_person_id
+msgid "Contact Person"
+msgstr "Persona de contacto"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__supplier_contact_phone
+msgid "Supplier Contact Phone"
+msgstr "Teléfono"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__entry_date
+msgid "Entry Date"
+msgstr "Fecha de ingreso"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__product_service_id
+msgid "Product/Service"
+msgstr "Producto/Servicio"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__quality_rating
+msgid "Quality"
+msgstr "Calidad"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__price_rating
+msgid "Price"
+msgstr "Precio"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__customer_service_rating
+msgid "Customer Service"
+msgstr "Servicio al cliente"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__warranty_rating
+msgid "Warranty"
+msgstr "Garantía"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__delivery_rating
+msgid "Delivery"
+msgstr "Entrega"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__total_score
+msgid "Total Score"
+msgstr "Puntaje Total"
+
+#. module: res_partner_extended
+#: model_terms:ir.ui.view,arch_db:res_partner_extended.res_partner_form_view_extended_supplier_info
+msgid "Extended Supplier Information"
+msgstr "Información Extendida del Proveedor"
+
+#. module: res_partner_extended
+#: model_terms:ir.ui.view,arch_db:res_partner_extended.res_partner_form_view_extended_supplier_info
+msgid "Supplier Information"
+msgstr "Información proveedor"
+
+#. module: res_partner_extended
+#: model_terms:ir.ui.view,arch_db:res_partner_extended.res_partner_form_view_extended_supplier_info
+msgid "Supplier Selection Evaluation"
+msgstr "Evaluación de selección del proveedor"
+
+#. module: res_partner_extended
+#: code:addons/res_partner_extended/models/res_partner.py:0
+#, python-format
+msgid "The rating \"%(field)s\" must be between 0 and 10."
+msgstr "La calificación \"%(field)s\" debe estar entre 0 y 10."
+
+#. module: res_partner_extended
+#: code:addons/res_partner_extended/models/res_partner.py:0
+msgid "Total Score cannot be greater than 50."
+msgstr "El Puntaje Total no puede ser mayor a 50."
+
+# --- Section: Supplier Type ---
+#. module: res_partner_extended
+#: model_terms:ir.ui.view,arch_db:res_partner_extended.res_partner_form_view_extended_supplier_info
+msgid "Supplier Type"
+msgstr "Tipo de proveedor"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__supplier_type_id
+msgid "Supplier Type"
+msgstr "Tipo de proveedor"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__register
+msgid "Register"
+msgstr "Registro"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__register
+msgid "Supplier Status"
+msgstr "Registro"
+
+#. module: res_partner_extended
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__register__ok
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner_supplier_evaluation__state__ok
+msgid "OK"
+msgstr "OK"
+
+#. module: res_partner_extended
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__register__pending_documents
+msgid "Pending Documents"
+msgstr "Pendiente Documentos"
+
+#. module: res_partner_extended
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__register__pending_review
+msgid "Pending Review"
+msgstr "Pendiente Revisar"
+
+# --- Section: Supplier Evaluations ---
+#. module: res_partner_extended
+#: model_terms:ir.ui.view,arch_db:res_partner_extended.res_partner_form_view_extended_supplier_info
+msgid "Supplier Evaluations"
+msgstr "Evaluaciones de Proveedor"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__supplier_evaluation_ids
+msgid "Supplier Evaluations"
+msgstr "Evaluaciones de Proveedor"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner_supplier_evaluation__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner_supplier_evaluation__score
+msgid "Score"
+msgstr "Puntaje"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner_supplier_evaluation__state
+msgid "State"
+msgstr "Estado"
+
+#. module: res_partner_extended
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner_supplier_evaluation__state__pending_send
+msgid "Pending Send"
+msgstr "Pendiente envio"
+
+#. module: res_partner_extended
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner_supplier_evaluation__state__pending_do
+msgid "Pending Do"
+msgstr "Pendiente realizar"
+
+#. module: res_partner_extended
+#: code:addons/res_partner_extended/models/supplier_evaluation.py:0
+msgid "Score must be between 0 and 100."
+msgstr "El puntaje debe estar entre 0 y 100."
+
+#. module: res_partner_extended
+#: code:addons/res_partner_extended/models/supplier_evaluation.py:0
+msgid "When score is set, state must be OK."
+msgstr "Si el campo puntaje está lleno debe quedar en estado OK."
+
+# --- Section: Documents ---
+#. module: res_partner_extended
+#: model_terms:ir.ui.view,arch_db:res_partner_extended.res_partner_form_view_extended_supplier_info
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__confidentiality_agreement
+msgid "Confidentiality Agreement"
+msgstr "Acuerdo de confidencialidad"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__personal_data_authorization
+msgid "Personal Data Authorization"
+msgstr "Autorización tratamiento de datos personales"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__rut_status
+msgid "RUT"
+msgstr "RUT"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__chamber_of_commerce_status
+msgid "Chamber of Commerce"
+msgstr "Cámara de comercio"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__legal_representative_id_status
+msgid "Legal Representative ID"
+msgstr "Cédula representa legal"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__bank_certification_status
+msgid "Bank Certification"
+msgstr "Certificación Bancaria"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner__contract_service_order_type_id
+msgid "Contract/Service Order Type"
+msgstr "Contrato/Orden de servicio (tipo)"
+
+#. module: res_partner_extended
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__confidentiality_agreement__n_a
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__personal_data_authorization__n_a
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__rut_status__n_a
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__chamber_of_commerce_status__n_a
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__legal_representative_id_status__n_a
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__bank_certification_status__n_a
+msgid "N/A"
+msgstr "N/A"
+
+#. module: res_partner_extended
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__confidentiality_agreement__ok
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__personal_data_authorization__ok
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__rut_status__ok
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__chamber_of_commerce_status__ok
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__legal_representative_id_status__ok
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__bank_certification_status__ok
+msgid "Ok"
+msgstr "Ok"
+
+#. module: res_partner_extended
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__confidentiality_agreement__pending_signature
+#: model:ir.model.fields.selection,name:res_partner_extended.selection__res_partner__personal_data_authorization__pending_signature
+msgid "Pending Signature"
+msgstr "Pendiente de firma"
+
+# --- Models: supplier type, supplier evaluation, contract service order type ---
+#. module: res_partner_extended
+#: model:ir.model,name:res_partner_extended.model_res_partner_supplier_type
+msgid "Supplier Type"
+msgstr "Tipo de proveedor"
+
+#. module: res_partner_extended
+#: model:ir.model,name:res_partner_extended.model_res_partner_supplier_evaluation
+msgid "Supplier Evaluation"
+msgstr "Evaluación de proveedor"
+
+#. module: res_partner_extended
+#: model:ir.model,name:res_partner_extended.model_res_partner_contract_service_type
+msgid "Contract / Service Order Type"
+msgstr "Contrato/Orden de servicio"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner_supplier_type__name
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner_contract_service_type__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner_supplier_type__description
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner_contract_service_type__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner_supplier_evaluation__partner_id
+msgid "Partner"
+msgstr "Contacto"
+
+# Default contract/service order type record names (data)
+#. module: res_partner_extended
+#: model:ir.model.fields,field_description:res_partner_extended.field_res_partner_contract_service_type__name
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: res_partner_extended
+msgid "Service Order"
+msgstr "Orden de servicio"
+
+#. module: res_partner_extended
+msgid "Online License"
+msgstr "Licencia online"
+
+#. module: res_partner_extended
+#: model:ir.module.category,name:res_partner_extended.module_category_partner_document_types
+msgid "Partner Document Types"
+msgstr "Tipos de documento del contacto"
+
+#. module: res_partner_extended
+#: model:ir.module.category,description:res_partner_extended.module_category_partner_document_types
+msgid "Permissions to manage identification / document types on contacts."
+msgstr "Permisos para gestionar los tipos de identificación / documento en contactos."
+
+#. module: res_partner_extended
+#: model:res.groups,name:res_partner_extended.group_manage_document_types
+msgid "Manage Document Types"
+msgstr "Gestionar tipos de documento"
+
+#. module: res_partner_extended
+#: model:res.groups,comment:res_partner_extended.group_manage_document_types
+msgid "Allows creating, editing and deleting identification document types (Contacts → Configuration → Identification Type)."
+msgstr "Permite crear, editar y eliminar tipos de documento de identificación (Contactos → Configuración → Tipo de identificación)."

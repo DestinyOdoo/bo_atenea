@@ -1,0 +1,43 @@
+<odoo>
+    <record id="helpdesk_ticket_view_form_inherit" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.view.form.inherit</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group/field[@name='team_id']" position="after">
+                <field name="approver_id"/>
+                <field name="is_check"/>
+                <field name="external_team_id"
+                       options="{'no_create': True}" invisible="not is_check"/>
+                <field name="external_team_leader_id" readonly="1" invisible="not is_check"/>
+                <field name="external_team_id_vendor_ids" invisible="1"/>
+                <field name="external_team_member_id"
+                       invisible="not is_check"
+                       domain="[('id', 'in', external_team_id_vendor_ids)]"
+                       options="{'no_create': True}"/>
+                <field name="ticket_attachments" widget="many2many_binary"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_send_notification_team_leader"
+                        type="object" string="Send Email External Team leader"
+                        invisible="not is_check"
+                />
+
+                <button name="action_send_notification_team_member"
+                        type="object" string="Send Email To External Team Member"
+                        invisible="not is_check"
+                />
+            </xpath>
+        </field>
+    </record>
+    <record id="helpdesk_stage_form_inherit" model="ir.ui.view">
+        <field name="name">helpdesk.stage.form.inherit</field>
+        <field name="model">helpdesk.stage</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_stage_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group/field[@name='team_ids']" position="after">
+                <field name="stage_is_approved"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

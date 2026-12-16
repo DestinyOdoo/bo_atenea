@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inject supplier-portal redirect so Sign skips the thank-you dialog. -->
+    <template id="sign_doc_sign_supplier_portal_redirect" inherit_id="sign._doc_sign">
+        <xpath expr="//input[@id='o_sign_input_optional_redirect_url']" position="before">
+            <t t-set="supplier_portal_redirect"
+               t-value="sign_request._get_supplier_portal_redirect_url()"/>
+        </xpath>
+        <xpath expr="//input[@id='o_sign_input_optional_redirect_url']" position="attributes">
+            <attribute name="t-att-value">supplier_portal_redirect or sign_request.template_id.redirect_url</attribute>
+        </xpath>
+        <xpath expr="//input[@id='o_sign_input_optional_redirect_url_text']" position="attributes">
+            <attribute name="t-att-value">supplier_portal_redirect and 'Volver a documentación' or sign_request.template_id.redirect_url_text</attribute>
+        </xpath>
+        <xpath expr="//input[@id='o_sign_input_optional_redirect_url_text']" position="after">
+            <input t-if="supplier_portal_redirect"
+                   id="o_sign_supplier_portal_auto_redirect"
+                   type="hidden"
+                   t-att-value="supplier_portal_redirect"/>
+        </xpath>
+    </template>
+
+</odoo>

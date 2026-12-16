@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mail_template_applicant_offer_sign" model="mail.template">
+        <field name="name">Applicant: offer signature invitation</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Oferta laboral para firma — {{ object.job_id.name or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_from or object.partner_id.email or '' }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola <t t-out="object.partner_name or object.partner_id.name or ''"/>,</p>
+                <p>
+                    Tenemos una oferta laboral para el cargo
+                    <strong t-out="object.job_id.name or ''"/>.
+                    Revísela y fírmela en Odoo con el siguiente enlace:
+                </p>
+                <p>
+                    <a t-att-href="object._bo_hiring_offer_sign_url()"
+                       style="background-color:#714B67;color:#FFFFFF;padding:8px 16px;text-decoration:none;border-radius:4px;display:inline-block;">
+                        Firmar oferta
+                    </a>
+                </p>
+                <p>
+                    <a t-att-href="object._bo_hiring_offer_sign_url()"
+                       t-out="object._bo_hiring_offer_sign_url()"/>
+                </p>
+                <p>Si acepta la propuesta, firme el documento en un plazo no mayor a un (1) día.</p>
+            </div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or 'es_CO' }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+</odoo>

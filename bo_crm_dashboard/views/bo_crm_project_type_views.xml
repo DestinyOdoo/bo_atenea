@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_crm_project_type_tree" model="ir.ui.view">
+        <field name="name">bo.crm.project.type.tree</field>
+        <field name="model">bo.crm.project.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_crm_project_type_form" model="ir.ui.view">
+        <field name="name">bo.crm.project.type.form</field>
+        <field name="model">bo.crm.project.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="color" widget="color_picker"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_crm_project_type" model="ir.actions.act_window">
+        <field name="name">Project types</field>
+        <field name="res_model">bo.crm.project.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

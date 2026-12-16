@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vista formulario heredada para bancos -->
+    <record id="view_res_bank_form_inherit_payroll" model="ir.ui.view">
+        <field name="name">res.bank.form.inherit.payroll</field>
+        <field name="model">res.bank</field>
+        <field name="inherit_id" ref="base.view_res_bank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bic']" position="after">
+                <field name="bank_code" placeholder="Ej: 001, 007, etc."/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

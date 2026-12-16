@@ -1,0 +1,576 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bo_ws_google
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-24 18:00+0000\n"
+"PO-Revision-Date: 2026-03-24 18:00+0000\n"
+"Last-Translator: BackOffice SAS\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bo_ws_google
+#: model:ir.module.category,name:bo_ws_google.module_category_bo_ws_google
+#: model:ir.ui.menu,name:bo_ws_google.menu_bo_ws_google_root
+msgid "Google Workspace"
+msgstr "Google Workspace"
+
+#. module: bo_ws_google
+#: model:ir.module.category,description:bo_ws_google.module_category_bo_ws_google
+msgid "Control de usuarios y grupos de Gmail / Workspace"
+msgstr "Control de usuarios y grupos de Gmail / Workspace"
+
+#. module: bo_ws_google
+#: model:res.groups,name:bo_ws_google.group_bo_ws_google_user
+msgid "Usuario"
+msgstr "Usuario"
+
+#. module: bo_ws_google
+#: model:res.groups,name:bo_ws_google.group_bo_ws_google_manager
+msgid "Administrador"
+msgstr "Administrador"
+
+#. module: bo_ws_google
+#: model:ir.model,name:bo_ws_google.model_bo_ws_google_group
+msgid "Grupos de Google Workspace / Gmail"
+msgstr "Grupos de Google Workspace / Gmail"
+
+#. module: bo_ws_google
+#: model:ir.model,name:bo_ws_google.model_bo_ws_google_log
+msgid "Registro de operaciones Google Workspace"
+msgstr "Registro de operaciones Google Workspace"
+
+#. module: bo_ws_google
+#: model:ir.model,name:bo_ws_google.model_bo_ws_google_service
+msgid "Servicio Google Workspace Directory API"
+msgstr "Servicio Google Workspace Directory API"
+
+#. module: bo_ws_google
+#: model:ir.model,name:bo_ws_google.model_bo_ws_google_change_password_wizard
+msgid "Asistente para Cambiar Contraseña de Gmail"
+msgstr "Asistente para Cambiar Contraseña de Gmail"
+
+#. module: bo_ws_google
+#: model:ir.model,name:bo_ws_google.model_hr_employee
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_hr_employee__gmail_account_created
+msgid "Cuenta Gmail Creada"
+msgstr "Cuenta Gmail Creada"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_hr_employee__gmail_user_id
+msgid "Google User ID"
+msgstr "ID de usuario Google"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_hr_employee__gmail_status
+msgid "Estado en Gmail"
+msgstr "Estado en Gmail"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__hr_employee__gmail_status__not_created
+msgid "Sin Cuenta"
+msgstr "Sin Cuenta"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__hr_employee__gmail_status__active
+msgid "Activo"
+msgstr "Activo"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__hr_employee__gmail_status__suspended
+msgid "Inactivo/Suspendido"
+msgstr "Inactivo/Suspendido"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_hr_employee__gmail_group_ids
+#: model:ir.ui.menu,name:bo_ws_google.menu_bo_ws_google_groups
+#: model:ir.actions.act_window,name:bo_ws_google.action_bo_ws_google_group
+msgid "Grupos de Gmail"
+msgstr "Grupos de Gmail"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_group__name
+msgid "Nombre del Grupo"
+msgstr "Nombre del Grupo"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_group__email
+msgid "Correo del Grupo"
+msgstr "Correo del Grupo"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,help:bo_ws_google.field_bo_ws_google_group__email
+msgid "Ejemplo: ventas@dominio.com"
+msgstr "Ejemplo: ventas@dominio.com"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_group__description
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_group_form
+msgid "Descripción"
+msgstr "Descripción"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_group__google_group_id
+msgid "ID Google Grupo"
+msgstr "ID Google Grupo"
+
+#. module: bo_ws_google
+#: model:ir.model.constraint,message:bo_ws_google.constraint_bo_ws_google_group_email_unique
+msgid "El correo del grupo debe ser único."
+msgstr "El correo del grupo debe ser único."
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_log__employee_id
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_change_password_wizard__employee_id
+msgid "Empleado"
+msgstr "Empleado"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_log__action_type
+msgid "Tipo de acción"
+msgstr "Tipo de acción"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__bo_ws_google_log__action_type__create
+msgid "Crear usuario"
+msgstr "Crear usuario"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__bo_ws_google_log__action_type__inactivate
+msgid "Suspender usuario"
+msgstr "Suspender usuario"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__bo_ws_google_log__action_type__reactivate
+msgid "Reactivar usuario"
+msgstr "Reactivar usuario"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__bo_ws_google_log__action_type__password
+msgid "Cambiar contraseña"
+msgstr "Cambiar contraseña"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__bo_ws_google_log__action_type__groups
+msgid "Sincronizar grupos"
+msgstr "Sincronizar grupos"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__bo_ws_google_log__action_type__sync_groups
+msgid "Sincronizar catálogo"
+msgstr "Sincronizar catálogo"
+
+#. module: bo_ws_google
+#: model:ir.model.fields.selection,name:bo_ws_google.selection__bo_ws_google_log__action_type__test_connection
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.res_config_settings_view_form_inherit_ws_google
+msgid "Probar conexión"
+msgstr "Probar conexión"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_log__detail
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_log_form
+msgid "Detalle"
+msgstr "Detalle"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_log__http_status
+msgid "HTTP Status"
+msgstr "Estado HTTP"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_log__error_message
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_log_form
+msgid "Error"
+msgstr "Error"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_log__success
+msgid "Éxito"
+msgstr "Éxito"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_res_config_settings__ws_google_service_account_json
+msgid "JSON Cuenta de Servicio"
+msgstr "JSON Cuenta de Servicio"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,help:bo_ws_google.field_res_config_settings__ws_google_service_account_json
+msgid "Contenido del archivo JSON de la cuenta de servicio de Google Cloud."
+msgstr "Contenido del archivo JSON de la cuenta de servicio de Google Cloud."
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_res_config_settings__ws_google_delegated_admin_email
+msgid "Correo Administrador Delegado"
+msgstr "Correo Administrador Delegado"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,help:bo_ws_google.field_res_config_settings__ws_google_delegated_admin_email
+msgid "Cuenta de administrador de Workspace sobre la que actúa la delegación."
+msgstr "Cuenta de administrador de Workspace sobre la que actúa la delegación."
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_res_config_settings__ws_google_default_domain
+msgid "Dominio Workspace"
+msgstr "Dominio Workspace"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,help:bo_ws_google.field_res_config_settings__ws_google_default_domain
+msgid "Opcional. Ejemplo: empresa.com"
+msgstr "Opcional. Ejemplo: empresa.com"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_change_password_wizard__new_password
+msgid "Nueva Contraseña"
+msgstr "Nueva Contraseña"
+
+#. module: bo_ws_google
+#: model:ir.model.fields,field_description:bo_ws_google.field_bo_ws_google_change_password_wizard__require_password_change
+msgid "Exigir cambio de contraseña en próximo inicio"
+msgstr "Exigir cambio de contraseña en próximo inicio"
+
+#. module: bo_ws_google
+#: model:ir.actions.act_window,name:bo_ws_google.action_workspace_employees
+#: model:ir.ui.menu,name:bo_ws_google.menu_bo_ws_google_employees
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_tree
+msgid "Empleados Workspace"
+msgstr "Empleados Workspace"
+
+#. module: bo_ws_google
+#: model:ir.actions.act_window,name:bo_ws_google.action_bo_ws_google_log
+#: model:ir.ui.menu,name:bo_ws_google.menu_bo_ws_google_logs
+msgid "Registros de Operación"
+msgstr "Registros de Operación"
+
+#. module: bo_ws_google
+#: model:ir.actions.act_window,name:bo_ws_google.action_bo_ws_google_config_settings
+#: model:ir.ui.menu,name:bo_ws_google.menu_bo_ws_google_config
+msgid "Ajustes Google Workspace"
+msgstr "Ajustes Google Workspace"
+
+#. module: bo_ws_google
+#: model:ir.ui.menu,name:bo_ws_google.menu_bo_ws_google_config
+msgid "Configuración"
+msgstr "Configuración"
+
+#. module: bo_ws_google
+#: model:ir.actions.act_window,name:bo_ws_google.action_bo_ws_google_change_password_wizard
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_change_password_wizard_form
+msgid "Cambiar Contraseña Gmail"
+msgstr "Cambiar Contraseña Gmail"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_form
+msgid "Empleado Workspace"
+msgstr "Empleado Workspace"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_form
+msgid "Crear en Gmail"
+msgstr "Crear en Gmail"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_form
+msgid "Cambiar Contraseña"
+msgstr "Cambiar Contraseña"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_form
+msgid "Inactivar en Gmail"
+msgstr "Inactivar en Gmail"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_form
+msgid "Reactivar en Gmail"
+msgstr "Reactivar en Gmail"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_form
+msgid "Datos del Empleado"
+msgstr "Datos del Empleado"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_form
+msgid "Información de Google Workspace"
+msgstr "Información de Google Workspace"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_form
+msgid "Sincronizar Grupos con Gmail"
+msgstr "Sincronizar Grupos con Gmail"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_search
+msgid "Con cuenta Gmail"
+msgstr "Con cuenta Gmail"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_employee_workspace_search
+msgid "Sin cuenta Gmail"
+msgstr "Sin cuenta Gmail"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_group_form
+msgid "Grupo de Gmail"
+msgstr "Grupo de Gmail"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_group_search
+msgid "Activos"
+msgstr "Activos"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_log_search
+msgid "Exitosos"
+msgstr "Exitosos"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_log_search
+msgid "Con error"
+msgstr "Con error"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_change_password_wizard_form
+msgid "Aplicar"
+msgstr "Aplicar"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.view_bo_ws_google_change_password_wizard_form
+msgid "Cancelar"
+msgstr "Cancelar"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.res_config_settings_view_form_inherit_ws_google
+msgid "Conexión Google Admin SDK"
+msgstr "Conexión Google Admin SDK"
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.res_config_settings_view_form_inherit_ws_google
+msgid "Pegue el contenido del JSON de la cuenta de servicio con delegación de dominio habilitada."
+msgstr "Pegue el contenido del JSON de la cuenta de servicio con delegación de dominio habilitada."
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.res_config_settings_view_form_inherit_ws_google
+msgid "Cuenta de administrador de Workspace (subject) para la delegación."
+msgstr "Cuenta de administrador de Workspace (subject) para la delegación."
+
+#. module: bo_ws_google
+#: model_terms:ir.ui.view,arch_db:bo_ws_google.res_config_settings_view_form_inherit_ws_google
+msgid "Sincronizar catálogo de grupos"
+msgstr "Sincronizar catálogo de grupos"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/hr_employee.py:0
+msgid "El empleado debe tener configurado un Correo de Trabajo."
+msgstr "El empleado debe tener configurado un Correo de Trabajo."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/hr_employee.py:0
+msgid "Este empleado ya tiene una cuenta Gmail vinculada."
+msgstr "Este empleado ya tiene una cuenta Gmail vinculada."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/hr_employee.py:0
+msgid "Este empleado no tiene una cuenta de Gmail vinculada."
+msgstr "Este empleado no tiene una cuenta de Gmail vinculada."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/hr_employee.py:0
+msgid "El empleado debe estar creado en Google y tener un correo válido."
+msgstr "El empleado debe estar creado en Google y tener un correo válido."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/hr_employee.py:0
+msgid "Asigne al menos un grupo de Gmail antes de sincronizar."
+msgstr "Asigne al menos un grupo de Gmail antes de sincronizar."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/wizard/bo_ws_google_change_password_wizard.py:0
+msgid "El empleado no está conectado a Google Workspace."
+msgstr "El empleado no está conectado a Google Workspace."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/res_config_settings.py:0
+msgid "Conexión exitosa. Usuarios visibles: %s"
+msgstr "Conexión exitosa. Usuarios visibles: %s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/res_config_settings.py:0
+msgid "Grupos sincronizados"
+msgstr "Grupos sincronizados"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/res_config_settings.py:0
+msgid "Total: %(total)s | Creados: %(created)s | Actualizados: %(updated)s"
+msgstr "Total: %(total)s | Creados: %(created)s | Actualizados: %(updated)s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "El JSON de la cuenta de servicio no es válido: %s"
+msgstr "El JSON de la cuenta de servicio no es válido: %s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid ""
+"Configure la cuenta de servicio y el correo del administrador "
+"delegado en Google Workspace → Configuración."
+msgstr ""
+"Configure la cuenta de servicio y el correo del administrador "
+"delegado en Google Workspace → Configuración."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Conexión exitosa. Usuarios visibles: %(count)s"
+msgstr "Conexión exitosa. Usuarios visibles: %(count)s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al probar la conexión."
+msgstr "Error al probar la conexión."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al conectar con Google: %s"
+msgstr "Error al conectar con Google: %s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Usuario %(email)s creado exitosamente."
+msgstr "Usuario %(email)s creado exitosamente."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al crear usuario %(email)s."
+msgstr "Error al crear usuario %(email)s."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al crear usuario en Google: %s"
+msgstr "Error al crear usuario en Google: %s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Usuario %(email)s suspendido."
+msgstr "Usuario %(email)s suspendido."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al suspender %(email)s."
+msgstr "Error al suspender %(email)s."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al inactivar usuario en Google: %s"
+msgstr "Error al inactivar usuario en Google: %s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Usuario %(email)s reactivado."
+msgstr "Usuario %(email)s reactivado."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al reactivar %(email)s."
+msgstr "Error al reactivar %(email)s."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al reactivar usuario en Google: %s"
+msgstr "Error al reactivar usuario en Google: %s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Contraseña actualizada para %(email)s."
+msgstr "Contraseña actualizada para %(email)s."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al cambiar contraseña de %(email)s."
+msgstr "Error al cambiar contraseña de %(email)s."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al actualizar la contraseña: %s"
+msgstr "Error al actualizar la contraseña: %s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "%(email)s agregado al grupo %(group)s."
+msgstr "%(email)s agregado al grupo %(group)s."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "%(email)s ya pertenece al grupo %(group)s."
+msgstr "%(email)s ya pertenece al grupo %(group)s."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al agregar %(email)s al grupo %(group)s."
+msgstr "Error al agregar %(email)s al grupo %(group)s."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al sincronizar grupo %(group)s: %(error)s"
+msgstr "Error al sincronizar grupo %(group)s: %(error)s"
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid ""
+"Catálogo sincronizado: %(total)s grupos "
+"(creados: %(created)s, actualizados: %(updated)s)."
+msgstr ""
+"Catálogo sincronizado: %(total)s grupos "
+"(creados: %(created)s, actualizados: %(updated)s)."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al sincronizar catálogo de grupos."
+msgstr "Error al sincronizar catálogo de grupos."
+
+#. module: bo_ws_google
+#. odoo-python
+#: code:addons/bo_ws_google/models/bo_ws_google_api_client.py:0
+msgid "Error al sincronizar grupos: %s"
+msgstr "Error al sincronizar grupos: %s"

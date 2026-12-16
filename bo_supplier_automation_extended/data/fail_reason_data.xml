@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="fail_reason_po_amount_mismatch" model="bo.supplier.automation.mail.fail.reason">
+            <field name="name">Document subtotal does not match the purchase order amount</field>
+        </record>
+
+        <record id="fail_reason_po_date_not_current_month" model="bo.supplier.automation.mail.fail.reason">
+            <field name="name">Document or upload date is not in the current month</field>
+        </record>
+
+        <record id="fail_reason_po_product_mismatch" model="bo.supplier.automation.mail.fail.reason">
+            <field name="name">Document concept does not match the purchase order product</field>
+        </record>
+
+        <record id="fail_reason_po_supplier_mismatch" model="bo.supplier.automation.mail.fail.reason">
+            <field name="name">Document supplier does not match the purchase order vendor</field>
+        </record>
+
+    </data>
+</odoo>

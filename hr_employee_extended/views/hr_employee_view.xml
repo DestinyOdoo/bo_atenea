@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_employee_form_employee_extended_inherit"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.employee.extended.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tz']" position="after">
+                <field name="last_update" readonly="1"/>
+                <field name="update_info" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="functional_boss"/>
+                <field name="is_required_you"/>
+            </xpath>
+            <xpath expr="//field[@name='job_id']" position="after">
+                <field name="planning_task_wproject"/>
+                <field name="specialization_id"/>
+                <field name="address_home_id" invisible="1"/>
+            </xpath>
+            <field name="address_home_id" position="attributes">
+                <attribute name="context">
+                    {'show_address': 1, 'default_type': 'private'}
+                </attribute>
+            </field>
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page name="parameters_aditional"
+                      string="Parameters Aditional">
+                    <group string="Information" name="information"
+                           colspan="4" col="4">
+                        <field name="Interface_salary_type"/>
+                        <field name="employment_relationship_id"
+                               options="{'no_open':'False', 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                        <field name="code_office"/>
+                        <field name="salary_effective_date"/>
+                        <field name="unity_id"
+                               options="{'no_open':'False', 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                        <field name="zone_id"
+                               options="{'no_open':'False', 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                        <field name="cost_center_id"
+                               options="{'no_open':'False', 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                        <field name="cost_line_id"
+                               options="{'no_open':'False', 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                    </group>
+                </page>
+            </xpath>
+            <field name="bank_account_id" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_employee_filter_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.search.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <filter name="activities_upcoming_all" position="after">
+                <filter string="Required You" name="is_required_you"
+                        domain="[('is_required_you', '=', True)]"/>
+                <filter string="Not Required You" name="not_is_required_you"
+                        domain="[('is_required_you', '=', False)]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="hr.open_view_employee_list_my" model="ir.actions.act_window">
+        <field name= "context">{"search_default_not_is_required_you":1}</field>
+    </record>
+
+    <menuitem
+        id="report_export_main_menu"
+        name="Report"
+        parent="hr.menu_hr_root"
+    />
+
+    <menuitem
+        id="report_export_menu"
+        name="Report"
+        sequence="1"
+        parent="hr_employee_extended.report_export_main_menu"
+        action="hr_employee_extended.report_employee_wizard_action"
+    />
+
+    <record id="action_correct_name_from_partner_id" model="ir.actions.server">
+        <field name="name">Correct Name from Private Address</field>
+        <field name="model_id"
+               ref="hr_employee_extended.model_hr_employee"/>
+        <field name="binding_model_id"
+               ref="hr_employee_extended.model_hr_employee"/>
+        <field name="state">code</field>
+        <field name="code">
+            for rec in records:
+                if rec.address_home_id.name:
+                    rec.write({'name': rec.address_home_id.name})
+        </field>
+    </record>
+
+</odoo>

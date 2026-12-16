@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_bo_ws_google_root"
+              name="Google Workspace"
+              sequence="48"
+              web_icon="bo_ws_google,static/description/icon.png"
+              groups="bo_ws_google.group_bo_ws_google_user"/>
+
+    <menuitem id="menu_bo_ws_google_employees"
+              name="Empleados Workspace"
+              parent="menu_bo_ws_google_root"
+              action="action_workspace_employees"
+              sequence="10"
+              groups="bo_ws_google.group_bo_ws_google_user"/>
+
+    <menuitem id="menu_bo_ws_google_groups"
+              name="Grupos de Gmail"
+              parent="menu_bo_ws_google_root"
+              action="action_bo_ws_google_group"
+              sequence="20"
+              groups="bo_ws_google.group_bo_ws_google_user"/>
+
+    <menuitem id="menu_bo_ws_google_logs"
+              name="Registros de Operación"
+              parent="menu_bo_ws_google_root"
+              action="action_bo_ws_google_log"
+              sequence="30"
+              groups="bo_ws_google.group_bo_ws_google_manager"/>
+
+    <menuitem id="menu_bo_ws_google_config"
+              name="Configuración"
+              parent="menu_bo_ws_google_root"
+              action="action_bo_ws_google_config_settings"
+              sequence="99"
+              groups="bo_ws_google.group_bo_ws_google_manager"/>
+
+</odoo>

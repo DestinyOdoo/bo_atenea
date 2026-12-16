@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vista heredada para agregar el campo en cuentas bancarias -->
+    <record id="view_partner_bank_form_inherit_payroll" model="ir.ui.view">
+        <field name="name">res.partner.bank.form.inherit.payroll</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="base.view_partner_bank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='acc_number']" position="after">
+                <field name="is_payroll_account" 
+                       widget="boolean_toggle"
+                       string="Habilitar para Pagos de Nómina"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Vista tree para mostrar el campo -->
+    <record id="view_partner_bank_tree_inherit_payroll" model="ir.ui.view">
+        <field name="name">res.partner.bank.tree.inherit.payroll</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="base.view_partner_bank_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='acc_number']" position="after">
+                <field name="is_payroll_account" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

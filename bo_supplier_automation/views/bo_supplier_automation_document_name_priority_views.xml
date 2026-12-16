@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_supplier_automation_document_name_priority_tree" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.document.name.priority.tree</field>
+        <field name="model">bo.supplier.automation.document.name.priority</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="priority"/>
+                <field name="match_mode"/>
+                <field name="active"/>
+                <field name="note" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_document_name_priority_form" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.document.name.priority.form</field>
+        <field name="model">bo.supplier.automation.document.name.priority</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="priority"/>
+                            <field name="match_mode"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_supplier_automation_document_name_priority_search" model="ir.ui.view">
+        <field name="name">bo.supplier.automation.document.name.priority.search</field>
+        <field name="model">bo.supplier.automation.document.name.priority</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bo_supplier_automation_document_name_priority" model="ir.actions.act_window">
+        <field name="name">Document Filename Priorities</field>
+        <field name="res_model">bo.supplier.automation.document.name.priority</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_bo_supplier_automation_document_name_priority_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add keywords used to pick the best PDF/image when an email has several attachments.
+            </p>
+            <p>
+                Higher priority wins. Examples: cuenta de cobro, factura, invoice, recibo, receipt, bill.
+            </p>
+        </field>
+    </record>
+
+</odoo>

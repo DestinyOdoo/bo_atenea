@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_bo_ai_agent_tree" model="ir.ui.view">
+        <field name="name">bo.ai.agent.tree</field>
+        <field name="model">bo.ai.agent</field>
+        <field name="arch" type="xml">
+            <tree string="AI Agents">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="module_name"/>
+                <field name="provider_id"/>
+                <field name="model_name"/>
+                <field name="response_format"/>
+                <field name="target_odoo_model" optional="hide"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_ai_agent_form" model="ir.ui.view">
+        <field name="name">bo.ai.agent.form</field>
+        <field name="model">bo.ai.agent</field>
+        <field name="arch" type="xml">
+            <form string="AI Agent">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_logs" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="log_count" widget="statinfo" string="Logs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="module_name"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="provider_id"/>
+                            <field name="model_name"/>
+                            <field name="response_format"/>
+                            <field name="temperature"/>
+                            <field name="target_odoo_model"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Instructions" name="instructions">
+                            <group>
+                                <field name="system_instruction" widget="text"/>
+                                <field name="prompt_template" widget="text"/>
+                            </group>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bo_ai_agent_search" model="ir.ui.view">
+        <field name="name">bo.ai.agent.search</field>
+        <field name="model">bo.ai.agent</field>
+        <field name="arch" type="xml">
+            <search string="AI Agents">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="module_name"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Module" name="group_module" context="{'group_by': 'module_name'}"/>
+                    <filter string="Provider" name="group_provider" context="{'group_by': 'provider_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bo_ai_agent" model="ir.actions.act_window">
+        <field name="name">AI Agents</field>
+        <field name="res_model">bo.ai.agent</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+
+</odoo>

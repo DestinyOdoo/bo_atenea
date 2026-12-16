@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bo_hiring_benefit_package_tree" model="ir.ui.view">
+        <field name="name">bo.hiring.benefit.package.tree</field>
+        <field name="model">bo.hiring.benefit.package</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="item_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bo_hiring_benefit_package_form" model="ir.ui.view">
+        <field name="name">bo.hiring.benefit.package.form</field>
+        <field name="model">bo.hiring.benefit.package</field>
+        <field name="arch" type="xml">
+            <form string="Benefit package">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Standard benefits"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="active" invisible="1"/>
+                        <field name="item_count" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Items" name="items">
+                            <field name="item_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="sequence"/>
+                                        <field name="description"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bo_hiring_benefit_package" model="ir.actions.act_window">
+        <field name="name">Benefit Packages</field>
+        <field name="res_model">bo.hiring.benefit.package</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a benefit package with named items for applicants.
+            </p>
+        </field>
+    </record>
+
+</odoo>

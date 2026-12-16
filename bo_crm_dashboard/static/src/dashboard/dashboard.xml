@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="bo_crm_dashboard.Dashboard">
+        <div class="o_bo_crm_dashboard">
+            <t t-if="!state.data">
+                <div class="o_bo_empty">Cargando el pipeline…</div>
+            </t>
+            <t t-else="">
+                <section class="o_bo_hero">
+                    <div>
+                        <div class="o_bo_kicker">Gran total del pipeline</div>
+                        <div class="o_bo_hero_amount" t-esc="formatAmount(state.data.total_amount)"/>
+                        <div class="o_bo_hero_meta">
+                            <t t-esc="state.data.total_count"/> oportunidades · COP
+                        </div>
+                        <div class="o_bo_bar">
+                            <span class="approved" t-attf-style="width: {{ state.data.bar.approved }}%"/>
+                            <span class="hot" t-attf-style="width: {{ state.data.bar.hot }}%"/>
+                            <span class="active" t-attf-style="width: {{ state.data.bar.active }}%"/>
+                        </div>
+                        <div class="o_bo_legend">
+                            <span><i class="approved"/> <t t-esc="state.data.buckets.approved.label"/> · <t t-esc="formatAmount(state.data.buckets.approved.amount)"/> · <t t-esc="state.data.buckets.approved.count"/> ops</span>
+                            <span><i class="hot"/> <t t-esc="state.data.buckets.hot.label"/> · <t t-esc="formatAmount(state.data.buckets.hot.amount)"/> · <t t-esc="state.data.buckets.hot.count"/> ops</span>
+                            <span><i class="active"/> <t t-esc="state.data.buckets.active.label"/> · <t t-esc="formatAmount(state.data.buckets.active.amount)"/> · <t t-esc="state.data.buckets.active.count"/> ops</span>
+                            <span><i class="lost"/> <t t-esc="state.data.buckets.lost.label"/> · <t t-esc="formatAmount(state.data.buckets.lost.amount)"/> · <t t-esc="state.data.buckets.lost.count"/> ops</span>
+                        </div>
+                    </div>
+                    <button type="button" class="o_bo_refresh" t-on-click="load">Actualizar</button>
+                </section>
+
+                <section class="o_bo_filters" t-att-class="{ 'o_bo_filters_loading': state.loading }">
+                    <label>
+                        Año
+                        <select name="year" t-on-change="onFilter">
+                            <option value="" t-att-selected="state.filters.year === ''">Todos</option>
+                            <t t-foreach="state.data.filters.years" t-as="year" t-key="year">
+                                <option t-att-value="year" t-att-selected="isSelected(state.filters.year, year)" t-esc="year"/>
+                            </t>
+                        </select>
+                    </label>
+                    <label>
+                        Mes
+                        <select name="month" t-on-change="onFilter">
+                            <option value="" t-att-selected="state.filters.month === ''">Todos</option>
+                            <t t-foreach="months" t-as="month" t-key="month[0]">
+                                <option t-att-value="month[0]" t-att-selected="state.filters.month === month[0]" t-esc="month[1]"/>
+                            </t>
+                        </select>
+                    </label>
+                    <label>
+                        Cliente
+                        <select name="partnerId" t-on-change="onFilter">
+                            <option value="" t-att-selected="state.filters.partnerId === ''">Todos</option>
+                            <t t-foreach="state.data.filters.partners" t-as="partner" t-key="partner.id">
+                                <option t-att-value="partner.id" t-att-selected="isSelected(state.filters.partnerId, partner.id)" t-esc="partner.name"/>
+                            </t>
+                        </select>
+                    </label>
+                    <label>
+                        Etapa
+                        <select name="stageId" t-on-change="onFilter">
+                            <option value="" t-att-selected="state.filters.stageId === ''">Todas</option>
+                            <t t-foreach="state.data.filters.stages" t-as="stage" t-key="stage.id">
+                                <option t-att-value="stage.id" t-att-selected="isSelected(state.filters.stageId, stage.id)" t-esc="stage.name"/>
+                            </t>
+                        </select>
+                    </label>
+                    <label>
+                        Proyecto
+                        <select name="projectId" t-on-change="onFilter">
+                            <option value="" t-att-selected="state.filters.projectId === ''">Todos</option>
+                            <t t-foreach="state.data.filters.projects" t-as="project" t-key="project.id">
+                                <option t-att-value="project.id" t-att-selected="isSelected(state.filters.projectId, project.id)" t-esc="project.name"/>
+                            </t>
+                        </select>
+                    </label>
+                    <button type="button" class="o_bo_clear" t-on-click="clearFilters" t-att-disabled="!hasFilters()">
+                        Limpiar
+                    </button>
+                </section>
+
+                <section class="o_bo_kpis">
+                    <article>
+                        <span>Ventas aprobadas</span>
+                        <strong t-esc="formatAmount(state.data.kpis.approved_amount)"/>
+                        <small><t t-esc="state.data.kpis.approved_count"/> negocios cerrados</small>
+                    </article>
+                    <article>
+                        <span>Ciclo de venta promedio</span>
+                        <strong><t t-esc="formatInt(state.data.kpis.cycle_avg)"/> días</strong>
+                        <small>entre <t t-esc="state.data.kpis.cycle_min"/> y <t t-esc="state.data.kpis.cycle_max"/> días · <t t-esc="state.data.kpis.cycle_count"/> cierres</small>
+                    </article>
+                    <article>
+                        <span>Tasa de cierre</span>
+                        <strong t-esc="formatPercent(state.data.kpis.close_rate_count)"/>
+                        <small><t t-esc="state.data.kpis.approved_count"/> de <t t-esc="state.data.total_count"/> oportunidades</small>
+                    </article>
+                    <article>
+                        <span>Tasa de cierre por valor</span>
+                        <strong t-esc="formatPercent(state.data.kpis.close_rate_value)"/>
+                        <small>del gran total del pipeline</small>
+                    </article>
+                    <article>
+                        <span>Pipeline caliente</span>
+                        <strong t-esc="formatAmount(state.data.kpis.hot_amount)"/>
+                        <small><t t-esc="state.data.kpis.hot_count"/> oportunidades activas</small>
+                    </article>
+                    <article>
+                        <span>Pipeline activo</span>
+                        <strong t-esc="formatAmount(state.data.kpis.active_amount)"/>
+                        <small><t t-esc="state.data.kpis.active_count"/> en ejecución</small>
+                    </article>
+                    <article>
+                        <span>Ticket promedio</span>
+                        <strong t-esc="formatAmount(state.data.kpis.ticket_avg)"/>
+                        <small>por oportunidad aprobada</small>
+                    </article>
+                    <article>
+                        <span>Comisiones totales</span>
+                        <strong t-esc="formatAmount(state.data.kpis.commission_total)"/>
+                        <small>sobre todo el pipeline</small>
+                    </article>
+                </section>
+
+                <section class="o_bo_split">
+                    <article class="o_bo_panel">
+                        <h3>Top 5 · clientes con ventas aprobadas</h3>
+                        <p>Clientes con mayor valor ya cerrado.</p>
+                        <t t-foreach="state.data.top_customers" t-as="row" t-key="row.name">
+                            <div class="o_bo_rank">
+                                <div class="o_bo_rank_head">
+                                    <span t-esc="row.name"/>
+                                    <b t-esc="formatAmount(row.amount)"/>
+                                </div>
+                                <div class="o_bo_track"><span t-attf-style="width: {{ row.percent }}%"/></div>
+                            </div>
+                        </t>
+                        <t t-if="!state.data.top_customers.length">
+                            <div class="o_bo_empty">Todavía no hay ventas aprobadas.</div>
+                        </t>
+                    </article>
+                    <article class="o_bo_panel">
+                        <h3>Pipeline por estado</h3>
+                        <p>Distribución del valor comercial.</p>
+                        <div class="o_bo_donut_wrap">
+                            <div class="o_bo_donut" t-attf-style="background: {{ donutStyle() }}">
+                                <div><b t-esc="state.data.total_count"/><small>oportunidades</small></div>
+                            </div>
+                            <ul>
+                                <t t-foreach="['approved','hot','active','lost']" t-as="key" t-key="key">
+                                    <li>
+                                        <i t-att-class="key"/>
+                                        <span t-esc="state.data.buckets[key].label"/>
+                                        <b>
+                                            <t t-esc="formatPercent(state.data.buckets[key].percent)"/>
+                                            · <t t-esc="formatAmount(state.data.buckets[key].amount)"/>
+                                        </b>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="o_bo_split">
+                    <article class="o_bo_panel">
+                        <h3>Valor por país</h3>
+                        <p>Dónde está concentrado el pipeline.</p>
+                        <t t-foreach="state.data.by_country" t-as="row" t-key="row.name">
+                            <div class="o_bo_rank">
+                                <div class="o_bo_rank_head">
+                                    <span t-esc="row.name"/>
+                                    <b t-esc="formatAmount(row.amount)"/>
+                                </div>
+                                <div class="o_bo_track country"><span t-attf-style="width: {{ row.percent }}%"/></div>
+                            </div>
+                        </t>
+                    </article>
+                    <article class="o_bo_panel">
+                        <h3>Valor por tipo de proyecto</h3>
+                        <p>Mezcla de servicios en el pipeline.</p>
+                        <t t-foreach="state.data.by_type" t-as="row" t-key="row.name">
+                            <div class="o_bo_rank">
+                                <div class="o_bo_rank_head">
+                                    <span t-esc="row.name"/>
+                                    <b t-esc="formatAmount(row.amount)"/>
+                                </div>
+                                <div class="o_bo_track type"><span t-attf-style="width: {{ row.percent }}%"/></div>
+                            </div>
+                        </t>
+                    </article>
+                </section>
+
+                <section class="o_bo_panel o_bo_table_panel">
+                    <h3>Oportunidades del pipeline</h3>
+                    <p>Ordenadas por valor. Abre la cotización para ver el detalle.</p>
+                    <div class="o_bo_table_wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cliente / proyecto</th>
+                                    <th>País</th>
+                                    <th>Tipo</th>
+                                    <th>Estado</th>
+                                    <th>Gran total</th>
+                                    <th>Comisión</th>
+                                    <th>Ciclo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-if="!state.data.lines.length">
+                                    <td colspan="7" class="o_bo_empty">Ninguna oportunidad con estos filtros.</td>
+                                </tr>
+                                <t t-foreach="state.data.lines" t-as="line" t-key="line.id">
+                                    <tr t-on-click="() => this.openOrder(line)">
+                                        <td>
+                                            <b t-esc="line.client"/>
+                                            <small t-esc="line.project"/>
+                                        </td>
+                                        <td t-esc="line.country"/>
+                                        <td t-esc="line.type"/>
+                                        <td><span t-attf-class="o_bo_pill {{ line.bucket }}" t-esc="line.bucket_label"/></td>
+                                        <td t-esc="formatAmount(line.amount)"/>
+                                        <td t-esc="formatAmount(line.commission)"/>
+                                        <td>
+                                            <t t-if="line.cycle"><t t-esc="line.cycle"/> d</t>
+                                            <t t-else="">—</t>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </t>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_inherit_quotation_html" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.quotation.html</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="HTML Proposal" name="quotation_html_package"
+                      groups="bo_quotation_extended.group_bo_quotation_extended_user,sales_team.group_sale_salesman">
+                    <group>
+                        <group string="Package">
+                            <field name="quotation_html_zip"
+                                    filename="quotation_html_zip_filename"/>
+                            <field name="quotation_html_zip_filename" invisible="1"/>
+                            <field name="quotation_html_state" widget="badge"
+                                   decoration-success="quotation_html_state == 'ready'"
+                                   decoration-danger="quotation_html_state == 'error'"
+                                   decoration-muted="quotation_html_state == 'empty'"/>
+                            <field name="quotation_html_error"
+                                   invisible="quotation_html_state != 'error'"
+                                   readonly="1"/>
+                        </group>
+                        <group string="Public link">
+                            <field name="quotation_html_token" invisible="1"/>
+                            <field name="quotation_html_entry"
+                                   invisible="quotation_html_state != 'ready'"/>
+                            <field name="quotation_html_url" widget="url"
+                                   invisible="quotation_html_state != 'ready'"
+                                   readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="mb-3">
+                        <button name="action_process_quotation_html_zip"
+                                type="object"
+                                string="Process ZIP"
+                                class="btn btn-primary"
+                                invisible="not quotation_html_zip"/>
+                        <button name="action_open_quotation_html_preview"
+                                type="object"
+                                string="Open preview"
+                                class="btn btn-secondary"
+                                invisible="quotation_html_state != 'ready'"/>
+                        <button name="action_clear_quotation_html_package"
+                                type="object"
+                                string="Remove package"
+                                class="btn btn-link"
+                                invisible="quotation_html_state == 'empty' and not quotation_html_zip"
+                                confirm="Remove the HTML package and public link?"/>
+                    </div>
+                    <group string="Extracted files"
+                           invisible="quotation_html_state != 'ready'">
+                        <field name="quotation_html_attachment_ids" nolabel="1" colspan="2">
+                            <tree create="0" delete="0" edit="0">
+                                <field name="quotation_html_path"/>
+                                <field name="mimetype"/>
+                                <field name="file_size"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Upload a ZIP with relative assets (example: folder with
+                        <code>index.html</code> or a single HTML file +
+                        <code>assets/</code>). After processing, share the public URL
+                        or send the quotation email — the link is included automatically.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

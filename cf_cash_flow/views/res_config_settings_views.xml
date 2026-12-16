@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_cf_cash_flow" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.cf.cash.flow</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Cash Flow" string="Cash Flow" name="cf_cash_flow"
+                     groups="cf_cash_flow.group_cf_cash_flow_manager">
+                    <block title="Treasury payment day" name="cf_cash_flow_payment_day_settings">
+                        <setting string="Payment day" company_dependent="1"
+                                 help="Weekday when the company executes payments. AI and weekly planning use this day as the scheduled payment date.">
+                            <field name="cf_payment_weekday"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_cf_cash_flow_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'cf_cash_flow'}</field>
+    </record>
+
+</odoo>

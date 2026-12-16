@@ -1,0 +1,23 @@
+<odoo>
+    <!-- Inherit the view of 'documents.document' form to add new tab for procedures -->
+    <record id="documents_document_view_form_inherit" model="ir.ui.view">
+        <field name="name">documents.document.form.inherit</field>
+        <field name="model">documents.document</field>
+        <field name="inherit_id" ref="documents.document_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Procedures" name="procedures">
+                        <field name="procedure_ids">
+                            <tree>
+                                <field name="sequence" widget="handle"/>
+                                <field name="name"/>
+                                <field name="is_completed"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>
